@@ -271,64 +271,6 @@ screen ell_world_map(tutorial=False):
         use ui_png_button("Back", Return("cancel"), xsize=270, ysize=65, text_style="ui_btn_text_small", button_id="world_map_back")
 
 
-screen ell_world_pc(initial_tab="bulletin"):
-    modal True
-    zorder 250
-    tag world_pc
-    default pc_tab = initial_tab
-    key "game_menu" action Return("cancel")
-    add Transform("gui/inventory_system/gui/inventory_bg.png", xysize=(1920, 1080))
-    frame:
-        xpos 100
-        ypos 80
-        xsize 1720
-        ysize 900
-        padding (32, 26)
-        background "#171323e8"
-        vbox:
-            spacing 22
-            text "Your PC" style "inv_title"
-            hbox:
-                spacing 20
-                for tab, caption in (("bulletin", "School bulletin"), ("routine", "Daily routines"), ("journal", "Journal")):
-                    use ui_png_button(caption, SetScreenVariable("pc_tab", tab), xsize=310, ysize=60, text_style="ui_btn_text_small", button_id="world_pc_tab_" + tab)
-                use ui_png_button("Minigames", Return(("minigames", pc_tab)), xsize=310, ysize=60, text_style="ui_btn_text_small", disabled=(ell_day < 2 or ell_world_tutorial_active), button_id="world_pc_minigames")
-            if pc_tab == "bulletin":
-                text "New term notices" style "ell_world_heading"
-                text "The school library is open before and after classes. The riverside park path has reopened following maintenance." style "ell_world_text" xmaximum 1500
-                text "Morning classes end at 12:00. Lunch is 12:00-13:00; afternoon classes end at 15:00." style "ell_world_text"
-                if not ell_world_bulletin_read:
-                    use ui_png_button("Read notice - 5 min", Return("bulletin"), xsize=400, ysize=65, text_style="ui_btn_text_small", button_id="world_pc_read")
-                else:
-                    text "Read. The library and park are available on your routes." style "ell_world_text" color "#ffe3a3"
-            elif pc_tab == "routine":
-                text "Your friends' usual day" style "ell_world_heading"
-                viewport:
-                    xsize 1560
-                    ysize 510
-                    mousewheel True
-                    draggable True
-                    scrollbars "vertical"
-                    vbox:
-                        spacing 18
-                        for npc, slots in ELL_WORLD_SCHEDULES.items():
-                            text ELL_WORLD_NPCS[npc]["name"] style "ell_world_heading" size 25
-                            for start, end, location in slots:
-                                text "{:02d}:{:02d}-{:02d}:{:02d}  {}".format(start // 60, start % 60, end // 60, end % 60, ELL_WORLD_LOCATIONS[location]["name"]) style "ell_world_text" size 20
-            else:
-                text "A few things to remember" style "ell_world_heading"
-                if mc_gender == "female" and day1_akari_dream_seen:
-                    text "Sunlight through branches. Someone humming. Hands that didn't look like mine." style "ell_world_text"
-                    text ("Mum suggested writing down the details before they fade." if day2_hana_dream_discussed else "Maybe I should ask Mum about that dream when we have a quiet moment.") style "ell_world_text"
-                else:
-                    text "A new term. Familiar faces. Find a rhythm and make time for the people around me." style "ell_world_text"
-                text "Tsuki's lost plushies are still out there. Keep an eye out in the rooms I visit." style "ell_world_text"
-    fixed:
-        xpos 1500
-        ypos 985
-        use ui_png_button("Shut down", Return("cancel"), xsize=310, ysize=65, text_style="ui_btn_text_small", button_id="world_pc_close")
-
-
 screen ell_world_wait():
     modal True
     zorder 250

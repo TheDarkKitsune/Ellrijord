@@ -110,17 +110,29 @@ label day2_free_roam:
             show screen ell_fishing_journal_screen
 
 
-label ell_world_use_pc(_pc_tab="bulletin"):
+label ell_world_use_pc(_pc_tab=None, _pc_desktop=None):
+    $ _pc_quick_menu_before = quick_menu
+    $ quick_menu = False
     while True:
-        call screen ell_world_pc(getattr(renpy.store, "_pc_tab", "bulletin"))
+        $ _pc_desktop = ell_pc_session(getattr(renpy.store, "_pc_desktop", None), getattr(renpy.store, "_pc_tab", None))
+        call screen ell_world_pc(desktop=_pc_desktop)
+        $ _pc_activity = ell_pc_command(_pc_desktop, _return)
         if isinstance(_return, tuple) and _return[0] == "minigames":
+            # Compatibility with a save resuming inside the former PC screen.
             $ _pc_tab = _return[1]
+            $ _pc_activity = "minigames"
+        elif _return == "bulletin":
+            $ _pc_desktop.open("bulletin")
+            $ _pc_activity = "bulletin"
+        if _pc_activity == "minigames":
             call ell_minigames from ell_world_pc_minigames
-        elif _return != "bulletin":
+        elif _return == "cancel":
+            $ quick_menu = getattr(renpy.store, "_pc_quick_menu_before", quick_menu)
             return
-        elif ell_world_read_bulletin():
-            narrator "I read through the school notices. The library is open for the new term, and the riverside path is finally clear again."
-            call screen day1_game_ui_popup(title="NEW ROUTES AVAILABLE", subtitle="Library and Riverside Park", body="You can reach the library through the school corridor and the park from your map.")
+        elif _pc_activity == "bulletin":
+            if ell_world_read_bulletin():
+                narrator "I read through the school notices. The library is open for the new term, and the riverside path is finally clear again."
+                call screen day1_game_ui_popup(title="NEW ROUTES AVAILABLE", subtitle="Library and Riverside Park", body="You can reach the library through the school corridor and the park from your map.")
 
 
 label ell_world_chat(npc):

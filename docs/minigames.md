@@ -7,9 +7,9 @@ Memory Challenge; fishing saves completed sessions and runs live play in its
 own temporary context.
 
 From Day 2, finish or skip Mini Tsuki's exploration tutorial, then open the
-bedroom PC and choose **Minigames → Tsuki's Memory Challenge**. The menu also
+bedroom PC and choose **Minigames → Open game library → Tsuki's Memory Challenge**. The menu also
 allows replay. Leaving a board returns to the minigame menu; Back restores the
-PC and its previous tab. Shutting down the PC returns to the same room.
+PC and its open windows. Shutting down the PC returns to the same room.
 Playing currently consumes no world time.
 
 ## Implemented scope
@@ -39,7 +39,7 @@ The larger board dimensions are configured; they still need artwork and playtest
   save-safe stopwatch, personal bests and the callable game label.
 - `game/minigames/ellrijord_memory_ui.rpy`: split board/companion layout, card
   animations, reactions, instructions and restart confirmation.
-- `game/components/exploration.rpy` and `game/scripts/day2_intro.rpy`: PC entry
+- `game/components/pc_desktop.rpy` and `game/scripts/day2_intro.rpy`: PC entry
   and normal-context calls. Day 1 is unchanged by this integration.
 
 Other story locations or future interfaces should call a label in the normal

@@ -200,16 +200,19 @@ init 999 python:
                     s.memory_test_stage = 1
                     renpy.end_interaction('bulletin')
                 elif memory_test_stage == 1:
-                    mt_check('old PC label state tolerates missing tab local', renpy.get_screen('ell_world_pc').scope['pc_tab'] == 'bulletin')
+                    mt_check('old PC label state tolerates missing tab local', renpy.get_screen('ell_world_pc').scope['pc'].active == 'bulletin')
                     s.memory_test_stage = 11
                     mt_click('ell_world_pc', 'world_pc_tab_journal')
                 elif memory_test_stage == 11:
-                    s.memory_test_stage = 2
+                    s.memory_test_stage = 12
                     mt_capture('pc-entry')
                     mt_click('ell_world_pc', 'world_pc_minigames')
+                elif memory_test_stage == 12:
+                    s.memory_test_stage = 2
+                    mt_click('ell_world_pc', 'pc_open_game_library')
                 else:
                     mt_check('PC restored after hub exit', memory_test_stage == 20 and ell_world_location == 'bedroom' and ell_world_minutes == 615)
-                    mt_check('previous PC tab restored', renpy.get_screen('ell_world_pc').scope['pc_tab'] == 'journal')
+                    mt_check('previous PC apps restored', {'journal', 'minigames'} <= set(renpy.get_screen('ell_world_pc').scope['pc'].opened))
                     mt_click('ell_world_pc', 'world_pc_close')
                 return
             if renpy.get_screen('ell_minigames_menu'):

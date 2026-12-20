@@ -163,7 +163,10 @@ init 999 python:
             if renpy.get_screen('ell_world_pc'):
                 test_capture('pc')
                 if not ell_world_bulletin_read:
-                    test_click('ell_world_pc', 'world_pc_read')
+                    if renpy.get_widget('ell_world_pc', 'world_pc_read'):
+                        test_click('ell_world_pc', 'world_pc_read')
+                    else:
+                        test_click('ell_world_pc', 'world_pc_tab_bulletin')
                 elif world_test_pc_view == 0:
                     s.world_test_pc_view = 1
                     test_click('ell_world_pc', 'world_pc_tab_routine')
