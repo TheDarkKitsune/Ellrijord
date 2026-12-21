@@ -1,0 +1,349 @@
+## Ellrijord UI kit (UI Pass 2): component art.
+##
+## The original components live in game/gui/ellrijord/ as the kit's PNG_2x files (built and recorded by
+## tools/build_ui_kit_assets.py, see PROVENANCE.md there). They are loaded with oversample=2, so they keep
+## their original 1080p (1x) size while staying sharp on larger screens and in fullscreen.
+##
+## Frames are nine-sliced at margins measured from the PNGs: corners, borders and shadows never stretch.
+## Other heights scale the whole component uniformly (EuiScaled), so its proportions stay the kit's.
+## These files have no .meta sidecar, so components/image_borders.rpy never slices them a second time.
+
+init -28 python:
+    import pygame_sdl2 as _eui_pygame
+
+    EUI_ROOT = "gui/ellrijord/"
+
+    def eui_image(path):
+        """A kit PNG (path relative to gui/ellrijord, no extension) at its logical 1x size."""
+        return Image(EUI_ROOT + path + ".png", oversample=2)
+
+    class EuiScaled(renpy.Displayable):
+        """Draws `child` at (size / scale) and zooms it by `scale`: a nine-slice keeps its proportions."""
+
+        def __init__(self, child, scale=1.0, **properties):
+            super(EuiScaled, self).__init__(**properties)
+            self.child = renpy.displayable(child)
+            self.scale = float(scale)
+
+        def render(self, width, height, st, at):
+            s = self.scale
+            child = renpy.render(self.child, width / s, height / s, st, at)
+            cw, ch = child.get_size()
+            rv = renpy.Render(cw * s, ch * s)
+            rv.zoom(s, s)
+            rv.blit(child, (0, 0))
+            return rv
+
+        def visit(self):
+            return [self.child]
+
+    class EuiOutset(renpy.Displayable):
+        """Draws `child` beyond its layout box by (left, top, right, bottom) px.
+
+        Used for art with a baked shadow or focus ring: the layout box stays the component's own box, as in
+        the kit CSS, and the shadow or ring spills outside it without moving neighbours.
+        """
+
+        def __init__(self, child, left, top=None, right=None, bottom=None, **properties):
+            super(EuiOutset, self).__init__(**properties)
+            self.child = renpy.displayable(child)
+            top = left if top is None else top
+            self.outset = (left, top, left if right is None else right, top if bottom is None else bottom)
+
+        def render(self, width, height, st, at):
+            l, t, r, b = self.outset
+            child = renpy.render(self.child, width + l + r, height + t + b, st, at)
+            rv = renpy.Render(width, height)
+            rv.blit(child, (-l, -t))
+            return rv
+
+        def visit(self):
+            return [self.child]
+
+    # name: (asset, borders (l, t, r, b) at 1x, outset (l, t, r, b) or None, tile)
+    # Borders are at least the measured minimum uniform margins (see docs/UI_PASS2_STATUS.md).
+    EUI_FRAMES = {
+        # panels
+        "plain": ("Nine_Slice/plain", (24, 24, 24, 24), None, False),
+        "card": ("Nine_Slice/card", (22, 22, 22, 22), None, False),
+        "card_hover": ("derived/card_hover", (22, 22, 22, 22), None, False),
+        "card_selected": ("derived/card_selected", (25, 25, 25, 25), (3, 3, 3, 3), False),
+        "choice": ("Nine_Slice/choice", (20, 20, 20, 20), None, False),
+        "stitched": ("derived/stitched", (24, 24, 24, 21), None, "integer"),
+        "hint": ("derived/hint", (14, 16, 15, 14), None, "integer"),
+        "shadow": ("Panels/plain", (74, 82, 74, 66), (48, 48, 48, 48), False),
+        "stitched_shadow": ("derived/stitched_shadow", (77, 82, 75, 69), (48, 48, 48, 48), "integer"),
+        "history": ("Dialogue/history", (74, 82, 74, 66), (48, 48, 48, 48), False),
+        "stat": ("Menus/stat_card", (18, 18, 18, 18), None, False),
+        "quest_pinned": ("Journal/quest_pinned", (16, 16, 16, 16), None, False),
+        "journal_left": ("derived/journal_left", (74, 82, 16, 66), (48, 48, 0, 48), False),
+        "journal_right": ("derived/journal_right", (16, 82, 74, 66), (0, 48, 48, 48), False),
+        # dialogue
+        "dialogue_box": ("derived/dialogue_box", (77, 82, 73, 66), (48, 48, 48, 48), "integer"),
+        "nameplate": ("Dialogue/nameplate", (38, 38, 38, 38), (18, 18, 18, 18), False),
+        "choice_normal": ("Dialogue/choice_normal", (20, 20, 20, 20), None, False),
+        "choice_hover": ("Dialogue/choice_hover", (20, 20, 20, 20), None, False),
+        "choice_selected": ("Dialogue/choice_selected", (20, 20, 20, 20), None, False),
+        # capsules (50 px tall; EuiScaled for other heights)
+        "cap_normal": ("Nine_Slice/button_normal", (25, 24, 25, 24), None, False),
+        "cap_hover": ("Nine_Slice/button_hover", (25, 24, 25, 24), None, False),
+        "cap_pressed": ("Buttons/pressed", (25, 24, 25, 24), None, False),
+        "cap_disabled": ("Buttons/disabled", (25, 24, 25, 24), None, False),
+        "cap_focus": ("Buttons/focus", (33, 33, 33, 33), (8, 8, 8, 8), False),
+        "cap_primary": ("Nine_Slice/button_primary", (25, 24, 25, 24), None, False),
+        "cap_primary_hover": ("Buttons/primary_hover", (25, 24, 25, 24), None, False),
+        "cap_primary_disabled": ("Buttons/primary_disabled", (25, 24, 25, 24), None, False),
+        "cap_ring": ("derived/focus_capsule", (33, 33, 33, 33), (8, 8, 8, 8), False),
+        "cap_listening": ("Menus/binding_listening", (25, 24, 25, 24), None, False),
+        # other controls
+        "tab": ("Tabs/normal", (12, 12, 12, 0), None, False),
+        "tab_selected": ("Tabs/selected", (12, 12, 12, 0), None, False),
+        "select": ("Menus/select", (10, 21, 16, 21), None, False),
+        "select_hover": ("derived/select_hover", (10, 21, 16, 21), None, False),
+        "focus_round": ("derived/focus_round", (24, 24, 24, 24), (6, 6, 6, 6), False),
+        "keycap": ("Interaction/keyboard_key", (6, 6, 6, 8), None, False),
+        "quest_track": ("Journal/quest_progress", (4, 3, 4, 3), None, False),
+        "quest_fill": ("Journal/quest_progress_fill", (4, 3, 4, 3), None, False),
+        "loading_track": ("Loading/bar", (6, 6, 6, 5), None, False),
+        "loading_fill": ("Loading/bar_fill", (6, 6, 6, 5), None, False),
+        "slider_track": ("derived/slider_track", (8, 18, 8, 18), None, False),
+        "slider_fill": ("derived/slider_fill", (8, 18, 8, 18), None, False),
+        "slider_track_disabled": ("derived/slider_track_disabled", (8, 18, 8, 18), None, False),
+        "slider_fill_disabled": ("derived/slider_fill_disabled", (8, 18, 8, 18), None, False),
+        "vslider_track": ("derived/vslider_track", (18, 8, 18, 8), None, False),
+        "vslider_fill": ("derived/vslider_fill", (18, 8, 18, 8), None, False),
+        "vslider_track_disabled": ("derived/vslider_track_disabled", (18, 8, 18, 8), None, False),
+        "vslider_fill_disabled": ("derived/vslider_fill_disabled", (18, 8, 18, 8), None, False),
+        "vscroll_track": ("derived/vscroll_track", (5, 6, 5, 6), None, False),
+        "vscroll_thumb": ("derived/vscroll_thumb", (5, 6, 5, 6), None, False),
+        "vscroll_thumb_hover": ("derived/vscroll_thumb_hover", (5, 6, 5, 6), None, False),
+        "pill": ("derived/mask_pill", (18, 18, 18, 18), None, False),
+        "round12": ("derived/mask_round12", (12, 12, 12, 12), None, False),
+        "round4": ("derived/mask_round4", (4, 4, 4, 4), None, False),
+    }
+
+    EUI_TOASTS = ("default", "collect", "memory", "task", "warn")
+    for _eui_toast in EUI_TOASTS:
+        EUI_FRAMES["toast_" + _eui_toast] = ("Notifications/" + _eui_toast, (77, 74, 77, 74), (48, 48, 48, 48), False)
+    del _eui_toast
+
+    _eui_frame_cache = {}
+
+    def eui_frame(name, scale=1.0, alpha=None, tint=None):
+        """A kit component as a resizable frame.
+
+        `scale` draws the component larger or smaller as a whole (for example capsules other than 50 px).
+        `tint` recolours a white mask frame ("pill", "round12", "round4"). `alpha` fades the whole frame.
+        Frames are cached, so screens can call this on every update.
+        """
+        key = (name, scale, alpha, tint)
+        rv = _eui_frame_cache.get(key)
+        if rv is None:
+            rv = _eui_frame_cache[key] = _eui_make_frame(name, scale, alpha, tint)
+        return rv
+
+    def _eui_make_frame(name, scale, alpha, tint):
+        asset, borders, outset, tile = EUI_FRAMES[name]
+        image = eui_image(asset)
+        if tint is not None:
+            image = Transform(image, matrixcolor=TintMatrix(tint))
+        rv = Frame(image, *borders, tile=tile)
+        if outset is not None:
+            rv = EuiOutset(rv, *outset)
+        if scale != 1.0:
+            rv = EuiScaled(rv, scale)
+        if alpha is not None:
+            rv = Transform(rv, alpha=alpha)
+        return rv
+
+    _eui_icon_cache = {}
+
+    def eui_icon(name, size=32, variant=None, alpha=None):
+        """A kit icon (Icons/<name>.png, 64 px artwork) drawn at `size` px. variant: None, "rose" or "white"."""
+        if variant:
+            name = name + "_" + variant
+        key = (name, size, alpha)
+        rv = _eui_icon_cache.get(key)
+        if rv is None:
+            rv = _eui_icon_cache[key] = Transform(eui_image("Icons/" + name), xysize=(size, size), fit="contain",
+                                                  alpha=1.0 if alpha is None else alpha)
+        return rv
+
+    EUI_ICONS = (
+        "bed", "blossom", "book", "bow", "broom", "bubbles", "bunny", "cake", "camera", "cards", "cat", "check",
+        "close", "cushion", "flower", "fox", "frame", "frog", "gear", "heart", "journal", "leaf", "lock", "map",
+        "moon", "mug", "music", "note", "pan", "paw", "pin", "plate", "ribbon", "sparkle", "star", "sun",
+    )
+    EUI_ICON_VARIANTS = ("check", "close", "gear", "lock", "pin")  # also exist as _rose and _white
+
+    # ------------------------------------------------------------------ interaction states
+
+    def eui_focus_mode():
+        """"keyboard" for keyboard or controller focus, "pressed" while the mouse button is held, else "mouse"."""
+        if renpy.display.focus.focus_type == "keyboard":
+            return "keyboard"
+        try:
+            if _eui_pygame.mouse.get_pressed()[0]:
+                return "pressed"
+        except Exception:
+            pass
+        return "mouse"
+
+    class EuiHoverSkin(renpy.Displayable):
+        """The hover-state art of a kit control.
+
+        Ren'Py has a single hover state for mouse hover, mouse press and keyboard or controller focus. The kit
+        CSS draws three different things, so this picks between them while the control is focused:
+        mouse hover shows `hover`, a held mouse button shows `pressed` (the kit reuses the hover surface, one
+        pixel lower), and keyboard/controller focus shows `focus` (the idle surface with the 3 px rose ring,
+        like CSS :focus-visible).
+        """
+
+        def __init__(self, hover, pressed=None, focus=None, press_offset=0, **properties):
+            super(EuiHoverSkin, self).__init__(**properties)
+            self.hover = renpy.displayable(hover)
+            self.pressed = renpy.displayable(pressed if pressed is not None else hover)
+            self.focus = renpy.displayable(focus if focus is not None else hover)
+            self.press_offset = press_offset
+
+        def render(self, width, height, st, at):
+            mode = eui_focus_mode()
+            child = self.focus if mode == "keyboard" else self.pressed if mode == "pressed" else self.hover
+            rv = renpy.Render(width, height)
+            rv.blit(renpy.render(child, width, height, st, at), (0, self.press_offset if mode == "pressed" else 0))
+            # Only the focused control polls, so the cost is one small redraw at a time.
+            renpy.redraw(self, 0.05)
+            return rv
+
+        def visit(self):
+            return [self.hover, self.pressed, self.focus]
+
+    def eui_focus_layers(*layers):
+        """Stack frames for a focus skin (for example a surface plus the focus ring)."""
+        return Fixed(*layers, xfill=True, yfill=True)
+
+    def _eui_lift_fx(trans, st, at):
+        """Kit CSS motion for capsules and cards: hover lifts 1 px, pressing sinks 1 px, keyboard focus stays."""
+        child = trans.child
+        focused = child is not None and child.is_focused()
+        if not focused:
+            trans.yoffset = 0
+            return None
+        mode = eui_focus_mode()
+        trans.yoffset = 0 if mode == "keyboard" else 1 if mode == "pressed" else -1
+        return 0.05
+
+    # ------------------------------------------------------------------ skins for controls
+
+    def eui_capsule_skin(kind="normal", height=50):
+        """Backgrounds for a capsule button of `height` px: a dict of idle, hover, selected and disabled art.
+
+        kind "normal": paper capsule; hover white with a rose border; pressed Buttons/pressed.
+        kind "primary": the pink gradient capsule (main action, and the selected pill in a group).
+        kind "ghost": no surface until hovered (kit CSS .btn.ghost).
+        Keyboard and controller focus keep the idle surface and add the 3 px rose ring.
+        """
+        s = height / 50.0
+
+        def f(name):
+            return eui_frame(name, scale=s)
+
+        normal = dict(idle=f("cap_normal"), hover=f("cap_hover"), pressed=f("cap_pressed"), disabled=f("cap_disabled"))
+        primary = dict(idle=f("cap_primary"), hover=f("cap_primary_hover"), pressed=f("cap_primary_hover"),
+                       disabled=f("cap_primary_disabled"))
+        if kind == "primary":
+            base = primary
+        elif kind == "ghost":
+            base = dict(normal, idle=Null(), disabled=Null())
+        else:
+            base = normal
+        ring = f("cap_ring")
+
+        def skin(art):
+            return EuiHoverSkin(art["hover"], art["pressed"], eui_focus_layers(art["idle"] or Null(), ring))
+
+        return dict(
+            idle=base["idle"],
+            hover=skin(base),
+            insensitive=base["disabled"],
+            selected_idle=primary["idle"],
+            selected_hover=skin(primary),
+            selected_insensitive=primary["disabled"],
+        )
+
+    def eui_image_skin(idle, hover, focus_ring, ring_outset, disabled=None):
+        """Backgrounds for a fixed-size control drawn from images (icon button, checkbox)."""
+        idle = eui_image(idle) if isinstance(idle, str) else idle
+        hover = eui_image(hover) if isinstance(hover, str) else hover
+        ring = EuiOutset(eui_image(focus_ring), ring_outset)
+        return dict(
+            idle=idle,
+            hover=EuiHoverSkin(hover, hover, eui_focus_layers(idle, ring)),
+            insensitive=eui_image(disabled) if isinstance(disabled, str) else (disabled or Transform(idle, alpha=0.5)),
+        )
+
+    def eui_toggle_art(state):
+        """A toggle switch image (60 x 35 box, drawn with its 6 px focus/padding outset)."""
+        return EuiOutset(eui_image("derived/toggle_" + state), 6)
+
+    def eui_circle(size, fill=EUI_PAPER, ring=True):
+        """A filled circle of `size` px with the line-strong edge (badges, number dots)."""
+        layers = [Transform(eui_image("derived/mask_circle"), xysize=(size, size), matrixcolor=TintMatrix(fill))]
+        if ring:
+            layers.append(Transform(eui_image("derived/circle_ring"), xysize=(size, size)))
+        return Fixed(*layers, xysize=(size, size))
+
+    # ------------------------------------------------------------------ meters (non-interactive bars)
+
+    class EuiMeter(renpy.Displayable):
+        """A progress track with its fill, as the kit CSS draws it.
+
+        kind "quest": Journal/quest_progress with the fill clipped at the value (CSS overflow: hidden).
+        kind "loading": Loading/bar with a rounded fill resized to the value (CSS border-radius on the fill).
+        """
+
+        def __init__(self, value, maximum=1.0, kind="quest", **properties):
+            super(EuiMeter, self).__init__(**properties)
+            self.fraction = 0.0 if not maximum else max(0.0, min(1.0, float(value) / float(maximum)))
+            self.kind = kind
+            self.track = eui_frame(kind + "_track")
+            self.fill = eui_frame(kind + "_fill")
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(width, height)
+            rv.blit(renpy.render(self.track, width, height, st, at), (0, 0))
+            filled = width * self.fraction
+            if filled > 0:
+                if self.kind == "loading":
+                    rv.blit(renpy.render(self.fill, max(filled, height), height, st, at), (0, 0))
+                else:
+                    fill = renpy.render(self.fill, width, height, st, at)
+                    rv.blit(fill.subsurface((0, 0, filled, height)), (0, 0))
+            return rv
+
+        def visit(self):
+            return [self.track, self.fill]
+
+    # ------------------------------------------------------------------ backdrops
+
+    def eui_backdrop_image(mode=None):
+        """The pre-blurred main-menu art for the current (or given) light/dark/twilight mode."""
+        if mode is None:
+            mode = getattr(persistent, "mm_mode", "light") or "light"
+        if mode not in ("light", "dark", "twilight"):
+            mode = "light"
+        return EUI_ROOT + "derived/backdrop_" + mode + ".jpg"
+
+    # ------------------------------------------------------------------ text helpers
+
+    def eui_group_text(text):
+        """Rose group labels are the only uppercase text in the design. Text with tags is left as written."""
+        return text if "{" in text or "[" in text else text.upper()
+
+    def eui_reduced_motion():
+        """True when the player turned transitions off (engine) or menu animations off (game setting)."""
+        if getattr(_preferences, "transitions", 2) == 0:
+            return True
+        if "pref_visual_bool" in globals():
+            return not pref_visual_bool("pref_menu_animations", True)
+        return False
