@@ -36,7 +36,8 @@ init -26:
     # Toasts (kit toastIn / toastOut).
     transform eui_toast_motion:
         transform_anchor True
-        on show:
+        # "replace": a new toast taking the place of one that is still showing (or still fading out).
+        on show, replace:
             alpha 0.0 yoffset -10 zoom 0.97
             easein_cubic eui_motion(0.35) alpha 1.0 yoffset 0 zoom 1.0
         on hide:

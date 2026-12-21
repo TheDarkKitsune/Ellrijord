@@ -118,6 +118,8 @@ init -28 python:
         "vscroll_thumb": ("derived/vscroll_thumb", (5, 6, 5, 6), None, False),
         "vscroll_thumb_hover": ("derived/vscroll_thumb_hover", (5, 6, 5, 6), None, False),
         "pill": ("derived/mask_pill", (18, 18, 18, 18), None, False),
+        # main menu (board menu()): the plum strip with its gold hairline
+        "menu_strip": ("derived/menu_strip", (36, 43, 36, 43), (1, 1, 1, 1), False),
         "round12": ("derived/mask_round12", (12, 12, 12, 12), None, False),
         "round4": ("derived/mask_round4", (4, 4, 4, 4), None, False),
     }
@@ -189,6 +191,12 @@ init -28 python:
             pass
         return "mouse"
 
+    EUI_PRESS_MATRIX = BrightnessMatrix(-0.07)
+
+    def eui_press_shade(d):
+        """The art of a control while it is held down: its pressed surface, shaded slightly darker."""
+        return Transform(d, matrixcolor=EUI_PRESS_MATRIX)
+
     class EuiHoverSkin(renpy.Displayable):
         """The hover-state art of a kit control.
 
@@ -202,7 +210,8 @@ init -28 python:
         def __init__(self, hover, pressed=None, focus=None, press_offset=0, **properties):
             super(EuiHoverSkin, self).__init__(**properties)
             self.hover = renpy.displayable(hover)
-            self.pressed = renpy.displayable(pressed if pressed is not None else hover)
+            # The pressed surface is also shaded a little darker, so a click is clearly felt (B1 polish).
+            self.pressed = eui_press_shade(pressed if pressed is not None else hover)
             self.focus = renpy.displayable(focus if focus is not None else hover)
             self.press_offset = press_offset
 
@@ -223,14 +232,14 @@ init -28 python:
         return Fixed(*layers, xfill=True, yfill=True)
 
     def _eui_lift_fx(trans, st, at):
-        """Kit CSS motion for capsules and cards: hover lifts 1 px, pressing sinks 1 px, keyboard focus stays."""
+        """Capsules and cards: hover lifts 1 px, pressing sinks 2 px (3 px of travel), keyboard focus stays."""
         child = trans.child
         focused = child is not None and child.is_focused()
         if not focused:
             trans.yoffset = 0
             return None
         mode = eui_focus_mode()
-        trans.yoffset = 0 if mode == "keyboard" else 1 if mode == "pressed" else -1
+        trans.yoffset = 0 if mode == "keyboard" else 2 if mode == "pressed" else -1
         return 0.05
 
     # ------------------------------------------------------------------ skins for controls

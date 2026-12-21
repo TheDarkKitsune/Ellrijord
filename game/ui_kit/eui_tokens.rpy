@@ -82,7 +82,8 @@ init -30 python:
     del _eui_upright, _eui_italic
 
     # ------------------------------------------------------------------ type scale (px at 1080p)
-    # Titles use Lora (regular); everything else Nunito. Body text never goes below 18 px.
+    # Titles use Lora (regular); everything else Nunito. Text never goes below 20 px (13 px in a 1280x720
+    # window), and the smallest sizes use a heavier weight so they stay readable (UI Pass 2 B1 polish).
     EUI_SIZE_DISPLAY = 64     # large feature titles
     EUI_SIZE_TITLE = 56       # page titles on paper (board 42)
     EUI_SIZE_CHROME = 50      # screen title in the plum header (board 37)
@@ -91,11 +92,11 @@ init -30 python:
     EUI_SIZE_LEAD = 30        # card titles (board 22-24)
     EUI_SIZE_DIALOGUE = 34    # story text in the kit dialogue box
     EUI_SIZE_NAME = 30        # speaker name in the nameplate
-    EUI_SIZE_BODY = 23        # rows and paragraphs (board 17)
-    EUI_SIZE_LABEL = 21       # control labels and capsule text (board 15-16)
-    EUI_SIZE_SMALL = 19       # secondary text (board 14)
-    EUI_SIZE_GROUP = 19       # rose group labels such as "VOLUME MIXER" (board 14, weight 800)
-    EUI_SIZE_CAPTION = 18     # captions and hints, the minimum
+    EUI_SIZE_BODY = 24        # rows and paragraphs (board 17)
+    EUI_SIZE_LABEL = 22       # control labels (board 15-16)
+    EUI_SIZE_SMALL = 21       # secondary text (board 14)
+    EUI_SIZE_GROUP = 20       # rose group labels such as "VOLUME MIXER" (board 14, weight 800)
+    EUI_SIZE_CAPTION = 20     # captions and hints, the minimum
 
     # ------------------------------------------------------------------ spacing (px)
     EUI_SPACE_XXS = 4
@@ -106,13 +107,14 @@ init -30 python:
     EUI_SPACE_XL = 32
     EUI_SPACE_XXL = 48
     EUI_PAGE_MARGIN = 64      # screen edge to content (board 48)
+    EUI_FOCUS_PAD = 8         # room kept inside scrolling areas so focus rings (6 px outset) are not clipped
 
     # Capsule button heights (the kit capsule is 50 px; other sizes scale it uniformly).
     # Board sizes: xs = kit .btn.small (40), sm = pill tabs and key caps (board 34-36), md = kit capsule
     # (board 38), lg = secondary main-menu buttons (board 48), xl = Continue (board 56).
     EUI_BUTTON_SIZES = {
         # name: (height, text size, icon size, horizontal padding)
-        "xs": (40, 18, 24, 18),
+        "xs": (40, 19, 24, 18),
         "sm": (46, 20, 26, 22),
         "md": (50, 21, 28, 26),
         "lg": (64, 22, 32, 32),

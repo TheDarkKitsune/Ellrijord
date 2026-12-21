@@ -362,6 +362,23 @@ def drawn_assets():
     out['mask_circle'] = (circle((256, 256), (128, 128), 128, C['white']), 'white circle')
     out['circle_ring'] = (ring((256, 256), (4, 4, 252, 252), 124, 0, 4, C['line_strong']),
                           'line-strong circle outline, 2 px at 128 px (board badgeIcon)')
+
+    # Main-menu strip (board menu(): rect 672x63 at 1440, radius 25, fill #21192f at 90 %, 1 px stroke
+    # #e8c27a88). At 2x of 1080p that is 168 px tall, radius 66.7 and a 2.67 px stroke centred on the edge;
+    # 2 px of margin holds the outer half of the stroke (outset 1 at 1x).
+    plum, gold, sw = (33, 25, 47), (232, 194, 122), 8 / 3
+    size, (x0, y0, x1, y1), r = (404, 172), (2, 2, 402, 170), 200 / 3
+    strip = Image.new('RGBA', size, (0, 0, 0, 0))
+    paint(strip, mask(size, (x0, y0, x1, y1), r), plum, 230 / 255)
+    stroke = ImageChops.subtract(
+        mask(size, (x0 - sw / 2, y0 - sw / 2, x1 + sw / 2, y1 + sw / 2), r + sw / 2),
+        mask(size, (x0 + sw / 2, y0 + sw / 2, x1 - sw / 2, y1 - sw / 2), r - sw / 2))
+    paint(strip, stroke, gold, 136 / 255)
+    out['menu_strip'] = (strip, 'board main-menu strip: plum at 90 % with a gold hairline; outset 1')
+    # Vertical fade (board #fade gradient): white, transparent at the top to opaque at the bottom.
+    fade = Image.new('RGBA', (4, 256), (255, 255, 255, 0))
+    fade.putalpha(Image.linear_gradient('L').resize((4, 256)))
+    out['vfade'] = (fade, 'white vertical fade, tinted at runtime (board #fade)')
     return out
 
 

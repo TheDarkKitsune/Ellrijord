@@ -1013,6 +1013,13 @@
    "sha256": "5f95d80a382bca94dc5dfcfbf9eaca7a636cff46f86557e301ba70b74f6296c3"
   },
   {
+   "path": "derived/menu_strip.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board main-menu strip: plum at 90 % with a gold hairline; outset 1",
+   "sha256": "91643e55feaef4dc9e7f2577f1917bba60f8e9d85644c11046102b45dc015b93"
+  },
+  {
    "path": "derived/select_hover.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
@@ -1130,6 +1137,13 @@
    "source": "styles.css / build.cjs",
    "note": "toggle on with 2px rose border on hover",
    "sha256": "c13d273209e2a0e1bb4f8b60a0e9f26b33b89a58a6e04eaadf8fb7703ce127fd"
+  },
+  {
+   "path": "derived/vfade.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "white vertical fade, tinted at runtime (board #fade)",
+   "sha256": "21a6ec10dee5de3750a36b73e559509c007264bca5b613d0c8cdf482945360c0"
   },
   {
    "path": "derived/vscroll_thumb.png",

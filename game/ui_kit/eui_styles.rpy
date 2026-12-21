@@ -77,13 +77,16 @@ style eui_accent_text is eui_text:
 
 style eui_muted_text is eui_text:
     size EUI_SIZE_SMALL
+    instance "medium"
     color EUI_TEXT_MUTED
 
 style eui_small_text is eui_text:
     size EUI_SIZE_SMALL
+    instance "medium"
 
 style eui_caption_text is eui_text:
     size EUI_SIZE_CAPTION
+    instance "semibold"
     color EUI_TEXT_MUTED
 
 style eui_group_text is eui_text:
@@ -119,6 +122,7 @@ style eui_on_dark_text is eui_text:
 
 style eui_on_dark_muted_text is eui_text:
     size EUI_SIZE_SMALL
+    instance "medium"
     color EUI_ON_DARK_MUTED
 
 ################################################################################
@@ -126,7 +130,8 @@ style eui_on_dark_muted_text is eui_text:
 ################################################################################
 
 style eui_button is empty:
-    ysize 50
+    # A minimum, so the capsule grows with larger accessibility text sizes.
+    yminimum 50
     xpadding 26
     xminimum 50
     focus_mask None
@@ -149,6 +154,27 @@ style eui_button_text is eui_text:
 # Round icon button (Buttons/icon_normal, 46 px).
 style eui_icon_button is empty:
     xysize (46, 46)
+    focus_mask None
+
+# On plum (the main-menu strip, the pause menu): cream labels; hover shows a plum-2 pill and gold text;
+# keyboard and controller focus add the rose capsule ring.
+style eui_strip_button is empty:
+    ysize 56
+    xpadding 22
+    xminimum 196
+
+style eui_strip_button_text is eui_text:
+    size EUI_SIZE_LABEL
+    instance "extrabold"
+    color EUI_ON_DARK
+    hover_color EUI_GOLD
+    selected_color EUI_GOLD
+    insensitive_color "#fffaf480"
+    yalign 0.5
+    layout "nobreak"
+
+style eui_strip_icon_button is empty:
+    xysize (52, 52)
     focus_mask None
 
 # Tabs (Tabs/normal and Tabs/selected, at the boards' 4/3 size).
@@ -364,6 +390,42 @@ style eui_hbox is hbox:
 
 init 1 python:
 
+    # ------------------------------------------------------------------ high contrast
+    # The game's own high-contrast setting (Settings > Access) also darkens the kit's secondary text: muted
+    # and caption text become cocoa (about 11:1 on paper instead of 5.6:1). Checked at every interaction;
+    # styles are rebuilt only when the setting changes.
+    EUI_CONTRAST_STYLES = {
+        # style: (normal colour, high-contrast colour)
+        "eui_value_text": (EUI_TEXT_MUTED, EUI_TEXT),
+        "eui_muted_text": (EUI_TEXT_MUTED, EUI_TEXT),
+        "eui_caption_text": (EUI_TEXT_MUTED, EUI_TEXT),
+        "eui_on_dark_muted_text": (EUI_ON_DARK_MUTED, EUI_CREAM),
+    }
+    _eui_contrast_state = [None]
+
+    def eui_high_contrast():
+        check = globals().get("pref_custom_high_contrast_enabled")
+        try:
+            return bool(check()) if check else False
+        except Exception:
+            return False
+
+    def eui_sync_contrast():
+        hc = eui_high_contrast()
+        if hc == _eui_contrast_state[0]:
+            return
+        first = _eui_contrast_state[0] is None
+        _eui_contrast_state[0] = hc
+        for name, colours in EUI_CONTRAST_STYLES.items():
+            getattr(style, name).color = colours[1 if hc else 0]
+        style.eui_tab_text.idle_color = EUI_TEXT if hc else EUI_TEXT_MUTED
+        if not first:
+            style.rebuild()
+
+    eui_sync_contrast()
+    config.interact_callbacks.append(eui_sync_contrast)
+
+
     # The art behind every skinned style, by style name and state, for previews and tests.
     EUI_SKINS = {}
 
@@ -383,7 +445,8 @@ init 1 python:
             for size, (height, text_size, icon_size, padding) in EUI_BUTTON_SIZES.items():
                 name = "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
                 st = Style(style.eui_button)
-                st.ysize = height
+                # A minimum, not a fixed height: with larger accessibility text sizes the capsule grows.
+                st.yminimum = height
                 st.xpadding = padding
                 st.xminimum = height
                 _eui_set_skin(st, eui_capsule_skin(kind, height), name)
@@ -403,6 +466,19 @@ init 1 python:
 
     _eui_set_skin(style.eui_icon_button, eui_image_skin(
         "Buttons/icon_normal", "derived/icon_hover", "derived/icon_focus_ring", 6, "derived/icon_disabled"), "eui_icon_button")
+
+    # Strip buttons on plum.
+    _eui_strip_pill = eui_frame("pill", scale=56 / 36.0, tint=EUI_PLUM_2)
+    _eui_strip_ring = eui_frame("cap_ring", scale=56 / 50.0)
+    _eui_strip_hover = EuiHoverSkin(_eui_strip_pill, _eui_strip_pill, eui_focus_layers(_eui_strip_pill, _eui_strip_ring))
+    _eui_set_skin(style.eui_strip_button, dict(
+        idle=Null(), hover=_eui_strip_hover, insensitive=Null(),
+        selected_idle=_eui_strip_pill, selected_hover=_eui_strip_hover, selected_insensitive=Null()), "eui_strip_button")
+    _eui_strip_dot = Transform(eui_image("derived/mask_circle"), xysize=(52, 52), matrixcolor=TintMatrix(EUI_PLUM_2))
+    _eui_strip_dot_ring = EuiOutset(Transform(eui_image("derived/icon_focus_ring"), xysize=(66, 66)), 7)
+    _eui_set_skin(style.eui_strip_icon_button, dict(
+        idle=Null(), hover=EuiHoverSkin(_eui_strip_dot, _eui_strip_dot, eui_focus_layers(_eui_strip_dot, _eui_strip_dot_ring)),
+        insensitive=Null()), "eui_strip_icon_button")
 
     def _eui_skin(idle, hover, pressed, focus, selected=None, selected_hover=None, selected_focus=None,
                   disabled=None, selected_disabled=None):

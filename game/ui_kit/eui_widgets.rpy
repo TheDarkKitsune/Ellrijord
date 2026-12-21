@@ -87,7 +87,9 @@ screen eui_panel(kind="plain", xsize=None, ysize=None, padding=None):
             padding padding
             transclude
 
-screen eui_scroll(xsize=800, ysize=600):
+## Content is inset by EUI_FOCUS_PAD on every side, so the focus ring of the first, last and edge rows is
+## never clipped by the viewport. Usable width is xsize - 10 (scrollbar) - 2 * pad.
+screen eui_scroll(xsize=800, ysize=600, pad=EUI_FOCUS_PAD):
     viewport:
         style_prefix "eui"
         xysize (xsize, ysize)
@@ -95,7 +97,10 @@ screen eui_scroll(xsize=800, ysize=600):
         mousewheel True
         draggable True
         pagekeys True
-        transclude
+        frame:
+            style "empty"
+            padding (pad, pad, pad, pad)
+            transclude
 
 ## A centred modal panel over a dimmed backdrop (kit .modal with popIn).
 screen eui_modal(title, close_action=None, close_label=None, xsize=1100, ysize=None, icon=None):
@@ -156,8 +161,9 @@ screen eui_empty_state(icon, title, message=None, xsize=640):
 ############################################################################
 
 ## Capsule button. kind: normal | primary | ghost; size: xs | sm | md | lg | xl.
+## default_focus=True gives the button keyboard and controller focus when the screen opens.
 screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_variant=None,
-                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None):
+                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False):
     $ _eui_st = eui_button_style(kind, size)
     $ _eui_isz = EUI_BUTTON_SIZES[size][2]
     button:
@@ -167,7 +173,9 @@ screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_
         sensitive sensitive
         xsize xsize
         tooltip tooltip
-        alt alt
+        # The label is the accessible name unless the caller gives one (self-voicing reads it).
+        alt (alt if alt is not None else label)
+        default_focus default_focus
         at eui_lift
         hbox:
             spacing 10
@@ -466,6 +474,19 @@ screen eui_dialogue_box(who=None, what="", xsize=1500, ysize=230, who_color=None
                 pos (40, 0)
                 fit_first True
                 use eui_nameplate(who, who_color)
+
+## A quest objective: the kit's quest-state dot (Journal/quest_state_*), with a cocoa tick on the mint "done"
+## dot so its meaning never relies on colour alone. locked=True shows the kit's locked state.
+screen eui_objective(label, done=False, locked=False):
+    hbox:
+        spacing 14
+        fixed:
+            xysize (33, 33)
+            yalign 0.5
+            add eui_image("Journal/quest_state_" + ("locked" if locked else "done" if done else "empty"))
+            if done:
+                add eui_icon("check", 22) align (0.5, 0.55)
+        text label style ("eui_muted_text" if locked else "eui_row_text") yalign 0.5
 
 ## Toast (Notifications/*). kind: default | collect | memory | task | warn.
 screen eui_toast(message, kind="default", icon=None):

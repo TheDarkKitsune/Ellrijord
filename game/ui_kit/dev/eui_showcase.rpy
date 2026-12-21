@@ -68,7 +68,7 @@ init -10 python:
             child = EuiForcePrefix(box, EUI_STATE_PREFIX[state], xalign=child_xalign, yalign=0.5)
         properties = {k: v for k, v in properties.items() if v is not None}
         rv = Window(child, style=style_name, background=art, **properties)
-        offset = -1 if state in ("hover", "selected_hover") else 1 if state == "pressed" else 0
+        offset = -1 if state in ("hover", "selected_hover") else 2 if state == "pressed" else 0
         return Transform(rv, yoffset=offset) if (lift and offset) else rv
 
     def eui_slider_preview(value, state, width=220):
@@ -260,7 +260,7 @@ screen eui_showcase(page="states_a", lang="en_gb"):
                     use eui_scroll(560, 420):
                         vbox:
                             spacing 2
-                            xsize 540
+                            xsize 520
                             for _i in range(1, 21):
                                 button:
                                     style "eui_row_button"
@@ -504,10 +504,7 @@ screen eui_sc_journal():
                 text "Explore your surroundings" style "eui_heading_text"
                 text "Get comfortable with your new surroundings before heading out." style "eui_muted_text"
                 for _i, (_step, _done) in enumerate((("Open the Player Hub", True), ("Check the house map", False), ("Explore the house", False))):
-                    hbox:
-                        spacing 14
-                        add eui_image("Journal/quest_state_" + ("done" if _done else "empty")) yalign 0.5
-                        text _step style "eui_row_text" yalign 0.5
+                    use eui_objective(_step, _done)
                 use eui_progress(1, 3, _lw)
                 text "1 of 3 steps" style "eui_caption_text"
                 use eui_panel("pinned", xsize=_lw):
