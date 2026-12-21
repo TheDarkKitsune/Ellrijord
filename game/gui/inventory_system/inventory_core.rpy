@@ -1,4 +1,18 @@
 init -1 python:
+    def inventory_text(key, fallback, **values):
+        """An inventory notification in the player's language (game/lang tables), filled in with values.
+        UI Pass 2 B1: every message states what actually happened, including partial adds and removals."""
+        text = fallback
+        lookup = globals().get("L")
+        if lookup is not None:
+            found = lookup(key)
+            if found and found != key:
+                text = found
+        try:
+            return text.format(**values)
+        except Exception:
+            return fallback.format(**values)
+
     class Inventory(object):
         def __init__(self, slot_count=28, unlocked_slots=7, max_items_per_slot=99):
             self.slot_count = int(slot_count)
@@ -27,7 +41,7 @@ init -1 python:
 
             if self.unlocked_slots <= 0:
                 if notify:
-                    pm_notify("No unlocked slots available.", sound_type="error")
+                    pm_notify(inventory_text("inv_no_slots", "No inventory slots are unlocked yet."), sound_type="error")
                 return 0
 
             if quantity <= 0:
@@ -45,7 +59,7 @@ init -1 python:
                     quantity -= add_quantity
                     if quantity <= 0:
                         if notify:
-                            pm_notify("Added {} x{}.".format(item_label, original_quantity), sound_type="success")
+                            pm_notify(inventory_text("inv_added", "Added {item} x{count}.", item=item_label, count=original_quantity), sound_type="success")
                         return original_quantity
 
             for slot in range(self.unlocked_slots):
@@ -56,23 +70,25 @@ init -1 python:
                 quantity -= add_quantity
                 if quantity <= 0:
                     if notify:
-                        pm_notify("Added {} x{}.".format(item_label, original_quantity), sound_type="success")
+                        pm_notify(inventory_text("inv_added", "Added {item} x{count}.", item=item_label, count=original_quantity), sound_type="success")
                     return original_quantity
 
             added_total = original_quantity - quantity
             if added_total > 0:
                 if notify:
-                    pm_notify("Inventory full. Added {} x{}.".format(item_label, added_total), sound_type="error")
+                    # Partly added: say how many went in and how many didn't fit (as before, those are not kept).
+                    pm_notify(inventory_text("inv_added_partial", "Added {item} x{added}. {left} more didn't fit.",
+                                             item=item_label, added=added_total, left=quantity), sound_type="error")
             else:
                 if notify:
-                    pm_notify("Could not add {} - no slots available.".format(item_label), sound_type="error")
+                    pm_notify(inventory_text("inv_no_room", "No room in the inventory for {item}.", item=item_label), sound_type="error")
             return added_total
 
         def remove_item(self, item, quantity=1):
             item = self._normalize_item(item)
             quantity = int(quantity)
             if quantity <= 0:
-                pm_notify("Invalid quantity to remove.", sound_type="error")
+                pm_notify(inventory_text("inv_remove_invalid", "Nothing to remove."), sound_type="error")
                 return 0
 
             original_quantity = quantity
@@ -93,13 +109,14 @@ init -1 python:
             self.sort_inventory()
 
             if removed_total <= 0:
-                pm_notify("Could not remove {}.".format(self._display_name(item)), sound_type="error")
+                pm_notify(inventory_text("inv_remove_none", "{item} isn't in the inventory.", item=self._display_name(item)), sound_type="error")
                 return 0
 
             if quantity > 0:
-                pm_notify("Removed {} x{}, but some were missing.".format(self._display_name(item), removed_total), sound_type="error")
+                pm_notify(inventory_text("inv_removed_partial", "Removed {item} x{count}. {missing} more weren't there.",
+                                         item=self._display_name(item), count=removed_total, missing=quantity), sound_type="error")
             else:
-                pm_notify("Removed {} x{}.".format(self._display_name(item), removed_total), sound_type="remove")
+                pm_notify(inventory_text("inv_removed", "Removed {item} x{count}.", item=self._display_name(item), count=removed_total), sound_type="remove")
             return removed_total
 
         def sort_inventory(self):

@@ -45,7 +45,18 @@ logic, saved data or content is proposed at that phase and made only with the ow
 
 | # | Where | Issue | Sev. | Found | Planned | Status |
 |---|---|---|---|---|---|---|
-| 23 | `custom_menus/custom_preferences.rpy:509-512` | The dialogue HUD hides the side portrait of any speaker whose name matches the player's typed name. Until bug #1 was fixed, the typed name never survived, so this couldn't happen. Now a player who names themselves after a cast member (for example "Aria") would lose that character's portrait whenever she speaks. | Low | B1 | D (dialogue HUD), by comparing the speaker object instead of the name; needs approval | open |
+| 23 | `custom_menus/custom_preferences.rpy:509-512` | The dialogue HUD hides the side portrait of any speaker whose name matches the player's typed name. Until bug #1 was fixed, the typed name never survived, so this couldn't happen. Now a player who names themselves after a cast member (for example "Aria") would lose that character's portrait whenever she speaks. | Low | B1 | D (dialogue HUD), by comparing the speaker object instead of the name. **Approved by the owner after the B1 review.** | open, approved for D |
+
+### Found in the B1 review
+
+| # | Where | Issue | Sev. | Found | Planned | Status |
+|---|---|---|---|---|---|---|
+| 24 | `gui/inventory_system/inventory_core.rpy:65` | When an add only partly fits, the toast said "Inventory full. Added Notebook x2." It never said how many items didn't fit, and those are discarded. | Medium | B1 review | B1 correction | **fixed in B1 review**: "Added Notebook x1. 1 more didn't fit." The discard itself is unchanged (no gameplay change). Partial removals say how many weren't there. |
+| 25 | `inventory_core.rpy` | Every inventory toast was English only. | Low | B1 review | B1 correction | **fixed in B1 review**: eight `inv_*` keys in all five tables. Item names stay as the item data gives them. |
+| 26 | `scripts/day1_intro.rpy:537-543` | The day 1 toast always said "Added School Uniform." whatever the three adds returned. Harmless today, because the inventory always has room at that point. | Low | B1 review | B1 correction | **fixed in B1 review**: the same three adds in the same order; the toast reports a full, partial or failed add. |
+| 27 | `minigames/fishing_ui.rpy:69` | "Collect stored fish" shows no message when the inventory is full, so nothing seems to happen. The fish stay safely in storage. | Low | B1 review | Minigames phase | open |
+| 28 | `minigames/fishing.rpy` | The fishing result count includes fish carried over from earlier sessions, so it can overstate a session's catch. | Low | B1 review | Minigames phase | open |
+| 29 | `custom_preferences.rpy` (`pref_dialogue_window_background`) | The Classic dialogue window uses `max(0.96, opacity)`, so the text box opacity slider does nothing in Classic. KOMIC honours it down to 58 %. | Low | B2 | B2: the Settings slider says so when Classic is chosen, instead of looking broken. Changing Classic's look needs approval. | open (explained in Settings) |
 
 ## Developer tools and release builds
 

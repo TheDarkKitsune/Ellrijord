@@ -535,11 +535,20 @@ label day1_dresser:
             "Take the clothes":
                 $ bedroom_clothes_taken = True
                 if "inventory" in globals() and not day1_uniform_added_to_inventory:
-                    $ inventory.add_item("uniform_top", notify=False)
-                    $ inventory.add_item("uniform_skirt", notify=False)
-                    $ inventory.add_item("uniform_shoes", notify=False)
-                    if "pm_notify" in globals():
-                        $ pm_notify("Added School Uniform.", sound_type="success")
+                    # UI Pass 2 B1: the same three adds in the same order; the toast now reports what was
+                    # actually added instead of always saying the whole uniform was.
+                    python hide:
+                        added = 0
+                        for piece in ("uniform_top", "uniform_skirt", "uniform_shoes"):
+                            if inventory.add_item(piece, notify=False):
+                                added += 1
+                        if "pm_notify" in globals():
+                            if added == 3:
+                                pm_notify(inventory_text("inv_uniform_added", "Added School Uniform."), sound_type="success")
+                            elif added:
+                                pm_notify(inventory_text("inv_uniform_partial", "Added {count} of 3 school uniform pieces. The rest didn't fit.", count=added), sound_type="error")
+                            else:
+                                pm_notify(inventory_text("inv_no_room", "No room in the inventory for {item}.", item="School Uniform"), sound_type="error")
                     $ day1_uniform_added_to_inventory = True
                 if renpy.loadable("scenes/pickup.png"):
                     scene expression "scenes/pickup.png"

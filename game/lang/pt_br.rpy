@@ -249,5 +249,15 @@ init -1 python:
         "save_action_delete": "EXCLUIR SALVAR",
         "save_time_label": "Economize tempo",
         "play_time_label": "Tempo de jogo",
+        "inv_added": "Adicionado: {item} x{count}.",
+        "inv_added_partial": "Adicionado: {item} x{added}. Não havia espaço para mais {left}.",
+        "inv_no_room": "Não há espaço no inventário para {item}.",
+        "inv_no_slots": "Nenhum espaço do inventário foi desbloqueado ainda.",
+        "inv_removed": "Removido: {item} x{count}.",
+        "inv_removed_partial": "Removido: {item} x{count}. Faltavam {missing}.",
+        "inv_remove_none": "{item} não está no inventário.",
+        "inv_remove_invalid": "Nada para remover.",
+        "inv_uniform_added": "Uniforme escolar adicionado.",
+        "inv_uniform_partial": "Uniforme escolar: {count} de 3 peças adicionadas. Não havia espaço para o resto.",
     })
 

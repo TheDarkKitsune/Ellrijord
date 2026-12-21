@@ -180,6 +180,21 @@ init 999 python:
         got = shown.scope.get('nt_kind') if shown else None
         eb1_check('pm_notify %s gives the %s toast' % (kind, EUI_NOTIFY_KINDS[kind][0]), got == EUI_NOTIFY_KINDS[kind], got)
 
+    def eb1_toast_texts():
+        shown = renpy.get_screen('notify')
+        texts = []
+        def visit(d):
+            if isinstance(d, renpy.text.text.Text):
+                texts.append(''.join(str(t) for t in d.text).replace('[[', '[').replace('{{', '{'))
+        if shown:
+            shown.visit_all(visit)
+        return texts
+
+    def eb1_check_inventory_toast(kind, want):
+        eb1_check_toast(kind)
+        texts = eb1_toast_texts()
+        eb1_check('inventory toast says what happened: ' + want, want in texts, texts)
+
     def eb1_check_plain_toast():
         shown = renpy.get_screen('notify')
         eb1_check('renpy.notify gives the default toast', shown and shown.scope.get('nt_kind') == EUI_NOTIFY_KINDS['default'])
@@ -204,6 +219,19 @@ init 999 python:
     def eb1_check_confirm_focus():
         buttons = eb1_buttons('confirm')
         eb1_check('confirm: the safe answer has the default focus', [b[2] for b in buttons] == [False, True], buttons)
+
+    def eb1_check_confirm_danger():
+        # Destructive prompts: the danger capsule first, the primary Cancel second with the default focus.
+        shown = renpy.get_screen('confirm')
+        styles = []
+        def visit(d):
+            if isinstance(d, renpy.display.behavior.Button) and getattr(d, 'action', None) is not None:
+                styles.append('%s|%s' % (getattr(d.style, 'name', None), getattr(d.style, 'parent', None)))
+        shown.visit_all(visit)
+        buttons = eb1_buttons('confirm')
+        eb1_check('confirm: Delete is marked as destructive and Cancel keeps the focus',
+                  [b[2] for b in buttons] == [False, True] and 'danger' in str(styles[0]) and 'primary' in str(styles[1]),
+                  (styles, buttons))
 
     def eb1_press_escape():
         renpy.queue_event('game_menu')
@@ -244,10 +272,21 @@ label _eb1_start:
     $ renpy.notify("Added School Uniform.")
     $ eb1_capture('toast-notify', delay=0.9)
     python:
-        for _kind, _msg in (('success', 'Added School Uniform x1.'), ('error', 'Inventory full. Added Notebook x2.'),
-                            ('remove', 'Removed Notebook x1.')):
-            pm_notify(_msg, sound_type=_kind)
-            eb1_capture('toast-pm-' + _kind, delay=0.9, check=eb1_functools.partial(eb1_check_toast, _kind))
+        # The real inventory code, on a test inventory with one unlocked slot that holds two, so adds and
+        # removals can be complete, partial or impossible. (The game's own inventory is not touched.)
+        _inv = Inventory(slot_count=2, unlocked_slots=1, max_items_per_slot=2)
+        for _shot, _kind, _op, _count, _want in (
+                ('toast-pm-success', 'success', 'add', 1, "Added Notebook x1."),
+                ('toast-pm-error', 'error', 'add', 2, "Added Notebook x1. 1 more didn't fit."),
+                ('toast-inv-no-room', 'error', 'add', 1, "No room in the inventory for Notebook."),
+                ('toast-pm-remove', 'remove', 'remove', 1, "Removed Notebook x1."),
+                ('toast-inv-remove-partial', 'error', 'remove', 3, "Removed Notebook x1. 2 more weren't there.")):
+            if _op == 'add':
+                _inv.add_item('notebook', _count)
+            else:
+                _inv.remove_item('notebook', _count)
+            eb1_capture(_shot, delay=0.9, check=eb1_functools.partial(eb1_check_inventory_toast, _kind, _want))
+        _inv = None
         renpy.notify("A plain notification [with brackets] and {braces}.")
         eb1_capture('toast-plain', delay=0.9, check=eb1_check_plain_toast)
     python:
@@ -265,7 +304,7 @@ label _eb1_start:
             if _lang in ('de_de', 'fr_fr'):
                 eb1_capture('confirm-quit-' + _lang, 'confirm', message=layout.QUIT, yes_action=NullAction(), no_action=NullAction())
         eb1_lang('en_gb')
-        eb1_capture('confirm-delete-en_gb', 'confirm', message=layout.DELETE_SAVE, yes_action=NullAction(), no_action=NullAction())
+        eb1_capture('confirm-delete-en_gb', 'confirm', check=eb1_check_confirm_danger, message=layout.DELETE_SAVE, yes_action=NullAction(), no_action=NullAction())
         eb1_capture('confirm-overwrite-en_gb', 'confirm', message=layout.OVERWRITE_SAVE, yes_action=NullAction(), no_action=NullAction())
         eb1_capture('confirm-custom-single', 'confirm', message='Controller layout reset to defaults.', yes_action=NullAction(), no_action=None)
         eb1_capture('confirm-starlit-paws', 'confirm', message='Start the Starlit Paws bonus story?', yes_action=NullAction(), no_action=NullAction())

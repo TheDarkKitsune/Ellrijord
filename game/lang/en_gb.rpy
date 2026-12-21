@@ -249,5 +249,15 @@ init -1 python:
         "save_action_delete": "DELETE SAVE",
         "save_time_label": "Save Time",
         "play_time_label": "Play Time",
+        "inv_added": "Added {item} x{count}.",
+        "inv_added_partial": "Added {item} x{added}. {left} more didn't fit.",
+        "inv_no_room": "No room in the inventory for {item}.",
+        "inv_no_slots": "No inventory slots are unlocked yet.",
+        "inv_removed": "Removed {item} x{count}.",
+        "inv_removed_partial": "Removed {item} x{count}. {missing} more weren't there.",
+        "inv_remove_none": "{item} isn't in the inventory.",
+        "inv_remove_invalid": "Nothing to remove.",
+        "inv_uniform_added": "Added School Uniform.",
+        "inv_uniform_partial": "Added {count} of 3 school uniform pieces. The rest didn't fit.",
     })
 

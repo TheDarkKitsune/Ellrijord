@@ -249,5 +249,15 @@ init -1 python:
         "save_action_delete": "BORRAR PARTIDA",
         "save_time_label": "Hora de Guardado",
         "play_time_label": "Tiempo Jugado",
+        "inv_added": "Añadido: {item} x{count}.",
+        "inv_added_partial": "Añadido: {item} x{added}. No había sitio para {left} más.",
+        "inv_no_room": "No hay sitio en el inventario para {item}.",
+        "inv_no_slots": "Aún no hay espacios de inventario desbloqueados.",
+        "inv_removed": "Retirado: {item} x{count}.",
+        "inv_removed_partial": "Retirado: {item} x{count}. Faltaban {missing}.",
+        "inv_remove_none": "{item} no está en el inventario.",
+        "inv_remove_invalid": "No hay nada que retirar.",
+        "inv_uniform_added": "Uniforme escolar añadido.",
+        "inv_uniform_partial": "Uniforme escolar: {count} de 3 piezas añadidas. No había sitio para el resto.",
     })
 

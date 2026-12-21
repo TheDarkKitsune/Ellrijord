@@ -249,5 +249,15 @@ init -1 python:
         "save_action_delete": "SUPPRIMER ENREGISTRER",
         "save_time_label": "Gagnez du temps",
         "play_time_label": "Temps de jeu",
+        "inv_added": "Ajout : {item} x{count}.",
+        "inv_added_partial": "Ajout : {item} x{added}. Pas de place pour {left} de plus.",
+        "inv_no_room": "Plus de place dans l’inventaire pour {item}.",
+        "inv_no_slots": "Aucun emplacement d’inventaire n’est encore débloqué.",
+        "inv_removed": "Retrait : {item} x{count}.",
+        "inv_removed_partial": "Retrait : {item} x{count}. Il en manquait {missing}.",
+        "inv_remove_none": "{item} ne se trouve pas dans l’inventaire.",
+        "inv_remove_invalid": "Rien à retirer.",
+        "inv_uniform_added": "Uniforme scolaire ajouté.",
+        "inv_uniform_partial": "Uniforme scolaire : {count} pièces sur 3 ajoutées. Pas de place pour le reste.",
     })
 

@@ -249,5 +249,15 @@ init -1 python:
         "save_action_delete": "LOSCHEN SPEICHERN",
         "save_time_label": "Sparen Sie Zeit",
         "play_time_label": "Spielzeit",
+        "inv_added": "{item} x{count} hinzugefügt.",
+        "inv_added_partial": "{item} x{added} hinzugefügt. {left} weitere passten nicht mehr hinein.",
+        "inv_no_room": "Kein Platz im Inventar für {item}.",
+        "inv_no_slots": "Noch keine Inventarplätze freigeschaltet.",
+        "inv_removed": "{item} x{count} entfernt.",
+        "inv_removed_partial": "{item} x{count} entfernt. {missing} weitere waren nicht vorhanden.",
+        "inv_remove_none": "{item} ist nicht im Inventar.",
+        "inv_remove_invalid": "Nichts zu entfernen.",
+        "inv_uniform_added": "Schuluniform hinzugefügt.",
+        "inv_uniform_partial": "{count} von 3 Teilen der Schuluniform hinzugefügt. Der Rest passte nicht hinein.",
     })
 
