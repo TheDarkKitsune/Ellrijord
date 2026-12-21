@@ -26,6 +26,16 @@ define config.default_fullscreen = False
 define config.sound = False
 define config.autosave_on_quit = False
 
+# Registered first, so an error while the game starts ends the run at once instead of waiting on the
+# (hidden) error screen until the timeout.
+init -1000 python:
+    def _emp_early_exception(short, full, traceback_fn):
+        import os
+        with open(os.path.join(config.basedir, 'test-error.txt'), 'w') as stream:
+            stream.write('while starting\n' + full)
+        os._exit(3)
+    config.exception_handler = _emp_early_exception
+
 init 999 python:
     import json as emp_json
     import os as emp_os
