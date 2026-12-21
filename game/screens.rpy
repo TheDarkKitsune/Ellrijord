@@ -790,7 +790,8 @@ style skip_triangle:
     font "DejaVuSans.ttf"
 
 
-screen notify(message, timer=3.25):
+# UI Pass 2 B1: replaced by the kit version in game/ui_kit/screens/eui_overlays.rpy; kept for reference.
+screen notify_legacy(message, timer=3.25):
 
     zorder 205
     style_prefix "notify"
@@ -1190,7 +1191,8 @@ style confirm_button_text:
     xalign 0.5
     text_align 0.5
 
-screen confirm(message, yes_action, no_action=None):
+# UI Pass 2 B1: replaced by the kit version in game/ui_kit/screens/eui_overlays.rpy; kept for reference.
+screen confirm_legacy(message, yes_action, no_action=None):
     if not pref_visual_bool("pref_confirm_prompts", True):
         timer 0.01 action yes_action
 

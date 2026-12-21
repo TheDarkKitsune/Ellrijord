@@ -52,7 +52,8 @@ style showmenu_button_text:
     outlines [(1, "#4a5fcf88", 0, 0)]
 
 
-screen showmenu():
+# UI Pass 2 B1: replaced by the kit version in game/ui_kit/screens/eui_overlays.rpy; kept for reference.
+screen showmenu_legacy():
     tag menu
     modal True
     on "hide" action Function(renpy.restart_interaction)

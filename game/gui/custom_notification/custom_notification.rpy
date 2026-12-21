@@ -12,6 +12,9 @@ init python:
             renpy.sound.play(sound_path)
 
         renpy.hide_screen("custom_notification")
+        # UI Pass 2 B1: the kit toast shows the same kind as the sound (error -> warning, success -> tick).
+        if "eui_set_notify_kind" in globals():
+            eui_set_notify_kind(sound_type)
         renpy.notify(message)
 
 
