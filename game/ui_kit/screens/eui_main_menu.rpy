@@ -48,6 +48,10 @@ init -15 python:
         return L("mm_now_playing").format(track=get_track_label_from_path(track))
 
     def eui_announce_track(track):
+        # Only while the main menu is really on screen: the menu screen is also evaluated when another screen
+        # (Settings, with its "Main menu" button) predicts it, and the note would then sit over that screen.
+        if renpy.get_screen("main_menu") is None:
+            return
         renpy.hide_screen("eui_now_playing")
         renpy.show_screen("eui_now_playing", text=eui_now_playing_text(track))
 

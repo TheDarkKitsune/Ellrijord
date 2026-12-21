@@ -129,11 +129,12 @@ Widgets with content take it by `transclude`.
 | `eui_icon_button(icon, action, tooltip)` | 46 px round button; the tooltip is its accessible name |
 | `eui_tabs(tabs, xsize)` | Panel tabs; `tabs` are `(label, action, icon)` |
 | `eui_segmented(options)` | Pill group; `options` are `(label, action)` |
-| `eui_nav_rail(items)` | Vertical navigation; `items` are `(label, icon, action)` |
+| `eui_nav_rail(items, dark=False)` | Vertical navigation; `items` are `(label, icon, action)`. `dark=True` gives cream idle labels for a rail on the plum backdrop (Settings); hover and selected rows stay paper with rose text |
 | `eui_row(label, value, description)` | Settings row, with a control by transclude and a hairline |
 | `eui_toggle`, `eui_toggle_row`, `eui_checkbox` | Switches; the whole row is one button |
 | `eui_slider(value)`, `eui_slider_row(label, value, value_text)` | Kit slider; `value` is any Ren'Py BarValue, for example `Preference("music volume")` |
-| `eui_select(value_label, action)` + `eui_select_popup(options, pos)` | Select field and its option list |
+| `eui_select(value_label, action, alt)` + `eui_select_popup(options, pos)` | Select field and its option list. `alt` is what self-voicing reads, for example "Screen mode: Window" |
+| `eui_dropdown(value_label, options, name, xsize, alt)` | Select field whose list opens just below it (above it near the bottom of the screen), wherever it sits, including in a scrolling page. `options` are `(label, action, selected)`; `name` is a unique focus name. Focus starts on the chosen option; Esc, the controller's B button or a click outside closes it |
 | `eui_choice_button(caption, action, number)` | Story choice |
 | `eui_card_button(action)` | Selectable card with content |
 | `eui_progress(value, maximum, xsize, kind)` | Quest or loading bar |
@@ -169,13 +170,24 @@ screen my_feature():
 - **Escape square brackets.** `[` starts interpolation in Ren'Py text; write `[[` for a literal bracket.
 - **Plan for longer translations.** Widgets size to their text, so leave room: German labels are often 30 %
   longer.
+- **Rows never overlap.** `eui_row`, `eui_toggle_row` and `eui_slider_row` put the label left and the
+  control or value right. When the two don't fit on one line (large text, long translations), the control
+  moves to the next line instead of covering the label.
+- **Titles over a hairline.** Use `yoffset eui_title_lift(size)` (as `eui_chrome` and the Settings page
+  title do). Large text then grows upwards and the letters stay clear of the line below. For one-line
+  labels centred in a button, use `eui_label_nudge(size)`.
 
 ## Keyboard, controller and motion
 
 - **Focus.** All controls are ordinary Ren'Py buttons and bars, so arrow keys, the d-pad and the game's
   controller remapping move focus as before. The focus ring shows only for keyboard or controller focus.
-- **Reduced motion.** `eui_reduced_motion()` is True when the engine's transitions preference is off, or
-  when the game's own "menu animations" setting is off. Every kit transform then uses a duration of 0.
+- **Reduced motion.** `eui_reduced_motion()` is True when the game's own "menu animations" setting is off
+  (Settings → Accessibility → Reduce motion). Every kit transform then uses a duration of 0. Since B2 it no
+  longer follows the engine's transitions preference: Scene transitions (Display) and Reduce motion are two
+  separate settings, so turning one off doesn't silently turn off the other.
+- **Controller cancel.** The controller's B (Circle) button is the game's own custom event, not
+  `game_menu`. A screen that closes on Esc should also have
+  `key pad_config.get_event("cancel") action ...`, as Settings and `eui_dropdown_menu` do.
 
 ## The component showcase (developer only)
 
@@ -194,6 +206,7 @@ python -B tools/build_ui_kit_assets.py [--check]
 python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
 python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
+python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2
 python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
 ```
@@ -205,6 +218,7 @@ python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEF
 - font coverage
 - a release simulation, and lint with the dev folder removed
 
+`test_ui_b2.py` does the same for Settings (see the B2 section of the status file).
 `capture_ui_before.py` records every current screen in both routes, as the baseline for side-by-side
 comparison. `test_ui_b1.py` checks the B1 screens' behaviour and captures them (see the B1 section of
 `docs/UI_PASS2_STATUS.md`). `make_before_after.py` builds the side-by-side review sheets.

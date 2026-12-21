@@ -3,7 +3,9 @@
 **Updated:** 2026-12-21.
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
-**Phase B1 is complete and waits for the owner's review.** B2 has not started.
+**Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
+**Phase B2 (Settings) is in progress and not yet checkpointed** (stopped at a usage limit, 2026-12-21);
+see "B2: where it stopped" below.
 **Player-visible changes so far (all B1):** the main menu, confirmation prompts, notification toasts and
 the pause menu use the kit; the player's typed name is kept (bug #1); the strings of those screens are
 localised in all five languages. No save, persistent key, unlock or story logic was changed.
@@ -256,6 +258,115 @@ Not covered by automation, so these need a human pass:
 - A controller session on the main menu and pause menu.
 - Hearing self-voicing read the new names.
 - A full playthrough start (New game → profile → Day 1) at your normal settings.
+
+## Phase B2 results (Settings)
+
+### B1 review corrections (done first, commits `842466c`, `abac930`)
+
+- **Credits label.** It couldn't be reproduced: pixel checks found the label in every capture. The button
+  is now the plum footer pill with a gold hairline, like the other footer controls, so it can't blend into
+  light art.
+- **Large text.** At 150 % text and spacing, labels sit centred again (`eui_label_nudge`, plus minimum
+  heights).
+- **Byline.** The Enderfall byline keeps its spacing (y 1014).
+- **Delete and Overwrite prompts.** They have the warning treatment: rose "!" badge, rose title, a danger
+  button with an X. Cancel stays the pink default.
+- **Pause menu icons.** History, Journal and Extras use note, book and blossom.
+- **Inventory toasts.** They say what happened, including partial adds and removals (bugs #24–#26).
+- **Bug #23.** Approved for Phase D.
+
+### What was built
+
+- **`game/ui_kit/screens/eui_settings.rpy`.** The new `screen preferences`: a rail, a paper panel and six
+  pages. Controls has three subpages. There is also the listening prompt for controller buttons.
+- **`game/ui_kit/screens/eui_settings_logic.rpy`.** Everything the pages read and change: tabs, reset,
+  window styles, volumes, fonts, keyboard rows from `config.keymap`, controller remapping helpers and the
+  input test.
+- **Kit additions:**
+  - `eui_dropdown` and `eui_dropdown_menu`
+  - `eui_select(alt=...)`
+  - `eui_nav_rail(dark=True)`
+  - the controller's B button closes Settings and dropdowns
+- **The previous screen is kept as `preferences_legacy`,** with its tab files, so nothing is lost.
+
+| Page | Controls (each changes a real preference) |
+|---|---|
+| Display | Screen mode; dialogue window style (Classic, KOMIC; a retired style shows only while in use); window opacity (KOMIC; Classic says it is always solid, bug #29); scene transitions; main-menu scene; pointer; a preview of the real dialogue window |
+| Audio | Master (engine main mixer), Music, Ambience, Effects, Voice (when the game has voice) as board volume cards; Mute all; pause in the background; pause when minimised; a test sound |
+| Story & text | Text speed; auto-forward delay and switch; text size; line spacing; font (OpenDyslexic included); a live preview in the real dialogue window that types at the chosen speed, with Replay |
+| Gameplay | Interface language; skip seen or all text; keep skipping after choices; open Settings on the last page |
+| Controls | Keyboard and mouse: every shortcut read from `config.keymap`, plus the roaming and Settings keys. Controller buttons: the 12 remappable actions grouped, three buttons each, Change, Clear, Restore default, Restore all. Controller setup: prompt style, calibrate, hold to skip, restore setup, one input test |
+| Accessibility | Reduce motion; high contrast; a link to the text options; self-voicing; the reading-aloud ducking |
+
+### Design choices made in B2 (please review)
+
+- **Skipping lives on Gameplay,** not Story & text. This deviates from the board; Story & text had no room
+  once the font and live preview were added, and skipping is a play choice.
+- **One home for each setting.** Text size, spacing and font are only on Story & text. Accessibility links
+  there instead of repeating them.
+- **Scene transitions and Reduce motion are separate.** Scene transitions (Display) is the engine's
+  transitions preference. Reduce motion (Accessibility) is the kit and menu animations. Before B2, turning
+  off engine transitions also stopped kit animations without saying so.
+- **Previews show the player's real dialogue window** (Classic or KOMIC, with its art, fonts, colours,
+  opacity and high contrast), not the kit box on the boards. B3 makes the kit box the default (D3), and the
+  previews will then show it.
+- **Changing a controller button needs a connected controller.** Esc and Cancel always leave the listening
+  prompt. On a controller, every button can be assigned, so the prompt takes the next button pressed, as
+  it always has.
+- **Reset to defaults leaves the language alone,** as well as saves and progress.
+- **Hidden, with their saved values kept (D-B6):**
+  - stick inversion, sensitivity and dead zone, which nothing reads (#34)
+  - vibration and trigger effects (#41)
+  - Loop music
+  - the cursor options that looked the same
+  - the seven Interface options (D3)
+  - the ICON SET cycle, which duplicated prompt style
+  - the second input test and controller readout
+  - the action search and filters (#38)
+
+### Localisation
+
+The 202 new `st_*` strings are in all five tables. They still need a native speaker's review.
+- German uses Sie.
+- French uses vous, with non-breaking spaces before ? : ;
+- Spanish uses tú.
+- Brazilian Portuguese uses você.
+
+### B2: where it stopped (2026-12-21)
+
+**Latest results:**
+- `tools/test_ui_b2.py` (one isolated run, 90 screenshots): **99 of 100 checks pass.** The checks cover:
+  - pages
+  - accessible names
+  - real sliders
+  - audio sync, mute all and ducking
+  - reset, and what it preserves
+  - keymap rows
+  - remapping, listening, Esc cancel and restore
+  - hold to skip
+  - keyboard focus and the dropdown
+  - the input test
+  - the prompts
+  - the previews matching the real say screen (difference 0.00)
+- **The one failure is the new row-edge pixel check** at its Display point (1140, 769). The Audio toggles
+  now pass. The sample point probably needs moving to the Scene transitions toggle's new row, but this has
+  not been checked.
+- `tools/test_ui_pass2.py`: passes. Worst fidelity is 1.306, lint is unchanged, and fonts and the release
+  simulation pass.
+- `tools/test_ui_b1.py`: all 34 checks pass.
+
+**Next exact tasks:**
+1. Open `output/ui-pass2/b2/screenshots/settings-display-en_gb.png`. Fix the Display point in
+   `ROW_EDGE_POINTS` (`tools/test_ui_b2.py`), or fix the toggle if it really drifted. Rerun
+   `test_ui_b2.py`.
+2. Look over the 150 % captures again (rows now wrap, titles lift, volume cards widen).
+3. Run the other harnesses, one at a time: `test_mc_profile`, `test_day2_exploration`,
+   `test_memory_minigame` and `test_pc_desktop`.
+4. Run `sh <scratchpad>/work/b2_sheets.sh`. The script is in the session scratchpad; if it's gone, its
+   steps are the `make_before_after.py` pairs and contacts listed in it. It writes the before/after
+   pairs, contact sheets and full-size JPGs to `docs/ui_pass2/phase-B2/`.
+5. Fill in a "Verification" list for B2 here, then commit and tag `ui-pass2-phase-B2`. Do not push or
+   merge.
 
 ## Engine findings (Ren'Py 8.5.3)
 

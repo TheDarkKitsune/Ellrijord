@@ -227,6 +227,14 @@ style eui_nav_button is eui_row_button
 
 style eui_nav_button_text is eui_row_button_text
 
+# The nav rail on the plum backdrop (Settings): cream idle labels; hover and selected rows are paper.
+style eui_nav_dark_button_text is eui_nav_button_text:
+    # A plain colour here would also replace the inherited hover and selected colours, so they are restated.
+    color EUI_ON_DARK
+    hover_color EUI_ACCENT_TEXT
+    selected_color EUI_ACCENT_TEXT
+    insensitive_color EUI_ON_DARK_MUTED
+
 # Card buttons (Nine_Slice/card; hover rose border; selected rose border with the pink-2 ring).
 style eui_card_button is empty:
     padding (20, 18)

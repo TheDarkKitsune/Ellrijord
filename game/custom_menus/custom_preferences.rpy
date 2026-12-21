@@ -1384,95 +1384,46 @@ init -2 python:
             _pref_adjustment_cache[key] = adj
         return adj
 
+    def _all_mute_mixers():
+        return renpy.game.preferences.get_all_mixers() + ["main"]
+
     def set_all_mute(value):
+        # UI Pass 2 B2 (bug #14): mute the engine's own mixers, as Preference("all mute") does. The old code
+        # wrote a "sound" key (the mixer is "sfx"), dropped the others and called a missing function.
         prefs = renpy.game.preferences
-        if hasattr(prefs, "mute"):
-            prefs.mute = {"music": value, "sound": value, "voice": value}
-        for ch in ("music", "sound", "voice", "ambient"):
-            try:
-                renpy.music.set_mute(value, channel=ch)
-            except Exception:
-                pass
+        for mixer in _all_mute_mixers():
+            prefs.set_mute(mixer, bool(value))
+        renpy.restart_interaction()
 
     def is_all_muted():
         prefs = renpy.game.preferences
-        m = getattr(prefs, "mute", None)
-        if isinstance(m, dict):
-            return all(m.get(ch, False) for ch in ("music", "sound", "voice"))
-        return bool(m)
+        return all(prefs.get_mute(mixer) for mixer in _all_mute_mixers())
 
-    def reset_preferences():
-        def _cfg(name, fallback):
-            try:
-                return getattr(config, name)
-            except Exception:
-                return fallback
+    def reset_preferences(remapper=None):
+        """Reset every setting to its default. UI Pass 2 B2 rebuilt this (bugs #13, #15, #36 and the stale
+        sliders): it called renpy.reset_preferences(), which doesn't exist, so most engine preferences (master
+        volume, transitions, mutes...) were never reset; it set text speed and auto-forward to None, reading
+        aloud to full silence, and never reset controller buttons.
 
-        try:
-            renpy.reset_preferences()
-        except Exception:
-            pass
+        Only settings change. Saves, achievements, collectibles, gallery and music unlocks, DLC data, the
+        interface language and story progress are not touched."""
 
-        default_pref_values = (
-            ("text speed", _cfg("default_text_cps", 0)),
-            ("auto-forward time", _cfg("default_afm_time", 15)),
-            ("music volume", 1.0),
-            ("sound volume", 1.0),
-            ("voice volume", 1.0),
-            ("font size", _cfg("default_font_size", 1.0)),
-            ("font line spacing", _cfg("default_font_line_spacing", 1.0)),
-            ("self voicing volume drop", _cfg("default_self_voicing_volume_drop", 0.0)),
-        )
-        for pref_name, pref_value in default_pref_values:
-            try:
-                renpy.store.Preference(pref_name, pref_value)()
-            except Exception:
-                pass
+        # The engine's own reset (as Preference("reset") does): every engine preference back to its default,
+        # then the game's own `default preferences.*` values (options.rpy: text speed 0, auto-forward 15).
+        _preferences.reset()
+        _preferences.init_mixers()
+        persistent._preference_default = { }
+        renpy.exports.execute_default_statement()
+        _apply_default_preferences()
+        if config.default_fullscreen is not None:
+            _preferences.fullscreen = config.default_fullscreen
 
-        prefs = renpy.game.preferences
-        if hasattr(prefs, "fullscreen"):
-            prefs.fullscreen = config.default_fullscreen
-        if hasattr(prefs, "skip_unseen"):
-            prefs.skip_unseen = False
-        if hasattr(prefs, "skip_after_choices"):
-            prefs.skip_after_choices = False
-        if hasattr(prefs, "text_cps"):
-            prefs.text_cps = _cfg("default_text_cps", 0)
-        if hasattr(prefs, "afm_time"):
-            prefs.afm_time = _cfg("default_afm_time", 15)
-        if hasattr(prefs, "font_transform"):
-            prefs.font_transform = None
-        if hasattr(prefs, "high_contrast"):
-            prefs.high_contrast = False
-        if hasattr(prefs, "self_voicing"):
-            prefs.self_voicing = False
-        if hasattr(prefs, "clipboard_voicing"):
-            prefs.clipboard_voicing = False
-        if hasattr(prefs, "debug_voicing"):
-            prefs.debug_voicing = False
-        if hasattr(prefs, "music_volume"):
-            prefs.music_volume = 1.0
-        if hasattr(prefs, "sound_volume"):
-            prefs.sound_volume = 1.0
-        if hasattr(prefs, "voice_volume"):
-            prefs.voice_volume = 1.0
-        if hasattr(prefs, "font_size"):
-            prefs.font_size = _cfg("default_font_size", 1.0)
-        if hasattr(prefs, "font_line_spacing"):
-            prefs.font_line_spacing = _cfg("default_font_line_spacing", 1.0)
-        if hasattr(prefs, "self_voicing_volume_drop"):
-            prefs.self_voicing_volume_drop = _cfg("default_self_voicing_volume_drop", 0.0)
         persistent.pref_ambient_volume = 1.0
         persistent.pref_loop_music = True
-
-        set_all_mute(False)
-        for ch in ("music", "sound", "voice"):
-            try:
-                renpy.music.set_volume(1.0, channel=ch)
-            except Exception:
-                pass
         apply_ambient_volume()
 
+        # Controller setup (prompt pictures, hold to skip, the hidden stick values), then the default buttons,
+        # which also rebuilds the live controller keymap.
         for field, value in (
             ("hold_to_skip", False),
             ("left_stick_invert_x", False),
@@ -1485,8 +1436,7 @@ init -2 python:
             ("right_stick_dead_zone_fallback", 4096),
             ("controller_layout", "generic"),
         ):
-            if hasattr(persistent, field):
-                setattr(persistent, field, value)
+            setattr(persistent, field, value)
 
         for field in (
             "left_stick_dead_zone",
@@ -1495,17 +1445,18 @@ init -2 python:
             "right_stick_max",
             "controller_guid_to_type",
         ):
-            if hasattr(persistent, field):
-                setattr(persistent, field, dict())
+            setattr(persistent, field, dict())
+
+        try:
+            pad_remap.reset_to_default(remapper)
+        except Exception:
+            pass
 
         for field, value in VISUAL_PREF_DEFAULTS.items():
             setattr(persistent, field, value)
 
-        try:
-            if hasattr(renpy.store, "reset_to_default"):
-                renpy.store.reset_to_default(None)
-        except Exception:
-            pass
+        # Sliders of the old screen keep their own adjustment objects; drop them so they read the new values.
+        _pref_adjustment_cache.clear()
 
         apply_visual_preferences()
 
@@ -2092,7 +2043,8 @@ screen pref_particles_overlay():
         add Solid("#a6f5ff70") at pref_particle_float_c xsize 4 ysize 4
 
 
-screen preferences():
+## UI Pass 2 B2: replaced by the kit Settings screen (ui_kit/screens/eui_settings.rpy). Kept, unused, for reference.
+screen preferences_legacy():
 
     tag menu
 

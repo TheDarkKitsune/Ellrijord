@@ -350,9 +350,9 @@ init -28 python:
         return text if "{" in text or "[" in text else text.upper()
 
     def eui_reduced_motion():
-        """True when the player turned transitions off (engine) or menu animations off (game setting)."""
-        if getattr(_preferences, "transitions", 2) == 0:
-            return True
+        """True when the player turned on Reduce motion (Settings > Accessibility), which is the game's
+        menu-animations setting. Scene transitions (Settings > Display, the engine preference) is separate,
+        so each toggle shows what it controls (UI Pass 2 B2)."""
         if "pref_visual_bool" in globals():
             return not pref_visual_bool("pref_menu_animations", True)
         return False

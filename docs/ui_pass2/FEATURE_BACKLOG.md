@@ -19,10 +19,22 @@ feature exists.
 
 ## Settings
 
-The engine supports several of these settings, but the game doesn't expose them yet:
-- **Master volume.** `Preference("main volume")`. Pass 2 handles it in B2, per D-B6.
-- **Reduce motion.** `Preference("transitions")` and the Pass 2 menu animations. Pass 2 handles it in B2,
-  per D-B6.
+The engine supports these, and B2 now exposes them (D-B6):
+- **Master volume.** `Preference("main volume")`, the engine's main mixer.
+- **Reduce motion.** The game's menu animations setting, on Accessibility. Scene transitions (the engine's
+  transitions preference) are a separate switch on Display.
+
+The boards show these, but nothing in the game or engine does them, so B2 leaves them out:
+- **"System" appearance.** The main-menu scene choice is Light, Dark or Twilight; there is no system theme
+  to follow.
+- **Display preview with a character portrait, and a nameplate reading a character name.** The previews show
+  the player's real dialogue window over a game scene, with "Sample text" as the name.
+- **Controller search box and filters.** The 12 remappable actions are grouped (Story, Menus, System)
+  instead; the old search field also trapped the arrow keys (bug #38).
+- **Stick inversion, stick sensitivity, dead zone, vibration and trigger effects.** They are saved, but
+  nothing reads them (bugs #34, #41). Hidden, with their values kept.
+- **A second input test and a second "controller detected" readout.** One input test remains, on
+  Controller setup.
 
 These have no support in the engine or the game:
 - **Resolution list and UI scale.** This needs a scaling design, because the game is fixed at 1920×1080.

@@ -39,6 +39,14 @@ init -15 python:
         ratio = EUI_LINE_RATIO.get(prefs.font_transform, EUI_LINE_RATIO_DEFAULT)
         return int(round(size * prefs.font_size * ratio * (spacing - 1.0) / 2.0))
 
+    def eui_title_lift(size):
+        """How far to move a title up so its letters keep their place over a hairline at any text size.
+
+        The text size preference makes letters taller downwards from the top of the line; lifting the title by
+        the extra height above the baseline keeps the baseline where it was. At the default size this is 0.
+        """
+        return -int(round(size * (_preferences.font_size - 1.0)))
+
     def eui_button_style(kind="normal", size="md"):
         """The capsule style name for a kind ("normal", "primary", "ghost") and size (EUI_BUTTON_SIZES)."""
         return "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
@@ -71,7 +79,7 @@ screen eui_backdrop(mode=None, tint=EUI_BACKDROP_TINT):
 screen eui_chrome(title, icon=None, back_label=None, back_action=None):
     if icon:
         add eui_icon(icon, 55) pos (63, 47)
-    text title style "eui_chrome_title_text" pos (133, 44)
+    text title style "eui_chrome_title_text" pos (133, 44) yoffset eui_title_lift(EUI_SIZE_CHROME)
     if back_action is not None and back_label:
         fixed:
             pos (1600, 51)
@@ -242,8 +250,9 @@ screen eui_segmented(options, size="sm", spacing=8, xsize=None):
         for _eui_o in options:
             use eui_button(_eui_o[0], _eui_o[1], size=size, xsize=xsize)
 
-## Vertical navigation (Settings / Extras): items are (label, icon, action).
-screen eui_nav_rail(items, xsize=376, spacing=4):
+## Vertical navigation (Settings / Extras): items are (label, icon, action). dark: the rail sits on the plum
+## backdrop (Settings), so idle labels are cream; hover and selected rows get the paper row and rose text.
+screen eui_nav_rail(items, xsize=376, spacing=4, dark=False):
     vbox:
         spacing spacing
         xsize xsize
@@ -256,15 +265,18 @@ screen eui_nav_rail(items, xsize=376, spacing=4):
                     yalign 0.5
                     if _eui_i[1]:
                         add eui_icon(_eui_i[1], 32) yalign 0.5
-                    text _eui_i[0] style "eui_nav_button_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
+                    text _eui_i[0] style ("eui_nav_dark_button_text" if dark else "eui_nav_button_text") yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## A labelled row with a value and/or a control on the right (transclude), and a hairline below.
 screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
     vbox:
         xsize xsize
         spacing 6
-        side "l r":
+        hbox:
             xfill True
+            box_wrap True
+            box_justify "all"
+            spacing EUI_SPACE_SM
             text label style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
             hbox:
                 spacing EUI_SPACE_SM
@@ -300,11 +312,15 @@ screen eui_toggle_row(label, action, description=None, xsize=900, selected=None,
         vbox:
             xsize xsize
             spacing 6
-            side "l r":
+            hbox:
                 xfill True
+                box_wrap True
+                box_justify "all"
+                spacing EUI_SPACE_SM
                 text label style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
                 frame:
                     style "eui_toggle"
+                    yalign 0.5
                     null
             if description:
                 text description style "eui_muted_text"
@@ -335,24 +351,66 @@ screen eui_slider_row(label, value, value_text=None, xsize=600, tooltip=None):
     vbox:
         xsize xsize
         spacing 4
-        side "l r":
+        hbox:
             xfill True
+            box_wrap True
+            box_justify "all"
+            spacing EUI_SPACE_SM
             text label style "eui_label_text"
             if value_text is not None:
                 text value_text style "eui_accent_text"
-            else:
-                null
         bar value value style "eui_slider" xsize xsize tooltip tooltip
 
-## Select field: shows the current value; the action usually opens eui_select_popup.
-screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None):
+## Select field: shows the current value; the action usually opens eui_select_popup or eui_dropdown_menu.
+## alt: what self-voicing reads (for example "Screen mode: Full screen"); the value alone by default.
+screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None, alt=None):
     button:
         style "eui_select"
         xsize xsize
         action action
         sensitive sensitive
         tooltip tooltip
+        alt (alt if alt is not None else value_label)
         text value_label style "eui_select_text" yoffset eui_label_nudge(EUI_SIZE_LABEL)
+
+## A select field whose option list opens just below it (above it near the bottom of the screen), wherever it
+## sits, including inside a scrolling area. options: (label, action, selected). name: a unique focus name.
+## Keyboard and controller focus starts on the chosen option; Esc or a click outside closes the list.
+screen eui_dropdown(value_label, options, name, xsize=280, alt=None, sensitive=None):
+    use eui_select(value_label, [CaptureFocus(name), Show("eui_dropdown_menu", options=options, name=name, xsize=xsize)],
+                   xsize=xsize, alt=alt, sensitive=sensitive)
+
+screen eui_dropdown_menu(options, name, xsize=280):
+    modal True
+    zorder 200
+    button:
+        style "empty"
+        xfill True
+        yfill True
+        action [ClearFocus(name), Hide("eui_dropdown_menu")]
+    nearrect:
+        focus name
+        frame:
+            style "eui_card_frame"
+            xsize xsize
+            padding (8, 8)
+            at eui_pop_in(EUI_MOTION_BASE)
+            vbox:
+                spacing 2
+                for _eui_o in options:
+                    button:
+                        style "eui_row_button"
+                        yminimum 52
+                        left_padding 16
+                        selected _eui_o[2]
+                        default_focus _eui_o[2]
+                        # Without an alt, self-voicing would also read the action's own name ("display Window").
+                        alt _eui_o[0]
+                        action [_eui_o[1], ClearFocus(name), Hide("eui_dropdown_menu")]
+                        text _eui_o[0] style "eui_row_button_text" yoffset eui_label_nudge(EUI_SIZE_BODY)
+    key "game_menu" action [ClearFocus(name), Hide("eui_dropdown_menu")]
+    # The controller's B (Circle) button is the game's own "cancel" event.
+    key pad_config.get_event("cancel") action [ClearFocus(name), Hide("eui_dropdown_menu")]
 
 ## Option list for a select field. options: (label, action); the chosen action runs and the list closes.
 screen eui_select_popup(options, pos=(0, 0), xsize=280):
