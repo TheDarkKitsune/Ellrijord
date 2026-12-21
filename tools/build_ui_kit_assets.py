@@ -1,0 +1,511 @@
+"""Build the Ellrijord UI kit assets used by game/ui_kit (reproducible, no network).
+
+    python -B tools/build_ui_kit_assets.py           build into game/gui/ellrijord/
+    python -B tools/build_ui_kit_assets.py --check   rebuild in a temp folder and compare
+
+Inputs (read only):
+  * Ellrijord_UI_Redesign_Pass2_Claude_Kit/ui_src/Ellrijord_UI_Kit/PNG_2x  (the original components)
+  * game/gui/menu/mainmenu_bg*.png                                          (the game's own menu art)
+
+Outputs:
+  * game/gui/ellrijord/<Folder>/<name>.png  unmodified copies of the curated kit PNG_2x files
+  * game/gui/ellrijord/derived/*            assets built from the kit by this script, never edited by hand
+  * game/gui/ellrijord/assets.json          sha256 + source of every output
+  * game/gui/ellrijord/PROVENANCE.md        human-readable provenance
+
+Derived assets come in three kinds:
+  * "crop"  pixel-identical pieces of a kit PNG (journal halves, tiled-period stitched frames)
+  * "drawn" states the kit does not ship (card hover, focus rings, sliders, toggles, scrollbar, masks).
+            They are drawn from the kit's own CSS (Original_Source/styles.css) and the board renderer's
+            dial/toggle helpers. The drawing code is first checked against kit PNGs it can reproduce
+            (validate()); the build stops if it drifts.
+  * "blur"  pre-blurred copies of the game's main-menu art for the front-menu backdrops.
+"""
+import argparse
+import filecmp
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+ROOT = Path(__file__).resolve().parents[1]
+KIT = ROOT / 'Ellrijord_UI_Redesign_Pass2_Claude_Kit' / 'ui_src' / 'Ellrijord_UI_Kit'
+SRC = KIT / 'PNG_2x'
+MENU_ART = ROOT / 'game' / 'gui' / 'menu'
+OUT = ROOT / 'game' / 'gui' / 'ellrijord'
+SS = 8  # supersampling factor for drawn assets
+
+# Kit files copied unchanged (PNG_2x; the game draws them with oversample=2).
+CURATED = {
+    'Nine_Slice': ['button_hover', 'button_normal', 'button_primary', 'card', 'choice', 'hint', 'plain', 'stitched'],
+    'Buttons': ['disabled', 'focus', 'hover', 'icon_normal', 'normal', 'pressed', 'primary', 'primary_disabled',
+                'primary_hover', 'small'],
+    'Tabs': ['normal', 'selected'],
+    'Panels': ['journal', 'plain', 'stitched'],
+    'Menus': ['binding_listening', 'checkbox_checked', 'checkbox_unchecked', 'select', 'stat_card'],
+    'Dialogue': ['choice_hover', 'choice_normal', 'choice_number', 'choice_selected', 'dialogue_box', 'history',
+                 'nameplate', 'speech_bubble'],
+    'Journal': ['hint', 'memory_found', 'memory_locked', 'plush_found', 'plush_missing', 'quest_pinned',
+                'quest_progress', 'quest_progress_fill', 'quest_state_done', 'quest_state_empty',
+                'quest_state_locked', 'sticker_found', 'sticker_locked'],
+    'Notifications': ['collect', 'default', 'memory', 'task', 'warn'],
+    'Loading': ['bar', 'bar_fill'],
+    'Interaction': ['keyboard_key', 'keyboard_key_wide'],
+    'Collectibles': ['dot_collected', 'dot_empty'],
+    'Map': ['player_marker'],
+    'Icons': None,  # every icon
+}
+
+# Palette (Style_Guide/palette.json and styles.css).
+C = dict(
+    paper=(255, 250, 244), paper2=(253, 241, 234), line=(236, 211, 203), line_strong=(223, 185, 174),
+    rose=(196, 86, 122), rose_deep=(163, 63, 98), pink=(242, 184, 198), pink2=(247, 211, 220),
+    white=(255, 255, 255), cocoa=(74, 54, 49),
+    # board renderer (design_pass2/build.cjs) dial() and toggle()
+    dial_track=(245, 225, 220), dial_fill=(220, 136, 163), dial_knob=(233, 157, 178),
+    toggle_on=(223, 137, 164), toggle_off=(227, 210, 201), toggle_line=(214, 182, 171),
+)
+
+BOARD = 4.0 / 3.0  # the boards use a 1440x810 grid; the game canvas is 1920x1080
+TWO_X = 2.0        # everything below is drawn in PNG_2x pixels
+
+
+# --------------------------------------------------------------------------- drawing helpers
+
+def mask(size, box, radius):
+    """Anti-aliased coverage of a rounded rectangle. box=(x0, y0, x1, y1) in pixels, may be fractional."""
+    w, h = size
+    im = Image.new('L', (w * SS, h * SS), 0)
+    x0, y0, x1, y1 = [round(v * SS) for v in box]
+    r = max(0, round(radius * SS))
+    r = min(r, (x1 - x0) // 2, (y1 - y0) // 2)
+    ImageDraw.Draw(im).rounded_rectangle((x0, y0, x1 - 1, y1 - 1), radius=r, fill=255)
+    return im.reduce(SS)
+
+
+def paint(canvas, coverage, rgb, alpha=1.0):
+    layer = Image.new('RGBA', canvas.size, tuple(rgb) + (0,))
+    layer.putalpha(coverage.point(lambda v: round(v * alpha)))
+    canvas.alpha_composite(layer)
+    return canvas
+
+
+def box_shape(size, box, radius, fill, border=None, width=0.0, alpha=1.0):
+    """A CSS box: border (width) drawn under a fill inset by width, as browsers paint it."""
+    canvas = Image.new('RGBA', size, (0, 0, 0, 0))
+    if border is not None and width > 0:
+        paint(canvas, mask(size, box, radius), border)
+        x0, y0, x1, y1 = box
+        paint(canvas, mask(size, (x0 + width, y0 + width, x1 - width, y1 - width), max(0.0, radius - width)), fill)
+    else:
+        paint(canvas, mask(size, box, radius), fill)
+    if alpha < 1.0:
+        canvas.putalpha(canvas.getchannel('A').point(lambda v: round(v * alpha)))
+    return canvas
+
+
+def ring(size, box, radius, offset, width, rgb):
+    """CSS outline: `width` px wide, `offset` px outside box, following its corner radius."""
+    x0, y0, x1, y1 = box
+    outer = mask(size, (x0 - offset - width, y0 - offset - width, x1 + offset + width, y1 + offset + width),
+                 radius + offset + width)
+    inner = mask(size, (x0 - offset, y0 - offset, x1 + offset, y1 + offset), radius + offset)
+    canvas = Image.new('RGBA', size, (0, 0, 0, 0))
+    return paint(canvas, ImageChops.subtract(outer, inner), rgb)
+
+
+def circle(size, centre, r, fill, border=None, width=0.0):
+    cx, cy = centre
+    return box_shape(size, (cx - r, cy - r, cx + r, cy + r), r, fill, border, width)
+
+
+def over(*layers):
+    out = Image.new('RGBA', layers[0].size, (0, 0, 0, 0))
+    for layer in layers:
+        out.alpha_composite(layer)
+    return out
+
+
+def with_alpha(im, alpha):
+    im = im.copy()
+    im.putalpha(im.getchannel('A').point(lambda v: round(v * alpha)))
+    return im
+
+
+def kit(rel):
+    return Image.open(SRC / (rel + '.png')).convert('RGBA')
+
+
+def difference(a, b):
+    """Mean and max per-channel difference after compositing both over the same mid-tone background."""
+    bg = Image.new('RGBA', a.size, (120, 90, 96, 255))
+    da = np.asarray(Image.alpha_composite(bg, a)).astype(int)
+    db = np.asarray(Image.alpha_composite(bg, b)).astype(int)
+    d = np.abs(da - db)[..., :3]
+    return float(d.mean()), int(d.max())
+
+
+# --------------------------------------------------------------------------- validation of the drawing code
+
+def validate():
+    """Draw kit components the kit already ships and compare. Returns rows for PROVENANCE.md."""
+    checks = [
+        ('Nine_Slice/card', box_shape((256, 192), (0, 0, 256, 192), 32, C['white'], C['line'], 4)),
+        ('Nine_Slice/choice', box_shape((256, 160), (0, 0, 256, 160), 28, C['paper2'], C['line'], 4)),
+        ('Nine_Slice/plain', box_shape((256, 192), (0, 0, 256, 192), 36, C['paper'], C['line'], 4)),
+        ('Nine_Slice/button_normal', box_shape((320, 100), (0, 0, 320, 100), 50, C['paper'], C['line_strong'], 4)),
+        ('Nine_Slice/button_hover', box_shape((320, 100), (0, 0, 320, 100), 50, C['white'], C['rose'], 4)),
+        ('Buttons/focus', over(box_shape((512, 132), (16, 16, 496, 116), 50, C['paper'], C['line_strong'], 4),
+                               ring((512, 132), (16, 16, 496, 116), 50, 6, 6, C['rose']))),
+        ('Tabs/selected', tab_shape(C['white'], C['line_strong'])),
+        ('Tabs/normal', tab_shape(C['paper2'], C['line'])),
+        ('Buttons/icon_normal', circle((92, 92), (46, 46), 46, C['paper'], C['line_strong'], 4)),
+    ]
+    rows = []
+    for rel, drawn in checks:
+        mean, peak = difference(drawn, kit(rel))
+        rows.append((rel, mean, peak))
+        if mean > 1.5:
+            raise SystemExit('Drawing code no longer matches the kit for {}: mean {:.2f}'.format(rel, mean))
+    return rows
+
+
+def tab_shape(fill, border):
+    """CSS .tab: 2px border except the bottom, 12px top radius (Tabs/*.png, 300x88 at 2x)."""
+    size = (300, 88)
+    canvas = Image.new('RGBA', size, (0, 0, 0, 0))
+    # Extend the shape below the canvas so only the top corners are rounded and there is no bottom border.
+    paint(canvas, mask(size, (0, 0, 300, 88 + 40), 24), border)
+    paint(canvas, mask(size, (4, 4, 296, 88 + 40), 20), fill)
+    return canvas
+
+
+# --------------------------------------------------------------------------- crops of kit PNGs
+
+def dash_gaps(a):
+    """Boolean masks of gap (non-dash) columns on the top dash row and gap rows on the left dash column."""
+    H, W = a.shape[:2]
+    fill = a[H // 2, W // 2, :3].astype(int)
+    rows = [(a[y, W // 4:3 * W // 4, :3].astype(int).std(axis=0).sum(), y) for y in range(H // 3)]
+    cols = [(a[H // 4:3 * H // 4, x, :3].astype(int).std(axis=0).sum(), x) for x in range(W // 3)]
+    y = max(rows)[1]
+    x = max(cols)[1]
+    gap_cols = np.abs(a[y, :, :3].astype(int) - fill).sum(axis=1) <= 6
+    gap_rows = np.abs(a[:, x, :3].astype(int) - fill).sum(axis=1) <= 6
+    return gap_cols, gap_rows
+
+
+def tile_period(src, mins, period, repeats=8):
+    """Rebuild a dashed-border nine-slice so its edges tile at the dash period instead of stretching.
+
+    Each corner is the smallest even size (>= mins) whose inner edge falls in the middle of a gap between
+    dashes, so every seam lands on plain paper. The tile holds `repeats` consecutive periods so large panels
+    need few draw calls. The score emulates Ren'Py's Frame(tile="integer") at the source size and compares
+    premultiplied colour (the RGB of nearly transparent shadow pixels is invisible noise).
+    Returns (image, borders_2x, (mean, max)).
+    """
+    a = np.asarray(src)
+    H, W = a.shape[:2]
+    gap_cols, gap_rows = dash_gaps(a)
+
+    def centred(gaps, i):
+        return gaps[i - 1] and gaps[i] and (gaps[i + 1] if i + 1 < len(gaps) else True)
+
+    def near(gaps, lo, hi, step):
+        # Look within two dash periods of the minimum: a gap centred on the seam first, then any gap.
+        hi = lo + step * 2 * period if abs(hi - lo) > 2 * period else hi
+        for strict in (True, False):
+            for i in range(lo, hi, step):
+                if (centred(gaps, i) if strict else (gaps[i - 1] and gaps[i])):
+                    return i
+        raise SystemExit('No gap-aligned slicing found')
+
+    left = near(gap_cols, mins[0], W // 2, 2)
+    right = W - near(gap_cols, W - mins[2], W // 2, -2)
+    top = near(gap_rows, mins[1], H // 2, 2)
+    bottom = H - near(gap_rows, H - mins[3], H // 2, -2)
+    tx = period * max(1, min(repeats, (W - left - right) // period))
+    ty = period * max(1, min(repeats, (H - top - bottom) // period))
+
+    def mapping(n, start, end, tile):
+        span = n - start - end
+        count = max(1, round(span / tile))
+        mid = [start + int(i * count * tile / span) % tile for i in range(span)]
+        return list(range(start)) + mid + list(range(start + tile, start + tile + end))
+
+    cols = list(range(left + tx)) + list(range(W - right, W))
+    rows = list(range(top + ty)) + list(range(H - bottom, H))
+    piece = a[np.ix_(rows, cols)]
+    pm = piece.astype(int)
+    pm[..., :3] = pm[..., :3] * pm[..., 3:4] // 255
+    ref = a.astype(int)
+    ref[..., :3] = ref[..., :3] * ref[..., 3:4] // 255
+    rebuilt = pm[np.ix_(mapping(H, top, bottom, ty), mapping(W, left, right, tx))]
+    err = np.abs(rebuilt - ref)
+    return Image.fromarray(piece), (left, top, right, bottom), (float(err.mean()), int(err.max()))
+
+
+def journal_halves():
+    """Split Panels/journal at its spine. Each half keeps the spine band in a fixed border."""
+    src = kit('Panels/journal')
+    W, H = src.size  # 1672 x 1032; core 1480 x 840 at offset 96
+    mid = W // 2
+    left = src.crop((0, 0, mid, H))
+    right = src.crop((mid, 0, W, H))
+    # Spine band = 48%..52% of the 1480 px core (CSS: linear-gradient(90deg, ... 48%, ... 50%, ... 52%)).
+    band = round(1480 * 0.02) + 2
+    # The band on its own, over the full core height (border rows included), so a wider book can draw it
+    # at 4 % of its width as the CSS gradient does, instead of the fixed width inside the halves.
+    x0, x1 = 96 + round(1480 * 0.48), 96 + round(1480 * 0.52)
+    spine = src.crop((x0, 96, x1, 96 + 840))
+    return left, right, band, spine
+
+
+# --------------------------------------------------------------------------- drawn states
+
+def drawn_assets():
+    """Everything the kit does not ship, at 2x. Returns {name: (image, note)}."""
+    out = {}
+
+    # Card button hover / selected (CSS .card-btn:hover, .card-btn.sel { box-shadow: 0 0 0 3px pink-2 }).
+    out['card_hover'] = (box_shape((256, 192), (0, 0, 256, 192), 32, C['white'], C['rose'], 4),
+                         'Nine_Slice/card with the rose hover border (styles.css .card-btn:hover)')
+    sel = Image.new('RGBA', (268, 204), (0, 0, 0, 0))
+    sel = over(box_shape(sel.size, (0, 0, 268, 204), 38, C['pink2']),
+               box_shape(sel.size, (6, 6, 262, 198), 32, C['white'], C['rose'], 4))
+    out['card_selected'] = (sel, 'card with rose border and 3px pink-2 ring (styles.css .card-btn.sel); outset 3')
+
+    # Choice-style rows reuse Dialogue/choice_hover; focus rings for rounded boxes (CSS :focus-visible).
+    fr = (128 + 24, 96 + 24)  # 64x48 box (1x) + 6 px outline on every side
+    out['focus_round'] = (ring(fr, (12, 12, 140, 108), 32, 6, 6, C['rose']),
+                          '3px rose outline, 3px offset, around a 16px-radius box; outset 6')
+    out['focus_capsule'] = (ring((512, 132), (16, 16, 496, 116), 50, 6, 6, C['rose']),
+                            'ring of Buttons/focus without the capsule, for primary/selected capsules; outset 8')
+
+    # Slider (board dial(): track #f5e1dc stroke #dfb9ae h8; fill #dc88a3; knob r9 #e99db2 stroke #c4567a).
+    thick = 8 * BOARD * TWO_X          # 21.3
+    stroke = 1 * BOARD * TWO_X         # 2.7
+    knob_r = 9 * BOARD * TWO_X         # 24
+    can_h = 72                         # 36 px tall at 1x: room for the knob and its focus ring
+    y0 = (can_h - thick) / 2
+    out['slider_track'] = (box_shape((96, can_h), (0, y0, 96, y0 + thick), thick / 2, C['dial_track'],
+                                     C['line_strong'], stroke), 'board dial() track')
+    out['slider_fill'] = (box_shape((96, can_h), (0, y0, 96, y0 + thick), thick / 2, C['dial_fill']),
+                          'board dial() fill')
+    out['slider_track_disabled'] = (with_alpha(out['slider_track'][0], 0.5), 'track at CSS disabled opacity .5')
+    out['slider_fill_disabled'] = (with_alpha(out['slider_fill'][0], 0.5), 'fill at CSS disabled opacity .5')
+    k = (can_h, can_h)
+    centre = (can_h / 2, can_h / 2)
+    out['slider_knob'] = (circle(k, centre, knob_r, C['dial_knob'], C['rose'], stroke), 'board dial() knob')
+    out['slider_knob_hover'] = (circle(k, centre, knob_r, C['pink2'], C['rose'], 4.0),
+                                'knob hover: lighter fill, 2px rose border (kit hover convention)')
+    out['slider_knob_focus'] = (over(circle(k, centre, knob_r, C['dial_knob'], C['rose'], stroke),
+                                     ring(k, (centre[0] - knob_r, centre[1] - knob_r, centre[0] + knob_r,
+                                              centre[1] + knob_r), knob_r, 6, 6, C['rose'])),
+                                'knob with the 3px rose focus outline')
+    out['slider_knob_disabled'] = (with_alpha(out['slider_knob'][0], 0.5), 'knob at opacity .5')
+    for name in ('slider_track', 'slider_fill', 'slider_track_disabled', 'slider_fill_disabled'):
+        img, note = out[name]
+        out['v' + name] = (img.transpose(Image.Transpose.ROTATE_90), note + ' (vertical)')
+
+    # Toggle (board toggle(): 45x26 r13, on #df89a4 / off #e3d2c9, stroke #d6b6ab, knob r10 #fffaf4).
+    tw, th = 45 * BOARD * TWO_X, 70  # 120 x 70 (69.3 rounded to an even size: 60 x 35 at 1x)
+    pad = 12                                          # 6 px at 1x for the focus ring
+    size = (round(tw + 2 * pad), round(th + 2 * pad))
+    box = (pad, pad, pad + tw, pad + th)
+    kr = 10 * BOARD * TWO_X
+    ky = pad + th / 2
+    for on in (False, True):
+        kx = pad + (31 if on else 14) * BOARD * TWO_X
+        fill = C['toggle_on'] if on else C['toggle_off']
+        state = 'on' if on else 'off'
+        base = over(box_shape(size, box, th / 2, fill, C['toggle_line'], stroke), circle(size, (kx, ky), kr, C['paper']))
+        hover = over(box_shape(size, box, th / 2, fill, C['rose'], 4.0), circle(size, (kx, ky), kr, C['paper']))
+        out['toggle_' + state] = (base, 'board toggle() ' + state)
+        out['toggle_{}_hover'.format(state)] = (hover, 'toggle ' + state + ' with 2px rose border on hover')
+        out['toggle_{}_focus'.format(state)] = (over(base, ring(size, box, th / 2, 6, 6, C['rose'])),
+                                                'toggle ' + state + ' with the 3px rose focus outline')
+        out['toggle_{}_disabled'.format(state)] = (with_alpha(base, 0.5), 'toggle ' + state + ' at opacity .5')
+
+    # Round icon button (Buttons/icon_normal) hover and focus, as for capsules.
+    out['icon_hover'] = (circle((92, 92), (46, 46), 46, C['white'], C['rose'], 4),
+                         'Buttons/icon_normal with the capsule hover surface (white, rose border)')
+    out['icon_disabled'] = (with_alpha(kit('Buttons/icon_normal'), 0.5), 'Buttons/icon_normal at opacity .5')
+    out['icon_focus_ring'] = (ring((116, 116), (12, 12, 104, 104), 46, 6, 6, C['rose']),
+                              '3px rose outline, 3px offset, around the round icon button; outset 6')
+    # Checkbox (Menus/checkbox_*, 25 px, radius 3): rose hover border and the focus-visible ring.
+    out['checkbox_hover_ring'] = (ring((50, 50), (0, 0, 50, 50), 6, 0, 4, C['rose']),
+                                  '2px rose border drawn over Menus/checkbox_* on hover')
+    out['checkbox_focus_ring'] = (ring((74, 74), (12, 12, 62, 62), 6, 6, 6, C['rose']),
+                                  '3px rose outline, 3px offset, around the 25px checkbox; outset 6')
+    # Select field hover: the kit select with its border in rose (as capsule hover).
+    out['select_hover'] = (over(kit('Menus/select'), ring((440, 84), (4, 4, 436, 80), 16, 0, 4, C['rose'])),
+                           'Menus/select with a rose border on hover')
+
+    # Scrollbar (not in the kit): paper-2 track with line border; pink thumb, dial-fill on hover.
+    out['vscroll_track'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['paper2'], C['line'], 2),
+                            'scrollbar track, kit paper-2/line colours')
+    out['vscroll_thumb'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['pink'], C['line_strong'], 2),
+                            'scrollbar thumb, kit pink')
+    out['vscroll_thumb_hover'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['dial_fill'], C['rose'], 2),
+                                  'scrollbar thumb hover')
+
+    # Masks (white; tinted or used with AlphaMask at runtime).
+    out['mask_pill'] = (box_shape((160, 72), (0, 0, 160, 72), 36, C['white']), 'white pill, 36 px tall at 1x')
+    out['mask_round12'] = (box_shape((96, 96), (0, 0, 96, 96), 24, C['white']), 'white 12px-radius rectangle')
+    out['mask_round4'] = (box_shape((48, 48), (0, 0, 48, 48), 8, C['white']), 'white 4px-radius rectangle')
+    out['mask_circle'] = (circle((256, 256), (128, 128), 128, C['white']), 'white circle')
+    out['circle_ring'] = (ring((256, 256), (4, 4, 252, 252), 124, 0, 4, C['line_strong']),
+                          'line-strong circle outline, 2 px at 128 px (board badgeIcon)')
+    return out
+
+
+def backdrops():
+    """Pre-blurred main-menu art (board: blur 10 at 1440x810 = 13.3 at 1920x1080)."""
+    out = {}
+    for mode, name in (('light', 'mainmenu_bg'), ('dark', 'mainmenu_bg2'), ('twilight', 'mainmenu_bg3')):
+        im = Image.open(MENU_ART / (name + '.png')).convert('RGB')
+        scale = max(1920 / im.width, 1080 / im.height)
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+        x, y = (im.width - 1920) // 2, (im.height - 1080) // 2
+        im = im.crop((x, y, x + 1920, y + 1080)).filter(ImageFilter.GaussianBlur(10 * BOARD))
+        out['backdrop_' + mode] = (im, 'gui/menu/{}.png, cover 1920x1080, Gaussian blur 13.3'.format(name))
+    return out
+
+
+# --------------------------------------------------------------------------- build
+
+def save_png(im, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path, optimize=False, compress_level=9)
+
+
+def build(out_dir):
+    if not SRC.is_dir():
+        raise SystemExit('Kit not found: ' + str(SRC))
+    rows = validate()
+    records = []
+
+    def record(rel, kind, source, note=''):
+        data = (out_dir / rel).read_bytes()
+        records.append(dict(path=rel, kind=kind, source=source, note=note,
+                            sha256=hashlib.sha256(data).hexdigest()))
+
+    for folder, names in CURATED.items():
+        names = names if names is not None else sorted(p.stem for p in (SRC / folder).glob('*.png'))
+        for name in names:
+            rel = '{}/{}.png'.format(folder, name)
+            (out_dir / folder).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(SRC / rel, out_dir / rel)
+            record(rel, 'kit', 'PNG_2x/' + rel)
+
+    tiled = {}
+    for name, rel, mins, crop_top in (
+            ('stitched', 'Nine_Slice/stitched', (40, 40, 40, 40), 0),
+            ('stitched_shadow', 'Panels/stitched', (146, 164, 146, 132), 0),
+            ('dialogue_box', 'Dialogue/dialogue_box', (146, 164, 146, 132), 0),
+            # Nine_Slice/hint is clipped in the kit (no bottom edge); Journal/hint is the whole dashed box.
+            ('hint', 'Journal/hint', (24, 24, 24, 24), 0)):
+        src = kit(rel)
+        if crop_top:
+            src = src.crop((0, crop_top, src.width, src.height))
+        img, borders, score = tile_period(src, mins, 10)
+        save_png(img, out_dir / 'derived' / (name + '.png'))
+        tiled[name] = dict(borders_2x=borders, size_2x=img.size, rebuild_error=score)
+        record('derived/{}.png'.format(name), 'crop', 'PNG_2x/' + rel,
+               'dash-period tiles; 2x borders {}; re-tiling error mean {:.3f} max {}'.format(borders, *score))
+
+    left, right, band, spine = journal_halves()
+    save_png(spine, out_dir / 'derived' / 'journal_spine.png')
+    record('derived/journal_spine.png', 'crop', 'PNG_2x/Panels/journal.png',
+           'the spine band (48%..52% of the core width) over the full core height; drawn at 4% of the book width')
+    save_png(left, out_dir / 'derived' / 'journal_left.png')
+    save_png(right, out_dir / 'derived' / 'journal_right.png')
+    record('derived/journal_left.png', 'crop', 'PNG_2x/Panels/journal.png', 'left half; spine band {} px at 2x'.format(band))
+    record('derived/journal_right.png', 'crop', 'PNG_2x/Panels/journal.png', 'right half; spine band {} px at 2x'.format(band))
+
+    for name, (img, note) in sorted(drawn_assets().items()):
+        save_png(img, out_dir / 'derived' / (name + '.png'))
+        record('derived/{}.png'.format(name), 'drawn', 'styles.css / build.cjs', note)
+
+    for name, (img, note) in sorted(backdrops().items()):
+        path = out_dir / 'derived' / (name + '.jpg')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        img.save(path, quality=90, optimize=True, subsampling=0)
+        record('derived/{}.jpg'.format(name), 'blur', 'game/gui/menu', note)
+
+    manifest = dict(generator='tools/build_ui_kit_assets.py', resolution='PNG_2x (draw with oversample=2)',
+                    validation=[dict(asset=r, mean=round(m, 3), max=p) for r, m, p in rows],
+                    tiled=tiled, journal_spine_band_2x=band, files=records)
+    (out_dir / 'assets.json').write_text(json.dumps(manifest, indent=1) + '\n', encoding='utf-8')
+    write_provenance(out_dir, rows, records)
+    return rows, tiled, records
+
+
+def write_provenance(out_dir, rows, records):
+    kinds = {}
+    for r in records:
+        kinds.setdefault(r['kind'], []).append(r)
+    lines = [
+        '# Ellrijord UI kit assets: provenance',
+        '',
+        'Generated by `tools/build_ui_kit_assets.py`. Do not edit these files by hand; rerun the tool.',
+        '',
+        '* **kit**: unmodified copies of `Ellrijord_UI_Redesign_Pass2_Claude_Kit/ui_src/Ellrijord_UI_Kit/PNG_2x`',
+        '  (the original Tsuki\'s Day Off UI components, exported by the owner). {} files.'.format(len(kinds.get('kit', []))),
+        '* **crop**: pixel-identical pieces of kit PNGs (journal halves; dashed frames rebuilt so the dashes tile',
+        '  at their own period instead of stretching). {} files.'.format(len(kinds.get('crop', []))),
+        '* **drawn**: states the kit does not ship, drawn from the kit CSS and the Pass 2 board helpers.',
+        '  {} files.'.format(len(kinds.get('drawn', []))),
+        '* **blur**: pre-blurred copies of the game\'s own main-menu art. {} files.'.format(len(kinds.get('blur', []))),
+        '',
+        'All PNGs are 2x; the game loads them with `oversample=2`, so their logical size is half the pixel size.',
+        '',
+        '## Drawing check',
+        '',
+        'Before building, the drawing code redraws kit components and compares them with the kit PNGs',
+        '(mean and max absolute difference per channel, 0-255):',
+        '',
+        '| Kit PNG | Mean | Max |',
+        '|---|---|---|',
+    ]
+    lines += ['| {} | {:.3f} | {} |'.format(r, m, p) for r, m, p in rows]
+    lines += ['', '## Files', '', '| File | Kind | Source | Note |', '|---|---|---|---|']
+    lines += ['| {} | {} | {} | {} |'.format(r['path'], r['kind'], r['source'], r['note']) for r in records]
+    (out_dir / 'PROVENANCE.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--check', action='store_true', help='rebuild in a temp folder and compare with the game copy')
+    args = parser.parse_args()
+    if args.check:
+        with tempfile.TemporaryDirectory(prefix='eui-assets-') as temp:
+            temp = Path(temp)
+            build(temp)
+            fresh = sorted(p.relative_to(temp).as_posix() for p in temp.rglob('*') if p.is_file())
+            current = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob('*') if p.is_file())
+            stale = [p for p in fresh if p not in current or not filecmp.cmp(temp / p, OUT / p, shallow=False)]
+            extra = [p for p in current if p not in fresh]
+            if stale or extra:
+                raise SystemExit('Out of date: {}\nNot produced by the tool: {}'.format(stale, extra))
+            print('game/gui/ellrijord is up to date ({} files)'.format(len(fresh)))
+        return
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    rows, tiled, records = build(OUT)
+    for r, m, p in rows:
+        print('drawing check {:28s} mean {:.3f} max {}'.format(r, m, p))
+    for name, t in tiled.items():
+        print('tiled {:16s} borders(2x) {} size {} rebuild error {}'.format(name, t['borders_2x'], t['size_2x'], t['rebuild_error']))
+    total = sum((OUT / r['path']).stat().st_size for r in records)
+    print('{} files, {:.1f} MB'.format(len(records), total / 1e6))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

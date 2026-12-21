@@ -1,0 +1,1205 @@
+{
+ "generator": "tools/build_ui_kit_assets.py",
+ "resolution": "PNG_2x (draw with oversample=2)",
+ "validation": [
+  {
+   "asset": "Nine_Slice/card",
+   "mean": 0.042,
+   "max": 31
+  },
+  {
+   "asset": "Nine_Slice/choice",
+   "mean": 0.036,
+   "max": 20
+  },
+  {
+   "asset": "Nine_Slice/plain",
+   "mean": 0.044,
+   "max": 26
+  },
+  {
+   "asset": "Nine_Slice/button_normal",
+   "mean": 0.084,
+   "max": 21
+  },
+  {
+   "asset": "Nine_Slice/button_hover",
+   "mean": 0.088,
+   "max": 43
+  },
+  {
+   "asset": "Buttons/focus",
+   "mean": 0.068,
+   "max": 21
+  },
+  {
+   "asset": "Tabs/selected",
+   "mean": 0.024,
+   "max": 20
+  },
+  {
+   "asset": "Tabs/normal",
+   "mean": 0.021,
+   "max": 16
+  },
+  {
+   "asset": "Buttons/icon_normal",
+   "mean": 0.335,
+   "max": 25
+  }
+ ],
+ "tiled": {
+  "stitched": {
+   "borders_2x": [
+    48,
+    48,
+    48,
+    42
+   ],
+   "size_2x": [
+    176,
+    170
+   ],
+   "rebuild_error": [
+    0.11964925130208333,
+    50
+   ]
+  },
+  "stitched_shadow": {
+   "borders_2x": [
+    154,
+    164,
+    150,
+    138
+   ],
+   "size_2x": [
+    384,
+    382
+   ],
+   "rebuild_error": [
+    0.10608166947454695,
+    50
+   ]
+  },
+  "dialogue_box": {
+   "borders_2x": [
+    154,
+    164,
+    146,
+    132
+   ],
+   "size_2x": [
+    380,
+    376
+   ],
+   "rebuild_error": [
+    0.11616904877260982,
+    50
+   ]
+  },
+  "hint": {
+   "borders_2x": [
+    28,
+    32,
+    30,
+    28
+   ],
+   "size_2x": [
+    138,
+    120
+   ],
+   "rebuild_error": [
+    0.6880555555555555,
+    108
+   ]
+  }
+ },
+ "journal_spine_band_2x": 32,
+ "files": [
+  {
+   "path": "Nine_Slice/button_hover.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/button_hover.png",
+   "note": "",
+   "sha256": "d031c7cb0b38169bd74403c1238ecc862bc5833c5c68af30bd9f2c931589cc16"
+  },
+  {
+   "path": "Nine_Slice/button_normal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/button_normal.png",
+   "note": "",
+   "sha256": "b3651677ef015fe77d3efd32773f98866161e87a17052885b1db38d551a65f0b"
+  },
+  {
+   "path": "Nine_Slice/button_primary.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/button_primary.png",
+   "note": "",
+   "sha256": "2b4d820b19991ab4edcc6518c4f562e9aaae3be5578fbbfa712f6fef94bfff92"
+  },
+  {
+   "path": "Nine_Slice/card.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/card.png",
+   "note": "",
+   "sha256": "a365f78591aec88987b8c5e899b4e92d9d207dd66fae6cefccc45b0ac61b965a"
+  },
+  {
+   "path": "Nine_Slice/choice.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/choice.png",
+   "note": "",
+   "sha256": "33a4a44f6dc3042d15ae175e971a2388c4b71e5c98818aaeeb910e29b7803a88"
+  },
+  {
+   "path": "Nine_Slice/hint.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/hint.png",
+   "note": "",
+   "sha256": "cf78c20352078ff1ee1c6c1821d043b6ec620b1498fc1075b2fffbd65d6f2dc0"
+  },
+  {
+   "path": "Nine_Slice/plain.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/plain.png",
+   "note": "",
+   "sha256": "e4c514c6cf6074e75af3fc8dcfc95e17917283480d91d2596cfd35d1352c11c5"
+  },
+  {
+   "path": "Nine_Slice/stitched.png",
+   "kind": "kit",
+   "source": "PNG_2x/Nine_Slice/stitched.png",
+   "note": "",
+   "sha256": "d9de8a7d1307366c6450881ed2287840f32fbf7c4cb935a8f2b89262bc7d4922"
+  },
+  {
+   "path": "Buttons/disabled.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/disabled.png",
+   "note": "",
+   "sha256": "0ad6b701bc881a0f5a43f93a21c6c168f0a8be82d07e32e93051fb9005a65c7a"
+  },
+  {
+   "path": "Buttons/focus.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/focus.png",
+   "note": "",
+   "sha256": "44afc867e9e7d4edc7752d88c39c2eab49a15e00dbf32a88ca4f6431e05a96c4"
+  },
+  {
+   "path": "Buttons/hover.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/hover.png",
+   "note": "",
+   "sha256": "6dae95a26c0871166f10afa0743ad9b1d16a8b464833588a18f0f35841930900"
+  },
+  {
+   "path": "Buttons/icon_normal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/icon_normal.png",
+   "note": "",
+   "sha256": "1313de3ea0d77633cca5365f269f938edec45f882560cbc64ecb234e5cf70db5"
+  },
+  {
+   "path": "Buttons/normal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/normal.png",
+   "note": "",
+   "sha256": "f31aca580b4a4e65478c75764fc6aed663845a08ecf4720b63926b396b72034f"
+  },
+  {
+   "path": "Buttons/pressed.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/pressed.png",
+   "note": "",
+   "sha256": "6dae95a26c0871166f10afa0743ad9b1d16a8b464833588a18f0f35841930900"
+  },
+  {
+   "path": "Buttons/primary.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/primary.png",
+   "note": "",
+   "sha256": "1cfaa742d51a6483b785c1637c4f32a20a04a778f88921ea591cff3c09bc4a2e"
+  },
+  {
+   "path": "Buttons/primary_disabled.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/primary_disabled.png",
+   "note": "",
+   "sha256": "80218f2815d13db3d22e3d9c06b5752e2f8dcf155bedda89aae63053d3bb5927"
+  },
+  {
+   "path": "Buttons/primary_hover.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/primary_hover.png",
+   "note": "",
+   "sha256": "7672bf0d82051ed001b4e4625a69703ecb46b88ad1c7e6687b5e7e126127ece8"
+  },
+  {
+   "path": "Buttons/small.png",
+   "kind": "kit",
+   "source": "PNG_2x/Buttons/small.png",
+   "note": "",
+   "sha256": "b81ea91fc8191e831435b5f6bd54e00ab6ea02ff26de29caae62b00734c340b4"
+  },
+  {
+   "path": "Tabs/normal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Tabs/normal.png",
+   "note": "",
+   "sha256": "6ab256ab3ecfa191b8b47774623dfccadf53e7b954dea8dbdb21d5dc50409b4c"
+  },
+  {
+   "path": "Tabs/selected.png",
+   "kind": "kit",
+   "source": "PNG_2x/Tabs/selected.png",
+   "note": "",
+   "sha256": "5118876926a36a8783bcbff4fde3c5372843bc1bd167340856b35c23f371e8ca"
+  },
+  {
+   "path": "Panels/journal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Panels/journal.png",
+   "note": "",
+   "sha256": "50c3a386fd233ee20e491ed7660353a716d17d874917b36c7cf580115a2bce99"
+  },
+  {
+   "path": "Panels/plain.png",
+   "kind": "kit",
+   "source": "PNG_2x/Panels/plain.png",
+   "note": "",
+   "sha256": "71e3a48c1bdba55c75c875549101cf82482cd76331aebb7d93b6c9ba0caa30a5"
+  },
+  {
+   "path": "Panels/stitched.png",
+   "kind": "kit",
+   "source": "PNG_2x/Panels/stitched.png",
+   "note": "",
+   "sha256": "85d57e5404422c86ec1cf5c6d5d788ca152b4d1970d5c38131eef8a007574899"
+  },
+  {
+   "path": "Menus/binding_listening.png",
+   "kind": "kit",
+   "source": "PNG_2x/Menus/binding_listening.png",
+   "note": "",
+   "sha256": "cf41980e78db93c598068917afe5c50e2a8f36bc941aaa1a510b72aab37a7ddd"
+  },
+  {
+   "path": "Menus/checkbox_checked.png",
+   "kind": "kit",
+   "source": "PNG_2x/Menus/checkbox_checked.png",
+   "note": "",
+   "sha256": "f38c2353f56555280f5eca3ff17815aee40aedc467d67126e82b304e464b2637"
+  },
+  {
+   "path": "Menus/checkbox_unchecked.png",
+   "kind": "kit",
+   "source": "PNG_2x/Menus/checkbox_unchecked.png",
+   "note": "",
+   "sha256": "d6bd82d3cfa764d05d571b016c043b4f0617a72e22e917026651882b08d99093"
+  },
+  {
+   "path": "Menus/select.png",
+   "kind": "kit",
+   "source": "PNG_2x/Menus/select.png",
+   "note": "",
+   "sha256": "16053bf666f69832c20e5d4ad3a22cd057ce3868a129931dbc3a083f9e8b97b1"
+  },
+  {
+   "path": "Menus/stat_card.png",
+   "kind": "kit",
+   "source": "PNG_2x/Menus/stat_card.png",
+   "note": "",
+   "sha256": "b034a01ec9de98b67c3dfd573b9368584e88ed3fd0a4d1ddbc420630ab118b55"
+  },
+  {
+   "path": "Dialogue/choice_hover.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/choice_hover.png",
+   "note": "",
+   "sha256": "1e7fcf677c55465704551bbc1f9f647299102597654f4e678f64499b52ca6217"
+  },
+  {
+   "path": "Dialogue/choice_normal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/choice_normal.png",
+   "note": "",
+   "sha256": "c8b4ade3fba87ea8978f90eb918aac3b143504fd097de3271d66ebd5bfd1f1a8"
+  },
+  {
+   "path": "Dialogue/choice_number.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/choice_number.png",
+   "note": "",
+   "sha256": "ac48b3d90f90812785fc8237d13ede9031e74a8fc0022f1842cd0dfe6dd8dd01"
+  },
+  {
+   "path": "Dialogue/choice_selected.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/choice_selected.png",
+   "note": "",
+   "sha256": "1e7fcf677c55465704551bbc1f9f647299102597654f4e678f64499b52ca6217"
+  },
+  {
+   "path": "Dialogue/dialogue_box.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/dialogue_box.png",
+   "note": "",
+   "sha256": "d91b3b4f93bc9f35a0974950ce279acccc86cce2a6df0029be530950184c631c"
+  },
+  {
+   "path": "Dialogue/history.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/history.png",
+   "note": "",
+   "sha256": "d23f851bb109c56f76950ff9c6eda46b8f37bf145cece5ec34bb38dbcb4ca6e9"
+  },
+  {
+   "path": "Dialogue/nameplate.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/nameplate.png",
+   "note": "",
+   "sha256": "f7d8914cbcc64cd28ba06502015e228144ed718c3f426780a05fd70eec111935"
+  },
+  {
+   "path": "Dialogue/speech_bubble.png",
+   "kind": "kit",
+   "source": "PNG_2x/Dialogue/speech_bubble.png",
+   "note": "",
+   "sha256": "b03e3c35c3549542e3fcfe1376124bbc2173bcec82de0804c795b823c8f410ec"
+  },
+  {
+   "path": "Journal/hint.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/hint.png",
+   "note": "",
+   "sha256": "55303a24a526c55a70e235beca78424a4c2b22c7b5660d126eef0b8d17b71508"
+  },
+  {
+   "path": "Journal/memory_found.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/memory_found.png",
+   "note": "",
+   "sha256": "156dcef6d2a019c0189315521bb5a2a23f6a4dffd309394e02686d2cdff26478"
+  },
+  {
+   "path": "Journal/memory_locked.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/memory_locked.png",
+   "note": "",
+   "sha256": "952cbf7300f5886934f5d8a7f2885fef667af4cbb4c2e01ef1f2de22b9ff0448"
+  },
+  {
+   "path": "Journal/plush_found.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/plush_found.png",
+   "note": "",
+   "sha256": "7740a9206fdfea0673da56c018032d61616f4c01b5e25dbe31e920db74743999"
+  },
+  {
+   "path": "Journal/plush_missing.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/plush_missing.png",
+   "note": "",
+   "sha256": "3d2c386e40f77855d3f79320d5573e0705a8c03fd78daff7f0151a14b4ff1259"
+  },
+  {
+   "path": "Journal/quest_pinned.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/quest_pinned.png",
+   "note": "",
+   "sha256": "ae1fa6437a09b77013c8a9708216e6d9847afb1676b4eddec991938215225048"
+  },
+  {
+   "path": "Journal/quest_progress.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/quest_progress.png",
+   "note": "",
+   "sha256": "722afa2c3856e3b2deac18619cfc6516b71b0c41001b38f9eb63bf6f8e08ddbf"
+  },
+  {
+   "path": "Journal/quest_progress_fill.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/quest_progress_fill.png",
+   "note": "",
+   "sha256": "629848cf32bee21a8ae061c4bd8e3429ca65c14a2152d3654847b57020c1ff05"
+  },
+  {
+   "path": "Journal/quest_state_done.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/quest_state_done.png",
+   "note": "",
+   "sha256": "f304147c6bf50d9263a4ac1109e694ead4db604b2afe38186a8af70a833bf8c7"
+  },
+  {
+   "path": "Journal/quest_state_empty.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/quest_state_empty.png",
+   "note": "",
+   "sha256": "2ac118a6c18f8bc2e10721aef9a536a491921ec21ee8cb525e1d6ce8bc96003d"
+  },
+  {
+   "path": "Journal/quest_state_locked.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/quest_state_locked.png",
+   "note": "",
+   "sha256": "d9ec024dcd85e89e78e3af2b6a90fe8d96b61551cb1da496cc46743be4a0f9da"
+  },
+  {
+   "path": "Journal/sticker_found.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/sticker_found.png",
+   "note": "",
+   "sha256": "8a32445410d971cac64eff16a3ea1c4b6be58bb06414fa85a8135a3add370ed3"
+  },
+  {
+   "path": "Journal/sticker_locked.png",
+   "kind": "kit",
+   "source": "PNG_2x/Journal/sticker_locked.png",
+   "note": "",
+   "sha256": "c434afdfe42684709b239304abe3240f70c3c10a39f319542e0fdc40aebfaf5a"
+  },
+  {
+   "path": "Notifications/collect.png",
+   "kind": "kit",
+   "source": "PNG_2x/Notifications/collect.png",
+   "note": "",
+   "sha256": "5432ae245249f9b3a5b635caab39c6121441a648cb663a4eb1b6185726a65262"
+  },
+  {
+   "path": "Notifications/default.png",
+   "kind": "kit",
+   "source": "PNG_2x/Notifications/default.png",
+   "note": "",
+   "sha256": "66658bf96909fb1090d2be27c11bf1f5918cd1f11d0bec5225cd9538663d803e"
+  },
+  {
+   "path": "Notifications/memory.png",
+   "kind": "kit",
+   "source": "PNG_2x/Notifications/memory.png",
+   "note": "",
+   "sha256": "95dd166432d253a91eecfc1d6be65d67f9e33745ccd8e94c641547e5e31d7d7d"
+  },
+  {
+   "path": "Notifications/task.png",
+   "kind": "kit",
+   "source": "PNG_2x/Notifications/task.png",
+   "note": "",
+   "sha256": "2a0553d6d9bfc29354653cea0cd0e11ba0921a98435385f983d788d54232dbe5"
+  },
+  {
+   "path": "Notifications/warn.png",
+   "kind": "kit",
+   "source": "PNG_2x/Notifications/warn.png",
+   "note": "",
+   "sha256": "20dd269f04e3bee41f3a22f29222b7ec9dfdc1c3595462ed0de58e0d4aad60f0"
+  },
+  {
+   "path": "Loading/bar.png",
+   "kind": "kit",
+   "source": "PNG_2x/Loading/bar.png",
+   "note": "",
+   "sha256": "8069168c488b29dcfaa3e742431f6ff1c4749ed6c18d0cb42a157d562a137cf9"
+  },
+  {
+   "path": "Loading/bar_fill.png",
+   "kind": "kit",
+   "source": "PNG_2x/Loading/bar_fill.png",
+   "note": "",
+   "sha256": "e28e82bb6cb0944c74d8a8a6b1b0e9fda9f86a75bc96367a42be52da8150d3dc"
+  },
+  {
+   "path": "Interaction/keyboard_key.png",
+   "kind": "kit",
+   "source": "PNG_2x/Interaction/keyboard_key.png",
+   "note": "",
+   "sha256": "2a4e6719bb59e1710fada471a34acee234cf77b7548ce882104ab58c171a3c07"
+  },
+  {
+   "path": "Interaction/keyboard_key_wide.png",
+   "kind": "kit",
+   "source": "PNG_2x/Interaction/keyboard_key_wide.png",
+   "note": "",
+   "sha256": "5fb791d7201d46d16641983284f3afdfbcd2794ec8e05d24dc54ee5f0179ca5b"
+  },
+  {
+   "path": "Collectibles/dot_collected.png",
+   "kind": "kit",
+   "source": "PNG_2x/Collectibles/dot_collected.png",
+   "note": "",
+   "sha256": "fd48c3dcde93b98ccb626ffe935989c496e7230636d3c4f5d7f946c83a0ae4a9"
+  },
+  {
+   "path": "Collectibles/dot_empty.png",
+   "kind": "kit",
+   "source": "PNG_2x/Collectibles/dot_empty.png",
+   "note": "",
+   "sha256": "df9fa524a9534314f4c5dd90402d2e4dd07be3bd74dc8d8dd55882ee0ebe0698"
+  },
+  {
+   "path": "Map/player_marker.png",
+   "kind": "kit",
+   "source": "PNG_2x/Map/player_marker.png",
+   "note": "",
+   "sha256": "2eda88cc4c565ee73e7b95820d367fb2354cc3d9521791006704b6d17429f5b5"
+  },
+  {
+   "path": "Icons/bed.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/bed.png",
+   "note": "",
+   "sha256": "d380e1721d5b97f7d934dbbea089b2080e8ce7a3c0faba376d6b02fcf3d8232d"
+  },
+  {
+   "path": "Icons/blossom.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/blossom.png",
+   "note": "",
+   "sha256": "2f874cfc6add6d919bec80f87ab4b91b3e37f84cb9852f4f8dcfe3a9be4759d9"
+  },
+  {
+   "path": "Icons/book.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/book.png",
+   "note": "",
+   "sha256": "92e5f3347e9870b953b9045d4a78c3801902ed80f3a6777b350f4956f7659ce7"
+  },
+  {
+   "path": "Icons/bow.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/bow.png",
+   "note": "",
+   "sha256": "0de904fcb31c381c3775b87929e6756a7d4f1e5be691610bcb183bb2cced5f15"
+  },
+  {
+   "path": "Icons/broom.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/broom.png",
+   "note": "",
+   "sha256": "cde1d672d08a96c6eb309500b59ac6f07489f6aadc67e6dec685900181784452"
+  },
+  {
+   "path": "Icons/bubbles.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/bubbles.png",
+   "note": "",
+   "sha256": "a9a68922e935cea5da60593a7b75eb5b5feb676c7ce97491a77cd1b1fd0949d5"
+  },
+  {
+   "path": "Icons/bunny.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/bunny.png",
+   "note": "",
+   "sha256": "9fba01e63a907231ca644403516626d7beb88f0dea332d9ba792ac3963ded1f7"
+  },
+  {
+   "path": "Icons/cake.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/cake.png",
+   "note": "",
+   "sha256": "e2bf53d7300404c6613d70357d050840107a63fa529a8c45df5830d2aec3667e"
+  },
+  {
+   "path": "Icons/camera.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/camera.png",
+   "note": "",
+   "sha256": "bc51a773a6fb5bc630c99647024b315de14c8edf1fc8ba4f4b4852c777f548ca"
+  },
+  {
+   "path": "Icons/cards.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/cards.png",
+   "note": "",
+   "sha256": "3e07e59f11a56ed9b6b360fcbb4b69977cd3684ef256c7b1566e34fb76479984"
+  },
+  {
+   "path": "Icons/cat.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/cat.png",
+   "note": "",
+   "sha256": "9e2501d81244aed5a76520648f92a234f86dc1077518bd200e8861e8f2353a73"
+  },
+  {
+   "path": "Icons/check.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/check.png",
+   "note": "",
+   "sha256": "433342f3b57d1998b238b3c8f654a6e53e8fa8273408c6c12c804aefb0775e2d"
+  },
+  {
+   "path": "Icons/check_rose.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/check_rose.png",
+   "note": "",
+   "sha256": "bfe73c6c2884c5ab77615db735bbad4e7daf23d9ca17cdf79c7ec57df38f855d"
+  },
+  {
+   "path": "Icons/check_white.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/check_white.png",
+   "note": "",
+   "sha256": "d16ebaf6f7d8a3dccc7b19de18ecc0c9adcc11ade3e679b7378b8bba32b15a4f"
+  },
+  {
+   "path": "Icons/close.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/close.png",
+   "note": "",
+   "sha256": "79e8d5fdc73f7d06e9d9b3a422d6da1d7441e308dac356ad770c60677ab1fc7f"
+  },
+  {
+   "path": "Icons/close_rose.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/close_rose.png",
+   "note": "",
+   "sha256": "947fe38d3a084abb90247c411a30d6312ed6e12e0a815df445f921e3d17f3255"
+  },
+  {
+   "path": "Icons/close_white.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/close_white.png",
+   "note": "",
+   "sha256": "60ab808ad5f58223e7fcf46359c0966243a34687d9d0710c569502385685e3bb"
+  },
+  {
+   "path": "Icons/cushion.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/cushion.png",
+   "note": "",
+   "sha256": "8dae8111305b3849e356a4d735e387dc993a4956d615b4a2288bbe6d7dfa31d9"
+  },
+  {
+   "path": "Icons/flower.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/flower.png",
+   "note": "",
+   "sha256": "fa7a6030fc1049364c48d0d9aaea26b4cc285ed731492999ea651ecda0de9328"
+  },
+  {
+   "path": "Icons/fox.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/fox.png",
+   "note": "",
+   "sha256": "f828267b8ae112cc791d964f4c6aad9e8269fe6d43cab64d928daffbac80a771"
+  },
+  {
+   "path": "Icons/frame.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/frame.png",
+   "note": "",
+   "sha256": "ef91c61f0ba8e0fc0fd5a84906f62ab73cf1a58eb4043190f4865714ae53f49e"
+  },
+  {
+   "path": "Icons/frog.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/frog.png",
+   "note": "",
+   "sha256": "69188d37f88fc709c9db15e843cc1859656f327739382f3eb1536e0f8801e04f"
+  },
+  {
+   "path": "Icons/gear.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/gear.png",
+   "note": "",
+   "sha256": "501b274e3d652f386e06bf5c9c2338a86ae423147d7b97754c6432cae3be29bd"
+  },
+  {
+   "path": "Icons/gear_rose.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/gear_rose.png",
+   "note": "",
+   "sha256": "6e8b60b4af92e4c6ff06870881ea04c5c8254837fd58cf448150117db78d0a99"
+  },
+  {
+   "path": "Icons/gear_white.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/gear_white.png",
+   "note": "",
+   "sha256": "0f3ace9093a6d9b4c543b26ed07cb6f39a9f61d7879afa34d17a739f16104a91"
+  },
+  {
+   "path": "Icons/heart.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/heart.png",
+   "note": "",
+   "sha256": "328a49decece7ee557a26462a49eb4068af61d484804cd734c6c5ca6f995120c"
+  },
+  {
+   "path": "Icons/journal.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/journal.png",
+   "note": "",
+   "sha256": "1ab55b1980f47f2fe60358e11ebc915b94fd49ddb2b2cf5b75b63e86e6a92a1a"
+  },
+  {
+   "path": "Icons/leaf.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/leaf.png",
+   "note": "",
+   "sha256": "87122fcf26f82e676c0a82eef08d1ae1e36d34aa9d4c70abb60c2d51f2e54f51"
+  },
+  {
+   "path": "Icons/lock.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/lock.png",
+   "note": "",
+   "sha256": "412d54dce2676a64e94b1b38df9c403a2e8ab5e03f5955a9786814b1664b18a4"
+  },
+  {
+   "path": "Icons/lock_rose.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/lock_rose.png",
+   "note": "",
+   "sha256": "8892fe286645dec7c8a0674f87c84f455b554b2a524d8a7e9b21b907cb6468f4"
+  },
+  {
+   "path": "Icons/lock_white.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/lock_white.png",
+   "note": "",
+   "sha256": "519d81f3839e6389d9b53fd914df1ada86336f9f5a7e35b697052da6a8648acd"
+  },
+  {
+   "path": "Icons/map.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/map.png",
+   "note": "",
+   "sha256": "af03b224edc47e1c1e90213452597d0defecc9a63d1ade1fcc677854ecfc5bf5"
+  },
+  {
+   "path": "Icons/moon.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/moon.png",
+   "note": "",
+   "sha256": "17e7928abd1d159a6f7a40a6ec6c660a14ad88a2a22bb5e7a8d5a6886e5d0760"
+  },
+  {
+   "path": "Icons/mug.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/mug.png",
+   "note": "",
+   "sha256": "b6723d444c9acd1ce24fe20f09a0c4b63f5f07ac7fbec4e78f5da867a0946bed"
+  },
+  {
+   "path": "Icons/music.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/music.png",
+   "note": "",
+   "sha256": "5bc7a8e06b2d2005a2fb1d236bcf54b8fd9f049823b271898130ea78f95567a5"
+  },
+  {
+   "path": "Icons/note.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/note.png",
+   "note": "",
+   "sha256": "c9af0b8d2fb697cdd75f946d46beae8d072e3e68b3b4f814f893c59ab4ff8158"
+  },
+  {
+   "path": "Icons/pan.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/pan.png",
+   "note": "",
+   "sha256": "567c75adebd8d1fa47e80124b4cbadcec95255d8296db025c133d16d9db70cfb"
+  },
+  {
+   "path": "Icons/paw.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/paw.png",
+   "note": "",
+   "sha256": "9a18c2220733bed04b96dc825e27f75e5f4dd791cf4d18dfceab251b162fe590"
+  },
+  {
+   "path": "Icons/pin.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/pin.png",
+   "note": "",
+   "sha256": "1d42edc767640daa415907c34561cb5257f0c865d25ede33a394accc19fd84bf"
+  },
+  {
+   "path": "Icons/pin_rose.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/pin_rose.png",
+   "note": "",
+   "sha256": "7cea55a4be78d8bcac7086e870c2bcfa56db9bc652451ea3f4e85416bc56c9bb"
+  },
+  {
+   "path": "Icons/pin_white.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/pin_white.png",
+   "note": "",
+   "sha256": "804940b6a786d30ca22864967d6d17d8385e4c5d62f1c1e9b836b9e92915498e"
+  },
+  {
+   "path": "Icons/plate.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/plate.png",
+   "note": "",
+   "sha256": "a2c3c18ef9a9a6f9ffd21418098d77c2dfb6a956bad2156105a04108abcae3f3"
+  },
+  {
+   "path": "Icons/ribbon.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/ribbon.png",
+   "note": "",
+   "sha256": "4d6c218137843204f384f9ac5bc0eb3c6f090a6ed63ec9112f6e0a79d73b6ae2"
+  },
+  {
+   "path": "Icons/sparkle.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/sparkle.png",
+   "note": "",
+   "sha256": "38f94a7eac4b0e33b5e6ab9b12006d802749971123dfafaedde9062120c85275"
+  },
+  {
+   "path": "Icons/star.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/star.png",
+   "note": "",
+   "sha256": "59166d94aba225120b4cf303892cd9bee31d0c30e87d8d31fdf6e5439cf3f1c2"
+  },
+  {
+   "path": "Icons/sun.png",
+   "kind": "kit",
+   "source": "PNG_2x/Icons/sun.png",
+   "note": "",
+   "sha256": "8785715cab1f3181722d1795be4e8553cc6ff98f0821c0faf79c5ad5da75c6a4"
+  },
+  {
+   "path": "derived/stitched.png",
+   "kind": "crop",
+   "source": "PNG_2x/Nine_Slice/stitched",
+   "note": "dash-period tiles; 2x borders (48, 48, 48, 42); re-tiling error mean 0.120 max 50",
+   "sha256": "740e773313f04930912c80248e54b2550a999dc366a8944c171eddba5a545448"
+  },
+  {
+   "path": "derived/stitched_shadow.png",
+   "kind": "crop",
+   "source": "PNG_2x/Panels/stitched",
+   "note": "dash-period tiles; 2x borders (154, 164, 150, 138); re-tiling error mean 0.106 max 50",
+   "sha256": "041b71094ff17fac301cbb97a28fab8e84bafb6498fa99fb75f2d12d3be1d036"
+  },
+  {
+   "path": "derived/dialogue_box.png",
+   "kind": "crop",
+   "source": "PNG_2x/Dialogue/dialogue_box",
+   "note": "dash-period tiles; 2x borders (154, 164, 146, 132); re-tiling error mean 0.116 max 50",
+   "sha256": "35b759caaf17f59a9a73f17503c7490d1a0246b6fcdb8de50c64cb45cc1dcb1e"
+  },
+  {
+   "path": "derived/hint.png",
+   "kind": "crop",
+   "source": "PNG_2x/Journal/hint",
+   "note": "dash-period tiles; 2x borders (28, 32, 30, 28); re-tiling error mean 0.688 max 108",
+   "sha256": "215f8e5c6eb3bed265e79e7c0bf82e8c71a69cd4a8877703dac1feba91fcb99e"
+  },
+  {
+   "path": "derived/journal_spine.png",
+   "kind": "crop",
+   "source": "PNG_2x/Panels/journal.png",
+   "note": "the spine band (48%..52% of the core width) over the full core height; drawn at 4% of the book width",
+   "sha256": "650f3cc46634f95891ded699068e454e5ec3c4f61e03d21b90424168d043ee38"
+  },
+  {
+   "path": "derived/journal_left.png",
+   "kind": "crop",
+   "source": "PNG_2x/Panels/journal.png",
+   "note": "left half; spine band 32 px at 2x",
+   "sha256": "55bc3f7c9b524423d8478bbedea90e1c73cf831b8cbe3a27a1d190612debb621"
+  },
+  {
+   "path": "derived/journal_right.png",
+   "kind": "crop",
+   "source": "PNG_2x/Panels/journal.png",
+   "note": "right half; spine band 32 px at 2x",
+   "sha256": "119ce7d10cc2764a2f6241083b0752ecf469cffebed96f99d55689a1b13626a2"
+  },
+  {
+   "path": "derived/card_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Nine_Slice/card with the rose hover border (styles.css .card-btn:hover)",
+   "sha256": "ef2e53d9ac63f8b37cadb02a00ba438eab6b63db11d41254ea9042921bc6697b"
+  },
+  {
+   "path": "derived/card_selected.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "card with rose border and 3px pink-2 ring (styles.css .card-btn.sel); outset 3",
+   "sha256": "bd97111727cd074afa9548739c6730889afceef6847d27519ebb302cbb11f07b"
+  },
+  {
+   "path": "derived/checkbox_focus_ring.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "3px rose outline, 3px offset, around the 25px checkbox; outset 6",
+   "sha256": "1cf89a83826cf2620533b012e3b62c0ff4980ad60f08183118a03b9f44ad674e"
+  },
+  {
+   "path": "derived/checkbox_hover_ring.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "2px rose border drawn over Menus/checkbox_* on hover",
+   "sha256": "7c3b7583c6c88a4d89fa15d370a7ce8545891652982ae904b5ab6f4851e39c2c"
+  },
+  {
+   "path": "derived/circle_ring.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "line-strong circle outline, 2 px at 128 px (board badgeIcon)",
+   "sha256": "840319fbc8b14f43c7a0193da6764d59d66f166860981a3f29ee09f03ddd91ac"
+  },
+  {
+   "path": "derived/focus_capsule.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "ring of Buttons/focus without the capsule, for primary/selected capsules; outset 8",
+   "sha256": "dad50d2cebeb0fd1ea17dd08336fb8ec14191755d6f268dee231a9fd1573ce82"
+  },
+  {
+   "path": "derived/focus_round.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "3px rose outline, 3px offset, around a 16px-radius box; outset 6",
+   "sha256": "1bbf59d964485ffa838daa5f41c81b6290b2f348a1e0c0c901b323957d377a61"
+  },
+  {
+   "path": "derived/icon_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Buttons/icon_normal at opacity .5",
+   "sha256": "01c78d236ed6b55c0c79a70638b757d77e2c6fd4b2dbc9a48c46645b7873fa65"
+  },
+  {
+   "path": "derived/icon_focus_ring.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "3px rose outline, 3px offset, around the round icon button; outset 6",
+   "sha256": "9959bd2d47f3b5e931bf41d082ca3af3935422f8fb8f3316a9ed05915ed38dbe"
+  },
+  {
+   "path": "derived/icon_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Buttons/icon_normal with the capsule hover surface (white, rose border)",
+   "sha256": "4ceda815480689e5e44b3c548e456c1ee590a1cdfb8a2b94ca103cbf2e480df2"
+  },
+  {
+   "path": "derived/mask_circle.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "white circle",
+   "sha256": "9df224b8f672e13cf5c8e30f3dfd7ff220ddea2631ae0a0c1b036482f8ba19e9"
+  },
+  {
+   "path": "derived/mask_pill.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "white pill, 36 px tall at 1x",
+   "sha256": "e8ecb00e4f54e3f6ae069b82b41044fff0532350510c37e7197b70f61dbd2bba"
+  },
+  {
+   "path": "derived/mask_round12.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "white 12px-radius rectangle",
+   "sha256": "f3b36b56458cc1307addf7f166d6f7ab82d0b95199ec77d589bc7b178c89671a"
+  },
+  {
+   "path": "derived/mask_round4.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "white 4px-radius rectangle",
+   "sha256": "5f95d80a382bca94dc5dfcfbf9eaca7a636cff46f86557e301ba70b74f6296c3"
+  },
+  {
+   "path": "derived/select_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Menus/select with a rose border on hover",
+   "sha256": "4bf657551d65568077ab4afb47e1c00529d9df5acd1c5eea247447c031c05ec0"
+  },
+  {
+   "path": "derived/slider_fill.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board dial() fill",
+   "sha256": "a3937b59e8f36a0aedd4ce83dcad2b86d8d63938abfa4e1c76fc1da864509983"
+  },
+  {
+   "path": "derived/slider_fill_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "fill at CSS disabled opacity .5",
+   "sha256": "55874a19138ae2331cd2c8b1118f094a3216db649a8ea6d81d80e0a0821f5aad"
+  },
+  {
+   "path": "derived/slider_knob.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board dial() knob",
+   "sha256": "946dd2566b2831b854c207f417634af3a3fb3336be37183419bbedbb20016aa0"
+  },
+  {
+   "path": "derived/slider_knob_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "knob at opacity .5",
+   "sha256": "3d7608f8749f9401caf63cfd1a749d5bb87b3a7660b816b10ff98e83c531bb22"
+  },
+  {
+   "path": "derived/slider_knob_focus.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "knob with the 3px rose focus outline",
+   "sha256": "a9339ff1bffb0fa49ca956f0d8bc98c73f12a81be3d18be13a6f4d02e52b5f7c"
+  },
+  {
+   "path": "derived/slider_knob_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "knob hover: lighter fill, 2px rose border (kit hover convention)",
+   "sha256": "d6c362114776d66bb07e95070f1f85eda6619472403c30f7e818e110f6318042"
+  },
+  {
+   "path": "derived/slider_track.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board dial() track",
+   "sha256": "21ac5b390b3a6c2369c35ec59cf160c6d754fea564103c433d432891fc46cca9"
+  },
+  {
+   "path": "derived/slider_track_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "track at CSS disabled opacity .5",
+   "sha256": "7942538bdbe601a6d8b3a78a8a7dd1200172293bada68f9dc303c21aba8ac9ac"
+  },
+  {
+   "path": "derived/toggle_off.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board toggle() off",
+   "sha256": "48865a4b4e9eddb044517079eb6cca3f0c761eef59c65ad4b8a3f5c598eca66c"
+  },
+  {
+   "path": "derived/toggle_off_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "toggle off at opacity .5",
+   "sha256": "15fdc953336f3ef0e6d4fa1e1b58f86543435d4e9fc55e57fcbb01a926e6a530"
+  },
+  {
+   "path": "derived/toggle_off_focus.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "toggle off with the 3px rose focus outline",
+   "sha256": "7a269a5d8f8af0146e839fde76e2471deb4cb926cd53a082643ec2abca5592a4"
+  },
+  {
+   "path": "derived/toggle_off_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "toggle off with 2px rose border on hover",
+   "sha256": "68ae56352bf5a0dd35b7e6c112876c3aeb874e7427435eab16f77cdcaa2204cc"
+  },
+  {
+   "path": "derived/toggle_on.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board toggle() on",
+   "sha256": "f730e37c52779e9d8447c0166d7b38e41c09e6c9020138ad79ac81724f9085ec"
+  },
+  {
+   "path": "derived/toggle_on_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "toggle on at opacity .5",
+   "sha256": "a2417c04289f8922c85aaeb5871cefeaed913ed0be170fa981b4798ddfa57890"
+  },
+  {
+   "path": "derived/toggle_on_focus.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "toggle on with the 3px rose focus outline",
+   "sha256": "08495eeec6492b5925844886e01e96d48f7f630f2833c493b23bf37f7fe6c8f4"
+  },
+  {
+   "path": "derived/toggle_on_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "toggle on with 2px rose border on hover",
+   "sha256": "c13d273209e2a0e1bb4f8b60a0e9f26b33b89a58a6e04eaadf8fb7703ce127fd"
+  },
+  {
+   "path": "derived/vscroll_thumb.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "scrollbar thumb, kit pink",
+   "sha256": "c42bfd0e6b596757d5132506e3fc804dd0c9e6c9b8417e1452107144b8d46260"
+  },
+  {
+   "path": "derived/vscroll_thumb_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "scrollbar thumb hover",
+   "sha256": "736bbe88a2e398094d5ed23accd1d8ebb7358156be27cc3b613887139bb39dd9"
+  },
+  {
+   "path": "derived/vscroll_track.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "scrollbar track, kit paper-2/line colours",
+   "sha256": "a4e7ec42a6fae254ad057e1976b068430d5ca4d65136ade8a59ce54d293836d0"
+  },
+  {
+   "path": "derived/vslider_fill.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board dial() fill (vertical)",
+   "sha256": "d0ddcd76ea409a292396db79ca675cd4d43e1929fd9c508f165ddde4ab185882"
+  },
+  {
+   "path": "derived/vslider_fill_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "fill at CSS disabled opacity .5 (vertical)",
+   "sha256": "cfef202f1957cc6395694fcdc892be8bce5400dca6a6cdf03a476bb661bcc83b"
+  },
+  {
+   "path": "derived/vslider_track.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "board dial() track (vertical)",
+   "sha256": "6ddfeed298890251f0f7e85e3b017fde2769c6c4840b4ea21cd17505dee34799"
+  },
+  {
+   "path": "derived/vslider_track_disabled.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "track at CSS disabled opacity .5 (vertical)",
+   "sha256": "ba3f03844982afefc363d302fb124702172fb3921b0ccd57d84fa1fe0cd49653"
+  },
+  {
+   "path": "derived/backdrop_dark.jpg",
+   "kind": "blur",
+   "source": "game/gui/menu",
+   "note": "gui/menu/mainmenu_bg2.png, cover 1920x1080, Gaussian blur 13.3",
+   "sha256": "d71aa369d40d259b7f86c2b3c0370599dc12b0a932fc971fbc9b4b2e4306b636"
+  },
+  {
+   "path": "derived/backdrop_light.jpg",
+   "kind": "blur",
+   "source": "game/gui/menu",
+   "note": "gui/menu/mainmenu_bg.png, cover 1920x1080, Gaussian blur 13.3",
+   "sha256": "6f0d33894e8ecb46d3c300273d21cb6768a0bc3a75d9626b064d19ec571337fe"
+  },
+  {
+   "path": "derived/backdrop_twilight.jpg",
+   "kind": "blur",
+   "source": "game/gui/menu",
+   "note": "gui/menu/mainmenu_bg3.png, cover 1920x1080, Gaussian blur 13.3",
+   "sha256": "38a95bea0bed0fe3d0ff4ec79cbe72574a303fb695cc9f5324bdd6cda5e20b5f"
+  }
+ ]
+}
