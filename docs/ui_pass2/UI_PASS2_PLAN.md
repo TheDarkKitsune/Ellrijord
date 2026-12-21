@@ -1,6 +1,8 @@
 # Ellrijord UI Redesign — Pass 2 · Implementation plan
 
-Status: **approved 2026-12-20 (decisions D1–D3 as recommended).** Phase A is complete. See
+Status: **approved 2026-12-20 (decisions D1–D3 as recommended).** Phase A is complete and approved
+(2026-12-21). Phase B decisions D-B1 to D-B7 were approved on 2026-12-21. B1 is complete and waits for
+review. See
 [../UI_PASS2_STATUS.md](../UI_PASS2_STATUS.md) for the current phase, and [UI_KIT_GUIDE.md](UI_KIT_GUIDE.md)
 for the kit as built. Phase A renamed the planned `ell_*` / `game/ui_pass2` names to `eui_*` /
 `game/ui_kit` (see §3.1).
@@ -370,6 +372,9 @@ phase. My recommendation is in bold.
   - (c) Keep everything and add Pass 2 as one more option.
 
 ### Before Phase B
+*Answered 2026-12-21: all seven were approved as recommended. D-B5 leaves unverified contributor details
+pending the owner's review. D-B6 hides decorative settings that do nothing, keeping their saved values.*
+
 - **D-B1 Continue.** At the moment it just opens Load.
   - **Make it load the newest eligible save directly. Load Game stays separate.**
 - **D-B2 History.** `config.history_length = 250` already records history, but the

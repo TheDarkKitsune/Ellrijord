@@ -2,9 +2,11 @@
 
 **Updated:** 2026-12-21.
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
-**Phase A (foundations) is complete and waits for the owner's review.** Phase B has not started.
-**Player-visible change so far:** none. No existing game file, screen, style, script, save or
-persistent key was changed. Phase A only added new files: the kit, its assets, fonts, tools and docs.
+**Phase A (foundations) is approved** (owner review, 2026-12-21).
+**Phase B1 is complete and waits for the owner's review.** B2 has not started.
+**Player-visible changes so far (all B1):** the main menu, confirmation prompts, notification toasts and
+the pause menu use the kit; the player's typed name is kept (bug #1); the strings of those screens are
+localised in all five languages. No save, persistent key, unlock or story logic was changed.
 
 ## Checkpoints
 
@@ -16,6 +18,7 @@ persistent key was changed. Phase A only added new files: the kit, its assets, f
 | `ui/pass2` @ `2adf80c` | Phase 0 docs: audit, plan, baseline lint |
 | `ui/pass2` @ `5abac38` | Lora and Nunito fonts, first status file |
 | `ui/pass2` Phase A commits, tag `ui-pass2-phase-A` | Asset tool and kit art; tokens, assets, styles, motion; widgets; dev showcase and build rules; test and capture tools; docs and screenshots. See `git log ui-pass2-baseline..ui-pass2-phase-A`. |
+| `ui/pass2` B1 commits, tag `ui-pass2-phase-B1` | Bug #1 fix and test; kit polish; language strings; main menu; confirm, toasts and pause menu; B1 tests and tools; docs and screenshots. See `git log ui-pass2-phase-A..ui-pass2-phase-B1`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
@@ -129,6 +132,131 @@ Not covered by automation, so these need a human pass:
 - The mouse "pressed" state, which the harness can't hold down.
 - Self-voicing announcements.
 
+## Phase B1 results
+
+### Owner decisions applied in B1
+
+- **D-B1, Continue:** done. Continue loads the newest save that can be loaded and whose metadata reads,
+  from manual slots (`1-N`), autosaves and quick saves. A damaged newer file is skipped. With no such
+  save, Continue isn't shown and New game is the main action.
+- **D-B3, version:** done. The main menu shows `config.version` ("1.0"); the hard-coded "Ver. 1.0.0" is
+  gone. The release version itself wasn't changed.
+- **D-B2, D-B4, D-B5, D-B6, D-B7** belong to B2 and B3 and haven't started.
+
+### Phase A polish (from the Phase A review)
+
+- **Clipped focus ring in the scrolling list:** fixed. `eui_scroll` insets its content by `EUI_FOCUS_PAD`
+  (8 px, more than the 6 px ring outset), so the ring is whole on every row, including the first and last.
+- **Pressed feedback:** stronger. A held button now sinks 2 px instead of 1 (3 px of travel from hover),
+  and its surface is shaded 7 % darker (`eui_press_shade`). It applies to every kit control.
+- **Small text at 720p and with accessibility settings:** checked and raised.
+  - Body 23 → 24, label 21 → 22, small 19 → 21, group 19 → 20, caption 18 → 20 (20 px is 13 px in a
+    1280×720 window). Small, muted and caption text use a heavier weight.
+  - High contrast (the game's Access setting) now also darkens the kit's muted, caption and value text to
+    cocoa, and muted text on plum to cream.
+  - Capsules grow with the player's text size and line spacing instead of letting the label spill out.
+  - Checked in-engine at 1280×720, at the largest text size and line spacing (150 %), with OpenDyslexic
+    and with high contrast; see the screenshots below.
+- **Completed objectives:** new `eui_objective` widget. A done objective shows a tick on the kit's mint
+  dot, so its meaning doesn't rely on colour alone. The showcase journal uses it.
+- **Logo, art and atmosphere:** kept. The menu art, the logo and its bob, the light-mode petals, the
+  light / dark / twilight modes and their music are unchanged. The exit and Starlit Paws art stay behind
+  confirmation prompts.
+
+### Bug #1: the player's typed name (separate commit `9244388`)
+
+- `finalize_mc_profile()` now restores the typed name (trimmed) after `set_mc_gender()` sets the pronouns.
+  An empty or blank name still becomes Akari or Kaito.
+- `tools/test_mc_profile.py` drives the real profile screen (route button, name input, Confirm) for five
+  cases. All pass with the fix; on the old code, 3 of the 5 fail.
+- Side effect found and registered as #23: the dialogue HUD hides the portrait of a speaker whose name
+  matches the typed name. That was unreachable before the fix.
+
+### What was built
+
+- **Main menu** (`game/ui_kit/screens/eui_main_menu.rpy`; the old one is `main_menu_legacy`):
+  - Board layout: Continue, New game and Load game capsules; the plum strip (Settings, News, Extras,
+    Quit); the "Enderfall" byline with the version; Credits.
+  - Every previous entry is kept: itch.io, Website, Discord and the mode toggle are in a small strip at
+    the bottom left. Their names show when hovered or focused.
+  - Kept as before: the mode music, the music-room unlock, the "now playing" note (now a kit toast) and the
+    petals. Petals and logo bob stop when menu animations or transitions are off.
+  - A plum fade behind the buttons (the board's `#fade`) keeps them readable. It is gentler in light mode.
+    The logo and buttons stay clear of all three characters' faces in all three modes.
+- **Confirmation prompt** (`confirm`; the old one is `confirm_legacy`):
+  - The kit's stitched panel over the existing exit art (Starlit Paws art for its own prompts).
+  - Engine prompts get a clear title, a short consequence and specific answers, for example "Quit
+    Ellrijord?" with Quit / Cancel, or "Delete this save?" with "This can't be undone." and Delete / Cancel.
+  - The safe answer has keyboard and controller focus, so a stray Enter never quits or deletes.
+  - Kept: answering yes at once when the player turned prompts off; the single-button form; Esc = no.
+- **Toasts** (`notify`; the old one is `notify_legacy`):
+  - Kit toast at the top centre. `pm_notify()` passes its kind, so errors show the warning toast and
+    successes a tick, matching the sound it already played.
+  - Messages are shown as written, brackets and braces included, as before.
+- **Pause menu** (`showmenu`; the old one is `showmenu_legacy`): the kit panel over the dimmed scene. Every
+  entry is kept in the same order, with the same actions. Return to game has the default focus.
+- **Kit additions:**
+  - `eui_strip_button` and `eui_strip_icon_button` for the plum strip, with the drawn `menu_strip` frame.
+  - The `vfade` gradient.
+  - `default_focus` on `eui_button`. Kit buttons now name themselves for self-voicing.
+  - See [ui_pass2/UI_KIT_GUIDE.md](ui_pass2/UI_KIT_GUIDE.md).
+
+### Localisation
+
+- 61 strings per language, for every B1 screen, are rewritten in sentence case with full accents and
+  natural wording in en_gb, de_de, fr_fr, es_es and pt_br. French uses a non-breaking space before "?"
+  and ":".
+- The missing twilight keys are added (bug #20). All five tables now have the same 224 keys.
+- **Native review still needed:** the translations are careful but not checked by native speakers.
+- Strings from other screens that reach a prompt (controller remap, Controls tab, DLC menu) are still the
+  English text those screens pass. They're localised when those screens are rebuilt (B2 and C6).
+
+### Verification (2026-12-21, all passed)
+
+- `tools/test_ui_b1.py`: **26 of 26 checks**, in one isolated run of the real game. It covers:
+  - every main-menu entry and its action, with and without a save
+  - Continue choosing the newest valid save over an older save, an autosave and a damaged newer file,
+    then loading it from the main menu and resuming the game
+  - accessible names
+  - the "now playing" note and the mode toggle cycle
+  - reduced motion
+  - keyboard focus
+  - toast kinds and text
+  - the pause menu's entries, order and focus
+  - the confirm prompt's focus, Esc = no, and prompts-off = yes
+- `tools/test_mc_profile.py`: 5 of 5 cases.
+- `tools/build_ui_kit_assets.py --check`: the 159 kit files match their sources.
+- The existing game harnesses, which go through the new pause menu, prompts and toasts, all pass:
+  - `tools/test_day2_exploration.py`: 39 checks on each route
+  - `tools/test_memory_minigame.py`: 242 assertions in each of its three art set-ups
+  - `tools/test_pc_desktop.py`: compile and lint, 76 navigation checks, 4 restart checks
+- `tools/test_ui_pass2.py` (the Phase A suite, rerun on B1):
+  - lint: 0 warnings added or removed against the baseline
+  - 12 engine checks
+  - 43 fidelity renders, worst mean 1.31 / 255 (unchanged)
+  - every character of every interface string, now including the accented B1 strings, is in Lora and
+    Nunito
+  - the release simulation passed
+- **Screenshots:** 54, from `tools/test_ui_b1.py`. Originals are in `output/ui-pass2/b1/screenshots/`;
+  contact sheets are in `docs/ui_pass2/phase-B1/` and ten full-size JPG copies in
+  `docs/ui_pass2/phase-B1/screens/`. They cover:
+  - the main menu with and without a save
+  - all three modes in all five languages
+  - keyboard focus
+  - 1280×720
+  - 150 % text and line spacing
+  - OpenDyslexic
+  - high contrast
+  - reduced motion
+  - prompts and the pause menu in all five languages
+  - toasts
+- **Before and after:** side by side with the Phase A "before" shots, in `docs/ui_pass2/phase-B1/before-after/`.
+
+Not covered by automation, so these need a human pass:
+- A controller session on the main menu and pause menu.
+- Hearing self-voicing read the new names.
+- A full playthrough start (New game → profile → Day 1) at your normal settings.
+
 ## Engine findings (Ren'Py 8.5.3)
 
 - **Variable fonts** work through named instances.
@@ -153,36 +281,18 @@ Not covered by automation, so these need a human pass:
   - `config.developer` is "auto": True from the SDK, False in built games.
   - `build.classify(pattern, None)` keeps a pattern out of every package; the first match wins.
 
-## Design decisions to confirm at review
+## Next exact tasks (after the B1 review)
 
-1. **Naming.** `eui_` prefix and the `game/ui_kit/` folder, instead of the planned `ell_` and
-   `game/ui_pass2`. The game already uses `ell_*`.
-2. **Text on primary buttons.** Cocoa, as on the boards, rather than the kit CSS's white. Contrast is about
-   4.5:1 instead of 2.5:1.
-3. **Selected capsules** use the primary surface, as the boards' pill groups do.
-4. **Capsules at heights other than 50 px** are the original art scaled uniformly (40/46/50/64/75 px).
-5. **Sizes relative to the kit.** Tabs are drawn at 4/3 of kit size and the select field at 7/6, to match
-   the boards at 1080p.
-6. **D3 timing.** It lands in B3, with B2 for hiding the old options, using the one-time migration flag
-   described above.
-
-## Next exact tasks (Phase B, after review)
-
-1. Get answers to the Phase B decisions in [ui_pass2/UI_PASS2_PLAN.md §6](ui_pass2/UI_PASS2_PLAN.md):
-   - D-B1 Continue
-   - D-B2 History
-   - D-B3 version string
-   - D-B4 save metadata
-   - D-B5 credits content
-   - D-B6 settings bugs
-   - D-B7 shortcuts
-2. **B1:** main menu, confirm, toasts and pause menu, built from the kit. Each new screen takes the
-   canonical name; the old one becomes `<name>_legacy`. Fix the twilight keys (bug #20). Compare with the
-   before shots, then stop for review.
-3. **B2:** the Settings shell and six tabs. Includes bugs #13–16, the old interface options hidden (D3), and
-   Reset with confirmation. Then stop for review.
-4. **B3:** save and load, dialogue, choice, quick menu, input, credits, and the D3 default and migration.
-   Includes bugs #7 and #8 (ask first). Then stop for review.
+1. **B2:** the Settings shell and its six tabs from the kit, following the plan. Includes:
+   - bugs #13–16
+   - D-B6: reset with confirmation, an engine-backed master volume, reduced motion, and hiding
+     non-functional decorative settings while keeping their saved values
+   - D-B7: keyboard shortcuts read from the real keymap, with controller remapping kept
+   - D3: hiding the old interface options
+   - Then stop for review.
+2. **B3:** save and load, including D-B4 metadata and bugs #7 and #8 (ask first). Also D-B2 history,
+   dialogue, choice, quick menu, input, D-B5 credits, and the D3 default and migration. Then stop for
+   review.
 
 ## Commands
 
@@ -192,12 +302,22 @@ lint:          <SDK>/lib/py3-windows-x86_64/python.exe <SDK>/renpy.py <project> 
 assets:        python -B tools/build_ui_kit_assets.py [--check]
 phase A tests: python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 before shots:  python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
+B1 tests:      python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
+name test:     python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
+sheets:        python -B tools/make_before_after.py --before <dir> --after <dir> --out <dir> NAME=BEFORE:AFTER
 showcase:      run the game from the SDK, press Shift+U
 ```
 
 ## Open issues
 
-- **Nothing blocks Phase B** apart from the owner's review and the Phase B decisions.
+- **Nothing blocks B2** apart from the owner's review of B1.
+- **Credits from the main menu:** Credits opens the existing credits screen, whose Back button goes to
+  Extras. This is fixed by the credits redesign (D-B5, B3).
+- **Load from the main menu** still opens the existing save and load screen until B3.
+- **Prompt text from other screens** (controller remap, Controls tab, DLC) is still English; see
+  Localisation above.
+- **Translations** need a native speaker's review.
+- **#23**, a portrait side effect of the name fix, is registered for D and needs approval.
 - **Pre-existing bugs** are tracked in [ui_pass2/BUG_REGISTER.md](ui_pass2/BUG_REGISTER.md).
 - **Two developer tools are already visible to players:** #4, the DLC Dev panel (scheduled for C6, after
   D-C4), and #12, the music-room layout select (scheduled for C5). Hiding #4 early would lock players out

@@ -14,6 +14,8 @@ DLC pages and future features. Nothing in it is player-visible until a screen us
 | `game/ui_kit/eui_styles.rpy` | offset -20, then 1 | `eui_*` styles: text roles, capsule buttons of every size, tabs, rows, choice, cards, toggles, sliders, frames |
 | `game/ui_kit/eui_widgets.rpy` | -15 | Screens to `use`: chrome, panels, controls, display pieces |
 | `game/ui_kit/eui_build.rpy` | 0 | Build rules: `game/ui_kit/dev/**` and the asset notes are left out of distributions |
+| `game/ui_kit/screens/eui_main_menu.rpy` | -15 | The main menu (B1); the old one is `main_menu_legacy` |
+| `game/ui_kit/screens/eui_overlays.rpy` | -15 | `confirm`, `notify` and the pause menu `showmenu` (B1); the old ones are `*_legacy` |
 | `game/ui_kit/dev/eui_showcase.rpy` | -10 | The developer-only component showcase (never in a build) |
 | `game/gui/ellrijord/` | — | Kit PNGs (2x) and `derived/`, all written by `tools/build_ui_kit_assets.py` |
 | `game/fonts/lora/`, `game/fonts/nunito/` | — | Lora and Nunito variable fonts with their OFL licences |
@@ -68,10 +70,14 @@ restyle any shared style (`news_*`, `inv_*`, `pref_*`, `ui_png_button`).
 - **Type.**
   - Lora is for titles and dialogue: `EUI_SIZE_DISPLAY` 64, `TITLE` 56, `HEADING` 44, `SUBHEADING` 36,
     `LEAD` 30, `DIALOGUE` 34.
-  - Nunito is for everything else: `BODY` 23, `LABEL` 21, `SMALL` 19, `CAPTION` 18. 18 px is the minimum.
+  - Nunito is for everything else: `BODY` 24, `LABEL` 22, `SMALL` 21, `GROUP` 20, `CAPTION` 20. 20 px is
+    the minimum: 13 px in a 1280x720 window. Small, muted and caption text use a heavier weight (medium or
+    semibold) so they stay readable there. (Raised in B1 from 23/21/19/19/18 after the 720p check.)
 - **Capsule sizes.** `EUI_BUTTON_SIZES` maps `xs`/`sm`/`md`/`lg`/`xl` to a height (40/46/50/64/75), plus a
-  text size, icon size and padding.
+  text size, icon size and padding. The height is a minimum (`yminimum`), so a capsule grows when the player
+  raises the text size or line spacing instead of letting the label spill out.
 - **Spacing** runs from `EUI_SPACE_XXS` (4) to `EUI_SPACE_XXL` (48). `EUI_PAGE_MARGIN` is 64.
+  `EUI_FOCUS_PAD` (8) is the room kept inside scrolling areas so focus rings aren't clipped.
 - **Motion durations** are `EUI_MOTION_FAST`/`BASE`/`SLOW` (0.12/0.18/0.25 s). Wrap them in `eui_motion()`,
   which returns 0 when the player has reduced motion.
 
@@ -83,19 +89,25 @@ restyle any shared style (`news_*`, `inv_*`, `pref_*`, `ui_png_button`).
   - Nunito: `eui_body_text`, `eui_row_text`, `eui_label_text`, `eui_value_text`, `eui_accent_text`,
     `eui_muted_text`, `eui_small_text`, `eui_caption_text`, `eui_group_text`
   - On dark surfaces: `eui_on_dark_text`, `eui_on_dark_muted_text`
+  - **High contrast.** When the game's high-contrast setting (Settings > Access) is on, `eui_value_text`,
+    `eui_muted_text`, `eui_caption_text` and idle tab labels turn cocoa, and `eui_on_dark_muted_text`
+    cream (`EUI_CONTRAST_STYLES`, checked at every interaction).
 - **Buttons:**
   - Capsules: `eui_button_<size>`, `eui_button_primary_<size>`, `eui_button_ghost_<size>`. Use
     `eui_button_style(kind, size)` to get the name.
   - Others: `eui_icon_button`, `eui_tab`, `eui_choice_button`, `eui_row_button`, `eui_nav_button`,
     `eui_card_button`, `eui_toggle`, `eui_checkbox`, `eui_select`, `eui_keycap`
+  - On plum (main-menu strip, B1): `eui_strip_button` (icon and cream label; hover shows a plum-2 pill and
+    gold text) and `eui_strip_icon_button` (52 px round), on the `menu_strip` frame.
 - **Six states.** Each button style draws them with the kit art:
   - **Normal and disabled** are ordinary Ren'Py idle and insensitive.
-  - **Hover** comes from `EuiHoverSkin`, which also shows **pressed** (the kit's pressed surface, while
-    the mouse button is down) and **focused**. Focused shows the kit's focus ring, only when focus came
+  - **Hover** comes from `EuiHoverSkin`, which also shows **pressed** (the kit's pressed surface, shaded
+    7 % darker by `eui_press_shade`, while the mouse button is down) and **focused**. Focused shows the kit's focus ring, only when focus came
     from the keyboard or a controller, as CSS `:focus-visible` does.
   - **Selected** is Ren'Py selected. For capsules it is the primary surface, as the boards' pill groups
     show it.
-  - The 1 px lift (hover up, pressed down) is the `eui_lift` transform. `eui_button` already applies it.
+  - The `eui_lift` transform lifts hover 1 px and sinks pressed 2 px (3 px of travel, raised in B1 so a
+    click is clearly felt). `eui_button` already applies it.
 - **No forced uppercase.** Text keeps the case it is written in. Only rose group labels are capitalised,
   at display time, via `eui_group_text()` or the `eui_group_label` widget.
 
@@ -109,11 +121,11 @@ Widgets with content take it by `transclude`.
 | `eui_backdrop(mode=None)` | Front-menu background: pre-blurred main-menu art (light/dark/twilight follows `persistent.mm_mode`) under the plum tint |
 | `eui_chrome(title, icon, back_label, back_action)` | Screen title, back button and hairline at the board positions |
 | `eui_panel(kind, xsize, ysize, padding)` | Any frame from the list above, with content |
-| `eui_scroll(xsize, ysize)` | Scrolling viewport with the kit scrollbar (mouse wheel, keyboard and controller) |
+| `eui_scroll(xsize, ysize, pad)` | Scrolling viewport with the kit scrollbar (mouse wheel, keyboard and controller). Content is inset by `pad` (`EUI_FOCUS_PAD`) so focus rings at the edges aren't clipped; usable width is `xsize - 10 - 2 * pad` |
 | `eui_modal(title, close_action, close_label, xsize, ysize, icon)` | Modal panel over a dimmed backdrop; Esc closes it |
 | `eui_journal(xsize, ysize)` + `eui_journal_pages()` | The two-page journal, with page rectangles for content |
 | `eui_empty_state(icon, title, message)` | An honest "nothing here yet" panel |
-| `eui_button(label, action, kind, size, icon, ...)` | Capsule button; `kind` is `normal`, `primary` or `ghost` |
+| `eui_button(label, action, kind, size, icon, ..., default_focus)` | Capsule button; `kind` is `normal`, `primary` or `ghost`. `default_focus=True` focuses it when the screen opens (keyboard and controller) |
 | `eui_icon_button(icon, action, tooltip)` | 46 px round button; the tooltip is its accessible name |
 | `eui_tabs(tabs, xsize)` | Panel tabs; `tabs` are `(label, action, icon)` |
 | `eui_segmented(options)` | Pill group; `options` are `(label, action)` |
@@ -127,6 +139,7 @@ Widgets with content take it by `transclude`.
 | `eui_progress(value, maximum, xsize, kind)` | Quest or loading bar |
 | `eui_tag`, `eui_ribbon`, `eui_keycap`, `eui_key_hint`, `eui_badge`, `eui_stat_card` | Small display pieces |
 | `eui_nameplate(who, color)`, `eui_dialogue_box(who, what)` | Dialogue pieces |
+| `eui_objective(label, done, locked)` | Quest objective: the kit quest-state dot, with a tick when done so the state never relies on colour alone |
 | `eui_toast(message, kind, icon)` | Toast in the five kit variants |
 
 A new screen built from the kit looks like this:
@@ -180,6 +193,9 @@ screen my_feature():
 python -B tools/build_ui_kit_assets.py [--check]
 python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
+python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
+python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
+python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
 ```
 
 `test_ui_pass2.py` runs everything in temporary copies and never touches real saves. It checks:
@@ -190,7 +206,8 @@ python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui
 - a release simulation, and lint with the dev folder removed
 
 `capture_ui_before.py` records every current screen in both routes, as the baseline for side-by-side
-comparison.
+comparison. `test_ui_b1.py` checks the B1 screens' behaviour and captures them (see the B1 section of
+`docs/UI_PASS2_STATUS.md`). `make_before_after.py` builds the side-by-side review sheets.
 
 ## Known limits
 
