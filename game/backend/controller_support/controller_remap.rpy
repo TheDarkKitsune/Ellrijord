@@ -81,7 +81,9 @@ init python in pad_remap:
     ## This is a custom event for extra menu actions, like syncing save data
     ## or resetting preferences to the defaults.
     add_custom_event("extra_menu", _("Sync Save Data/Reset to Default"),
-        ["pad_y_press"], "menu", required=True, remappable=False,
+        ## Not required (UI Pass 2 B2.1): only the retired remap screen uses it, and being required meant that
+        ## giving Y to a menu action such as Confirm left a layout that could never be saved.
+        ["pad_y_press"], "menu", required=False, remappable=False,
         priority=115)
     ## This is a custom event for viewport scrolling shortcuts. It is not
     ## remappable. It is used in 01_controller_vp.rpy to jump the viewport
@@ -786,8 +788,9 @@ init -50 python in pad_remap:
             which_bindings = persistent.pad_bindings
             if self.temporary_bindings:
                 which_bindings = self.temporary_bindings
-            ## Get all the events associated with the keysym
-            events = find_events(keysym)
+            ## Get all the events associated with the keysym, in the bindings being edited (UI Pass 2 B2.1:
+            ## find_events only looks at the saved ones, so an unfinished layout kept its conflicts)
+            events = [event for event, keysyms in which_bindings.items() if keysym in keysyms]
             ## Get all the events that are compatible with the action
             compat = EVENT_COMPATIBILITY.get(action, [])
             ## Check if any of the events are in conflict
