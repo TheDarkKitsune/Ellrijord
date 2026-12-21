@@ -306,7 +306,9 @@ screen main_menu_mode_button(label, action, icon, width=68, height=68, tooltip=N
 
 
 # --- CLIPPED button that cannot overlap others, even if hover PNG is bigger ---
-screen main_menu():
+# UI Pass 2 B1: replaced by the kit main menu (game/ui_kit/screens/eui_main_menu.rpy); kept for reference
+# and as a fallback. Nothing shows it.
+screen main_menu_legacy():
 
     tag menu
 
