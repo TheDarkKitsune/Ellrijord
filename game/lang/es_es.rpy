@@ -3,7 +3,7 @@
 
 init -1 python:
     register_ui_lang("es_es", {
-        "lang_name": "Espanol (ES)",
+        "lang_name": "Español (ES)",
 
         # Tabs.
         "pref_tab_display": "PANTALLA",

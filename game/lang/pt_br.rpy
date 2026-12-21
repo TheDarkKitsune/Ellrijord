@@ -3,7 +3,7 @@
 
 init -1 python:
     register_ui_lang("pt_br", {
-        "lang_name": "Portugues (BR)",
+        "lang_name": "Português (BR)",
 
         # Tabs.
         "pref_tab_display": "MOSTRAR",
