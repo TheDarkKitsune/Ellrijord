@@ -915,6 +915,20 @@
    "sha256": "119ce7d10cc2764a2f6241083b0752ecf469cffebed96f99d55689a1b13626a2"
   },
   {
+   "path": "derived/cap_outline.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "cream capsule outline for secondary actions on plum",
+   "sha256": "905178a5ff5e27aef5c9021c12fb4f7fa43a342ffa41f5b722ad3793667d87f9"
+  },
+  {
+   "path": "derived/cap_outline_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the same capsule hovered: plum-2 surface",
+   "sha256": "115cb74e79ed5fd22639c775baf7c22528660ed32a1d2168ad4ce89f999a4dc4"
+  },
+  {
    "path": "derived/card_hover.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
@@ -948,6 +962,27 @@
    "source": "styles.css / build.cjs",
    "note": "line-strong circle outline, 2 px at 128 px (board badgeIcon)",
    "sha256": "840319fbc8b14f43c7a0193da6764d59d66f166860981a3f29ee09f03ddd91ac"
+  },
+  {
+   "path": "derived/ctl_icon.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Buttons/icon_normal with the control edge",
+   "sha256": "83676e12ee0540901e14fa72e3512385ca6f0a8bc21586e5ec430f1c3cd15cab"
+  },
+  {
+   "path": "derived/ctl_normal.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Nine_Slice/button_normal with the control edge",
+   "sha256": "f492ef1f756dc18a8c138b9055342fe6cb60611769e36c12ba50779e1eab6b5a"
+  },
+  {
+   "path": "derived/ctl_select.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Menus/select with the control edge",
+   "sha256": "27a4ce90af84b3e800323647b718f1c48c6c2b11fa14f31677c64da86a2c0b99"
   },
   {
    "path": "derived/focus_capsule.png",
@@ -1030,15 +1065,15 @@
    "path": "derived/slider_fill.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "board dial() fill",
-   "sha256": "a3937b59e8f36a0aedd4ce83dcad2b86d8d63938abfa4e1c76fc1da864509983"
+   "note": "board dial() fill with a rose edge",
+   "sha256": "8a8d0757114c3b2f2f5343d3bbe15565408cf0b42dfd6e3255c949210a12210e"
   },
   {
    "path": "derived/slider_fill_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "fill at CSS disabled opacity .5",
-   "sha256": "55874a19138ae2331cd2c8b1118f094a3216db649a8ea6d81d80e0a0821f5aad"
+   "sha256": "25e9a46cb14147a9212956d098e601abac390dad16dcc7a6001f863af60a5343"
   },
   {
    "path": "derived/slider_knob.png",
@@ -1072,36 +1107,36 @@
    "path": "derived/slider_track.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "board dial() track",
-   "sha256": "21ac5b390b3a6c2369c35ec59cf160c6d754fea564103c433d432891fc46cca9"
+   "note": "board dial() track with the control edge",
+   "sha256": "5469c9b5abdf0ed4fc0a6d46a8391a0c999c5cfa4d1c531ac90fbde8496c9306"
   },
   {
    "path": "derived/slider_track_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "track at CSS disabled opacity .5",
-   "sha256": "7942538bdbe601a6d8b3a78a8a7dd1200172293bada68f9dc303c21aba8ac9ac"
+   "sha256": "be5952ec5d7f7c131f67cce26601afa92a85f24c6e2db488ef6c70699eb37265"
   },
   {
    "path": "derived/toggle_off.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "board toggle() off",
-   "sha256": "48865a4b4e9eddb044517079eb6cca3f0c761eef59c65ad4b8a3f5c598eca66c"
+   "sha256": "83c41a027447ac42e370588ba5663957c7dbfda531980440c3b44af59dc23674"
   },
   {
    "path": "derived/toggle_off_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "toggle off at opacity .5",
-   "sha256": "15fdc953336f3ef0e6d4fa1e1b58f86543435d4e9fc55e57fcbb01a926e6a530"
+   "sha256": "571d4d74328262dba5ba5d40783ff5d6c79e436e5f97d3ce01f088784ebfe293"
   },
   {
    "path": "derived/toggle_off_focus.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "toggle off with the 3px rose focus outline",
-   "sha256": "7a269a5d8f8af0146e839fde76e2471deb4cb926cd53a082643ec2abca5592a4"
+   "sha256": "2090c770930528d6b7c9d48a3154ed04f1474e8113e809d9224315ea5f807f51"
   },
   {
    "path": "derived/toggle_off_hover.png",
@@ -1115,21 +1150,21 @@
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "board toggle() on",
-   "sha256": "f730e37c52779e9d8447c0166d7b38e41c09e6c9020138ad79ac81724f9085ec"
+   "sha256": "9047382f74e87e0636d397c493e8789513fe48999cb7f7516a3be3b0d87d1487"
   },
   {
    "path": "derived/toggle_on_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "toggle on at opacity .5",
-   "sha256": "a2417c04289f8922c85aaeb5871cefeaed913ed0be170fa981b4798ddfa57890"
+   "sha256": "b018a7a61f8a677fd0618af3f6cc023a89e7511d5ce6c4c1ee0fd2755a9d90e2"
   },
   {
    "path": "derived/toggle_on_focus.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "toggle on with the 3px rose focus outline",
-   "sha256": "08495eeec6492b5925844886e01e96d48f7f630f2833c493b23bf37f7fe6c8f4"
+   "sha256": "5d2f36ec6d65f752cce82abdddd35621dc27ffeb366c41cfdf570fb826ce1ef1"
   },
   {
    "path": "derived/toggle_on_hover.png",
@@ -1149,50 +1184,484 @@
    "path": "derived/vscroll_thumb.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "scrollbar thumb, kit pink",
-   "sha256": "c42bfd0e6b596757d5132506e3fc804dd0c9e6c9b8417e1452107144b8d46260"
+   "note": "scrollbar thumb, dial fill with a rose edge",
+   "sha256": "736bbe88a2e398094d5ed23accd1d8ebb7358156be27cc3b613887139bb39dd9"
   },
   {
    "path": "derived/vscroll_thumb_hover.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "scrollbar thumb hover",
-   "sha256": "736bbe88a2e398094d5ed23accd1d8ebb7358156be27cc3b613887139bb39dd9"
+   "sha256": "1ddf82ad55cb5fe0f9993688f289f3fcd355220acdee8d934e7bb9ccf233b1e6"
   },
   {
    "path": "derived/vscroll_track.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "scrollbar track, kit paper-2/line colours",
-   "sha256": "a4e7ec42a6fae254ad057e1976b068430d5ca4d65136ade8a59ce54d293836d0"
+   "note": "scrollbar track, kit paper-2/line-strong colours",
+   "sha256": "a2ab13111097d3eaa98135772637b053d38ac72d85611630c9ac3e704d8a0892"
   },
   {
    "path": "derived/vslider_fill.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "board dial() fill (vertical)",
-   "sha256": "d0ddcd76ea409a292396db79ca675cd4d43e1929fd9c508f165ddde4ab185882"
+   "note": "board dial() fill with a rose edge (vertical)",
+   "sha256": "5102911e741bb97cf348c3fc3109ebc993b67dff2608b554960fad57c922ecda"
   },
   {
    "path": "derived/vslider_fill_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "fill at CSS disabled opacity .5 (vertical)",
-   "sha256": "cfef202f1957cc6395694fcdc892be8bce5400dca6a6cdf03a476bb661bcc83b"
+   "sha256": "ca24af931d7339fe0b9f571532a2148f5f9350f45a06148ffad586f5deb2579e"
   },
   {
    "path": "derived/vslider_track.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "board dial() track (vertical)",
-   "sha256": "6ddfeed298890251f0f7e85e3b017fde2769c6c4840b4ea21cd17505dee34799"
+   "note": "board dial() track with the control edge (vertical)",
+   "sha256": "2f732aac2dff04b48d8d9c0ac33706fcd3eb9d2a24e8beed7d2152f5f719278e"
   },
   {
    "path": "derived/vslider_track_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "track at CSS disabled opacity .5 (vertical)",
-   "sha256": "ba3f03844982afefc363d302fb124702172fb3921b0ccd57d84fa1fe0cd49653"
+   "sha256": "b454ecb0d618151d9d37ecbf38bcd5207dcc2f5db130097c858ac2884e89e5d6"
+  },
+  {
+   "path": "high_contrast/cap_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap disabled",
+   "sha256": "4355909f82cb48fd507be3be0af0d42764096cd45ef28e27b99ce241390c6245"
+  },
+  {
+   "path": "high_contrast/cap_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap hover",
+   "sha256": "8701fcd9137ecde0be3e2c4dbecef5524251bb67c93f0d3bb350d8a97b2d89b2"
+  },
+  {
+   "path": "high_contrast/cap_normal.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap normal",
+   "sha256": "c9427dc75eab5ad29a1c224f8beb92c876efa3aefeb937a27e6ba1bce428c860"
+  },
+  {
+   "path": "high_contrast/cap_outline.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap outline",
+   "sha256": "2f2e5ee03facf5ecd8b75ef45e202d0cb2fe9174595fe2f11c290fd78ea4e761"
+  },
+  {
+   "path": "high_contrast/cap_outline_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap outline hover",
+   "sha256": "469d97a68f21ca36f7c7f99372d95b7885c5539644ec326d9ec5d72f5c4f3622"
+  },
+  {
+   "path": "high_contrast/cap_primary.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap primary",
+   "sha256": "6c3ead1bf61f6b4c7e0787481f171291381ab764bcf2dcddffd50c13825a5c70"
+  },
+  {
+   "path": "high_contrast/cap_primary_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap primary hover",
+   "sha256": "8270e05f465f51bf632e0b2979c9385c2b33e17e65c1063c616d356d58a402d7"
+  },
+  {
+   "path": "high_contrast/cap_ring.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap ring",
+   "sha256": "e116ead11ffc9094f8bc8d1ef8c475ecc93b4920191c5871cc53bea1e55715e8"
+  },
+  {
+   "path": "high_contrast/card.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast card",
+   "sha256": "d7d8240997255858c08ad0982dc0e801eace4fab29b491e66645473d18e5ff11"
+  },
+  {
+   "path": "high_contrast/card_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast card hover",
+   "sha256": "4e6eb0de0ab509e7074e29c47485d5a3e342dc4aa93359d6191edf45f265ac0f"
+  },
+  {
+   "path": "high_contrast/card_selected.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast card selected",
+   "sha256": "a6d3f88a181603d565f3ad4b86c52e6ba688fa241719d574b2c313b112f81935"
+  },
+  {
+   "path": "high_contrast/checkbox_checked.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast checkbox checked",
+   "sha256": "ade744b7c7cb397600c46bebba9cb0f2a02181591531de0320b91e8d3fd9b42b"
+  },
+  {
+   "path": "high_contrast/checkbox_focus_ring.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast checkbox focus ring",
+   "sha256": "7249f82ee570c21e7911fdbda0d48a50e1e84ebf775d250f2b2295ed79cbc687"
+  },
+  {
+   "path": "high_contrast/checkbox_unchecked.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast checkbox unchecked",
+   "sha256": "b2a8f1b9ac3a97e3c00b281b40aa993d94c975d1679e6aadc560df41f33dfbbd"
+  },
+  {
+   "path": "high_contrast/circle_ring.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast circle ring",
+   "sha256": "44978e817b26674da30ca68ca5c6dd6f06abf4eabb921642cbf3ae90c94f8399"
+  },
+  {
+   "path": "high_contrast/focus_round.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast focus round",
+   "sha256": "4951ff4affe795f62240f0c78c67ea2a8546d32aaaa947fb68d865290d559c3b"
+  },
+  {
+   "path": "high_contrast/game_choice.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast game choice",
+   "sha256": "883b16240213fab5844efe34bdb6248c29a0f61bf8da1c8b98e5fb426b40345a"
+  },
+  {
+   "path": "high_contrast/game_choice_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast game choice hover",
+   "sha256": "cc2de6892124c61a9f8bfbc40e09ac3dd8b00963ebbdae1aefd7d2720cb6227a"
+  },
+  {
+   "path": "high_contrast/history.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast history",
+   "sha256": "711c13fdf6fa886b333bbebb92ce3b49205a14a66a53871ebd29ddc7ce7f6e00"
+  },
+  {
+   "path": "high_contrast/icon_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast icon disabled",
+   "sha256": "a7ae5644cff7d674308f2254ee345109e83eefd49bdfe86820af7faf530da898"
+  },
+  {
+   "path": "high_contrast/icon_focus_ring.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast icon focus ring",
+   "sha256": "a55b0a7bec212bd49a17364ad439147cfd6b146228fc2cf881de3c19829f583d"
+  },
+  {
+   "path": "high_contrast/icon_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast icon hover",
+   "sha256": "73d7686bbd781b9492dc76147ede81b5803f1c09f8742df2c4559a2bdd851259"
+  },
+  {
+   "path": "high_contrast/icon_normal.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast icon normal",
+   "sha256": "d498c3c55c249d26e52f06e9e124e4a748e311b4e49200ed38f8a3cbca2ae0e6"
+  },
+  {
+   "path": "high_contrast/keycap.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast keycap",
+   "sha256": "e732f430a59b6a9772c6cc7ff15772a29e2b041df10cbfcf69e8203c820761f1"
+  },
+  {
+   "path": "high_contrast/menu_strip.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast menu strip",
+   "sha256": "4b0b15ed2c4ad24d79cee5678955c2a90a3bce183963be40c0bcb83e97cbc9df"
+  },
+  {
+   "path": "high_contrast/nameplate.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast nameplate",
+   "sha256": "6ce4c6379b1d1776545b9d42324b77502547bdd5023a6334b7291527255be243"
+  },
+  {
+   "path": "high_contrast/nav_idle.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast nav idle",
+   "sha256": "465a37b195ff54a4b3e3236d96da0f91ecd850e700e62aa489ae97da1375b39a"
+  },
+  {
+   "path": "high_contrast/plain.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast plain",
+   "sha256": "db6d1073e8b6a4e6c0ceab78b5ecd401840d8015b37b42e97a2e28976dbc402b"
+  },
+  {
+   "path": "high_contrast/row_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast row hover",
+   "sha256": "cc779b45918f01a8eaa424ddc1d73c9dcc827aadfbb59fdc537788ea3ba28eba"
+  },
+  {
+   "path": "high_contrast/row_idle.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast row idle",
+   "sha256": "b8dd7bd9b62b0096fdc2363e772c808518d9536bd9829e43f8ffa016fedba539"
+  },
+  {
+   "path": "high_contrast/row_selected.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast row selected",
+   "sha256": "9ed6e2e301d8810411e84ac2ee9da5e90d480784a0d21ff54922783f8616da8f"
+  },
+  {
+   "path": "high_contrast/select.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast select",
+   "sha256": "6fa001265a1fc8c29c6d0f1ea8624fdd26433861b0438d677ea4562a4c6d000c"
+  },
+  {
+   "path": "high_contrast/select_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast select hover",
+   "sha256": "fd9a65ff0e9cb70d598936a925b88de53d79f655df289490e58775b682085d90"
+  },
+  {
+   "path": "high_contrast/shadow.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast shadow",
+   "sha256": "11e3fe9ca48fd5b45729f304526c2a1db8304d5553a86eb55054bd76b48bfdc5"
+  },
+  {
+   "path": "high_contrast/slider_fill.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider fill",
+   "sha256": "aa34a1f93092d20e8b6fb137bba245f00863d12f151940f40244e6b5686af0ef"
+  },
+  {
+   "path": "high_contrast/slider_fill_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider fill disabled",
+   "sha256": "abcb542a9b082863ecd03c25aebce2f16fe45c5d5f9ad804c9224f59ac58113a"
+  },
+  {
+   "path": "high_contrast/slider_knob.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider knob",
+   "sha256": "7ba60b44f25715bfacc4e5719a578170b759d8c49eb614a0748a8105f4a0fd81"
+  },
+  {
+   "path": "high_contrast/slider_knob_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider knob disabled",
+   "sha256": "a019ff690a030a56f0d3ea1aeb1d2d262f9e264cd863e3e4a45ee2eec425a80c"
+  },
+  {
+   "path": "high_contrast/slider_knob_focus.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider knob focus",
+   "sha256": "2e375db38d8fd8908fc2645b039c7bc04ed4654e431a09fa48c2b85d8dece4ef"
+  },
+  {
+   "path": "high_contrast/slider_knob_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider knob hover",
+   "sha256": "0c215e5aa096bdc2376010f05ee4a8c1f02d285c654178c4a8f5a904d963d99f"
+  },
+  {
+   "path": "high_contrast/slider_track.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider track",
+   "sha256": "8339ff9956302a3cd9f4ab08a7367887453c51c470db7eb5c10cf004591784a7"
+  },
+  {
+   "path": "high_contrast/slider_track_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast slider track disabled",
+   "sha256": "2bc36b453bcaf53be0fb75352f0e9c127e2eaa7376867a65caebba55ae9454d6"
+  },
+  {
+   "path": "high_contrast/stat.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast stat",
+   "sha256": "b0bfb17e5dc2c4732807d574e5e6be57c646807363883afb5756e24c66ef5c34"
+  },
+  {
+   "path": "high_contrast/tab.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast tab",
+   "sha256": "435bde9ee95ae98316e66dadda151c7be945d57d6ce12a7b67a6a457ae0be14f"
+  },
+  {
+   "path": "high_contrast/tab_selected.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast tab selected",
+   "sha256": "fcc8efed2303d73703c972e9473c13723fe7e98d4f17f7dfb913adedb1b228ca"
+  },
+  {
+   "path": "high_contrast/toast.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toast",
+   "sha256": "2562afc6fdd99577c7f78d17e14707d45ce0ca79e736edae2cfbf37c860ed36c"
+  },
+  {
+   "path": "high_contrast/toast_warn.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toast warn",
+   "sha256": "6ad73263b40cbb62b439adbb9db59b1b4e06cc1b89cddb77c73438d593e4a7c7"
+  },
+  {
+   "path": "high_contrast/toggle_off.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle off",
+   "sha256": "54af5eba6bc1d6237aac292d8d0fec842ef493a287ccca29a269df2708f2d97b"
+  },
+  {
+   "path": "high_contrast/toggle_off_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle off disabled",
+   "sha256": "cd53d081df25e13aee88b4e814af9ed0d57952ba7272ec9f2f3b1d0952d065cf"
+  },
+  {
+   "path": "high_contrast/toggle_off_focus.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle off focus",
+   "sha256": "37b563f96c1b5b6e9252d8120ac21dff7e5dc019ba6770f1a5da2facde5ea30c"
+  },
+  {
+   "path": "high_contrast/toggle_off_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle off hover",
+   "sha256": "a4930efd79a223e5fc9ae722a32d4731f6bae0338e314748412bc93ea7cd0d4e"
+  },
+  {
+   "path": "high_contrast/toggle_on.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle on",
+   "sha256": "481f0771a7f599f32a9c7b0f0278ef2b972d2556c54d7c870ff679ba44d1283c"
+  },
+  {
+   "path": "high_contrast/toggle_on_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle on disabled",
+   "sha256": "f2460763dcdd5d084b32f06658d1c3d0adcce6b6b9a53454dd998880d4056437"
+  },
+  {
+   "path": "high_contrast/toggle_on_focus.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle on focus",
+   "sha256": "badb5b51828bc6e59397174e67045fcabce7a26c9fac31f5b2bd6741b0a2741e"
+  },
+  {
+   "path": "high_contrast/toggle_on_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast toggle on hover",
+   "sha256": "ba832080ec6ddf0c9c603ad8dbb8950e7a3eb1a9a941a17d941a18c72c75a772"
+  },
+  {
+   "path": "high_contrast/vscroll_thumb.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vscroll thumb",
+   "sha256": "5537be7daf622b346342ae5b9e26719e97a7c927b1d9e6105087b98b15656244"
+  },
+  {
+   "path": "high_contrast/vscroll_thumb_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vscroll thumb hover",
+   "sha256": "3ddebb4b5b45d7bda24d6625adb8258e6f4cefa598b7bf36d26b4962d527d1ee"
+  },
+  {
+   "path": "high_contrast/vscroll_track.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vscroll track",
+   "sha256": "6a98a5bfb972bbc462ffb8c896e7aa03fa4c7d517955ab1b9f43923cf1b567c6"
+  },
+  {
+   "path": "high_contrast/vslider_fill.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vslider fill",
+   "sha256": "39240d37b0f483c43cf3faf6696e0bbdeba3c0069afdbeeeabae7aa5d2e3964f"
+  },
+  {
+   "path": "high_contrast/vslider_fill_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vslider fill disabled",
+   "sha256": "3e8df6e737b53166d0568bdd9e6b0042e54bd8e8087f9d0aca3a93e7546f6e38"
+  },
+  {
+   "path": "high_contrast/vslider_track.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vslider track",
+   "sha256": "1a26aa916cac33bb43f31eee2ae64a5d10231a268ff629b3a41e373baa325855"
+  },
+  {
+   "path": "high_contrast/vslider_track_disabled.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast vslider track disabled",
+   "sha256": "876177f655b61286744335cea7820fad2f204c37d4076e04f77339c098fc0b39"
   },
   {
    "path": "derived/backdrop_dark.jpg",

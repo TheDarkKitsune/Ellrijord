@@ -69,6 +69,16 @@ C = dict(
     # board renderer (design_pass2/build.cjs) dial() and toggle()
     dial_track=(245, 225, 220), dial_fill=(220, 136, 163), dial_knob=(233, 157, 178),
     toggle_on=(223, 137, 164), toggle_off=(227, 210, 201), toggle_line=(214, 182, 171),
+    # B2.1: the edge of a control the player can use (button, field, track, switch), at least 3:1 on paper,
+    # paper-2 and white. Decorative lines keep the kit's line and line-strong.
+    control=(169, 128, 117),
+)
+
+# High contrast (B2.1): dark edges on light surfaces; dark rose for "chosen"; gold for the outer focus ring,
+# which has to show on the plum backdrop as well. Mirrored by EUI_HC_* in game/ui_kit/eui_tokens.rpy.
+HC = dict(
+    ink=(42, 26, 23), accent=(122, 36, 70), accent_dark=(84, 20, 46), tint=(247, 211, 220), gold=(255, 215, 106),
+    soft=(110, 75, 68), off_fill=(239, 232, 226), off_line=(140, 119, 112), night=(18, 12, 28),
 )
 
 BOARD = 4.0 / 3.0  # the boards use a 1440x810 grid; the game canvas is 1920x1080
@@ -129,6 +139,43 @@ def over(*layers):
     for layer in layers:
         out.alpha_composite(layer)
     return out
+
+
+def recolour(im, old, new, fill):
+    """`im` with its `old` edge colour replaced by `new`. Pixels between `old` and `fill` (anti-aliasing) keep their
+    share of each; shadows and anything else that isn't on that line are left alone."""
+    a = np.asarray(im).astype(float)
+    old, new, fill = (np.array(c, dtype=float) for c in (old, new, fill))
+    span = old - fill
+    t = ((a[..., :3] - fill) @ span) / (span @ span)
+    off = np.abs(a[..., :3] - (fill + t[..., None] * span)).max(axis=-1)
+    hit = (off < 14) & (t > 0.02) & (t < 1.12) & (a[..., 3] > 60)
+    out = a.copy()
+    t = np.clip(t, 0, 1)[..., None]
+    out[..., :3] = np.where(hit[..., None], fill + t * (new - fill), a[..., :3])
+    return Image.fromarray(out.round().astype('uint8'), 'RGBA')
+
+
+def polyline(size, points, width, rgb):
+    """A round-capped line through points (2x pixels), for the tick in the high-contrast switch."""
+    m = Image.new('L', (size[0] * SS, size[1] * SS), 0)
+    d = ImageDraw.Draw(m)
+    pts = [(x * SS, y * SS) for x, y in points]
+    d.line(pts, fill=255, width=round(width * SS), joint='curve')
+    r = width * SS / 2
+    for x, y in pts:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    return paint(Image.new('RGBA', size, (0, 0, 0, 0)), m.reduce(SS), rgb)
+
+
+def focus_rings(size, box, radius, widths):
+    """The high-contrast focus indicator: white, ink and gold rings outside `box`. White separates it from a
+    dark control, ink shows on paper and gold shows on the plum backdrop, whatever it sits next to."""
+    layers, offset = [], 0
+    for width, rgb in zip(widths, (C['white'], HC['ink'], HC['gold'])):
+        layers.append(ring(size, box, radius, offset, width, rgb))
+        offset += width
+    return over(*layers)
 
 
 def with_alpha(im, alpha):
@@ -294,9 +341,9 @@ def drawn_assets():
     can_h = 72                         # 36 px tall at 1x: room for the knob and its focus ring
     y0 = (can_h - thick) / 2
     out['slider_track'] = (box_shape((96, can_h), (0, y0, 96, y0 + thick), thick / 2, C['dial_track'],
-                                     C['line_strong'], stroke), 'board dial() track')
-    out['slider_fill'] = (box_shape((96, can_h), (0, y0, 96, y0 + thick), thick / 2, C['dial_fill']),
-                          'board dial() fill')
+                                     C['control'], stroke), 'board dial() track with the control edge')
+    out['slider_fill'] = (box_shape((96, can_h), (0, y0, 96, y0 + thick), thick / 2, C['dial_fill'], C['rose'], stroke),
+                          'board dial() fill with a rose edge')
     out['slider_track_disabled'] = (with_alpha(out['slider_track'][0], 0.5), 'track at CSS disabled opacity .5')
     out['slider_fill_disabled'] = (with_alpha(out['slider_fill'][0], 0.5), 'fill at CSS disabled opacity .5')
     k = (can_h, can_h)
@@ -324,7 +371,8 @@ def drawn_assets():
         kx = pad + (31 if on else 14) * BOARD * TWO_X
         fill = C['toggle_on'] if on else C['toggle_off']
         state = 'on' if on else 'off'
-        base = over(box_shape(size, box, th / 2, fill, C['toggle_line'], stroke), circle(size, (kx, ky), kr, C['paper']))
+        edge = C['rose'] if on else C['control']
+        base = over(box_shape(size, box, th / 2, fill, edge, stroke), circle(size, (kx, ky), kr, C['paper'], edge, 2.0))
         hover = over(box_shape(size, box, th / 2, fill, C['rose'], 4.0), circle(size, (kx, ky), kr, C['paper']))
         out['toggle_' + state] = (base, 'board toggle() ' + state)
         out['toggle_{}_hover'.format(state)] = (hover, 'toggle ' + state + ' with 2px rose border on hover')
@@ -348,12 +396,25 @@ def drawn_assets():
                            'Menus/select with a rose border on hover')
 
     # Scrollbar (not in the kit): paper-2 track with line border; pink thumb, dial-fill on hover.
-    out['vscroll_track'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['paper2'], C['line'], 2),
-                            'scrollbar track, kit paper-2/line colours')
-    out['vscroll_thumb'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['pink'], C['line_strong'], 2),
-                            'scrollbar thumb, kit pink')
-    out['vscroll_thumb_hover'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['dial_fill'], C['rose'], 2),
+    out['vscroll_track'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['paper2'], C['line_strong'], 2),
+                            'scrollbar track, kit paper-2/line-strong colours')
+    out['vscroll_thumb'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['dial_fill'], C['rose'], 2),
+                            'scrollbar thumb, dial fill with a rose edge')
+    out['vscroll_thumb_hover'] = (box_shape((20, 80), (0, 0, 20, 80), 10, C['rose'], C['rose_deep'], 2),
                                   'scrollbar thumb hover')
+
+    # Control outlines (B2.1): the kit capsule, round button and select field with the control edge.
+    out['ctl_normal'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['paper'], C['control'], 4),
+                         'Nine_Slice/button_normal with the control edge')
+    out['ctl_select'] = (recolour(kit('Menus/select'), C['line_strong'], C['control'], C['white']),
+                         'Menus/select with the control edge')
+    out['ctl_icon'] = (circle((92, 92), (46, 46), 46, C['paper'], C['control'], 4),
+                       'Buttons/icon_normal with the control edge')
+    # Secondary capsule on the plum backdrop (Settings: Reset to defaults): cream outline, no surface.
+    out['cap_outline'] = (with_alpha(ring((320, 100), (0, 0, 320, 100), 50, -4, 4, C['paper']), 0.62),
+                          'cream capsule outline for secondary actions on plum')
+    out['cap_outline_hover'] = (box_shape((320, 100), (0, 0, 320, 100), 50, (64, 48, 78), C['paper'], 4),
+                                'the same capsule hovered: plum-2 surface')
 
     # Masks (white; tinted or used with AlphaMask at runtime).
     out['mask_pill'] = (box_shape((160, 72), (0, 0, 160, 72), 36, C['white']), 'white pill, 36 px tall at 1x')
@@ -379,6 +440,104 @@ def drawn_assets():
     fade = Image.new('RGBA', (4, 256), (255, 255, 255, 0))
     fade.putalpha(Image.linear_gradient('L').resize((4, 256)))
     out['vfade'] = (fade, 'white vertical fade, tinted at runtime (board #fade)')
+    return out
+
+
+def high_contrast_assets():
+    """The kit's components in the high-contrast palette, on the same canvas and nine-slice as the originals."""
+    out = {}
+    ink, accent, tint, white, paper = HC['ink'], HC['accent'], HC['tint'], C['white'], C['paper']
+
+    # Surfaces.
+    out['plain'] = box_shape((256, 192), (0, 0, 256, 192), 36, paper, ink, 5)
+    out['card'] = box_shape((256, 192), (0, 0, 256, 192), 32, white, ink, 5)
+    out['card_hover'] = box_shape((256, 192), (0, 0, 256, 192), 32, white, accent, 8)
+    out['card_selected'] = over(box_shape((268, 204), (0, 0, 268, 204), 38, accent),
+                                box_shape((268, 204), (10, 10, 258, 194), 28, tint))
+    out['row_idle'] = box_shape((256, 160), (0, 0, 256, 160), 28, white, HC['soft'], 3)
+    out['row_hover'] = box_shape((256, 160), (0, 0, 256, 160), 28, tint, ink, 5)
+    out['row_selected'] = box_shape((256, 160), (0, 0, 256, 160), 28, tint, accent, 8)
+    out['nav_idle'] = with_alpha(ring((256, 160), (0, 0, 256, 160), 28, -3, 3, paper), 0.85)
+    for name, rel in (('shadow', 'Panels/plain'), ('history', 'Dialogue/history'), ('toast', 'Notifications/default')):
+        out[name] = recolour(kit(rel), C['line'], ink, paper)
+    out['toast_warn'] = recolour(kit('Notifications/warn'), (227, 155, 107), (138, 31, 31), (255, 241, 231))
+    out['stat'] = recolour(kit('Menus/stat_card'), C['line'], ink, white)
+    out['nameplate'] = recolour(kit('Dialogue/nameplate'), C['line_strong'], ink, white)
+    out['keycap'] = recolour(kit('Interaction/keyboard_key'), C['line_strong'], ink, white)
+    out['menu_strip'] = box_shape((404, 172), (0, 0, 404, 172), 68, HC['night'], HC['gold'], 6)
+
+    # Story choices over the scene (the game's own Classic and KOMIC choices in high contrast).
+    out['game_choice'] = box_shape((256, 160), (0, 0, 256, 160), 24, HC['night'], paper, 4)
+    out['game_choice_hover'] = over(box_shape((256, 160), (0, 0, 256, 160), 24, HC['accent_dark'], HC['gold'], 10))
+
+    # Capsules.
+    cap = ((320, 100), (0, 0, 320, 100), 50)
+    out['cap_normal'] = box_shape(*cap, white, ink, 5)
+    out['cap_hover'] = box_shape(*cap, tint, ink, 8)
+    out['cap_disabled'] = box_shape(*cap, HC['off_fill'], HC['off_line'], 4)
+    out['cap_primary'] = box_shape(*cap, accent, ink, 5)
+    out['cap_primary_hover'] = over(box_shape(*cap, HC['accent_dark'], ink, 5), ring(cap[0], cap[1], 50, -10, 5, white))
+    out['cap_outline'] = box_shape(*cap, HC['night'], paper, 5)
+    out['cap_outline_hover'] = box_shape(*cap, HC['accent_dark'], HC['gold'], 8)
+    out['cap_ring'] = focus_rings((512, 132), (16, 16, 496, 116), 50, (5, 6, 5))
+    out['focus_round'] = focus_rings((160, 128), (16, 16, 144, 112), 28, (5, 6, 5))
+
+    # Tabs, field.
+    out['tab'] = tab_shape(white, ink)
+    out['tab_selected'] = tab_shape(tint, accent)
+    out['select'] = recolour(kit('Menus/select'), C['line_strong'], ink, white)
+    out['select_hover'] = over(out['select'], ring((440, 84), (0, 0, 440, 84), 20, -8, 8, accent))
+
+    # Sliders.
+    thick, can_h = 8 * BOARD * TWO_X, 72
+    y0 = (can_h - thick) / 2
+    bar = ((96, can_h), (0, y0, 96, y0 + thick), thick / 2)
+    k, centre, r = (can_h, can_h), (can_h / 2, can_h / 2), 24
+    out['slider_track'] = box_shape(*bar, white, ink, 5)
+    out['slider_fill'] = box_shape(*bar, accent, ink, 5)
+    out['slider_track_disabled'] = box_shape(*bar, HC['off_fill'], HC['off_line'], 4)
+    out['slider_fill_disabled'] = box_shape(*bar, HC['off_line'], HC['off_line'], 4)
+    for name in ('slider_track', 'slider_fill', 'slider_track_disabled', 'slider_fill_disabled'):
+        out['v' + name] = out[name].transpose(Image.Transpose.ROTATE_90)
+    out['slider_knob'] = over(circle(k, centre, r, white, ink, 6), circle(k, centre, 7, accent))
+    out['slider_knob_hover'] = over(circle(k, centre, r, tint, ink, 8), circle(k, centre, 7, accent))
+    out['slider_knob_focus'] = over(out['slider_knob'], focus_rings(k, (12, 12, 60, 60), r, (4, 5, 3)))
+    out['slider_knob_disabled'] = circle(k, centre, r, HC['off_fill'], HC['off_line'], 6)
+
+    # Switches: off is an empty track with a dark ring; on is filled and its knob carries a tick.
+    tw, th, pad = 45 * BOARD * TWO_X, 70, 12
+    size, box = (round(tw + 2 * pad), round(th + 2 * pad)), (pad, pad, pad + tw, pad + th)
+    kr, ky = 10 * BOARD * TWO_X, pad + th / 2
+    rings = focus_rings(size, box, th / 2, (3, 5, 4))
+    for on in (False, True):
+        kx = pad + (31 if on else 14) * BOARD * TWO_X
+        state = 'on' if on else 'off'
+        tick = [(kx - 11, ky + 1), (kx - 3, ky + 9), (kx + 12, ky - 9)]
+
+        def switch(fill, edge, width, mark):
+            parts = [box_shape(size, box, th / 2, fill, edge, width), circle(size, (kx, ky), kr - 1, white, edge, 5)]
+            return over(*(parts + ([polyline(size, tick, 6, mark)] if on else [])))
+
+        base = switch(accent if on else white, ink, 5, ink)
+        out['toggle_' + state] = base
+        out['toggle_%s_hover' % state] = switch(HC['accent_dark'] if on else tint, ink, 8, ink)
+        out['toggle_%s_focus' % state] = over(base, rings)
+        out['toggle_%s_disabled' % state] = switch(HC['off_line'] if on else HC['off_fill'], HC['off_line'], 4, HC['off_line'])
+
+    # Round button, checkbox, scrollbar, badge edge.
+    disc = ((92, 92), (46, 46), 46)
+    out['icon_normal'] = circle(*disc, white, ink, 5)
+    out['icon_hover'] = circle(*disc, tint, ink, 8)
+    out['icon_disabled'] = circle(*disc, HC['off_fill'], HC['off_line'], 4)
+    out['icon_focus_ring'] = focus_rings((116, 116), (12, 12, 104, 104), 46, (3, 5, 4))
+    out['checkbox_unchecked'] = box_shape((50, 50), (0, 0, 50, 50), 6, white, ink, 5)
+    out['checkbox_checked'] = over(box_shape((50, 50), (0, 0, 50, 50), 6, accent, ink, 5),
+                                   polyline((50, 50), [(12, 26), (21, 35), (38, 15)], 6, white))
+    out['checkbox_focus_ring'] = focus_rings((74, 74), (12, 12, 62, 62), 6, (3, 5, 4))
+    out['vscroll_track'] = box_shape((20, 80), (0, 0, 20, 80), 10, white, HC['soft'], 3)
+    out['vscroll_thumb'] = box_shape((20, 80), (0, 0, 20, 80), 10, accent, ink, 3)
+    out['vscroll_thumb_hover'] = box_shape((20, 80), (0, 0, 20, 80), 10, HC['accent_dark'], ink, 3)
+    out['circle_ring'] = ring((256, 256), (4, 4, 252, 252), 124, -2, 6, ink)
     return out
 
 
@@ -449,6 +608,10 @@ def build(out_dir):
     for name, (img, note) in sorted(drawn_assets().items()):
         save_png(img, out_dir / 'derived' / (name + '.png'))
         record('derived/{}.png'.format(name), 'drawn', 'styles.css / build.cjs', note)
+
+    for name, img in sorted(high_contrast_assets().items()):
+        save_png(img, out_dir / 'high_contrast' / (name + '.png'))
+        record('high_contrast/{}.png'.format(name), 'drawn', 'high-contrast palette', 'high-contrast ' + name.replace('_', ' '))
 
     for name, (img, note) in sorted(backdrops().items()):
         path = out_dir / 'derived' / (name + '.jpg')
