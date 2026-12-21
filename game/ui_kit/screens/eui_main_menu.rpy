@@ -99,7 +99,7 @@ screen eui_strip_entry(label, icon, action, tooltip=None):
             spacing 12
             align (0.5, 0.5)
             add eui_icon(icon, 33) yalign 0.5
-            text label style "eui_strip_button_text"
+            text label style "eui_strip_button_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
 
 ## A round button with a brand logo or mode icon, for the small strip of links.
 screen eui_strip_logo(image, action, label):
@@ -210,19 +210,23 @@ screen main_menu():
             padding (18, 0)
             text mm_tip style "eui_on_dark_text" size EUI_SIZE_CAPTION yalign 0.5
 
-    # Bottom centre: the studio byline and the real version string (anchored to the bottom, so larger
-    # accessibility text grows upwards instead of off the screen).
+    # Bottom centre: the studio byline and the real version string, centred on the footer row (y 1014,
+    # the middle of the two plum footer controls), so larger accessibility text grows evenly up and down
+    # and keeps clear of the strip above (bottom at 909) and the screen edge.
     vbox:
         xalign 0.5
-        ypos 1052
-        yanchor 1.0
-        spacing 2
-        text "Enderfall" style "eui_menu_byline_text"
-        text L("mm_version").format(version=config.version) style "eui_menu_version_text"
+        ypos 1014
+        yanchor 0.5
+        spacing 0
+        text "Enderfall" style "eui_menu_byline_text" yoffset eui_label_nudge(EUI_SIZE_LABEL)
+        text L("mm_version").format(version=config.version) style "eui_menu_version_text" yoffset eui_label_nudge(EUI_SIZE_CAPTION)
 
-    # Bottom right: Credits (board 227 x 51 at 1615, 989).
-    fixed:
-        pos (1856, 989)
+    # Bottom right: Credits, a plum-and-gold footer control matching the link strip opposite (same frame,
+    # height and row). Cream label (12:1 on plum), gold when hovered or focused, the kit focus ring.
+    frame:
+        background eui_frame("menu_strip", scale=64 / 84.0)
+        pos (1856, 982)
         xanchor 1.0
-        xysize (227, 50)
-        use eui_button(L("mm_credits"), ShowMenu("extra_credits_board"), size="md", xsize=227, tooltip=L("mm_tip_credits"))
+        yminimum 64
+        padding (4, 4)
+        use eui_strip_entry(L("mm_credits"), "heart", ShowMenu("extra_credits_board"), L("mm_tip_credits"))

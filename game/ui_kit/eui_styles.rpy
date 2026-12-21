@@ -130,7 +130,7 @@ style eui_on_dark_muted_text is eui_text:
 ################################################################################
 
 style eui_button is empty:
-    # A minimum, so the capsule grows with larger accessibility text sizes.
+    # Heights here are minimums, so controls grow with larger accessibility text sizes and spacing.
     yminimum 50
     xpadding 26
     xminimum 50
@@ -148,8 +148,10 @@ style eui_button_text is eui_text:
     layout "nobreak"
 
 # Capsule buttons are generated below for every size in EUI_BUTTON_SIZES and every kind:
-#   eui_button_<size>, eui_button_primary_<size>, eui_button_ghost_<size>
-# plus eui_button, eui_button_primary and eui_button_ghost at the default "md" size.
+#   eui_button_<size>, eui_button_primary_<size>, eui_button_ghost_<size>, eui_button_danger_<size>
+# plus eui_button, eui_button_primary, eui_button_ghost and eui_button_danger at the default "md" size.
+# "danger" is the normal capsule art with rose-deep text (6.3:1 on paper), for actions that destroy
+# something (delete, overwrite, restore defaults); prompts pair it with a primary Cancel.
 
 # Round icon button (Buttons/icon_normal, 46 px).
 style eui_icon_button is empty:
@@ -159,7 +161,7 @@ style eui_icon_button is empty:
 # On plum (the main-menu strip, the pause menu): cream labels; hover shows a plum-2 pill and gold text;
 # keyboard and controller focus add the rose capsule ring.
 style eui_strip_button is empty:
-    ysize 56
+    yminimum 56
     xpadding 22
     xminimum 196
 
@@ -179,7 +181,7 @@ style eui_strip_icon_button is empty:
 
 # Tabs (Tabs/normal and Tabs/selected, at the boards' 4/3 size).
 style eui_tab is empty:
-    ysize 59
+    yminimum 59
     xpadding 26
     xminimum 120
 
@@ -211,7 +213,7 @@ style eui_choice_button_text is eui_text:
 # List rows and navigation rows (Nine_Slice/choice when hovered or selected).
 style eui_row_button is empty:
     xfill True
-    ysize 80
+    yminimum 80
     left_padding 28
     right_padding 20
 
@@ -244,7 +246,7 @@ style eui_checkbox is empty:
 
 # Select field (Menus/select at the boards' 49 px height).
 style eui_select is empty:
-    ysize 49
+    yminimum 49
     xminimum 160
     left_padding 18
     right_padding 46
@@ -259,7 +261,7 @@ style eui_select_text is eui_text:
 
 # Keyboard key cap (Interaction/keyboard_key), for key hints inside text rows.
 style eui_keycap is empty:
-    ysize 30
+    yminimum 30
     xminimum 32
     xpadding 9
     background eui_frame("keycap")
@@ -351,7 +353,7 @@ style eui_dialogue_frame is eui_frame:
     background eui_frame("dialogue_box")
 
 style eui_nameplate_frame is eui_frame:
-    ysize 58
+    yminimum 58
     padding (30, 0)
     xminimum 180
     background eui_frame("nameplate")
@@ -361,12 +363,12 @@ style eui_history_frame is eui_frame:
     background eui_frame("history")
 
 style eui_tag_frame is eui_frame:
-    ysize 35
+    yminimum 35
     padding (16, 0)
     background eui_frame("pill", tint=EUI_LAVENDER_2)
 
 style eui_ribbon_frame is eui_frame:
-    ysize 39
+    yminimum 39
     padding (18, 0)
     background eui_frame("round4", tint=EUI_ROSE_DEEP)
 
@@ -441,7 +443,7 @@ init 1 python:
             st.selected_insensitive_background = skin["selected_insensitive"]
 
     def _eui_define_capsules():
-        for kind in ("normal", "primary", "ghost"):
+        for kind in ("normal", "primary", "ghost", "danger"):
             for size, (height, text_size, icon_size, padding) in EUI_BUTTON_SIZES.items():
                 name = "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
                 st = Style(style.eui_button)
@@ -449,15 +451,18 @@ init 1 python:
                 st.yminimum = height
                 st.xpadding = padding
                 st.xminimum = height
-                _eui_set_skin(st, eui_capsule_skin(kind, height), name)
+                _eui_set_skin(st, eui_capsule_skin("normal" if kind == "danger" else kind, height), name)
                 setattr(style, name, st)
                 text = Style(style.eui_button_text)
                 text.size = text_size
+                if kind == "danger":
+                    text.color = EUI_ROSE_DEEP
+                    text.hover_color = EUI_ROSE_DEEP
                 setattr(style, name + "_text", text)
             plain = "eui_button" + ("" if kind == "normal" else "_" + kind)
             if kind != "normal":
                 setattr(style, plain, Style(getattr(style, plain + "_md")))
-                setattr(style, plain + "_text", Style(style.eui_button_text))
+                setattr(style, plain + "_text", Style(getattr(style, plain + "_md_text")))
                 EUI_SKINS[plain] = EUI_SKINS[plain + "_md"]
 
         _eui_set_skin(style.eui_button, eui_capsule_skin("normal", 50), "eui_button")

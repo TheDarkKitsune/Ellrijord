@@ -19,6 +19,26 @@
 
 init -15 python:
 
+    # Line height as a share of the font size, measured in Ren'Py 8.5.3 (Nunito 31 px at 22, 46 at 33;
+    # OpenDyslexic 26 at 22, 39 at 33).
+    EUI_LINE_RATIO = {"opendyslexic": 1.18}
+    EUI_LINE_RATIO_DEFAULT = 1.40
+
+    def eui_label_nudge(size):
+        """How far to move a centred one-line label down so it stays centred at any line spacing.
+
+        The accessibility "line spacing" preference makes every line taller by its factor and puts all of
+        the extra room below the letters, which lifts a centred label towards the top of its button
+        (by 11 px for a 22 px label at the largest text and spacing). Moving the label down by half the
+        extra room puts the letters back in the middle; at the default spacing this is 0.
+        """
+        prefs = _preferences
+        spacing = prefs.font_line_spacing
+        if spacing == 1.0:
+            return 0
+        ratio = EUI_LINE_RATIO.get(prefs.font_transform, EUI_LINE_RATIO_DEFAULT)
+        return int(round(size * prefs.font_size * ratio * (spacing - 1.0) / 2.0))
+
     def eui_button_style(kind="normal", size="md"):
         """The capsule style name for a kind ("normal", "primary", "ghost") and size (EUI_BUTTON_SIZES)."""
         return "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
@@ -182,7 +202,7 @@ screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_
             align (0.5, 0.5)
             if icon:
                 add eui_icon(icon, _eui_isz, icon_variant) yalign 0.5
-            text label style (_eui_st + "_text") yalign 0.5
+            text label style (_eui_st + "_text") yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1])
 
 ## Round icon button (46 px; the tooltip doubles as the accessible name).
 screen eui_icon_button(icon, action=None, tooltip=None, selected=None, sensitive=None, icon_variant=None):
@@ -211,7 +231,7 @@ screen eui_tabs(tabs, xsize=None, spacing=8):
                         align (0.5, 0.5)
                         if len(_eui_t) > 2 and _eui_t[2]:
                             add eui_icon(_eui_t[2], 33) yalign 0.5
-                        text _eui_t[0] style "eui_tab_text"
+                        text _eui_t[0] style "eui_tab_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
         if xsize:
             add Solid(EUI_LINE_STRONG) xsize xsize ysize 2 yalign 1.0
 
@@ -236,7 +256,7 @@ screen eui_nav_rail(items, xsize=376, spacing=4):
                     yalign 0.5
                     if _eui_i[1]:
                         add eui_icon(_eui_i[1], 32) yalign 0.5
-                    text _eui_i[0] style "eui_nav_button_text"
+                    text _eui_i[0] style "eui_nav_button_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## A labelled row with a value and/or a control on the right (transclude), and a hairline below.
 screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
@@ -245,12 +265,12 @@ screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
         spacing 6
         side "l r":
             xfill True
-            text label style "eui_row_text" yalign 0.5
+            text label style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
             hbox:
                 spacing EUI_SPACE_SM
                 yalign 0.5
                 if value is not None:
-                    text value style "eui_value_text" yalign 0.5
+                    text value style "eui_value_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
                 transclude
         if description:
             text description style "eui_muted_text"
@@ -282,7 +302,7 @@ screen eui_toggle_row(label, action, description=None, xsize=900, selected=None,
             spacing 6
             side "l r":
                 xfill True
-                text label style "eui_row_text" yalign 0.5
+                text label style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
                 frame:
                     style "eui_toggle"
                     null
@@ -302,7 +322,7 @@ screen eui_checkbox(label, action, selected=None, sensitive=None, tooltip=None):
             frame:
                 style "eui_checkbox"
                 null
-            text label style "eui_label_text" yalign 0.5
+            text label style "eui_label_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
 
 screen eui_slider(value, xsize=400, vertical=False, ysize=300, sensitive=None, tooltip=None):
     if vertical:
@@ -332,7 +352,7 @@ screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None):
         action action
         sensitive sensitive
         tooltip tooltip
-        text value_label style "eui_select_text"
+        text value_label style "eui_select_text" yoffset eui_label_nudge(EUI_SIZE_LABEL)
 
 ## Option list for a select field. options: (label, action); the chosen action runs and the list closes.
 screen eui_select_popup(options, pos=(0, 0), xsize=280):
@@ -357,7 +377,7 @@ screen eui_select_popup(options, pos=(0, 0), xsize=280):
                     ysize 52
                     left_padding 16
                     action [_eui_o[1], Hide("eui_select_popup")]
-                    text _eui_o[0] style "eui_row_button_text"
+                    text _eui_o[0] style "eui_row_button_text" yoffset eui_label_nudge(EUI_SIZE_BODY)
     key "game_menu" action Hide("eui_select_popup")
 
 ## Story choice (Dialogue/choice_*), with the optional pink number dot.
@@ -412,13 +432,13 @@ screen eui_tag(label, fill=EUI_LAVENDER_2, color=EUI_PLUM_2, icon=None):
             yalign 0.5
             if icon:
                 add eui_icon(icon, 22) yalign 0.5
-            text label style "eui_tag_text" color color yalign 0.5
+            text label style "eui_tag_text" color color yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
 
 screen eui_ribbon(label, color=EUI_ROSE_DEEP):
     frame:
         style "eui_ribbon_frame"
         background eui_frame("round4", tint=color)
-        text label style "eui_ribbon_text" yalign 0.5
+        text label style "eui_ribbon_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
 
 screen eui_keycap(key, wide=False):
     frame:
@@ -432,7 +452,7 @@ screen eui_key_hint(keys, label, dark=False):
         spacing 8
         for _eui_k in keys:
             use eui_keycap(_eui_k, wide=len(_eui_k) > 2)
-        text label style ("eui_on_dark_text" if dark else "eui_label_text") yalign 0.5
+        text label style ("eui_on_dark_text" if dark else "eui_label_text") yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
 
 ## Round badge with an icon (board badgeIcon).
 screen eui_badge(icon, size=56, fill=EUI_LAVENDER_2):
@@ -486,17 +506,17 @@ screen eui_objective(label, done=False, locked=False):
             add eui_image("Journal/quest_state_" + ("locked" if locked else "done" if done else "empty"))
             if done:
                 add eui_icon("check", 22) align (0.5, 0.55)
-        text label style ("eui_muted_text" if locked else "eui_row_text") yalign 0.5
+        text label style ("eui_muted_text" if locked else "eui_row_text") yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## Toast (Notifications/*). kind: default | collect | memory | task | warn.
 screen eui_toast(message, kind="default", icon=None):
     frame:
         background eui_frame("toast_" + kind)
-        ysize 52
+        yminimum 52
         padding (16, 0, 28, 0)
         hbox:
             spacing 12
             yalign 0.5
             if icon:
                 add eui_icon(icon, 30) yalign 0.5
-            text message style "eui_label_text" yalign 0.5
+            text message style "eui_label_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)

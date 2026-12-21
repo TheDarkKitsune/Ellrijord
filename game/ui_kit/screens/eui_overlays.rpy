@@ -12,6 +12,8 @@ init -15 python:
 
     # Engine prompts (renpy/common/00layout.rpy) -> (title, body, yes label, no label) language keys.
     # Messages from game code that are not listed here are shown as written, with Yes and No.
+    # Prompts in EUI_CONFIRM_DANGER destroy something: they get the warning badge and title, a danger
+    # capsule for the destructive answer and a primary Cancel, which keeps the default focus.
     EUI_CONFIRM_TEXT = {
         layout.QUIT: ("confirm_quit_title", None, "confirm_quit_yes", "confirm_cancel"),
         layout.MAIN_MENU: ("confirm_main_menu_title", "confirm_unsaved_body", "confirm_main_menu_yes", "confirm_cancel"),
@@ -24,6 +26,11 @@ init -15 python:
         layout.FAST_SKIP_UNSEEN: ("confirm_skip_unseen_title", None, "confirm_skip_yes", "confirm_cancel"),
         layout.ARE_YOU_SURE: ("confirm_sure_title", None, "confirm_yes", "confirm_no"),
     }
+
+    EUI_CONFIRM_DANGER = set([layout.DELETE_SAVE, layout.OVERWRITE_SAVE])
+
+    def eui_confirm_danger(message):
+        return message in EUI_CONFIRM_DANGER
 
     def eui_confirm_text(message):
         """(title, body, yes label, no label) for a confirm message, in the player's language."""
@@ -70,6 +77,7 @@ screen confirm(message, yes_action, no_action=None):
     zorder 200
 
     $ cf_title, cf_body, cf_yes, cf_no = eui_confirm_text(message)
+    $ cf_danger = eui_confirm_danger(message) and no_action is not None
 
     add Solid("#000000")
     add Transform(eui_confirm_art(message), xalign=0.5, yalign=0.5, fit="cover")
@@ -88,7 +96,17 @@ screen confirm(message, yes_action, no_action=None):
             vbox:
                 xfill True
                 spacing EUI_SPACE_SM
-                text cf_title style "eui_subheading_text" xalign 0.5 text_align 0.5
+                if cf_danger:
+                    # Warning badge: a rose-deep disc with a cream "!", so the warning never relies on
+                    # colour alone. Self-voicing reads the title and body.
+                    fixed:
+                        xysize (56, 56)
+                        xalign 0.5
+                        add eui_circle(56, EUI_ROSE_DEEP)
+                        text "!" style "eui_title_text" size 38 color EUI_CREAM align (0.5, 0.52)
+                text cf_title style "eui_subheading_text" xalign 0.5 text_align 0.5:
+                    if cf_danger:
+                        color EUI_ROSE_DEEP
                 if cf_body:
                     text cf_body style "eui_muted_text" size EUI_SIZE_BODY xalign 0.5 text_align 0.5
             hbox:
@@ -96,6 +114,11 @@ screen confirm(message, yes_action, no_action=None):
                 spacing EUI_SPACE_MD
                 if no_action is None:
                     use eui_button(L("confirm_ok"), yes_action, kind="primary", xsize=240, default_focus=True)
+                elif cf_danger:
+                    # Destructive: the danger capsule is marked with an icon as well as colour; Cancel is the
+                    # main (primary) button and keeps keyboard and controller focus.
+                    use eui_button(cf_yes, yes_action, kind="danger", icon="close_rose", xsize=240)
+                    use eui_button(cf_no, no_action, kind="primary", xsize=240, default_focus=True)
                 else:
                     use eui_button(cf_yes, yes_action, kind="primary", xsize=240)
                     # The safe answer has keyboard and controller focus, so a stray Enter never quits or deletes.
@@ -139,10 +162,10 @@ screen showmenu():
             use eui_button(L("pause_save"), ShowMenu("save"), icon="pin", xsize=448)
             use eui_button(L("pause_load"), ShowMenu("load"), icon="journal", xsize=448)
             if renpy.has_screen("codex"):
-                use eui_button(L("pause_codex"), ShowMenu("codex"), icon="book", xsize=448)
-            use eui_button(L("pause_inventory"), ShowMenu("inventory_menu"), icon="bow", xsize=448)
+                use eui_button(L("pause_codex"), ShowMenu("codex"), icon="note", xsize=448)
+            use eui_button(L("pause_inventory"), ShowMenu("inventory_menu"), icon="book", xsize=448)
             use eui_button(L("pause_settings"), ShowMenu("preferences"), icon="gear", xsize=448)
-            use eui_button(L("pause_main_menu"), MainMenu(confirm=True), icon="star", xsize=448)
+            use eui_button(L("pause_main_menu"), MainMenu(confirm=True), icon="blossom", xsize=448)
             if renpy.variant("pc"):
                 use eui_button(L("pause_quit"), Quit(confirm=True), icon="close", xsize=448)
 
