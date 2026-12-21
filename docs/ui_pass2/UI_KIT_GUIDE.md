@@ -1,0 +1,203 @@
+# Ellrijord UI kit — developer guide
+
+The UI kit is the reusable layer built in Phase A of UI Pass 2. It draws the original Tsuki's Day Off
+components at their real proportions, and every redesigned screen is meant to be built from it: Phases B–D,
+DLC pages and future features. Nothing in it is player-visible until a screen uses it.
+
+## Files and load order
+
+| File | Init | What it holds |
+|---|---|---|
+| `game/ui_kit/eui_tokens.rpy` | -30 | Palette `EUI_*` constants, font files, type scale, spacing, capsule sizes, motion durations |
+| `game/ui_kit/eui_assets.rpy` | -28 | `eui_image`, `eui_frame`, `eui_icon`, the frame registry `EUI_FRAMES`, state skins, meters, backdrops |
+| `game/ui_kit/eui_motion.rpy` | -26 | `eui_motion()` (honours reduced motion), `eui_lift`, transforms `eui_fade_in`, `eui_slide_in`, `eui_pop_in`, `eui_toast_motion`, `eui_backdrop_fade` |
+| `game/ui_kit/eui_styles.rpy` | offset -20, then 1 | `eui_*` styles: text roles, capsule buttons of every size, tabs, rows, choice, cards, toggles, sliders, frames |
+| `game/ui_kit/eui_widgets.rpy` | -15 | Screens to `use`: chrome, panels, controls, display pieces |
+| `game/ui_kit/eui_build.rpy` | 0 | Build rules: `game/ui_kit/dev/**` and the asset notes are left out of distributions |
+| `game/ui_kit/dev/eui_showcase.rpy` | -10 | The developer-only component showcase (never in a build) |
+| `game/gui/ellrijord/` | — | Kit PNGs (2x) and `derived/`, all written by `tools/build_ui_kit_assets.py` |
+| `game/fonts/lora/`, `game/fonts/nunito/` | — | Lora and Nunito variable fonts with their OFL licences |
+
+The `eui_` prefix keeps the kit apart from the game's existing `ell_*` styles and screens. It doesn't
+restyle any shared style (`news_*`, `inv_*`, `pref_*`, `ui_png_button`).
+
+## Assets
+
+- **Never edit `game/gui/ellrijord/` by hand.**
+  - Run `python -B tools/build_ui_kit_assets.py`. `--check` reports whether the folder is up to date.
+  - The tool copies the kit's `PNG_2x` files unmodified.
+  - It rebuilds the dashed frames so their dashes tile at their own period.
+  - It splits the journal at the spine.
+  - It draws the states the kit lacks (card hover and selected, focus rings, slider and toggle pieces,
+    icon variants) and checks the drawing against kit PNGs.
+  - It writes `PROVENANCE.md` and `assets.json`.
+- **All PNGs are 2x.** `eui_image(path)` loads them with `oversample=2`, so the logical size is half the
+  pixel size and edges stay crisp at 1080p.
+- **No `.meta` files are produced.** `image_borders.rpy`, which auto-slices any image with a `.meta`, never
+  touches kit art, so nothing is sliced twice.
+- **`eui_frame(name, scale=1.0, alpha=None, tint=None)`** returns a cached nine-slice from `EUI_FRAMES`.
+  - The border sizes were measured from the kit, in 1x px.
+  - Shadows and focus rings are drawn outside the layout box (`EuiOutset`), so a 50 px capsule is still
+    50 px.
+  - `scale` draws the frame uniformly larger or smaller. Use it for capsule heights other than 50 and for
+    the 4/3 tabs, so corners stay circles.
+- **Frame names:**
+  - Panels: `plain`, `card`, `card_hover`, `card_selected`, `choice`, `stitched`, `hint`, `shadow`,
+    `stitched_shadow`, `history`, `stat`, `quest_pinned`
+  - Journal: `journal_left`, `journal_right`
+  - Dialogue: `dialogue_box`, `nameplate`, `choice_normal`, `choice_hover`, `choice_selected`
+  - Capsules: `cap_normal`, `cap_hover`, `cap_pressed`, `cap_disabled`, `cap_primary`,
+    `cap_primary_hover`, `cap_primary_disabled`, `cap_listening`
+  - Focus rings: `cap_focus`, `cap_ring`, `focus_round`
+  - Tabs and fields: `tab`, `tab_selected`, `select`, `select_hover`, `keycap`
+  - Bars: `quest_*`, `loading_*`, `slider_*`, `vslider_*`, `vscroll_*`
+  - Toasts: `toast_default`, `toast_collect`, `toast_memory`, `toast_task`, `toast_warn`
+  - Masks: `pill`, `round12`, `round4`
+- **`eui_icon(name, size=32, variant=None)`** draws one of the 36 kit icons. `check`, `close`, `gear`,
+  `lock` and `pin` also come as `variant="rose"` or `"white"`.
+
+## Tokens
+
+- **Colours.** Always use the constants, never hex literals:
+  - Surfaces and lines: `EUI_CREAM`, `EUI_PAPER`, `EUI_PAPER_2`, `EUI_LINE`, `EUI_LINE_STRONG`
+  - Accents: `EUI_ROSE`, `EUI_ROSE_DEEP`, `EUI_PINK`, `EUI_PINK_2`, `EUI_LAVENDER`, `EUI_LAVENDER_2`,
+    `EUI_GOLD`, `EUI_MINT`, `EUI_SKY`
+  - Text: `EUI_COCOA`, `EUI_MUTED`
+  - Dark surfaces: `EUI_PLUM`, `EUI_PLUM_2`, `EUI_GOLD_LINE`
+  - Speaker colours: `EUI_SPEAKER_COLORS`
+- **Type.**
+  - Lora is for titles and dialogue: `EUI_SIZE_DISPLAY` 64, `TITLE` 56, `HEADING` 44, `SUBHEADING` 36,
+    `LEAD` 30, `DIALOGUE` 34.
+  - Nunito is for everything else: `BODY` 23, `LABEL` 21, `SMALL` 19, `CAPTION` 18. 18 px is the minimum.
+- **Capsule sizes.** `EUI_BUTTON_SIZES` maps `xs`/`sm`/`md`/`lg`/`xl` to a height (40/46/50/64/75), plus a
+  text size, icon size and padding.
+- **Spacing** runs from `EUI_SPACE_XXS` (4) to `EUI_SPACE_XXL` (48). `EUI_PAGE_MARGIN` is 64.
+- **Motion durations** are `EUI_MOTION_FAST`/`BASE`/`SLOW` (0.12/0.18/0.25 s). Wrap them in `eui_motion()`,
+  which returns 0 when the player has reduced motion.
+
+## Styles and states
+
+- **Text roles.**
+  - Lora: `eui_display_text`, `eui_title_text`, `eui_heading_text`, `eui_subheading_text`, `eui_lead_text`,
+    `eui_dialogue_text`
+  - Nunito: `eui_body_text`, `eui_row_text`, `eui_label_text`, `eui_value_text`, `eui_accent_text`,
+    `eui_muted_text`, `eui_small_text`, `eui_caption_text`, `eui_group_text`
+  - On dark surfaces: `eui_on_dark_text`, `eui_on_dark_muted_text`
+- **Buttons:**
+  - Capsules: `eui_button_<size>`, `eui_button_primary_<size>`, `eui_button_ghost_<size>`. Use
+    `eui_button_style(kind, size)` to get the name.
+  - Others: `eui_icon_button`, `eui_tab`, `eui_choice_button`, `eui_row_button`, `eui_nav_button`,
+    `eui_card_button`, `eui_toggle`, `eui_checkbox`, `eui_select`, `eui_keycap`
+- **Six states.** Each button style draws them with the kit art:
+  - **Normal and disabled** are ordinary Ren'Py idle and insensitive.
+  - **Hover** comes from `EuiHoverSkin`, which also shows **pressed** (the kit's pressed surface, while
+    the mouse button is down) and **focused**. Focused shows the kit's focus ring, only when focus came
+    from the keyboard or a controller, as CSS `:focus-visible` does.
+  - **Selected** is Ren'Py selected. For capsules it is the primary surface, as the boards' pill groups
+    show it.
+  - The 1 px lift (hover up, pressed down) is the `eui_lift` transform. `eui_button` already applies it.
+- **No forced uppercase.** Text keeps the case it is written in. Only rose group labels are capitalised,
+  at display time, via `eui_group_text()` or the `eui_group_label` widget.
+
+## Widgets
+
+Every widget takes its text from the caller, so labels come from `L("...")` in all five languages.
+Widgets with content take it by `transclude`.
+
+| Widget | Use |
+|---|---|
+| `eui_backdrop(mode=None)` | Front-menu background: pre-blurred main-menu art (light/dark/twilight follows `persistent.mm_mode`) under the plum tint |
+| `eui_chrome(title, icon, back_label, back_action)` | Screen title, back button and hairline at the board positions |
+| `eui_panel(kind, xsize, ysize, padding)` | Any frame from the list above, with content |
+| `eui_scroll(xsize, ysize)` | Scrolling viewport with the kit scrollbar (mouse wheel, keyboard and controller) |
+| `eui_modal(title, close_action, close_label, xsize, ysize, icon)` | Modal panel over a dimmed backdrop; Esc closes it |
+| `eui_journal(xsize, ysize)` + `eui_journal_pages()` | The two-page journal, with page rectangles for content |
+| `eui_empty_state(icon, title, message)` | An honest "nothing here yet" panel |
+| `eui_button(label, action, kind, size, icon, ...)` | Capsule button; `kind` is `normal`, `primary` or `ghost` |
+| `eui_icon_button(icon, action, tooltip)` | 46 px round button; the tooltip is its accessible name |
+| `eui_tabs(tabs, xsize)` | Panel tabs; `tabs` are `(label, action, icon)` |
+| `eui_segmented(options)` | Pill group; `options` are `(label, action)` |
+| `eui_nav_rail(items)` | Vertical navigation; `items` are `(label, icon, action)` |
+| `eui_row(label, value, description)` | Settings row, with a control by transclude and a hairline |
+| `eui_toggle`, `eui_toggle_row`, `eui_checkbox` | Switches; the whole row is one button |
+| `eui_slider(value)`, `eui_slider_row(label, value, value_text)` | Kit slider; `value` is any Ren'Py BarValue, for example `Preference("music volume")` |
+| `eui_select(value_label, action)` + `eui_select_popup(options, pos)` | Select field and its option list |
+| `eui_choice_button(caption, action, number)` | Story choice |
+| `eui_card_button(action)` | Selectable card with content |
+| `eui_progress(value, maximum, xsize, kind)` | Quest or loading bar |
+| `eui_tag`, `eui_ribbon`, `eui_keycap`, `eui_key_hint`, `eui_badge`, `eui_stat_card` | Small display pieces |
+| `eui_nameplate(who, color)`, `eui_dialogue_box(who, what)` | Dialogue pieces |
+| `eui_toast(message, kind, icon)` | Toast in the five kit variants |
+
+A new screen built from the kit looks like this:
+
+```renpy
+screen my_feature():
+    tag menu
+    use eui_backdrop()
+    use eui_chrome(L("my_title"), icon="star", back_label=L("pref_button_back"), back_action=Return())
+    fixed:
+        pos (EUI_PAGE_MARGIN, 160)
+        use eui_panel("shadow", xsize=900, ysize=600):
+            vbox:
+                spacing EUI_SPACE_MD
+                use eui_group_label(L("my_group"))
+                use eui_slider_row(L("pref_label_music_volume"), Preference("music volume"), xsize=780)
+                use eui_button(L("my_action"), Return(), kind="primary", size="lg")
+```
+
+## Languages and text
+
+- **All player text goes through `L(key)`.** New keys go into all five tables in `game/lang/`; English is
+  the fallback.
+- **Lora and Nunito cover every character** the five languages use (checked by the test tool).
+- **Don't use the arrow glyphs** ← and → (U+2190/2192): neither font has them. Use `eui_icon` or plain
+  text.
+- **Escape square brackets.** `[` starts interpolation in Ren'Py text; write `[[` for a literal bracket.
+- **Plan for longer translations.** Widgets size to their text, so leave room: German labels are often 30 %
+  longer.
+
+## Keyboard, controller and motion
+
+- **Focus.** All controls are ordinary Ren'Py buttons and bars, so arrow keys, the d-pad and the game's
+  controller remapping move focus as before. The focus ring shows only for keyboard or controller focus.
+- **Reduced motion.** `eui_reduced_motion()` is True when the engine's transitions preference is off, or
+  when the game's own "menu animations" setting is off. Every kit transform then uses a duration of 0.
+
+## The component showcase (developer only)
+
+- **Opening it.** Run the game from the Ren'Py SDK, then press **Shift+U** anywhere, or run
+  `call eui_showcase` from the console.
+- **Pages:** Buttons, Controls (every state of every control), Type (fonts and palette), Panels, Journal,
+  Story, Icons, Live (working controls, with keyboard focus) and Languages (real `L()` strings in all five
+  languages, missing keys and a glyph check).
+- **In built games it cannot open.** `config.developer` is False there, the shortcut isn't registered, and
+  `game/ui_kit/dev/` isn't packaged.
+
+## Tests and tools
+
+```
+python -B tools/build_ui_kit_assets.py [--check]
+python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
+python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
+```
+
+`test_ui_pass2.py` runs everything in temporary copies and never touches real saves. It checks:
+- lint, with no added warnings
+- 43 engine renders against the kit PNGs (mean difference limit 1.5/255)
+- 17 showcase screenshots at 1080p and 720p, all five languages, and keyboard focus
+- font coverage
+- a release simulation, and lint with the dev folder removed
+
+`capture_ui_before.py` records every current screen in both routes, as the baseline for side-by-side
+comparison.
+
+## Known limits
+
+- **One background object per style.** Ren'Py has one hover state, and a style's background object is
+  shared by all its buttons. Live, that is fine, because only one widget is focused at a time. The
+  showcase therefore draws its fixed-state previews from `EUI_SKINS` instead.
+- **Thin bars differ slightly from the kit.** The 4–8 px progress-bar tracks differ from the kit's 1x PNGs
+  by a mean of up to 1.3/255, because the 2x art is downsampled. They look identical at 100 %.
+- **Cocoa text on primary buttons.** Primary capsules use cocoa text, as on the boards, rather than the
+  kit CSS's white. White on pink has a contrast of 2.5:1; cocoa reaches about 4.5:1.

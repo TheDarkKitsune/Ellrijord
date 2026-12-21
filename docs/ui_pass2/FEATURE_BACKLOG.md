@@ -1,0 +1,104 @@
+# UI Pass 2 — feature backlog (shown on the boards, not in the game)
+
+The 32 reference boards show features the game does not have. The rules for Pass 2:
+- **Nothing here will be faked:** no placeholder data dressed up as a working feature.
+- **Nothing that does exist will be removed** to match a board.
+- Each item stays in this backlog until the owner decides to build it. Many need new data, content or
+  saved state, so they are listed for future updates rather than this pass.
+
+The decision ids (D-B1 and so on) refer to [UI_PASS2_PLAN.md §6](UI_PASS2_PLAN.md), where several items
+come with a recommendation. "Pass 2 handles it as" says what the redesigned screen shows until the
+feature exists.
+
+## Main menu
+
+| Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
+|---|---|---|---|
+| A real Continue (load the newest save) | Continue opens the Load screen | Pick the newest manual, quick or auto save (D-B1) | Decided at B1 |
+| News unread marker | No read state | `persistent.news_read` (D-C1) | Hidden until D-C1 |
+
+## Settings
+
+The engine supports several of these settings, but the game doesn't expose them yet:
+- **Master volume.** `Preference("main volume")`. Pass 2 handles it in B2, per D-B6.
+- **Reduce motion.** `Preference("transitions")` and the Pass 2 menu animations. Pass 2 handles it in B2,
+  per D-B6.
+
+These have no support in the engine or the game:
+- **Resolution list and UI scale.** This needs a scaling design, because the game is fixed at 1920×1080.
+  Pass 2 leaves it out.
+- **Character animations toggle.** There are no character animations to toggle. Pass 2 leaves it out.
+- **Voice sustain and voice language.** The game has no voice acting. Pass 2 leaves it out.
+- **Quick-save toggle and wheel-rollback option.** These need new preferences. Pass 2 leaves them out.
+- **Collection notifications toggle.** This needs a new preference that the notify calls check. Pass 2
+  leaves it out.
+- **Keyboard rebinding.** This needs a rebinding UI over `config.keymap`. Pass 2 shows the shortcuts
+  read-only (D-B7), and controller remapping keeps working.
+- **Reduce flashing, larger pointer and subtitles.** These need content and assets. Pass 2 leaves them
+  out.
+
+## News
+
+| Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
+|---|---|---|---|
+| Categories, dates, authors | `NEWS_ITEMS` has a title, body and art only | Optional fields on `NEWS_ITEMS` (D-C1) | Decided at C1 |
+| Unread, pinned, mark all read | None | `persistent.news_read` (D-C1) | Decided at C1 |
+| Real article text | Placeholder body text in all languages | Owner writes the news | Owner content |
+
+## Extras
+
+| Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
+|---|---|---|---|
+| World Codex | No lore data anywhere | A lore data set and unlock rules | Left out; the panel is used for Secret codes and Credits (D-C2) |
+| Collections, Characters, Minigames pages in Extras | They exist only in-game (journal, two minigames) | Read-only views over the same persistent data; a safe minigame replay launcher | D-C2 |
+| Achievement tiers (bronze to platinum medals) | No tier data | A small `tier` map per achievement (D-C3) | D-C3 |
+| Cooking with Hana; classroom quizzes | Not in the game | New minigames | Left out |
+| Track durations | Not stored as data | Read from the engine where it can report it | Shown where available (C5) |
+| DLC cover art other than Starlit Paws | Only `gui/menu/starlit_paws.png` | Cover art per story | Real art only (C6) |
+| Real DLC ownership | Dev toggle (bug #4) | Ownership rules for the two real stories (D-C4) | D-C4 |
+
+## Player journal (hub)
+
+**Quests:**
+- Objectives and steps, a timeline, optional, locked and failed states, pins and tracking.
+- Today, quests have a description, giver, progress count and completion only.
+- Building these needs per-quest objective data and a per-save `ell_pinned_quest` (D-D3).
+- Pass 2 leaves them out (D-D3).
+
+**Inventory:**
+- Categories, descriptions (except fish), use, equip, drop, and quantity display.
+- Today there are slots and item ids; fish have metadata in `ELL_FISHING_SPECIES`.
+- Building these needs item metadata and action rules.
+- Pass 2 shows quantities and fish metadata (D4), with no invented actions.
+
+**Characters:**
+- Relationship and affection values.
+- Today the hub hearts are static, and there are 4 hard-coded profiles.
+- Building this needs a relationship system.
+- Pass 2 hides the hearts (D-D2).
+
+**Collectibles:**
+- Paw Prints, Dream Fragments and Mystic Relics content.
+- Today only plushies and picture frames have storage.
+- Building them needs content, storage and totals (D-D1).
+- Pass 2 shows them as "coming later" or hides them (D-D1).
+
+**Travel from the journal:**
+- Today travel is free-roam only.
+- Pass 2 leaves it out: the map is for information only (D8), with no teleporting.
+
+**Playtime and chapter progress:**
+- Today only per-slot playtime exists in persistent data.
+- Building it needs save metadata (D-B4).
+- Pass 2 shows it where D-B4 records it.
+
+**Mini Tsuki hint:**
+- Today only the free-roam tutorial state exists.
+- Building more needs hint content per situation.
+- Pass 2 shows it only when the tutorial has a step (D-D4).
+
+## Dialogue
+
+| Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
+|---|---|---|---|
+| History screen | History is recorded (`config.history_length = 250`), but the screen says "History is disabled" | A styled History screen (D-B2) | D-B2 |

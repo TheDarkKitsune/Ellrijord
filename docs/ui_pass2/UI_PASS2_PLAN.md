@@ -1,6 +1,9 @@
 # Ellrijord UI Redesign — Pass 2 · Implementation plan
 
-Status: **proposal, awaiting owner review.** No game file has been changed.
+Status: **approved 2026-12-20 (decisions D1–D3 as recommended).** Phase A is complete. See
+[../UI_PASS2_STATUS.md](../UI_PASS2_STATUS.md) for the current phase, and [UI_KIT_GUIDE.md](UI_KIT_GUIDE.md)
+for the kit as built. Phase A renamed the planned `ell_*` / `game/ui_pass2` names to `eui_*` /
+`game/ui_kit` (see §3.1).
 Companion documents: [UI_PASS2_AUDIT.md](UI_PASS2_AUDIT.md) (facts about the current
 game and the kit) and [../UI_PASS2_STATUS.md](../UI_PASS2_STATUS.md) (live progress).
 
@@ -32,10 +35,10 @@ in "Decisions" below. It will not be faked.
    `persistent.*` keys stay as they are, along with achievement IDs, quest IDs, item
    IDs, unlock keys, labels, dialogue and route logic. If new data is needed, it gets
    a new `default` and is added only with approval.
-5. **Restyle through new `ell_*` styles,** not by editing shared ones. Free roam, the
+5. **Restyle through new `eui_*` styles** (the UI kit), not by editing shared ones. Free roam, the
    minigames, the PC desktop and credits inherit `news_*`, `inv_*` and `ui_png_button`,
    so those stay untouched.
-6. **Keep all six languages working.** New strings go through the existing `L()`
+6. **Keep all five languages working** (en_gb, de_de, fr_fr, es_es, pt_br). New strings go through the existing `L()`
    dictionaries, with an English fallback. Layouts wrap instead of clipping.
 7. **Small, reviewable commits on a branch.** Each phase ends at a checkpoint (§5) and
    I stop for your review.
@@ -72,18 +75,26 @@ At every checkpoint:
 ### 3.1 New files (isolated; nothing existing is overwritten in Phase A)
 
 ```
-game/gui/ellrijord/            curated subset of kit PNG_2x (~120 files), original folder names
-game/gui/ellrijord/PROVENANCE.md   source, licence/ownership note, list of files and margins
-game/gui/ellrijord/derived/    tool-generated only: pre-blurred menu art (light/dark/twilight)
+As built in Phase A (names changed from the proposal: `eui_` instead of `ell_`, because the game already
+has 18 `ell_*` styles and 30 `ell_*` screens):
+
+game/gui/ellrijord/            107 unmodified kit PNG_2x files, original folder names
+game/gui/ellrijord/derived/    tool-generated: tiled dashed frames, journal halves and spine, drawn
+                               states (card hover/selected, focus rings, slider, toggle, icon variants),
+                               masks, pre-blurred menu art (light/dark/twilight)
+game/gui/ellrijord/PROVENANCE.md, assets.json   source of every file, drawing check, margins
 game/fonts/lora/, game/fonts/nunito/   (decision D1) + OFL licence files
-game/ui_pass2/ell_tokens.rpy   palette, font names, type scale, spacing, motion durations
-game/ui_pass2/ell_assets.rpy   ell_img(), ell_frame(), ell_capsule(), ell_tab(), ell_journal_spread()
-game/ui_pass2/ell_styles.rpy   ell_* styles (buttons, text, frames, bars, toggles, keycaps, tags)
-game/ui_pass2/ell_widgets.rpy  reusable screen fragments (chrome, rail, rows, cards, modal, empty state)
-game/ui_pass2/ell_motion.rpy   150–250 ms fades/slides; reduced-motion bypass
-game/ui_pass2/screens/*.rpy    one file per area, added phase by phase
-tools/build_ui_pass2_assets.py reproducible derived-asset build (same pattern as build_*_assets.py)
-tools/test_ui_pass2.py         screenshot and assertion harness (same pattern as test_pc_desktop.py)
+game/ui_kit/eui_tokens.rpy     palette, font names, type scale, spacing, capsule sizes, motion durations
+game/ui_kit/eui_assets.rpy     eui_image(), eui_frame(), eui_icon(), EUI_FRAMES, state skins, meters
+game/ui_kit/eui_styles.rpy     eui_* styles (text roles, capsules, tabs, rows, frames, bars, toggles)
+game/ui_kit/eui_widgets.rpy    reusable screens (chrome, rail, rows, cards, modal, journal, empty state)
+game/ui_kit/eui_motion.rpy     120–250 ms fades/slides/pops; reduced-motion bypass
+game/ui_kit/eui_build.rpy      build rules: game/ui_kit/dev/** is never packaged
+game/ui_kit/dev/eui_showcase.rpy   developer-only component showcase (config.developer only)
+game/ui_kit/screens/*.rpy      (Phases B–D) one file per area, added phase by phase
+tools/build_ui_kit_assets.py   reproducible asset build with --check
+tools/test_ui_pass2.py         lint, pixel comparison, showcase screenshots, fonts, release simulation
+tools/capture_ui_before.py     "before" screenshots of every current screen in both routes
 ```
 
 ### 3.2 Replacing screens safely
@@ -111,7 +122,7 @@ tools/test_ui_pass2.py         screenshot and assertion harness (same pattern as
   1440×810 grid, so positions scale by 4/3.
 - **Asset resolution.** PNG_2x, drawn at zoom ≈0.5–0.75, keeps edges crisp in 1080p
   fullscreen and in 1280×720 windowed.
-- **Capsule buttons.** `Nine_Slice/button_*` 2× is used at margins (50,48,50,48) and
+- **Capsule buttons.** `Buttons/*` 2× is used at margins (50,48,50,48) (25/24 at 1×) and
   built at its native 100 px height, then zoomed to the target height (for example
   75 px for the main Continue button). Corners stay perfect circles.
   - The hover, pressed, disabled and focus states are the kit's own PNGs.
@@ -180,7 +191,8 @@ is never copied or split.
 - A3. Write the style layer: tokens, assets, styles, widgets and motion.
 - A4. Build the developer-only component sheet and complete the fidelity check (§3.3).
 - A5. Write `tools/test_ui_pass2.py` and capture "before" screenshots of every current
-  screen in both routes.
+  screen in both routes (`tools/capture_ui_before.py`).
+- Done 2026-12-21; see the status file for results and the checkpoint tag.
 
 **Checkpoint A:** component-sheet screenshots next to the kit preview, lint equal to the
 baseline, status doc.
@@ -463,3 +475,6 @@ phase. My recommendation is in bold.
 
 Where the new UI must touch one of these (2, 5, 7, 9, 12–16), I'll ask first and
 explain the change.
+
+The live register, with severity and planned phase for each of these and the issues found in Phase A, is
+[BUG_REGISTER.md](BUG_REGISTER.md).

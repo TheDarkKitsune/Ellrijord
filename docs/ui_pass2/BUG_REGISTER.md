@@ -1,0 +1,74 @@
+# UI Pass 2 — pre-existing bug register
+
+These bugs were already in the game before UI Pass 2 started (baseline `ui-pass2-baseline`, `a547cde`, plus
+the owner's work-in-progress commit `195537c`). **None of them is fixed in Phase A**, which changes nothing a
+player sees. Each row names the phase whose screen work touches the code involved. A fix that changes game
+logic, saved data or content is proposed at that phase and made only with the owner's approval.
+
+**Severity:**
+- **High:** loses player data, blocks progress or may crash.
+- **Medium:** visibly wrong, or a developer tool exposed to players.
+- **Low:** cosmetic, or a code-health issue.
+
+**Found:**
+- *audit*: the Phase 0 audit (2026-12-20).
+- *A-lint*: the baseline lint report.
+- *A-text*: the Phase A check of the language tables.
+- *A-shots*: the Phase A "before" screenshots.
+
+| # | Where | Issue | Sev. | Found | Planned | Status |
+|---|---|---|---|---|---|---|
+| 1 | `scripts/script.rpy:52,64-69` | `finalize_mc_profile()` calls `set_mc_gender()`, which overwrites the first name the player typed with Akari or Kaito. | High | audit | Outside the UI scope (profile logic). A separate one-line fix with approval. Best done right after B1, whose New Game flow is tested anyway. | open |
+| 2 | `custom_inventory_menu.rpy:1157-1158` | Opening the hub runs `inventory.ensure_shape(28, 7, False)`. This re-locks slots and drops any extra slots, including their items. | High | audit | D4 (Inventory). Ask before changing the call. | open |
+| 3 | `custom_secrets_codes.rpy` | FOGRESET and MUTEVAULT wipe the collectibles, gallery and music unlocks without confirmation. VOIDMODE sets a flag that nothing reads. | High | audit | C7. Route both codes through the new confirm modal. Report VOIDMODE to the owner. | open |
+| 4 | `custom_dlc_menu.rpy:217-368` | **Developer tool exposed to players.** The DLC "Dev" ownership panel is visible to everyone. Free DLC starts unowned, so neither story can be played without that panel. `academy_window_pack` is never granted. | High | audit, A-shots | C6, after decision D-C4. Gate the panel behind `config.developer` and decide the real ownership rules. Gating it before D-C4 would lock players out of both stories. | open |
+| 5 | `achievements.rpy:627` | Achievements Close uses `Return()`, while every other Extras page uses `ShowMenu("extra_menu")`. | Low | audit | C4 | open |
+| 6 | Starlit Paws DLC | `audio/Ambience/Wind Soft.wav` and `Dream_Meadow_Ambience.wav` don't exist (lint, 4 warnings). The paw-print counter is never set, so the secret epilogue can't be reached. | High | audit, A-lint | Outside the UI scope (DLC content). The owner supplies the audio and decides the counter. | open |
+| 7 | `custom_save_files.rpy` | Autosaves and quick saves can't be seen on the load screen. Playtime is written before the confirm prompt, so a cancelled save still changes it. | Medium | audit | B3 (save/load) | open |
+| 8 | several | `credits_entries`, the gallery lists and `save_ui_selected_slot` are `default` (stored in every save) rather than `define`. Old saves carry stale copies. | Low | audit | B3 and C3. Ask first, because changing `default` to `define` affects how old saves load. | open |
+| 9 | Gallery | Empty categories are filled with 12 fake "unlocked" tiles that show the main-menu art. | Medium | audit | C3. Replace them with an honest empty state. | open |
+| 10 | `options.rpy:70-71` | `config.thumbnail_width` and `config.thumbnail_height` are defined twice (also in `gui.rpy:236-237`). Two lint warnings. | Low | audit, A-lint | E | open |
+| 11 | `lang/de_de`, `fr_fr`, `pt_br` | Six values contain a literal `\n` that shows on screen as "\n": `news_summary`, the five news bodies and `extra_image_gallery_body`. es_es is correct. | Medium | audit, A-text | C1 (News) and C3 | open |
+| 12 | Music room | **Developer tool exposed to players.** The "LAYOUT SELECT" panel (Layout 1–5) appears in the shipping screen. | Medium | audit, A-shots | C5. Limit it to `config.developer`. | open |
+| 13 | `custom_preferences.rpy:1404-1518` | Reset to defaults sets `text_cps` and `afm_time` to `None`, so a crash on the next slow text is likely (untested). There is no confirmation. | High | audit | B2 | open |
+| 14 | `custom_preferences.rpy:1387` | Mute All writes the `"sound"` mixer instead of `"sfx"`, so sound effects and ambience are not muted. | Medium | audit | B2 | open |
+| 15 | Audio and Access tabs | The self-voicing ducking value is inverted and appears twice. Reset sets it to 0.0, which is full silence. | Medium | audit | B2 | open |
+| 16 | `controls_tab.rpy:35-59` | The keyboard shortcut list is hard-coded and partly wrong. | Low | audit | B2 (decision D-B7: read it from `config.keymap`) | open |
+| 17 | `.vscode/settings.json` | The warp setting points at a missing `d:/WorkSpaces/RenPy/renpy-8.5.3-sdk`. The working SDK is `C:\Users\Galax\Desktop\renpy-8.5.1-sdk`, which is really 8.5.3. | Low | audit | Owner's editor setting; not game code. | open |
+| 18 | `lang/de_de`, `fr_fr`, `es_es`, `pt_br` | **No diacritics at all.** 0 of 179 values per language contain a non-ASCII letter, for example "MUSIKLAUTSTARKE" (Musiklautstärke), "Uberspringen" (Überspringen), "Francais (FR)", "Espanol (ES)", "Portugues (BR)", "Parametres", "Galeria de imagenes". Lora and Nunito contain every accented letter these languages need (checked in Phase A), so correct spelling now displays properly. | Medium | A-text | Per screen in B–D, as each screen's strings are moved to the new layout. Corrected spellings go to the owner or a translator for review. Full language QA in E. | open |
+| 19 | all five language tables | About 81 values per language, English included, are stored in capitals (for example "MUSIC VOLUME", "SKIP UNSEEN TEXT"). The redesign uses sentence case and the brief says not to force uppercase; only rose group labels are capitalised, at display time. | Low | A-text | Per screen in B–D. The new screens use sentence-case values, and the old screens are retired with them. | open |
+| 20 | `lang/de_de`, `fr_fr`, `es_es`, `pt_br` | `mm_twilight_mode` and `mm_tip_twilight_mode` are missing, so the twilight toggle falls back to English. The Phase A showcase shows "[en] TwilightMode" there. | Low | A-text | B1 (main menu) | open |
+| 21 | `backend/controller_support/controller_input.rpy:112` | `"<>,.?/\|"` is an invalid escape sequence. Python 3.12 prints a SyntaxWarning at every start, and a future Python will reject it. | Low | A-lint | E (one-character fix: a raw string) | open |
+| 22 | `scripts/script.rpy:4,387` | `default run_ui_test_demo = True`, but the label `ui_test_demo` doesn't exist. The call is guarded by `renpy.has_label`, so it's harmless, but lint reports it. | Low | A-lint | E (remove or set False, with approval) | open |
+
+## Developer tools and release builds
+
+Requirement 9 is that developer-only tools are inaccessible to players in release builds.
+
+- **New in Phase A.** The component showcase (`game/ui_kit/dev/`) opens only when `config.developer` is
+  True. That is the case when the game is run from the Ren'Py SDK, and never in a built game, which
+  contains `game/script_version.txt`.
+  - Its shortcut (Shift+U) is registered only in developer mode.
+  - The build rules also leave the whole `game/ui_kit/dev/` folder out of distributions.
+  - `tools/test_ui_pass2.py` checks all three: it simulates a release and lints the game without the
+    folder.
+- **Already in the game.** #4 (DLC Dev panel) and #12 (music-room layout selector) are visible to players
+  today. They are scheduled for C6 and C5 rather than Phase A:
+  - Phase A must not change gameplay.
+  - Hiding #4 before decision D-C4 would make both bonus stories unplayable.
+- **Checked and fine.** There is no `config.console` or forced `config.developer` anywhere in the game, so
+  the Ren'Py console and developer menu stay off in built games.
+
+## Pre-existing lint (for reference)
+
+`docs/ui_pass2/baseline_lint.txt`: 320 warnings, 0 script errors, 155 screens.
+
+| Count | Kind | Notes |
+|---|---|---|
+| 207 | "Could not evaluate … in the who part of a say statement" | Characters created at runtime by `day1_ensure_characters()`. Expected, not a bug. |
+| 103 | "… is not an image" | `scene expression` paths and images declared at runtime. |
+| 4 | "… is not loadable" | #6 |
+| 2 | `config.thumbnail_*` defined twice | #10 |
+| 1 each | `_day1_music` filename not evaluable; `hide tsuki` without a declared image; call to the missing `ui_test_demo`; the escape-sequence warning | #22, #21 |
+
+Every Pass 2 checkpoint must add 0 warnings to this list.
