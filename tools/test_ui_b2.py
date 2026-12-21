@@ -162,6 +162,13 @@ init 999 python:
         renpy.scene(layer='screens')
         store.suppress_overlay = False
 
+    def eb2_scroll_to_end():
+        def visit(d):
+            if isinstance(d, renpy.display.viewport.Viewport):
+                d.yadjustment.change(d.yadjustment.range)
+        renpy.get_screen('preferences').visit_all(visit)
+        renpy.restart_interaction()
+
     def eb2_settings(**values):
         for k, v in values.items():
             setattr(_preferences, k, v)
@@ -534,9 +541,27 @@ label _eb2_start:
                     eb2_capture('settings-controls-%s-text-150' % _sub, 'controls', _sub, delay=1.5)
             else:
                 eb2_capture('settings-%s-text-150' % _tab, _tab, delay=1.5)
+        # The same pages scrolled to their end, then everything again in German (the longest labels).
+        for _lang in ('en_gb', 'de_de'):
+            persistent.ui_lang = _lang
+            _suffix = '' if _lang == 'en_gb' else '-' + _lang
+            for _tab in EB2_TABS:
+                for _sub in (EB2_SUBS if _tab == 'controls' else (None,)):
+                    _name = 'settings-%s-text-150%s' % (_tab + ('-' + _sub if _sub else ''), _suffix)
+                    if _suffix:
+                        eb2_capture(_name, _tab, _sub, delay=1.5)
+                    eb2_capture(_name + '-end', _tab, _sub, delay=1.5, prepare=eb2_scroll_to_end)
+        for _lang in ('fr_fr', 'es_es', 'pt_br'):
+            persistent.ui_lang = _lang
+            for _tab in EB2_TABS:
+                for _sub in (EB2_SUBS if _tab == 'controls' else (None,)):
+                    eb2_capture('settings-%s-text-150-%s' % (_tab + ('-' + _sub if _sub else ''), _lang), _tab, _sub, delay=1.5)
+        persistent.ui_lang = 'en_gb'
         renpy.run(Preference('font transform', 'opendyslexic'))
-        for _tab in ('text', 'access', 'display'):
-            eb2_capture('settings-%s-text-150-opendyslexic' % _tab, _tab, delay=1.5)
+        for _tab in EB2_TABS:
+            for _sub in (EB2_SUBS if _tab == 'controls' else (None,)):
+                _name = 'settings-%s-text-150-opendyslexic' % (_tab + ('-' + _sub if _sub else ''))
+                eb2_capture(_name, _tab, _sub, delay=1.5)
         renpy.run(Preference('font size', 1.0))
         renpy.run(Preference('font line spacing', 1.0))
         for _tab in ('text', 'gameplay'):
@@ -615,21 +640,34 @@ def compare_preview(shots, style):
                 ok=mean <= PROBE_LIMIT, detail='%.2f' % mean)
 
 
-# Points just inside the right end of a row's toggle, at 100 % text: the three Audio toggles (right column) and
-# Scene transitions (Display, left column). A toggle that drifted left leaves bare paper there.
-ROW_EDGE_POINTS = [('settings-audio-en_gb', (1775, 343)), ('settings-audio-en_gb', (1775, 400)),
-                   ('settings-audio-en_gb', (1775, 527)), ('settings-display-en_gb', (1140, 769))]
+# Rows whose switch must end exactly where the row's hairline ends, at 100 % text: (capture, name, a box from
+# left of the switch to past the column's end and from above the switch to just above its row's hairline or
+# description, the column's last pixel). Edges are measured, so it doesn't matter whether the switch is on or off.
+ROW_SWITCHES = [('settings-audio-en_gb', 'Mute all', (1600, 322, 1797, 366), 1790),
+                ('settings-audio-en_gb', 'Pause in the background', (1600, 378, 1797, 422), 1790),
+                ('settings-audio-en_gb', 'Pause when minimised', (1600, 506, 1797, 550), 1790),
+                ('settings-access-en_gb', 'Reduce motion', (960, 322, 1177, 366), 1152),
+                ('settings-display-en_gb', 'Scene transitions', (960, 747, 1177, 791), 1152)]
 PAPER = (255, 250, 244)
+SWITCH_WIDTH = 60
+
+
+def switch_edges(image, box):
+    """First and last x in the box that isn't bare paper."""
+    crop = image.crop(box)
+    xs = [x for x in range(crop.width) for y in range(crop.height)
+          if max(abs(a - b) for a, b in zip(crop.getpixel((x, y)), PAPER)) >= 6]
+    return (box[0] + min(xs), box[0] + max(xs)) if xs else None
 
 
 def check_row_edges(shots):
     from PIL import Image
-    bare = []
-    for name, point in ROW_EDGE_POINTS:
-        pixel = Image.open(shots / (name + '.png')).convert('RGB').getpixel(point)
-        if max(abs(a - b) for a, b in zip(pixel, PAPER)) < 6:
-            bare.append((name, point))
-    return dict(name='row controls sit at the right end of their rows', ok=not bare, detail=str(bare))
+    wrong = []
+    for name, row, box, end in ROW_SWITCHES:
+        edges = switch_edges(Image.open(shots / (name + '.png')).convert('RGB'), box)
+        if edges is None or abs(edges[1] - end) > 1 or abs(edges[1] - edges[0] + 1 - SWITCH_WIDTH) > 1:
+            wrong.append((row, edges, end))
+    return dict(name='row switches end exactly at the right end of their rows', ok=not wrong, detail=str(wrong))
 
 
 def main():
@@ -654,7 +692,7 @@ def main():
         (project / 'game/zz_eb2_test.rpy').write_text(HARNESS, encoding='utf-8')
         if args.only_probe:
             (project / 'only-probe').write_text('1')
-        completed = run_game(command, project, env, 'b2', timeout=900)
+        completed = run_game(command, project, env, 'b2', timeout=1500)
         if (project / 'progress.txt').exists():
             shutil.copy2(project / 'progress.txt', out / 'progress.txt')
         results = project / 'results.json'
