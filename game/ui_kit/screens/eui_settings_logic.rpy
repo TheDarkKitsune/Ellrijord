@@ -497,7 +497,12 @@ init -14 python:
                           "left shift": "st_kn_shift", "right shift": "st_kn_shift", "left alt": "st_kn_alt", "right alt": "st_kn_alt"}
     EUI_TEST_MOUSE = {1: "st_kn_click_left", 2: "st_kn_click_middle", 3: "st_kn_click_right",
                       4: "st_kn_wheel_up", 5: "st_kn_wheel_down"}
-    eui_input_test_state = {"input": None, "glyph": None, "actions": []}
+    # lang: the language the names were written in; the page shows them only while it is still the chosen one.
+    eui_input_test_state = {"input": None, "glyph": None, "actions": [], "lang": None}
+
+    def eui_volume_label_size(cards, width):
+        """One label size for all the volume cards, at which the longest name fits its card."""
+        return min(eui_fit_size(L(c[0]), "eui_label_text", EUI_SIZE_LABEL, width) for c in cards)
 
     class EuiInputTest(renpy.Displayable):
         """Shows what the last key, mouse button or controller button pressed does in the game. It reads the
@@ -557,7 +562,7 @@ init -14 python:
                 for action, label_key in EUI_TEST_ACTIONS:
                     if up in config.keymap.get(action, []) and L(label_key) not in done:
                         done.append(L(label_key))
-            eui_input_test_state.update(input=name, glyph=glyph, actions=done)
+            eui_input_test_state.update(input=name, glyph=glyph, actions=done, lang=get_ui_lang())
             renpy.restart_interaction()
             return None
 

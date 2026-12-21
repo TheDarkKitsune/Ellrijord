@@ -43,7 +43,7 @@ screen preferences():
     use eui_backdrop()
     use eui_chrome(L("st_title"), "gear_rose", st_back_label, st_back)
 
-    text L("st_preferences") style "eui_on_dark_text" size EUI_SIZE_LABEL pos (67, 160)
+    text L("st_preferences") style "eui_on_dark_text" size EUI_SIZE_LABEL pos (67, 160) yoffset eui_title_lift(EUI_SIZE_LABEL)
     fixed:
         pos (65, 205)
         fit_first True
@@ -59,7 +59,7 @@ screen preferences():
         xysize (1387, 844)
         padding (0, 0)
         fixed:
-            text st_title style "eui_title_text" size EUI_SIZE_TITLE pos (42, 22) yoffset eui_title_lift(EUI_SIZE_TITLE)
+            text st_title style "eui_title_text" size eui_title_size(EUI_SIZE_TITLE) pos (42, 22) yoffset eui_title_lift(EUI_SIZE_TITLE)
             add Solid(EUI_LINE) pos (44, 97) xysize (1301, 1)
 
             fixed:
@@ -79,11 +79,14 @@ screen preferences():
                     use eui_settings_access()
 
             add Solid(EUI_LINE) pos (42, 757) xysize (1301, 1)
-            text L("st_footer_note") style "eui_muted_text" pos (46, 802) yanchor 0.5
+            text L("st_footer_note") style "eui_muted_text" size eui_fit_size(L("st_footer_note"), "eui_muted_text", EUI_SIZE_SMALL, 1003) pos (46, 802) yanchor 0.5 yoffset eui_label_nudge(EUI_SIZE_SMALL)
             fixed:
-                pos (1073, 776)
-                xysize (268, 53)
-                use eui_button(L("st_done"), st_back, kind="primary", xsize=268)
+                # Centred in the footer, so a taller button (large text) stays inside the panel.
+                pos (1073, 759)
+                xysize (268, 85)
+                vbox:
+                    yalign 0.5
+                    use eui_button(L("st_done"), st_back, kind="primary", xsize=268)
 
     key "game_menu" action st_back
     # The controller's B (Circle) button is the game's own "cancel" event (see controller_remap.rpy).
@@ -104,40 +107,45 @@ screen preferences():
 
 ## The scrolling two-column body of a page: transclude an hbox holding the two columns.
 screen eui_settings_body(ysize=EUI_ST_VIEW_H):
-    viewport:
-        style_prefix "eui"
+    fixed:
         xysize (EUI_ST_VIEW_W, ysize)
-        scrollbars "vertical"
-        mousewheel True
-        frame:
-            style "empty"
-            padding (EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD)
-            transclude
+        # The board's vertical hairline between the columns; it stays in place while they scroll.
+        add Solid(EUI_LINE) pos (EUI_FOCUS_PAD + EUI_ST_LEFT + 26, EUI_FOCUS_PAD) xysize (1, ysize - 2 * EUI_FOCUS_PAD)
+        viewport:
+            style_prefix "eui"
+            xysize (EUI_ST_VIEW_W, ysize)
+            scrollbars "vertical"
+            mousewheel True
+            frame:
+                style "empty"
+                padding (EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD)
+                transclude
 
-## The board's vertical hairline between the columns, with its spacing.
-screen eui_settings_divider(ysize=EUI_ST_VIEW_H - 2 * EUI_FOCUS_PAD):
-    null width 26
-    add Solid(EUI_LINE) xsize 1 ysize ysize
-    null width 32
+## The gap between the columns (eui_settings_body draws the hairline in it).
+screen eui_settings_divider():
+    null width 59
 
 ## A column: a rose group label, then its rows.
 screen eui_settings_group(label):
     vbox:
         spacing 12
+        first_spacing 12 - eui_line_extra(EUI_SIZE_GROUP)
         use eui_group_label(label)
         transclude
 
 ## Pill group with an optional caption: options (label, action, selected).
 screen eui_settings_pills(options, label=None, xsize=None):
     vbox:
-        spacing 10
+        spacing 10 - eui_line_extra(EUI_SIZE_BODY)
         if label:
             text label style "eui_row_text"
         hbox:
             spacing 8
             box_wrap True
+            box_wrap_spacing 8
             for _o in options:
-                use eui_button(_o[0], _o[1], size="sm", selected=_o[2], xsize=xsize)
+                use eui_button(_o[0], _o[1], size="sm", selected=_o[2],
+                               xsize=(eui_pill_width(_o[0], "sm", xsize) if xsize else None))
 
 ## A labelled select field on its row.
 screen eui_settings_select(label, value_label, options, name, xsize, field_w=300, description=None):
@@ -273,10 +281,11 @@ screen eui_settings_audio():
                     $ st_cards = eui_volume_cards()
                     # The cards share the column (up to 150 px each), so large text still fits.
                     $ st_card_w = min(150, (EUI_ST_LEFT - 12 * (len(st_cards) - 1)) // len(st_cards))
+                    $ st_card_text = eui_volume_label_size(st_cards, st_card_w - 20)
                     hbox:
                         spacing 12
                         for _c in st_cards:
-                            use eui_settings_volume_card(L(_c[0]), _c[1], _c[2], _c[3], xsize=st_card_w)
+                            use eui_settings_volume_card(L(_c[0]), _c[1], _c[2], _c[3], st_card_text, xsize=st_card_w)
                 text L("st_mixer_note") style "eui_muted_text" xsize EUI_ST_LEFT
 
             use eui_settings_divider()
@@ -302,13 +311,13 @@ screen eui_settings_audio():
                             vbox:
                                 spacing 8
                                 xsize EUI_ST_RIGHT - 140
-                                text L("st_test_title") style "eui_row_text" bold True
+                                text L("st_test_title") style "eui_row_text"
                                 text L("st_test_body") style "eui_muted_text"
                                 null height 4
                                 use eui_button(L("st_test_play"), Play("sound", EUI_TEST_SOUND, selected=False), size="sm", icon="music")
 
 ## Board volume card: icon, value, vertical slider and name.
-screen eui_settings_volume_card(label, icon, value, fraction, xsize=118):
+screen eui_settings_volume_card(label, icon, value, fraction, text_size, xsize=118):
     frame:
         style "eui_card_frame"
         xsize xsize
@@ -319,7 +328,7 @@ screen eui_settings_volume_card(label, icon, value, fraction, xsize=118):
             add eui_icon(icon, 36) xalign 0.5
             text eui_percent(fraction) style "eui_accent_text" size EUI_SIZE_LEAD xalign 0.5
             bar value value style "eui_vslider" ysize 230 xalign 0.5 alt label
-            text label style "eui_label_text" xalign 0.5 text_align 0.5 xsize xsize - 12
+            text label style "eui_label_text" size text_size xalign 0.5 text_align 0.5 xsize xsize - 12
 
 
 ############################################################################
@@ -351,7 +360,8 @@ screen eui_settings_text(replay):
                     use eui_settings_say_preview(EUI_ST_RIGHT, eui_say_preview_line(L("st_preview_line"), replay), vx=380, vw=1160, vh=420)
                 hbox:
                     spacing 16
-                    use eui_button(L("st_replay"), SetScreenVariable("st_replay", replay + 1), icon="sparkle", xsize=240)
+                    use eui_button(L("st_replay"), SetScreenVariable("st_replay", replay + 1), icon="sparkle",
+                                   xsize=eui_pill_width(L("st_replay"), "md", 200) + 40)
                 text L("st_preview_note") style "eui_muted_text" xsize EUI_ST_RIGHT
 
 
@@ -446,8 +456,10 @@ screen eui_settings_access():
 ############################################################################
 
 screen eui_settings_controls(sub, remapper, action, slot):
+    # What the subpage buttons leave of the page (they grow with large text).
+    $ st_body_h = EUI_ST_VIEW_H - EUI_FOCUS_PAD - 10 - int(max(EUI_BUTTON_SIZES["sm"][0], eui_text_size(L("st_ctl_keyboard"), "eui_button_sm_text")[1]))
     vbox:
-        spacing 14
+        spacing 10
         hbox:
             spacing 8
             xpos EUI_FOCUS_PAD
@@ -455,11 +467,11 @@ screen eui_settings_controls(sub, remapper, action, slot):
             for _s, _k in (("keyboard", "st_ctl_keyboard"), ("buttons", "st_ctl_buttons"), ("setup", "st_ctl_setup")):
                 use eui_button(L(_k), SetScreenVariable("st_controls", _s), size="sm", selected=(sub == _s))
         if sub == "buttons":
-            use eui_settings_buttons(remapper, action, slot)
+            use eui_settings_buttons(remapper, action, slot, st_body_h)
         elif sub == "setup":
-            use eui_settings_pad_setup()
+            use eui_settings_pad_setup(st_body_h)
         else:
-            use eui_settings_keyboard()
+            use eui_settings_keyboard(st_body_h)
 
 ## A shortcut row: what it does, and its keys as key caps.
 screen eui_settings_key_row(label, keys, xsize):
@@ -467,8 +479,8 @@ screen eui_settings_key_row(label, keys, xsize):
         for _k in keys:
             use eui_keycap(_k, wide=len(_k) > 2)
 
-screen eui_settings_keyboard():
-    use eui_settings_body(EUI_ST_VIEW_H - 64):
+screen eui_settings_keyboard(body_h):
+    use eui_settings_body(body_h):
         hbox:
             vbox:
                 xsize EUI_ST_LEFT
@@ -481,7 +493,7 @@ screen eui_settings_keyboard():
                         use eui_settings_key_row(_r[0], _r[1], EUI_ST_LEFT)
                 text L("st_keys_note") style "eui_muted_text" xsize EUI_ST_LEFT
 
-            use eui_settings_divider(EUI_ST_VIEW_H - 64 - 2 * EUI_FOCUS_PAD)
+            use eui_settings_divider()
 
             vbox:
                 xsize EUI_ST_RIGHT
@@ -494,22 +506,21 @@ screen eui_settings_keyboard():
                         use eui_settings_key_row(_r[0], _r[1], EUI_ST_RIGHT)
 
 ## Controller buttons: the remappable actions on the left, the chosen one's buttons on the right.
-screen eui_settings_buttons(remapper, action, slot):
+screen eui_settings_buttons(remapper, action, slot, body_h):
     $ st_pad = eui_pad_connected()
     $ st_slots = eui_action_keysyms(action, remapper)
     $ st_missing = eui_remap_missing(remapper)
     hbox:
-        xpos EUI_FOCUS_PAD
         viewport:
             style_prefix "eui"
-            xysize (EUI_ST_LEFT + 2 * EUI_FOCUS_PAD + 10, EUI_ST_VIEW_H - 64)
+            xysize (EUI_ST_LEFT + 2 * EUI_FOCUS_PAD + 10, body_h)
             scrollbars "vertical"
             mousewheel True
             frame:
                 style "empty"
                 padding (EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD)
                 vbox:
-                    xsize EUI_ST_LEFT - 10
+                    xsize EUI_ST_LEFT
                     spacing 22
                     for _g in eui_remap_groups():
                         use eui_settings_group(_g[0]):
@@ -518,37 +529,47 @@ screen eui_settings_buttons(remapper, action, slot):
                                 for _a in _g[1]:
                                     use eui_settings_remap_row(_a, remapper, _a == action)
 
-        use eui_settings_divider(EUI_ST_VIEW_H - 64)
+        # The same columns as the other pages: the scrolling lists include their own margins.
+        null width 9
+        add Solid(EUI_LINE) xsize 1 ypos EUI_FOCUS_PAD ysize body_h - 2 * EUI_FOCUS_PAD
+        null width 32 - EUI_FOCUS_PAD
 
-        vbox:
-            xsize EUI_ST_RIGHT - 30
-            ypos EUI_FOCUS_PAD
-            spacing 16
-            use eui_group_label(L("st_ctl_chosen"))
-            text eui_remap_title(action) style "eui_lead_text"
-            vbox:
-                spacing 4
-                for _i in range(3):
-                    use eui_settings_slot_row(_i, (st_slots[_i] if _i < len(st_slots) else None), _i == slot)
-            hbox:
-                spacing 10
-                box_wrap True
-                box_wrap_spacing 10
-                use eui_button(L("st_ctl_change"), Function(eui_remap_change, action, slot, remapper), kind="primary", size="sm",
-                               sensitive=st_pad)
-                use eui_button(L("st_ctl_clear"), Function(eui_remap_clear, action, slot, remapper), size="sm",
-                               sensitive=eui_remap_can_clear(action, slot, remapper))
-                use eui_button(L("st_ctl_restore_one"), Function(eui_remap_restore, action, remapper), size="sm",
-                               sensitive=eui_remap_edited(action, remapper))
-            if st_missing:
-                text L("st_ctl_missing").format(actions=st_missing) style "eui_body_text" color EUI_ROSE_DEEP xsize EUI_ST_RIGHT - 30
-            elif not st_pad:
-                text L("st_ctl_no_pad") style "eui_muted_text" xsize EUI_ST_RIGHT - 30
-            else:
-                text L("st_ctl_change_hint") style "eui_muted_text" xsize EUI_ST_RIGHT - 30
-            null height 6
-            use eui_button(L("st_ctl_restore_all"), Confirm(EUI_PROMPT_RESET_BUTTONS, Function(eui_remap_restore_all, remapper)),
-                           size="sm", icon="gear")
+        viewport:
+            style_prefix "eui"
+            xysize (EUI_ST_RIGHT + 2 * EUI_FOCUS_PAD + 10, body_h)
+            scrollbars "vertical"
+            mousewheel True
+            frame:
+                style "empty"
+                padding (EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD, EUI_FOCUS_PAD)
+                vbox:
+                    xsize EUI_ST_RIGHT
+                    spacing 16
+                    use eui_group_label(L("st_ctl_chosen"))
+                    text eui_remap_title(action) style "eui_lead_text"
+                    vbox:
+                        spacing 4
+                        for _i in range(3):
+                            use eui_settings_slot_row(_i, (st_slots[_i] if _i < len(st_slots) else None), _i == slot)
+                    hbox:
+                        spacing 10
+                        box_wrap True
+                        box_wrap_spacing 10
+                        use eui_button(L("st_ctl_change"), Function(eui_remap_change, action, slot, remapper), kind="primary", size="sm",
+                                       sensitive=st_pad)
+                        use eui_button(L("st_ctl_clear"), Function(eui_remap_clear, action, slot, remapper), size="sm",
+                                       sensitive=eui_remap_can_clear(action, slot, remapper))
+                        use eui_button(L("st_ctl_restore_one"), Function(eui_remap_restore, action, remapper), size="sm",
+                                       sensitive=eui_remap_edited(action, remapper))
+                    if st_missing:
+                        text L("st_ctl_missing").format(actions=st_missing) style "eui_body_text" color EUI_ROSE_DEEP xsize EUI_ST_RIGHT
+                    elif not st_pad:
+                        text L("st_ctl_no_pad") style "eui_muted_text" xsize EUI_ST_RIGHT
+                    else:
+                        text L("st_ctl_change_hint") style "eui_muted_text" xsize EUI_ST_RIGHT
+                    null height 6
+                    use eui_button(L("st_ctl_restore_all"), Confirm(EUI_PROMPT_RESET_BUTTONS, Function(eui_remap_restore_all, remapper)),
+                                   size="sm", icon="gear", xsize=eui_button_width(L("st_ctl_restore_all"), "sm", EUI_ST_RIGHT, "gear"))
 
 ## One remappable action: its name, its buttons (in the chosen prompt style) and whether it was changed.
 screen eui_settings_remap_row(action, remapper, chosen):
@@ -599,17 +620,17 @@ screen eui_settings_slot_row(index, keysym, chosen):
         hbox:
             spacing 14
             yalign 0.5
-            text L("st_ctl_slot").format(n=index + 1) style "eui_muted_text" yalign 0.5 min_width 120
+            text L("st_ctl_slot").format(n=index + 1) style "eui_muted_text" yalign 0.5 min_width 120 yoffset eui_label_nudge(EUI_SIZE_SMALL)
             if keysym:
                 use eui_settings_glyph(keysym, 34)
             text st_label style "eui_row_button_text" yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## Controller setup: prompt pictures, calibration, hold to skip, restore; and the one input test.
-screen eui_settings_pad_setup():
+screen eui_settings_pad_setup(body_h):
     $ st_pad = eui_pad_connected()
     $ st_layout = pref_controls_layout_label()
     $ st_test = eui_input_test_state
-    use eui_settings_body(EUI_ST_VIEW_H - 64):
+    use eui_settings_body(body_h):
         hbox:
             vbox:
                 xsize EUI_ST_LEFT
@@ -623,9 +644,9 @@ screen eui_settings_pad_setup():
                     use eui_toggle_row(L("st_hold_to_skip"), Function(eui_set_hold_to_skip, not persistent.hold_to_skip),
                                        L("st_hold_to_skip_desc"), xsize=EUI_ST_LEFT, selected=bool(persistent.hold_to_skip))
                 use eui_button(L("st_restore_setup"), Confirm(EUI_PROMPT_RESET_PAD_SETUP, Function(eui_restore_pad_setup)),
-                               size="sm", icon="gear")
+                               size="sm", icon="gear", xsize=eui_button_width(L("st_restore_setup"), "sm", EUI_ST_LEFT, "gear"))
 
-            use eui_settings_divider(EUI_ST_VIEW_H - 64 - 2 * EUI_FOCUS_PAD)
+            use eui_settings_divider()
 
             vbox:
                 xsize EUI_ST_RIGHT
@@ -639,16 +660,18 @@ screen eui_settings_pad_setup():
                         hbox:
                             spacing 12
                             add eui_circle(14, (EUI_MINT if st_pad else EUI_LINE_STRONG)) yalign 0.5
-                            text (L("st_pad_connected") if st_pad else L("st_pad_none")) style "eui_row_text"
+                            text (L("st_pad_connected") if st_pad else L("st_pad_none")) style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
                         text L("st_input_test_body") style "eui_muted_text" xsize EUI_ST_RIGHT - 60
                         add Solid(EUI_LINE) xysize (EUI_ST_RIGHT - 60, 1)
-                        if st_test["input"]:
+                        if st_test["input"] and st_test["lang"] == get_ui_lang():
                             hbox:
                                 spacing 12
-                                text L("st_input_last") style "eui_muted_text" yalign 0.5
+                                text L("st_input_last") style "eui_muted_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_SMALL)
                                 if st_test["glyph"]:
                                     add Transform(st_test["glyph"], fit="contain", xysize=(40, 40)) yalign 0.5
-                                use eui_keycap(st_test["input"], wide=True)
+                                vbox:
+                                    yalign 0.5
+                                    use eui_keycap(st_test["input"], wide=True)
                             text (", ".join(st_test["actions"]) if st_test["actions"] else L("st_input_nothing")):
                                 style "eui_row_text"
                                 color EUI_ACCENT_TEXT

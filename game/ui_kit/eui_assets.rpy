@@ -17,6 +17,27 @@ init -28 python:
         """A kit PNG (path relative to gui/ellrijord, no extension) at its logical 1x size."""
         return Image(EUI_ROOT + path + ".png", oversample=2)
 
+    class EuiSelectArt(renpy.Displayable):
+        """The kit's select field (220 x 42) at any size. Its chevron is part of the picture, so a plain
+        nine-slice would stretch it when large text makes the field taller: here the field is a nine-slice of
+        the picture's clean left end (mirrored for the right), and the chevron is placed on it at its own size."""
+
+        def __init__(self, image, **properties):
+            super(EuiSelectArt, self).__init__(**properties)
+            end = Crop((0, 0, 30, 42), image)
+            field = Composite((60, 42), (0, 0), end, (30, 0), Transform(end, xzoom=-1.0))
+            self.field = Frame(field, 10, 12, 10, 12)
+            self.chevron = Crop((203, 16, 13, 10), image)
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(width, height)
+            rv.blit(renpy.render(self.field, width, height, st, at), (0, 0))
+            rv.blit(renpy.render(self.chevron, 13, 10, st, at), (width - 17, (height - 42) / 2.0 + 16))
+            return rv
+
+        def visit(self):
+            return [self.field, self.chevron]
+
     class EuiScaled(renpy.Displayable):
         """Draws `child` at (size / scale) and zooms it by `scale`: a nine-slice keeps its proportions."""
 
@@ -149,7 +170,10 @@ init -28 python:
         image = eui_image(asset)
         if tint is not None:
             image = Transform(image, matrixcolor=TintMatrix(tint))
-        rv = Frame(image, *borders, tile=tile)
+        if name in ("select", "select_hover"):
+            rv = EuiSelectArt(image)
+        else:
+            rv = Frame(image, *borders, tile=tile)
         if outset is not None:
             rv = EuiOutset(rv, *outset)
         if scale != 1.0:

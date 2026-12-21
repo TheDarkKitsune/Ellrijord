@@ -39,13 +39,48 @@ init -15 python:
         ratio = EUI_LINE_RATIO.get(prefs.font_transform, EUI_LINE_RATIO_DEFAULT)
         return int(round(size * prefs.font_size * ratio * (spacing - 1.0) / 2.0))
 
-    def eui_title_lift(size):
-        """How far to move a title up so its letters keep their place over a hairline at any text size.
+    def eui_line_extra(size):
+        """The extra room the "line spacing" preference leaves below the last line of a text of this size.
+        Subtract it from the spacing after a text, so gaps stay even at any line spacing (0 by default)."""
+        return 2 * eui_label_nudge(size)
 
-        The text size preference makes letters taller downwards from the top of the line; lifting the title by
-        the extra height above the baseline keeps the baseline where it was. At the default size this is 0.
+    # Screen and page titles grow up to this much with the text size preference. They are already more than
+    # twice the size of body text, and their header has a fixed height.
+    EUI_TITLE_GROWTH = 1.25
+
+    def eui_title_size(size):
+        """The size to give a title over a hairline, so that it grows by EUI_TITLE_GROWTH at most."""
+        return int(round(size * min(1.0, EUI_TITLE_GROWTH / _preferences.font_size)))
+
+    def eui_title_lift(size):
+        """How far to move a title up so it stays clear of the hairline below it at any text size.
+
+        Larger text grows downwards from the top of its line. This lifts the title by the extra height above
+        the baseline and the extra depth of letters such as p and y. At the default size it is 0.
         """
-        return -int(round(size * (_preferences.font_size - 1.0)))
+        return -int(round(size * 1.25 * (min(EUI_TITLE_GROWTH, _preferences.font_size) - 1.0)))
+
+    _eui_text_sizes = {}
+
+    def eui_text_size(label, style_name):
+        """(width, height) of a one-line label in a style, at the player's text size, spacing and font."""
+        prefs = _preferences
+        key = (label, style_name, prefs.font_size, prefs.font_line_spacing, prefs.font_transform)
+        rv = _eui_text_sizes.get(key)
+        if rv is None:
+            if len(_eui_text_sizes) > 400:
+                _eui_text_sizes.clear()
+            rv = _eui_text_sizes[key] = Text(label, style=style_name, layout="nobreak").size()
+        return rv
+
+    def eui_pill_width(label, size, minimum):
+        """The width for a capsule that is `minimum` wide unless its label (without icon) needs more."""
+        return int(max(minimum, eui_text_size(label, "eui_button_" + size + "_text")[0] + 2 * EUI_BUTTON_SIZES[size][3]))
+
+    def eui_fit_size(label, style_name, size, width):
+        """`size`, or the smaller size at which a one-line label fits `width`."""
+        need = eui_text_size(label, style_name)[0]
+        return size if need <= width else max(12, int(size * width / float(need)))
 
     def eui_button_style(kind="normal", size="md"):
         """The capsule style name for a kind ("normal", "primary", "ghost") and size (EUI_BUTTON_SIZES)."""
@@ -65,6 +100,19 @@ init -15 python:
         except Exception:
             return ""
 
+    def eui_button_text_size(label, kind, size, xsize, icon=None):
+        """The label size for a button: the design size, or smaller when a fixed width (xsize) can't hold it."""
+        base = EUI_BUTTON_SIZES[size][1]
+        if not xsize:
+            return base
+        room = xsize - 28 - ((EUI_BUTTON_SIZES[size][2] + 10) if icon else 0)
+        return eui_fit_size(label, eui_button_style(kind, size) + "_text", base, room)
+
+    def eui_button_width(label, size, limit, icon=None):
+        """None (the button's own width) unless that is wider than `limit`: then `limit`, for xsize."""
+        need = eui_pill_width(label, size, 0) + ((EUI_BUTTON_SIZES[size][2] + 10) if icon else 0)
+        return limit if need > limit else None
+
 ############################################################################
 ## Screen chrome
 ############################################################################
@@ -79,7 +127,7 @@ screen eui_backdrop(mode=None, tint=EUI_BACKDROP_TINT):
 screen eui_chrome(title, icon=None, back_label=None, back_action=None):
     if icon:
         add eui_icon(icon, 55) pos (63, 47)
-    text title style "eui_chrome_title_text" pos (133, 44) yoffset eui_title_lift(EUI_SIZE_CHROME)
+    text title style "eui_chrome_title_text" size eui_title_size(EUI_SIZE_CHROME) pos (133, 44) yoffset eui_title_lift(EUI_SIZE_CHROME)
     if back_action is not None and back_label:
         fixed:
             pos (1600, 51)
@@ -210,7 +258,7 @@ screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_
             align (0.5, 0.5)
             if icon:
                 add eui_icon(icon, _eui_isz, icon_variant) yalign 0.5
-            text label style (_eui_st + "_text") yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1])
+            text label style (_eui_st + "_text") size eui_button_text_size(label, kind, size, xsize, icon) yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1])
 
 ## Round icon button (46 px; the tooltip doubles as the accessible name).
 screen eui_icon_button(icon, action=None, tooltip=None, selected=None, sensitive=None, icon_variant=None):
@@ -265,7 +313,7 @@ screen eui_nav_rail(items, xsize=376, spacing=4, dark=False):
                     yalign 0.5
                     if _eui_i[1]:
                         add eui_icon(_eui_i[1], 32) yalign 0.5
-                    text _eui_i[0] style ("eui_nav_dark_button_text" if dark else "eui_nav_button_text") yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
+                    text _eui_i[0] style ("eui_nav_dark_button_text" if dark else "eui_nav_button_text") size eui_fit_size(_eui_i[0], "eui_nav_button_text", EUI_SIZE_BODY, xsize - 100) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## A labelled row with a value and/or a control on the right (transclude), and a hairline below.
 screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
@@ -285,8 +333,12 @@ screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
                     text value style "eui_value_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
                 transclude
         if description:
-            text description style "eui_muted_text"
-        if hairline:
+            vbox:
+                spacing 6 - eui_line_extra(EUI_SIZE_SMALL)
+                text description style "eui_muted_text"
+                if hairline:
+                    add Solid(EUI_LINE) xsize xsize ysize 1
+        elif hairline:
             add Solid(EUI_LINE) xsize xsize ysize 1
 
 screen eui_toggle(action, selected=None, sensitive=None, tooltip=None, alt=None):
@@ -312,10 +364,9 @@ screen eui_toggle_row(label, action, description=None, xsize=900, selected=None,
         vbox:
             xsize xsize
             spacing 6
-            hbox:
+            # The switch keeps its place on the right; a long label wraps beside it.
+            side "c r":
                 xfill True
-                box_wrap True
-                box_justify "all"
                 spacing EUI_SPACE_SM
                 text label style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
                 frame:
@@ -323,8 +374,12 @@ screen eui_toggle_row(label, action, description=None, xsize=900, selected=None,
                     yalign 0.5
                     null
             if description:
-                text description style "eui_muted_text"
-            add Solid(EUI_LINE) xsize xsize ysize 1
+                vbox:
+                    spacing 6 - eui_line_extra(EUI_SIZE_SMALL)
+                    text description style "eui_muted_text"
+                    add Solid(EUI_LINE) xsize xsize ysize 1
+            else:
+                add Solid(EUI_LINE) xsize xsize ysize 1
 
 screen eui_checkbox(label, action, selected=None, sensitive=None, tooltip=None):
     button:
@@ -350,15 +405,24 @@ screen eui_slider(value, xsize=400, vertical=False, ysize=300, sensitive=None, t
 screen eui_slider_row(label, value, value_text=None, xsize=600, tooltip=None):
     vbox:
         xsize xsize
-        spacing 4
-        hbox:
-            xfill True
-            box_wrap True
-            box_justify "all"
-            spacing EUI_SPACE_SM
-            text label style "eui_label_text"
-            if value_text is not None:
+        spacing 4 - eui_line_extra(EUI_SIZE_LABEL)
+        if value_text is not None and len(value_text) <= 6:
+            # A short value ("50%") keeps its place on the right; a long label wraps beside it.
+            side "c r":
+                xfill True
+                spacing EUI_SPACE_SM
+                text label style "eui_label_text"
                 text value_text style "eui_accent_text"
+        else:
+            hbox:
+                xfill True
+                box_wrap True
+                box_wrap_spacing -eui_line_extra(EUI_SIZE_LABEL)
+                box_justify "all"
+                spacing EUI_SPACE_SM
+                text label style "eui_label_text"
+                if value_text is not None:
+                    text value_text style "eui_accent_text"
         bar value value style "eui_slider" xsize xsize tooltip tooltip
 
 ## Select field: shows the current value; the action usually opens eui_select_popup or eui_dropdown_menu.
@@ -502,7 +566,7 @@ screen eui_keycap(key, wide=False):
     frame:
         style "eui_keycap"
         xminimum (58 if wide else 32)
-        text key style "eui_keycap_text"
+        text key style "eui_keycap_text" yoffset eui_label_nudge(EUI_SIZE_CAPTION)
 
 ## Key hint: one or more key caps and what they do (for example "E  Interact").
 screen eui_key_hint(keys, label, dark=False):
