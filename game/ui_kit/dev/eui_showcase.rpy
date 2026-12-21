@@ -403,7 +403,7 @@ screen eui_sc_type():
         vbox:
             spacing 14
             text eui_group_text("Palette") style "eui_group_text"
-            grid 3 ((len(EUI_PALETTE) + 2) // 3):
+            grid 3 7:
                 allow_underfull True
                 xspacing 10
                 yspacing 2
