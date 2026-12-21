@@ -44,6 +44,26 @@ init -30 python:
     EUI_TEXT_DISABLED = "#4a363180"
     EUI_ACCENT_TEXT = EUI_ROSE_DEEP
 
+    # The edge of a control the player can use (buttons, fields, tracks, switches): 3.4:1 on paper. Hairlines and
+    # card edges, which only decorate, keep EUI_LINE and EUI_LINE_STRONG (UI Pass 2 B2.1).
+    EUI_CONTROL_LINE = "#a98075"
+
+    # High contrast (Settings > Accessibility). The art is in gui/ellrijord/high_contrast; these are the same
+    # values as HC in tools/build_ui_kit_assets.py. Measured pairs: docs/ui_pass2/phase-B2.1/CONTRAST.md.
+    EUI_HC_INK = "#2a1a17"          # text and edges on light surfaces
+    EUI_HC_ACCENT = "#7a2446"       # chosen, filled, group labels
+    EUI_HC_TINT = "#f7d3dc"         # chosen or hovered row
+    EUI_HC_SOFT = "#6e4b44"         # hairlines and the edge of idle rows
+    EUI_HC_OFF_TEXT = "#5f504b"     # unavailable controls
+    EUI_HC_GOLD = "#ffd76a"         # on plum
+    EUI_HC_BACKDROP = "#120c1cf2"
+    # A colour used directly in a screen -> its high-contrast colour (eui_color).
+    EUI_HC_COLORS = {
+        EUI_COCOA: EUI_HC_INK, EUI_MUTED: EUI_HC_INK, EUI_ROSE_DEEP: EUI_HC_ACCENT, EUI_ROSE: EUI_HC_ACCENT,
+        EUI_LINE: EUI_HC_SOFT, EUI_LINE_STRONG: EUI_HC_SOFT, EUI_ON_DARK_MUTED: EUI_WHITE,
+        EUI_GOLD_LINE: EUI_HC_GOLD, EUI_MINT: "#1f7a4d",
+    }
+
     # Speakers (Style_Guide/Typography_and_Usage.md).
     EUI_SPEAKER_COLORS = {
         "tsuki": "#d0587a",
@@ -63,7 +83,7 @@ init -30 python:
     # The full palette, for the developer showcase and for tools.
     EUI_PALETTE = [
         ("cream", EUI_CREAM), ("paper", EUI_PAPER), ("paper-2", EUI_PAPER_2), ("line", EUI_LINE),
-        ("line-strong", EUI_LINE_STRONG), ("pink", EUI_PINK), ("pink-2", EUI_PINK_2), ("rose", EUI_ROSE),
+        ("line-strong", EUI_LINE_STRONG), ("control-line", EUI_CONTROL_LINE), ("pink", EUI_PINK), ("pink-2", EUI_PINK_2), ("rose", EUI_ROSE),
         ("rose-deep", EUI_ROSE_DEEP), ("cocoa", EUI_COCOA), ("muted", EUI_MUTED), ("lavender", EUI_LAVENDER),
         ("lavender-2", EUI_LAVENDER_2), ("gold", EUI_GOLD), ("mint", EUI_MINT), ("sky", EUI_SKY),
         ("plum", EUI_PLUM), ("plum-2", EUI_PLUM_2),

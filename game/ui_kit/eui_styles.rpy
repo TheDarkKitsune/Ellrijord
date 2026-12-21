@@ -223,6 +223,10 @@ style eui_row_button_text is eui_row_text:
     insensitive_color EUI_TEXT_DISABLED
     yalign 0.5
 
+# A row that only takes focus so it can be read aloud: no surface, just the focus ring.
+style eui_readable_row is empty:
+    hover_background eui_frame("focus_round")
+
 style eui_nav_button is eui_row_button
 
 style eui_nav_button_text is eui_row_button_text
@@ -288,9 +292,9 @@ style eui_slider is empty:
     right_bar eui_frame("slider_track")
     insensitive_left_bar eui_frame("slider_fill_disabled")
     insensitive_right_bar eui_frame("slider_track_disabled")
-    thumb eui_image("derived/slider_knob")
-    hover_thumb EuiHoverSkin(eui_image("derived/slider_knob_hover"), eui_image("derived/slider_knob_hover"), eui_image("derived/slider_knob_focus"))
-    insensitive_thumb eui_image("derived/slider_knob_disabled")
+    thumb eui_art("derived/slider_knob", "slider_knob")
+    hover_thumb EuiHoverSkin(eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_focus", "slider_knob_focus"))
+    insensitive_thumb eui_art("derived/slider_knob_disabled", "slider_knob_disabled")
     keyboard_focus True
 
 style eui_vslider is empty:
@@ -303,9 +307,9 @@ style eui_vslider is empty:
     top_bar eui_frame("vslider_track")
     insensitive_bottom_bar eui_frame("vslider_fill_disabled")
     insensitive_top_bar eui_frame("vslider_track_disabled")
-    thumb eui_image("derived/slider_knob")
-    hover_thumb EuiHoverSkin(eui_image("derived/slider_knob_hover"), eui_image("derived/slider_knob_hover"), eui_image("derived/slider_knob_focus"))
-    insensitive_thumb eui_image("derived/slider_knob_disabled")
+    thumb eui_art("derived/slider_knob", "slider_knob")
+    hover_thumb EuiHoverSkin(eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_focus", "slider_knob_focus"))
+    insensitive_thumb eui_art("derived/slider_knob_disabled", "slider_knob_disabled")
     keyboard_focus True
 
 style eui_vscrollbar is empty:
@@ -400,42 +404,6 @@ style eui_hbox is hbox:
 
 init 1 python:
 
-    # ------------------------------------------------------------------ high contrast
-    # The game's own high-contrast setting (Settings > Access) also darkens the kit's secondary text: muted
-    # and caption text become cocoa (about 11:1 on paper instead of 5.6:1). Checked at every interaction;
-    # styles are rebuilt only when the setting changes.
-    EUI_CONTRAST_STYLES = {
-        # style: (normal colour, high-contrast colour)
-        "eui_value_text": (EUI_TEXT_MUTED, EUI_TEXT),
-        "eui_muted_text": (EUI_TEXT_MUTED, EUI_TEXT),
-        "eui_caption_text": (EUI_TEXT_MUTED, EUI_TEXT),
-        "eui_on_dark_muted_text": (EUI_ON_DARK_MUTED, EUI_CREAM),
-    }
-    _eui_contrast_state = [None]
-
-    def eui_high_contrast():
-        check = globals().get("pref_custom_high_contrast_enabled")
-        try:
-            return bool(check()) if check else False
-        except Exception:
-            return False
-
-    def eui_sync_contrast():
-        hc = eui_high_contrast()
-        if hc == _eui_contrast_state[0]:
-            return
-        first = _eui_contrast_state[0] is None
-        _eui_contrast_state[0] = hc
-        for name, colours in EUI_CONTRAST_STYLES.items():
-            getattr(style, name).color = colours[1 if hc else 0]
-        style.eui_tab_text.idle_color = EUI_TEXT if hc else EUI_TEXT_MUTED
-        if not first:
-            style.rebuild()
-
-    eui_sync_contrast()
-    config.interact_callbacks.append(eui_sync_contrast)
-
-
     # The art behind every skinned style, by style name and state, for previews and tests.
     EUI_SKINS = {}
 
@@ -451,7 +419,7 @@ init 1 python:
             st.selected_insensitive_background = skin["selected_insensitive"]
 
     def _eui_define_capsules():
-        for kind in ("normal", "primary", "ghost", "danger"):
+        for kind in ("normal", "primary", "ghost", "danger", "outline"):
             for size, (height, text_size, icon_size, padding) in EUI_BUTTON_SIZES.items():
                 name = "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
                 st = Style(style.eui_button)
@@ -466,6 +434,8 @@ init 1 python:
                 if kind == "danger":
                     text.color = EUI_ROSE_DEEP
                     text.hover_color = EUI_ROSE_DEEP
+                elif kind == "outline":
+                    text.color = EUI_ON_DARK
                 setattr(style, name + "_text", text)
             plain = "eui_button" + ("" if kind == "normal" else "_" + kind)
             if kind != "normal":
@@ -478,7 +448,7 @@ init 1 python:
     _eui_define_capsules()
 
     _eui_set_skin(style.eui_icon_button, eui_image_skin(
-        "Buttons/icon_normal", "derived/icon_hover", "derived/icon_focus_ring", 6, "derived/icon_disabled"), "eui_icon_button")
+        "derived/ctl_icon", "derived/icon_hover", "derived/icon_focus_ring", 6, "derived/icon_disabled"), "eui_icon_button")
 
     # Strip buttons on plum.
     _eui_strip_pill = eui_frame("pill", scale=56 / 36.0, tint=EUI_PLUM_2)
@@ -523,15 +493,20 @@ init 1 python:
         _eui_choice, _eui_choice_hover, _eui_choice_sel, eui_focus_layers(_eui_choice, _eui_ring),
         _eui_choice_sel, _eui_choice_sel, eui_focus_layers(_eui_choice_sel, _eui_ring)), "eui_choice_button")
 
-    # Rows: no surface until hovered or selected. Navigation rows add the 4 px rose bar when selected.
+    # Rows: no surface until hovered or selected (high contrast outlines every row). A chosen row also has the
+    # 4 px rose bar at its left edge, so it doesn't rely on the tint alone.
     _eui_row = eui_frame("choice")
+    _eui_row_sel = EuiContrast(Frame(eui_image("Nine_Slice/choice"), 20, 20, 20, 20), eui_hc_frame("row_selected"))
+    _eui_row_idle = EuiContrast(Null(), eui_hc_frame("row_idle"))
+    _eui_row_sel = eui_focus_layers(_eui_row_sel, Transform(eui_line(EUI_ROSE), xsize=4, ysize=30, xpos=9, yalign=0.5))
     _eui_set_skin(style.eui_row_button, _eui_skin(
-        Null(), _eui_row, _eui_row, eui_focus_layers(_eui_row, _eui_ring),
-        _eui_row, _eui_row, eui_focus_layers(_eui_row, _eui_ring), Null(), Transform(_eui_row, alpha=0.5)), "eui_row_button")
-    _eui_bar = Transform(Solid(EUI_ROSE), xsize=4, ysize=40, xpos=12, yalign=0.5)
-    _eui_nav_sel = eui_focus_layers(_eui_row, _eui_bar)
+        _eui_row_idle, _eui_row, _eui_row, eui_focus_layers(_eui_row, _eui_ring),
+        _eui_row_sel, _eui_row_sel, eui_focus_layers(_eui_row_sel, _eui_ring), Null(), Transform(_eui_row_sel, alpha=0.5)), "eui_row_button")
+    _eui_bar = Transform(eui_line(EUI_ROSE), xsize=4, ysize=40, xpos=12, yalign=0.5)
+    _eui_nav_sel = eui_focus_layers(EuiContrast(_eui_row, eui_hc_frame("row_selected")), _eui_bar)
+    _eui_nav_idle = EuiContrast(Null(), eui_hc_frame("nav_idle"))
     _eui_set_skin(style.eui_nav_button, _eui_skin(
-        Null(), _eui_row, _eui_row, eui_focus_layers(_eui_row, _eui_ring),
+        _eui_nav_idle, _eui_row, _eui_row, eui_focus_layers(_eui_row, _eui_ring),
         _eui_nav_sel, _eui_nav_sel, eui_focus_layers(_eui_nav_sel, _eui_ring), Null(), Transform(_eui_nav_sel, alpha=0.5)), "eui_nav_button")
 
     # Cards.
@@ -549,18 +524,71 @@ init 1 python:
         eui_toggle_art("off_disabled"), eui_toggle_art("on_disabled")), "eui_toggle")
 
     # Checkbox.
-    _eui_box_off = eui_image("Menus/checkbox_unchecked")
-    _eui_box_on = eui_image("Menus/checkbox_checked")
+    _eui_box_off = eui_art("Menus/checkbox_unchecked", "checkbox_unchecked")
+    _eui_box_on = eui_art("Menus/checkbox_checked", "checkbox_checked")
     _eui_box_hover = eui_image("derived/checkbox_hover_ring")
-    _eui_box_ring = EuiOutset(eui_image("derived/checkbox_focus_ring"), 6)
+    _eui_box_ring = EuiOutset(eui_art("derived/checkbox_focus_ring", "checkbox_focus_ring"), 6)
     _eui_set_skin(style.eui_checkbox, _eui_skin(
         _eui_box_off, eui_focus_layers(_eui_box_off, _eui_box_hover), eui_focus_layers(_eui_box_off, _eui_box_hover),
         eui_focus_layers(_eui_box_off, _eui_box_ring),
         _eui_box_on, eui_focus_layers(_eui_box_on, _eui_box_hover), eui_focus_layers(_eui_box_on, _eui_box_ring)), "eui_checkbox")
 
     # Select field.
-    _eui_sel = eui_frame("select", scale=7.0 / 6.0)
+    _eui_sel = eui_frame("ctl_select", scale=7.0 / 6.0)
     _eui_sel_hover = eui_frame("select_hover", scale=7.0 / 6.0)
     _eui_set_skin(style.eui_select, _eui_skin(
         _eui_sel, _eui_sel_hover, _eui_sel_hover, eui_focus_layers(_eui_sel, _eui_ring),
         _eui_sel_hover, _eui_sel_hover, eui_focus_layers(_eui_sel_hover, _eui_ring)), "eui_select")
+
+    # ------------------------------------------------------------------ high contrast
+    # Text colours for the high-contrast setting. The art switches by itself (EuiContrast); text colours are
+    # style properties, so they are set here and the styles rebuilt, only when the setting changes. Checked at
+    # every interaction, so the page the player changes it on follows at once.
+    _off, _disabled = EUI_HC_OFF_TEXT, EUI_TEXT_DISABLED
+    EUI_CONTRAST_RULES = [
+        # (style, ((property, normal, high contrast), ...)), applied in this order
+        ("eui_text", (("color", EUI_TEXT, EUI_HC_INK),)),
+        ("eui_value_text", (("color", EUI_TEXT_MUTED, EUI_HC_INK),)),
+        ("eui_muted_text", (("color", EUI_TEXT_MUTED, EUI_HC_INK),)),
+        ("eui_caption_text", (("color", EUI_TEXT_MUTED, EUI_HC_INK),)),
+        ("eui_accent_text", (("color", EUI_ACCENT_TEXT, EUI_HC_ACCENT),)),
+        ("eui_group_text", (("color", EUI_ACCENT_TEXT, EUI_HC_ACCENT),)),
+        ("eui_name_text", (("color", EUI_ACCENT_TEXT, EUI_HC_ACCENT),)),
+        ("eui_on_dark_muted_text", (("color", EUI_ON_DARK_MUTED, EUI_WHITE),)),
+        ("eui_button_text", (("color", EUI_TEXT, EUI_HC_INK), ("selected_color", EUI_TEXT, EUI_WHITE),
+                             ("insensitive_color", _disabled, _off))),
+        ("eui_tab_text", (("color", EUI_TEXT_MUTED, EUI_HC_INK), ("hover_color", EUI_ACCENT_TEXT, EUI_HC_ACCENT),
+                          ("selected_color", EUI_ACCENT_TEXT, EUI_HC_ACCENT), ("insensitive_color", _disabled, _off))),
+        ("eui_choice_button_text", (("color", EUI_TEXT, EUI_HC_INK), ("insensitive_color", _disabled, _off))),
+        ("eui_row_button_text", (("color", EUI_TEXT, EUI_HC_INK), ("hover_color", EUI_ACCENT_TEXT, EUI_HC_INK),
+                                 ("selected_color", EUI_ACCENT_TEXT, EUI_HC_ACCENT), ("insensitive_color", _disabled, _off))),
+        ("eui_nav_dark_button_text", (("color", EUI_ON_DARK, EUI_WHITE), ("hover_color", EUI_ACCENT_TEXT, EUI_HC_ACCENT),
+                                      ("selected_color", EUI_ACCENT_TEXT, EUI_HC_ACCENT),
+                                      ("insensitive_color", EUI_ON_DARK_MUTED, EUI_WHITE))),
+        ("eui_card_button_text", (("insensitive_color", _disabled, _off),)),
+        ("eui_select_text", (("color", EUI_TEXT, EUI_HC_INK), ("insensitive_color", _disabled, _off))),
+    ]
+    for _size in [""] + ["_" + s for s in EUI_BUTTON_SIZES]:
+        EUI_CONTRAST_RULES += [
+            ("eui_button_primary%s_text" % _size, (("color", EUI_TEXT, EUI_WHITE), ("insensitive_color", _disabled, _off))),
+            ("eui_button_danger%s_text" % _size, (("color", EUI_ROSE_DEEP, EUI_HC_ACCENT), ("insensitive_color", _disabled, _off))),
+        ]
+    del _off, _disabled, _size
+
+    _eui_contrast_state = [None]
+
+    def eui_sync_contrast():
+        hc = eui_high_contrast()
+        if hc == _eui_contrast_state[0]:
+            return
+        first = _eui_contrast_state[0] is None
+        _eui_contrast_state[0] = hc
+        for name, properties in EUI_CONTRAST_RULES:
+            target = getattr(style, name)
+            for prop, normal, high in properties:
+                setattr(target, prop, high if hc else normal)
+        if not first:
+            style.rebuild()
+
+    eui_sync_contrast()
+    config.interact_callbacks.append(eui_sync_contrast)

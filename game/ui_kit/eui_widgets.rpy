@@ -93,20 +93,60 @@ init -15 python:
         page_h = ysize - 2 * padding
         return [(padding, padding, page_w, page_h), (spine + gutter, padding, page_w, page_h)]
 
+    # Interface languages that put a (no-break) space before the percent sign, and that write 5,1 rather than 5.1.
+    EUI_PERCENT_SPACE = ("de_de", "fr_fr", "es_es")
+    EUI_DECIMAL_COMMA = ("de_de", "fr_fr", "es_es", "pt_br")
+
     def eui_percent(value):
-        """A fraction (0..1) as a whole percentage, for slider labels."""
+        """A fraction (0..1) as a whole percentage, written as the interface language writes it."""
         try:
-            return "{}%".format(int(round(float(value) * 100)))
+            number = int(round(float(value) * 100))
         except Exception:
             return ""
+        return "{}{}%".format(number, "\u00a0" if get_ui_lang() in EUI_PERCENT_SPACE else "")
+
+    def eui_decimal(value, digits=1):
+        """A number with up to `digits` decimals, with the interface language's decimal mark."""
+        text = "%.*f" % (digits, float(value))
+        if "." in text:
+            text = text.rstrip("0").rstrip(".")
+        return text.replace(".", ",") if get_ui_lang() in EUI_DECIMAL_COMMA else text
+
+    def eui_button_room(kind, size, xsize, icon=None):
+        """The width a button of a fixed xsize leaves for its label."""
+        return xsize - 28 - ((EUI_BUTTON_SIZES[size][2] + 10) if icon else 0)
+
+    def eui_button_wraps(label, kind, size, xsize, icon=None):
+        """True when a fixed-width button's label needs more than one line at the player's text size."""
+        return bool(xsize) and eui_text_size(label, eui_button_style(kind, size) + "_text")[0] > eui_button_room(kind, size, xsize, icon)
+
+    def eui_word_size(label, style_name, size, width):
+        """`size`, or smaller only when the longest single word of a wrapping label is wider than `width`."""
+        return min([size] + [eui_fit_size(word, style_name, size, width) for word in label.split()])
 
     def eui_button_text_size(label, kind, size, xsize, icon=None):
-        """The label size for a button: the design size, or smaller when a fixed width (xsize) can't hold it."""
+        """The label size for a button: the design size. A label too long for a fixed width wraps onto more lines;
+        it is only made smaller when a single word doesn't fit."""
         base = EUI_BUTTON_SIZES[size][1]
-        if not xsize:
+        if not eui_button_wraps(label, kind, size, xsize, icon):
             return base
-        room = xsize - 28 - ((EUI_BUTTON_SIZES[size][2] + 10) if icon else 0)
-        return eui_fit_size(label, eui_button_style(kind, size) + "_text", base, room)
+        return eui_word_size(label, eui_button_style(kind, size) + "_text", base, eui_button_room(kind, size, xsize, icon))
+
+    def eui_is_on(action, selected=None):
+        """Whether a switch is on: `selected` when given, else what its action says."""
+        return bool(renpy.is_selected(action)) if selected is None else bool(selected)
+
+    def eui_on_off(on):
+        return L("eui_on") if on else L("eui_off")
+
+    def eui_spoken(*parts):
+        """Joins the parts of an accessible name into sentences, leaving out empty ones."""
+        return " ".join(p if p[-1] in ".!?:" else p + "." for p in parts if p)
+
+    def eui_dropdown_width(options, minimum):
+        """The width at which every option of a select field fits on one line, with its tick; at least `minimum`."""
+        widest = max([0] + [eui_text_size(o[0], "eui_row_button_text")[0] for o in options])
+        return int(max(minimum, widest + 100))
 
     def eui_button_width(label, size, limit, icon=None):
         """None (the button's own width) unless that is wider than `limit`: then `limit`, for xsize."""
@@ -121,7 +161,7 @@ init -15 python:
 screen eui_backdrop(mode=None, tint=EUI_BACKDROP_TINT):
     add eui_backdrop_image(mode)
     if tint:
-        add Solid(tint)
+        add EuiContrast(Solid(tint), Solid(EUI_HC_BACKDROP))
 
 ## Screen title row: icon, Lora title in cream, the top-right return button and the gold hairline.
 screen eui_chrome(title, icon=None, back_label=None, back_action=None):
@@ -133,14 +173,14 @@ screen eui_chrome(title, icon=None, back_label=None, back_action=None):
             pos (1600, 51)
             xysize (253, 51)
             use eui_button(back_label, back_action, size="md", xsize=253)
-    add Solid(EUI_GOLD_LINE) pos (64, 131) xysize (1789, 1)
+    add eui_line(EUI_GOLD_LINE) pos (64, 131) xysize (1789, 1)
 
 screen eui_hairline(xsize=600, color=EUI_LINE):
-    add Solid(color) xsize xsize ysize 1
+    add eui_line(color) xsize xsize ysize 1
 
 ## Rose group label ("VOLUME MIXER"): the only uppercase text in the design.
 screen eui_group_label(label, color=None):
-    text eui_group_text(label) style "eui_group_text" color (color or EUI_ACCENT_TEXT)
+    text eui_group_text(label) style "eui_group_text" color eui_color(color or EUI_ACCENT_TEXT)
 
 ############################################################################
 ## Containers
@@ -239,10 +279,12 @@ screen eui_empty_state(icon, title, message=None, xsize=640):
 ## Capsule button. kind: normal | primary | ghost; size: xs | sm | md | lg | xl.
 ## default_focus=True gives the button keyboard and controller focus when the screen opens.
 screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_variant=None,
-                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False):
+                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False, button_id=None):
     $ _eui_st = eui_button_style(kind, size)
+    $ _eui_wrap = eui_button_wraps(label, kind, size, xsize, icon)
     $ _eui_isz = EUI_BUTTON_SIZES[size][2]
     button:
+        id button_id
         style _eui_st
         action action
         selected selected
@@ -258,7 +300,10 @@ screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_
             align (0.5, 0.5)
             if icon:
                 add eui_icon(icon, _eui_isz, icon_variant) yalign 0.5
-            text label style (_eui_st + "_text") size eui_button_text_size(label, kind, size, xsize, icon) yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1])
+            text label style (_eui_st + "_text") size eui_button_text_size(label, kind, size, xsize, icon) yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1]):
+                if _eui_wrap:
+                    layout "tex"
+                    xmaximum eui_button_room(kind, size, xsize, icon)
 
 ## Round icon button (46 px; the tooltip doubles as the accessible name).
 screen eui_icon_button(icon, action=None, tooltip=None, selected=None, sensitive=None, icon_variant=None):
@@ -289,7 +334,7 @@ screen eui_tabs(tabs, xsize=None, spacing=8):
                             add eui_icon(_eui_t[2], 33) yalign 0.5
                         text _eui_t[0] style "eui_tab_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
         if xsize:
-            add Solid(EUI_LINE_STRONG) xsize xsize ysize 2 yalign 1.0
+            add eui_line(EUI_LINE_STRONG) xsize xsize ysize 2 yalign 1.0
 
 ## Pill group (board pillTabs): the selected option uses the primary capsule. options: (label, action).
 screen eui_segmented(options, size="sm", spacing=8, xsize=None):
@@ -308,12 +353,15 @@ screen eui_nav_rail(items, xsize=376, spacing=4, dark=False):
             button:
                 style "eui_nav_button"
                 action _eui_i[2]
+                alt _eui_i[0]
                 hbox:
                     spacing 16
                     yalign 0.5
-                    if _eui_i[1]:
+                    # Large text: a label that needs the icon's room takes it, before it is ever made smaller.
+                    $ _eui_ic = bool(_eui_i[1]) and eui_text_size(_eui_i[0], "eui_nav_button_text")[0] <= xsize - 100
+                    if _eui_ic:
                         add eui_icon(_eui_i[1], 32) yalign 0.5
-                    text _eui_i[0] style ("eui_nav_dark_button_text" if dark else "eui_nav_button_text") size eui_fit_size(_eui_i[0], "eui_nav_button_text", EUI_SIZE_BODY, xsize - 100) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
+                    text _eui_i[0] style ("eui_nav_dark_button_text" if dark else "eui_nav_button_text") size eui_fit_size(_eui_i[0], "eui_nav_button_text", EUI_SIZE_BODY, xsize - 52) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## A labelled row with a value and/or a control on the right (transclude), and a hairline below.
 screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
@@ -337,9 +385,9 @@ screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
                 spacing 6 - eui_line_extra(EUI_SIZE_SMALL)
                 text description style "eui_muted_text"
                 if hairline:
-                    add Solid(EUI_LINE) xsize xsize ysize 1
+                    add eui_line() xsize xsize ysize 1
         elif hairline:
-            add Solid(EUI_LINE) xsize xsize ysize 1
+            add eui_line() xsize xsize ysize 1
 
 screen eui_toggle(action, selected=None, sensitive=None, tooltip=None, alt=None):
     button:
@@ -353,9 +401,13 @@ screen eui_toggle(action, selected=None, sensitive=None, tooltip=None, alt=None)
 
 ## A whole-row toggle (board toggle rows): the row is the button, so mouse, keyboard and controller
 ## users get one large target.
-screen eui_toggle_row(label, action, description=None, xsize=900, selected=None, sensitive=None, tooltip=None):
+## Its accessible name says the label, On or Off, and the description; high contrast also writes On or Off.
+screen eui_toggle_row(label, action, description=None, xsize=900, selected=None, sensitive=None, tooltip=None, button_id=None):
+    $ _eui_on = eui_is_on(action, selected)
     button:
+        id button_id
         style "empty"
+        alt eui_spoken(label + ": " + eui_on_off(_eui_on), description)
         xsize xsize
         action action
         selected selected
@@ -369,17 +421,22 @@ screen eui_toggle_row(label, action, description=None, xsize=900, selected=None,
                 xfill True
                 spacing EUI_SPACE_SM
                 text label style "eui_row_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
-                frame:
-                    style "eui_toggle"
+                hbox:
+                    spacing EUI_SPACE_SM
                     yalign 0.5
-                    null
+                    if eui_high_contrast():
+                        text eui_on_off(_eui_on) style "eui_value_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
+                    frame:
+                        style "eui_toggle"
+                        yalign 0.5
+                        null
             if description:
                 vbox:
                     spacing 6 - eui_line_extra(EUI_SIZE_SMALL)
                     text description style "eui_muted_text"
-                    add Solid(EUI_LINE) xsize xsize ysize 1
+                    add eui_line() xsize xsize ysize 1
             else:
-                add Solid(EUI_LINE) xsize xsize ysize 1
+                add eui_line() xsize xsize ysize 1
 
 screen eui_checkbox(label, action, selected=None, sensitive=None, tooltip=None):
     button:
@@ -401,34 +458,46 @@ screen eui_slider(value, xsize=400, vertical=False, ysize=300, sensitive=None, t
     else:
         bar value value style "eui_slider" xsize xsize tooltip tooltip
 
-## Board dial: label and value text above the slider.
-screen eui_slider_row(label, value, value_text=None, xsize=600, tooltip=None):
+## Board dial: label and value text above the slider; optional end labels (what the two ends mean) and description.
+screen eui_slider_row(label, value, value_text=None, xsize=600, tooltip=None, description=None, ends=None, bar_id=None):
     vbox:
         xsize xsize
-        spacing 4 - eui_line_extra(EUI_SIZE_LABEL)
-        if value_text is not None and len(value_text) <= 6:
-            # A short value ("50%") keeps its place on the right; a long label wraps beside it.
+        spacing 4
+        # Wide line spacing adds room below the label's letters; the slider takes it back, the text below doesn't.
+        vbox:
+            xsize xsize
+            spacing 4 - eui_line_extra(EUI_SIZE_LABEL)
+            if value_text is not None and len(value_text) <= 6:
+                # A short value ("50%") keeps its place on the right; a long label wraps beside it.
+                side "c r":
+                    xfill True
+                    spacing EUI_SPACE_SM
+                    text label style "eui_label_text"
+                    text value_text style "eui_accent_text"
+            else:
+                hbox:
+                    xfill True
+                    box_wrap True
+                    box_wrap_spacing -eui_line_extra(EUI_SIZE_LABEL)
+                    box_justify "all"
+                    spacing EUI_SPACE_SM
+                    text label style "eui_label_text"
+                    if value_text is not None:
+                        text value_text style "eui_accent_text"
+            bar value value style "eui_slider" xsize xsize tooltip tooltip id bar_id alt eui_spoken(label + ((": " + value_text) if value_text else ""), description)
+        if ends:
             side "c r":
                 xfill True
-                spacing EUI_SPACE_SM
-                text label style "eui_label_text"
-                text value_text style "eui_accent_text"
-        else:
-            hbox:
-                xfill True
-                box_wrap True
-                box_wrap_spacing -eui_line_extra(EUI_SIZE_LABEL)
-                box_justify "all"
-                spacing EUI_SPACE_SM
-                text label style "eui_label_text"
-                if value_text is not None:
-                    text value_text style "eui_accent_text"
-        bar value value style "eui_slider" xsize xsize tooltip tooltip
+                text ends[0] style "eui_caption_text"
+                text ends[1] style "eui_caption_text"
+        if description:
+            text description style "eui_muted_text" xsize xsize
 
 ## Select field: shows the current value; the action usually opens eui_select_popup or eui_dropdown_menu.
 ## alt: what self-voicing reads (for example "Screen mode: Full screen"); the value alone by default.
-screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None, alt=None):
+screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None, alt=None, button_id=None):
     button:
+        id button_id
         style "eui_select"
         xsize xsize
         action action
@@ -441,8 +510,9 @@ screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None, 
 ## sits, including inside a scrolling area. options: (label, action, selected). name: a unique focus name.
 ## Keyboard and controller focus starts on the chosen option; Esc or a click outside closes the list.
 screen eui_dropdown(value_label, options, name, xsize=280, alt=None, sensitive=None):
-    use eui_select(value_label, [CaptureFocus(name), Show("eui_dropdown_menu", options=options, name=name, xsize=xsize)],
-                   xsize=xsize, alt=alt, sensitive=sensitive)
+    $ _eui_w = eui_dropdown_width(options, xsize)
+    use eui_select(value_label, [CaptureFocus(name), Show("eui_dropdown_menu", options=options, name=name, xsize=_eui_w)],
+                   xsize=_eui_w, alt=alt, sensitive=sensitive, button_id=name)
 
 screen eui_dropdown_menu(options, name, xsize=280):
     modal True
@@ -465,13 +535,20 @@ screen eui_dropdown_menu(options, name, xsize=280):
                     button:
                         style "eui_row_button"
                         yminimum 52
-                        left_padding 16
+                        left_padding 22
                         selected _eui_o[2]
                         default_focus _eui_o[2]
                         # Without an alt, self-voicing would also read the action's own name ("display Window").
                         alt _eui_o[0]
                         action [_eui_o[1], ClearFocus(name), Hide("eui_dropdown_menu")]
-                        text _eui_o[0] style "eui_row_button_text" yoffset eui_label_nudge(EUI_SIZE_BODY)
+                        hbox:
+                            xfill True
+                            box_justify "all"
+                            yalign 0.5
+                            text _eui_o[0] style "eui_row_button_text" yoffset eui_label_nudge(EUI_SIZE_BODY)
+                            # The chosen option is marked with a tick as well as its colour.
+                            if _eui_o[2]:
+                                add eui_icon("check", 24) yalign 0.5
     key "game_menu" action [ClearFocus(name), Hide("eui_dropdown_menu")]
     # The controller's B (Circle) button is the game's own "cancel" event.
     key pad_config.get_event("cancel") action [ClearFocus(name), Hide("eui_dropdown_menu")]
@@ -600,7 +677,7 @@ screen eui_stat_card(value, label, icon=None, xsize=260):
 screen eui_nameplate(who, color=None):
     frame:
         style "eui_nameplate_frame"
-        text who style "eui_name_text" color (color or EUI_ACCENT_TEXT) align (0.5, 0.5)
+        text who style "eui_name_text" color eui_color(color or EUI_ACCENT_TEXT) align (0.5, 0.5)
 
 ## Dialogue box with its nameplate, for previews and as the base of the kit say screen (Phase B).
 screen eui_dialogue_box(who=None, what="", xsize=1500, ysize=230, who_color=None):
@@ -641,4 +718,4 @@ screen eui_toast(message, kind="default", icon=None):
             yalign 0.5
             if icon:
                 add eui_icon(icon, 30) yalign 0.5
-            text message style "eui_label_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
+            text message style "eui_label_text" xmaximum 1200 yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)

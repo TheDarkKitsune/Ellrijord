@@ -403,8 +403,10 @@ screen eui_sc_type():
         vbox:
             spacing 14
             text eui_group_text("Palette") style "eui_group_text"
-            grid 3 6:
-                spacing 10
+            grid 3 ((len(EUI_PALETTE) + 2) // 3):
+                allow_underfull True
+                xspacing 10
+                yspacing 2
                 for _name, _hex in EUI_PALETTE:
                     fixed:
                         xysize (220, 56)

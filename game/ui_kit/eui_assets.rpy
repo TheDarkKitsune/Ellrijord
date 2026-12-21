@@ -17,6 +17,56 @@ init -28 python:
         """A kit PNG (path relative to gui/ellrijord, no extension) at its logical 1x size."""
         return Image(EUI_ROOT + path + ".png", oversample=2)
 
+    # ------------------------------------------------------------------ high contrast
+
+    def eui_high_contrast():
+        """True while the player has High-contrast interface on (Settings > Accessibility)."""
+        check = globals().get("pref_custom_high_contrast_enabled")
+        try:
+            return bool(check()) if check else False
+        except Exception:
+            return False
+
+    def eui_color(color):
+        """A token colour, or its high-contrast colour while that setting is on (for colours set in a screen)."""
+        return EUI_HC_COLORS.get(color, color) if eui_high_contrast() else color
+
+    class EuiContrast(renpy.Displayable):
+        """Draws `normal`, or `high` while high contrast is on. It follows the setting at once, wherever it is
+        used (style backgrounds, sliders, frames), so no screen has to be reopened."""
+
+        def __init__(self, normal, high, **properties):
+            super(EuiContrast, self).__init__(**properties)
+            self.normal = renpy.displayable(normal)
+            self.high = renpy.displayable(high)
+            self.drawn = None
+
+        def render(self, width, height, st, at):
+            self.drawn = eui_high_contrast()
+            child = renpy.render(self.high if self.drawn else self.normal, width, height, st, at)
+            rv = renpy.Render(*child.get_size())
+            rv.blit(child, (0, 0))
+            return rv
+
+        def per_interact(self):
+            if self.drawn is not None and self.drawn != eui_high_contrast():
+                renpy.redraw(self, 0)
+
+        def visit(self):
+            return [self.normal, self.high]
+
+    def eui_art(path, high):
+        """A kit PNG with its high-contrast version (gui/ellrijord/high_contrast/<high>.png)."""
+        return EuiContrast(eui_image(path), eui_image("high_contrast/" + high))
+
+    _eui_lines = {}
+
+    def eui_line(color=EUI_LINE):
+        """A hairline surface: size it where it is used."""
+        if color not in _eui_lines:
+            _eui_lines[color] = EuiContrast(Solid(color), Solid(EUI_HC_COLORS.get(color, color)))
+        return _eui_lines[color]
+
     class EuiSelectArt(renpy.Displayable):
         """The kit's select field (220 x 42) at any size. Its chevron is part of the picture, so a plain
         nine-slice would stretch it when large text makes the field taller: here the field is a nine-slice of
@@ -116,6 +166,11 @@ init -28 python:
         "cap_primary_disabled": ("Buttons/primary_disabled", (25, 24, 25, 24), None, False),
         "cap_ring": ("derived/focus_capsule", (33, 33, 33, 33), (8, 8, 8, 8), False),
         "cap_listening": ("Menus/binding_listening", (25, 24, 25, 24), None, False),
+        # the same with the control edge (B2.1), and the secondary capsule for the plum backdrop
+        "ctl_normal": ("derived/ctl_normal", (25, 24, 25, 24), None, False),
+        "ctl_select": ("derived/ctl_select", (10, 21, 16, 21), None, False),
+        "cap_outline": ("derived/cap_outline", (25, 24, 25, 24), None, False),
+        "cap_outline_hover": ("derived/cap_outline_hover", (25, 24, 25, 24), None, False),
         # other controls
         "tab": ("Tabs/normal", (12, 12, 12, 0), None, False),
         "tab_selected": ("Tabs/selected", (12, 12, 12, 0), None, False),
@@ -150,6 +205,55 @@ init -28 python:
         EUI_FRAMES["toast_" + _eui_toast] = ("Notifications/" + _eui_toast, (77, 74, 77, 74), (48, 48, 48, 48), False)
     del _eui_toast
 
+    # The high-contrast version of a frame: (asset in high_contrast/, borders, outset), as in EUI_FRAMES. The dashed
+    # inner line of the stitched frames is left out, so the outer edge reads clearly.
+    _cap, _shadow = (25, 24, 25, 24), (74, 82, 74, 66)
+    EUI_FRAMES_HC = {
+        "plain": ("plain", (24, 24, 24, 24), None),
+        "card": ("card", (22, 22, 22, 22), None),
+        "card_hover": ("card_hover", (22, 22, 22, 22), None),
+        "card_selected": ("card_selected", (25, 25, 25, 25), (3, 3, 3, 3)),
+        "choice": ("row_hover", (20, 20, 20, 20), None),
+        "stitched": ("plain", (24, 24, 24, 24), None),
+        "hint": ("card", (22, 22, 22, 22), None),
+        "shadow": ("shadow", _shadow, (48, 48, 48, 48)),
+        "stitched_shadow": ("shadow", _shadow, (48, 48, 48, 48)),
+        "history": ("history", _shadow, (48, 48, 48, 48)),
+        "stat": ("stat", (18, 18, 18, 18), None),
+        "nameplate": ("nameplate", (38, 38, 38, 38), (18, 18, 18, 18)),
+        "choice_normal": ("row_idle", (20, 20, 20, 20), None),
+        "choice_hover": ("row_hover", (20, 20, 20, 20), None),
+        "choice_selected": ("row_selected", (20, 20, 20, 20), None),
+        "cap_normal": ("cap_normal", _cap, None),
+        "ctl_normal": ("cap_normal", _cap, None),
+        "cap_hover": ("cap_hover", _cap, None),
+        "cap_pressed": ("cap_hover", _cap, None),
+        "cap_disabled": ("cap_disabled", _cap, None),
+        "cap_primary": ("cap_primary", _cap, None),
+        "cap_primary_hover": ("cap_primary_hover", _cap, None),
+        "cap_primary_disabled": ("cap_disabled", _cap, None),
+        "cap_outline": ("cap_outline", _cap, None),
+        "cap_outline_hover": ("cap_outline_hover", _cap, None),
+        "cap_ring": ("cap_ring", (33, 33, 33, 33), (8, 8, 8, 8)),
+        "focus_round": ("focus_round", (26, 26, 26, 26), (8, 8, 8, 8)),
+        "tab": ("tab", (12, 12, 12, 0), None),
+        "tab_selected": ("tab_selected", (12, 12, 12, 0), None),
+        "select": ("select", (10, 21, 16, 21), None),
+        "ctl_select": ("select", (10, 21, 16, 21), None),
+        "select_hover": ("select_hover", (10, 21, 16, 21), None),
+        "keycap": ("keycap", (6, 6, 6, 8), None),
+        "menu_strip": ("menu_strip", (36, 43, 36, 43), (1, 1, 1, 1)),
+        "vscroll_track": ("vscroll_track", (5, 6, 5, 6), None),
+        "vscroll_thumb": ("vscroll_thumb", (5, 6, 5, 6), None),
+        "vscroll_thumb_hover": ("vscroll_thumb_hover", (5, 6, 5, 6), None),
+    }
+    for _name in ("slider_track", "slider_fill", "slider_track_disabled", "slider_fill_disabled"):
+        EUI_FRAMES_HC[_name] = (_name, (8, 18, 8, 18), None)
+        EUI_FRAMES_HC["v" + _name] = ("v" + _name, (18, 8, 18, 8), None)
+    for _name in EUI_TOASTS:
+        EUI_FRAMES_HC["toast_" + _name] = ("toast_warn" if _name == "warn" else "toast", (77, 74, 77, 74), (48, 48, 48, 48))
+    del _cap, _shadow, _name
+
     _eui_frame_cache = {}
 
     def eui_frame(name, scale=1.0, alpha=None, tint=None):
@@ -166,11 +270,22 @@ init -28 python:
         return rv
 
     def _eui_make_frame(name, scale, alpha, tint):
-        asset, borders, outset, tile = EUI_FRAMES[name]
+        rv = _eui_build_frame(name, EUI_FRAMES[name], scale, alpha, tint)
+        if tint is None and name in EUI_FRAMES_HC:
+            asset, borders, outset = EUI_FRAMES_HC[name]
+            rv = EuiContrast(rv, _eui_build_frame(name, ("high_contrast/" + asset, borders, outset, False), scale, alpha, None))
+        return rv
+
+    def eui_hc_frame(asset, borders=(20, 20, 20, 20)):
+        """A frame that only high contrast draws (an outline on something that has none normally)."""
+        return Frame(eui_image("high_contrast/" + asset), *borders)
+
+    def _eui_build_frame(name, spec, scale, alpha, tint):
+        asset, borders, outset, tile = spec
         image = eui_image(asset)
         if tint is not None:
             image = Transform(image, matrixcolor=TintMatrix(tint))
-        if name in ("select", "select_hover"):
+        if name in ("select", "select_hover", "ctl_select"):
             rv = EuiSelectArt(image)
         else:
             rv = Frame(image, *borders, tile=tile)
@@ -274,6 +389,7 @@ init -28 python:
         kind "normal": paper capsule; hover white with a rose border; pressed Buttons/pressed.
         kind "primary": the pink gradient capsule (main action, and the selected pill in a group).
         kind "ghost": no surface until hovered (kit CSS .btn.ghost).
+        kind "outline": a cream outline for secondary actions on the plum backdrop.
         Keyboard and controller focus keep the idle surface and add the 3 px rose ring.
         """
         s = height / 50.0
@@ -281,19 +397,27 @@ init -28 python:
         def f(name):
             return eui_frame(name, scale=s)
 
-        normal = dict(idle=f("cap_normal"), hover=f("cap_hover"), pressed=f("cap_pressed"), disabled=f("cap_disabled"))
+        normal = dict(idle=f("ctl_normal"), hover=f("cap_hover"), pressed=f("cap_pressed"), disabled=f("cap_disabled"))
         primary = dict(idle=f("cap_primary"), hover=f("cap_primary_hover"), pressed=f("cap_primary_hover"),
                        disabled=f("cap_primary_disabled"))
         if kind == "primary":
             base = primary
         elif kind == "ghost":
             base = dict(normal, idle=Null(), disabled=Null())
+        elif kind == "outline":
+            base = dict(idle=f("cap_outline"), hover=f("cap_outline_hover"), pressed=f("cap_outline_hover"),
+                        disabled=Transform(f("cap_outline"), alpha=0.5))
         else:
             base = normal
         ring = f("cap_ring")
 
         def skin(art):
             return EuiHoverSkin(art["hover"], art["pressed"], eui_focus_layers(art["idle"] or Null(), ring))
+
+        if kind != "primary":
+            # In high contrast the chosen pill of a group also carries a tick, in its left padding.
+            tick = EuiContrast(Null(), Transform(eui_icon("check", 14, "white"), xpos=8, yalign=0.5))
+            primary = dict((k, eui_focus_layers(v, tick)) for k, v in primary.items())
 
         return dict(
             idle=base["idle"],
@@ -306,24 +430,38 @@ init -28 python:
 
     def eui_image_skin(idle, hover, focus_ring, ring_outset, disabled=None):
         """Backgrounds for a fixed-size control drawn from images (icon button, checkbox)."""
-        idle = eui_image(idle) if isinstance(idle, str) else idle
-        hover = eui_image(hover) if isinstance(hover, str) else hover
-        ring = EuiOutset(eui_image(focus_ring), ring_outset)
+        def art(d):
+            if not isinstance(d, str):
+                return d
+            high = EUI_HC_IMAGES.get(d)
+            return eui_art(d, high) if high else eui_image(d)
+
+        idle, hover = art(idle), art(hover)
+        ring = EuiOutset(art(focus_ring), ring_outset)
         return dict(
             idle=idle,
             hover=EuiHoverSkin(hover, hover, eui_focus_layers(idle, ring)),
-            insensitive=eui_image(disabled) if isinstance(disabled, str) else (disabled or Transform(idle, alpha=0.5)),
+            insensitive=art(disabled) if disabled else Transform(idle, alpha=0.5),
         )
+
+    # The dialogue window in high contrast (Classic): it fills the window, so it grows with large text. The same
+    # colours KOMIC's high-contrast window has (pref_dialogue_window_background).
+    EUI_HC_WINDOW = Fixed(Solid("#04070ee4"), Transform(Solid("#f4f0dc"), ysize=2),
+                          Transform(Solid("#f4f0dc"), ysize=2, yalign=1.0))
+
+    # Kit images with a high-contrast version, for eui_image_skin.
+    EUI_HC_IMAGES = {"derived/ctl_icon": "icon_normal", "derived/icon_hover": "icon_hover",
+                     "derived/icon_focus_ring": "icon_focus_ring", "derived/icon_disabled": "icon_disabled"}
 
     def eui_toggle_art(state):
         """A toggle switch image (60 x 35 box, drawn with its 6 px focus/padding outset)."""
-        return EuiOutset(eui_image("derived/toggle_" + state), 6)
+        return EuiOutset(eui_art("derived/toggle_" + state, "toggle_" + state), 6)
 
     def eui_circle(size, fill=EUI_PAPER, ring=True):
         """A filled circle of `size` px with the line-strong edge (badges, number dots)."""
         layers = [Transform(eui_image("derived/mask_circle"), xysize=(size, size), matrixcolor=TintMatrix(fill))]
         if ring:
-            layers.append(Transform(eui_image("derived/circle_ring"), xysize=(size, size)))
+            layers.append(Transform(eui_art("derived/circle_ring", "circle_ring"), xysize=(size, size)))
         return Fixed(*layers, xysize=(size, size))
 
     # ------------------------------------------------------------------ meters (non-interactive bars)
