@@ -192,6 +192,9 @@ screen say(who, what):
             id "window"
             xalign 0.5
             style "window"
+            # High contrast covers Classic too (UI Pass 2 B2.1): the same dark window and cream lines KOMIC gets.
+            if _hc:
+                background EUI_HC_WINDOW
 
             if _has_speaker_portrait:
                 fixed:
@@ -464,32 +467,23 @@ screen choice(items):
     $ _choice_height = 100 if _is_komic else 80
     $ _choice_text_width = (_choice_width - 48) if _hc else (500 if _is_komic else 1000)
     $ _choice_text_size = 29 if _is_komic else gui.choice_button_text_size
-    $ _choice_accent = pref_ui_tab_colors("access")["accent"]
-    $ _choice_selected_bg = pref_ui_tab_colors("access")["selected_bg"]
+    # High contrast (both styles): dark choices with a cream edge; the focused one is rose with a thick gold edge.
     $ _choice_idle_bg = (
-        pref_button_surface(_choice_width, _choice_height, _choice_accent, _choice_selected_bg, base_color="#0c121cf2", hover_color="#131b28f4")
-        if (_is_komic and _hc) else
+        eui_hc_frame("game_choice")
+        if _hc else
         (Transform(pref_choice_button_asset(), size=(_choice_width, _choice_height))
             if _is_komic else
             Transform(Frame(pref_choice_button_asset(), 35, 35), xsize=_choice_width, ysize=_choice_height))
     )
     $ _choice_hover_bg = (
-        pref_button_surface(_choice_width, _choice_height, _choice_accent, _choice_selected_bg, hovered=True, base_color="#0c121cf2", hover_color="#131b28f4")
-        if (_is_komic and _hc) else
+        eui_hc_frame("game_choice_hover")
+        if _hc else
         (Transform(pref_choice_button_asset(True), size=(_choice_width, _choice_height))
             if _is_komic else
             Transform(Frame(pref_choice_button_asset(True), 35, 35), xsize=_choice_width, ysize=_choice_height))
     )
-    $ _choice_text_color = (
-        pref_ui_text_color("button")
-        if (_is_komic and _hc) else
-        ("#5f515a" if _is_komic else "#f0f0f0")
-    )
-    $ _choice_text_hover = (
-        pref_ui_text_color("button_hover", _choice_accent)
-        if (_is_komic and _hc) else
-        ("#5f515a" if _is_komic else "#ffffff")
-    )
+    $ _choice_text_color = "#fffaf4" if _hc else ("#5f515a" if _is_komic else "#f0f0f0")
+    $ _choice_text_hover = "#ffffff" if _hc else ("#5f515a" if _is_komic else "#ffffff")
 
     vbox:
         for i in items:
@@ -497,6 +491,10 @@ screen choice(items):
                 action i.action
                 xminimum _choice_width
                 yminimum _choice_height
+                if _hc:
+                    # The button keeps its width and gets taller when large text needs more lines.
+                    xmaximum _choice_width
+                    padding (24, 10)
                 background _choice_idle_bg
                 hover_background _choice_hover_bg
                 insensitive_background _choice_idle_bg

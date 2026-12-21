@@ -44,6 +44,43 @@ init -14 python:
         if pref_visual_bool("pref_remember_last_tab", True):
             persistent.pref_last_settings_tab = tab
 
+    EUI_CONTROLS_PAGES = ("keyboard", "buttons", "setup")
+
+    def eui_settings_initial_controls():
+        """The Controls subpage to open on, remembered together with the page."""
+        if pref_visual_bool("pref_remember_last_tab", True) and persistent.pref_last_controls_page in EUI_CONTROLS_PAGES:
+            return persistent.pref_last_controls_page
+        return "keyboard"
+
+    def eui_settings_go_controls(sub):
+        return [SetScreenVariable("st_controls", sub), Function(eui_settings_remember_controls, sub)]
+
+    def eui_settings_remember_controls(sub):
+        if pref_visual_bool("pref_remember_last_tab", True):
+            persistent.pref_last_controls_page = sub
+
+    def eui_settings_go_text():
+        """Open Story & text with the Text size slider focused and in view."""
+        return eui_settings_go("text") + [Function(eui_focus_on, "st_text_size")]
+
+    def eui_settings_large():
+        """True when the player's text is large enough that pages use one wide column instead of two. OpenDyslexic
+        is about 15 % wider than the default font."""
+        prefs = _preferences
+        return prefs.font_size * (1.15 if prefs.font_transform == "opendyslexic" else 1.0) > 1.2
+
+    def eui_wrap_rows(widths, room, gap):
+        """How many rows a wrapping line of these widths needs."""
+        rows, used = 1, 0
+        for w in widths:
+            if used and used + gap + w > room:
+                rows, used = rows + 1, 0
+            used += w + (gap if used else 0)
+        return rows
+
+    def eui_settings_opened():
+        eui_input_test_clear()
+
     def eui_settings_step(tab, delta):
         ids = EUI_SETTINGS_TAB_IDS
         index = ids.index(tab) if tab in ids else 0
@@ -72,9 +109,12 @@ init -14 python:
     EUI_CONFIRM_TEXT[EUI_PROMPT_RESET_BUTTONS] = ("st_reset_buttons_title", "st_reset_buttons_body", "st_reset_buttons_yes", "confirm_cancel")
     EUI_CONFIRM_TEXT[EUI_PROMPT_RESET_PAD_SETUP] = ("st_reset_setup_title", "st_reset_setup_body", "st_reset_setup_yes", "confirm_cancel")
     EUI_CONFIRM_DANGER.update([EUI_PROMPT_RESET_SETTINGS, EUI_PROMPT_RESET_BUTTONS, EUI_PROMPT_RESET_PAD_SETUP])
+    # Asked over the Settings page itself, dimmed, rather than over the exit art.
+    EUI_CONFIRM_IN_PLACE.update([EUI_PROMPT_RESET_SETTINGS, EUI_PROMPT_RESET_BUTTONS, EUI_PROMPT_RESET_PAD_SETUP])
 
     def eui_reset_settings(remapper=None):
         reset_preferences(remapper)
+        persistent.pref_last_controls_page = None
         renpy.notify(L("st_reset_done"))
 
     # ------------------------------------------------------------------ Display
@@ -104,6 +144,11 @@ init -14 python:
     def eui_set_window_style(key):
         pref_set_visual_value("pref_dialogue_window_style", key)
         renpy.restart_interaction()
+
+    def eui_window_opacity_adjustable():
+        """Only KOMIC draws its window at the chosen opacity. Classic, and the retired styles that the story draws
+        as Classic, have a fixed look; the saved opacity is kept for when KOMIC is chosen again."""
+        return pref_uses_komic_ui()
 
     def eui_textbox_opacity():
         return float(pref_visual_value("pref_textbox_opacity", 0.8) or 0.0)
@@ -160,13 +205,44 @@ init -14 python:
             ("st_vol_master", "gear", MixerValue("main"), preferences.get_mixer("main")),
             ("st_vol_music", "music", MixerValue("music"), preferences.get_mixer("music")),
             ("st_vol_ambience", "leaf",
-             FieldValue(persistent, "pref_ambient_volume", range=1.0, step=0.05, action=Function(apply_ambient_volume)),
+             # In steps of 10 %, as the game plays it (pref_ambient_volume), so the number is what is heard.
+             FieldValue(persistent, "pref_ambient_volume", range=1.0, step=0.1, force_step=True, action=Function(apply_ambient_volume)),
              pref_ambient_volume()),
             ("st_vol_effects", "sparkle", MixerValue("sfx"), preferences.get_mixer("sfx")),
         ]
         if config.has_voice:
             cards.append(("st_vol_voice", "heart", MixerValue("voice"), preferences.get_mixer("voice")))
         return cards
+
+    EUI_MIXER_NAMES = [("main", "st_vol_master"), ("music", "st_vol_music"), ("sfx", "st_vol_effects"), ("voice", "st_vol_voice")]
+
+    def eui_audio_muted():
+        """True when nothing can be heard: Mute all, or the Master mixer muted."""
+        return bool(_preferences.get_mute("main")) or is_all_muted()
+
+    def eui_mute_text():
+        """What to say above the mixer while something is muted, or None. The sliders keep their levels. Only some
+        mixers muted can come from Settings before Pass 2, whose Mute all left Effects on (bug #14)."""
+        if eui_audio_muted():
+            return L("st_muted_note")
+        muted = [L(key) for mixer, key in EUI_MIXER_NAMES if _preferences.get_mute(mixer)]
+        return L("st_muted_some").format(names=", ".join(muted)) if muted else None
+
+    def eui_mixer_note():
+        # Phones use the system's own speech volume, so there the Voice slider doesn't set it.
+        return L("st_mixer_note") + ("" if renpy.mobile else " " + L("st_mixer_note_voice"))
+
+    def eui_test_sound_problem():
+        """Why the test sound can't be heard now, or None. The button is off for that reason and says so."""
+        if eui_audio_muted() or _preferences.get_mute("sfx"):
+            return L("st_test_muted")
+        if _preferences.get_volume("main") <= 0 or _preferences.get_volume("sfx") <= 0:
+            return L("st_test_zero")
+        return None
+
+    def eui_volume_cards_fit(cards, width):
+        """True when every volume name fits a card of this width at the player's text size."""
+        return all(eui_text_size(L(c[0]), "eui_label_text")[0] <= width for c in cards)
 
     # ------------------------------------------------------------------ Story & text
 
@@ -179,7 +255,7 @@ init -14 python:
     def eui_afm_text():
         # Ren'Py waits (afm_bonus + characters) / afm_characters * afm_time; shown for a line of 60 characters.
         seconds = (config.afm_bonus + 60) / float(config.afm_characters or 250) * (preferences.afm_time or 0)
-        return L("st_afm_seconds").format(n=("%.1f" % seconds).rstrip("0").rstrip("."))
+        return L("st_afm_seconds").format(n=eui_decimal(seconds))
 
     # (font transform, label or language key). Font names are names, so they stay as written.
     EUI_FONTS = [(None, "st_font_default"), ("dejavusans", "DejaVu Sans"), ("opendyslexic", "OpenDyslexic"),
@@ -258,6 +334,8 @@ init -14 python:
         """How a keymap entry reads on a keycap, or None for entries players don't press (keypad copies,
         Mac-only shortcuts, device keys)."""
         token = str(keysym)
+        if token == "arrows":
+            return L("st_kn_arrows")
         if token in EUI_MOUSE_NAMES:
             return L(EUI_MOUSE_NAMES[token])
         if token.startswith("mouse"):
@@ -314,7 +392,8 @@ init -14 python:
     EUI_SCREEN_KEYS = {
         "roam": [("st_key_roam_map", ["K_m"]), ("st_key_roam_inventory", ["K_i"]),
                  ("st_key_roam_wait", ["K_w"]), ("st_key_roam_help", ["K_h"])],
-        "settings": [("st_key_settings_pages", ["K_q", "K_e"])],
+        "settings": [("st_key_settings_pages", ["K_q", "K_e"]), ("st_key_settings_move", ["arrows"]),
+                     ("st_key_settings_choose", ["K_RETURN"]), ("st_key_settings_back", ["K_ESCAPE"])],
     }
 
     def eui_key_rows(group):
@@ -341,6 +420,8 @@ init -14 python:
     ]
 
     def eui_remap_title(action):
+        if action == "toggle_skip" and persistent.hold_to_skip:
+            return L("st_key_skip_hold")    # Controller setup > Hold to skip changes what this button does
         label = L("st_act_" + action)
         if label != "st_act_" + action:
             return label
@@ -377,7 +458,30 @@ init -14 python:
         image, label = pref_controls_binding_display(keysym)
         if image and not renpy.has_image(image):
             image = None
-        return image, (label or "").title()
+        return image, eui_pad_button_name(label)
+
+    # The backend names buttons in English ("A Button", "Left Bumper"). The letter or symbol is a name and stays;
+    # the words around it come from the language tables.
+    EUI_PAD_WORDS = {
+        "Cross Button": "st_pad_cross", "Circle Button": "st_pad_circle", "Square Button": "st_pad_square",
+        "Triangle Button": "st_pad_triangle", "Left Bumper": "st_pad_left_bumper", "Right Bumper": "st_pad_right_bumper",
+        "Left Shoulder": "st_pad_left_bumper", "Right Shoulder": "st_pad_right_bumper",
+        "Left Trigger": "st_pad_left_trigger", "Right Trigger": "st_pad_right_trigger",
+        "Press Left Stick": "st_pad_left_stick", "Press Right Stick": "st_pad_right_stick",
+        "Left": "st_pad_left", "Right": "st_pad_right", "Up": "st_pad_up", "Down": "st_pad_down",
+        "Left Stick": "st_pad_stick_left", "Right Stick": "st_pad_stick_right", "Minus Button": "st_pad_minus", "Plus Button": "st_pad_plus",
+    }
+
+    def eui_pad_button_name(label):
+        name = (label or "").strip().title()
+        for original in ("L1", "L2", "R1", "R2", "ZL", "ZR", "PS"):
+            name = name.replace(original.title() + " ", original + " ")
+        if name in EUI_PAD_WORDS:
+            return L(EUI_PAD_WORDS[name])
+        for ending in (" Button", " Trigger"):
+            if name.endswith(ending):
+                return L("st_pad_button").format(name=name[:-len(ending)])
+        return name
 
     def eui_remap_names(keysyms):
         return ", ".join(eui_pad_glyph(k)[1] for k in keysyms) or L("st_ctl_empty")
@@ -414,25 +518,196 @@ init -14 python:
                     unique.append(keysym)
             bindings[:] = unique
 
+    EUI_REMAP_WAIT = 10.0       # seconds the prompt waits for a button
+    EUI_REMAP_GUARD = 0.3       # seconds in which a press can still belong to opening the prompt
+
+    # What the remap prompt is doing: stage "listen" waits for a button, "check" shows it and asks.
+    eui_remap_now = {"stage": None}
+
+    def _eui_remap_targets(action):
+        return [action] + list(pad_remap.COMBO_ACTIONS.get(action, []))
+
+    def eui_remap_effects(action, slot, keysym, remapper):
+        """What putting a button in a slot would do, without doing it:
+        same: the slot of this action that already has the button, or None
+        moved: remappable actions that would lose it, because both would answer it at the same time
+        fixed: fixed controls (page left and right) that would be left without any button; this can't be allowed,
+               because they can't be given another one
+        empty: required actions that would be left without a button
+        Buttons that two actions may share (Confirm in menus, Advance dialogue in the story) are in none of them."""
+        bindings = remapper.get_current_bindings()
+        own = eui_action_keysyms(action, remapper, limit=None)
+        targets = _eui_remap_targets(action)
+        remappable = eui_remap_actions()
+        moved, fixed, empty = [], [], []
+        for other, keysyms in bindings.items():
+            if keysym not in keysyms or other in targets:
+                continue
+            if all(other in pad_remap.EVENT_COMPATIBILITY.get(t, []) for t in targets):
+                continue
+            left = [k for k in keysyms if k != keysym and not k.startswith("repeat_")]
+            if other in remappable:
+                moved.append(other)
+                if not left and other in pad_remap.REQUIRED_EVENTS:
+                    empty.append(other)
+            elif other in EUI_FIXED_REQUIRED:
+                if not left:
+                    fixed.append(other)
+            elif other == "accessibility":
+                moved.append(other)     # not remappable here, but the player should know the shortcut goes
+        order = lambda a: remappable.index(a) if a in remappable else 99
+        return dict(same=own.index(keysym) if keysym in own else None, moved=sorted(moved, key=order),
+                    empty=sorted(empty, key=order), fixed=sorted(fixed))
+
+    # Required controls that can't be remapped but have a name the player knows.
+    EUI_FIXED_REQUIRED = ("page_left", "page_right")
+
     def eui_remap_change(action, slot, remapper):
-        """Ask for a controller button and put it in the slot (replacing what was there). The listening prompt
-        has a Cancel button and Esc, so a player without a controller can always get out."""
+        """Open the prompt for one slot. Nothing changes until the player confirms the button they pressed."""
+        import time
+        if time.time() - _eui_remap_closed[0] < EUI_REMAP_GUARD:
+            return      # the second press of a quick double press on "Use this button"
+        eui_remap_now.clear()
+        eui_remap_now.update(stage="listen", action=action, slot=slot, remapper=remapper, keysym=None, had_pad=eui_pad_connected())
+        eui_remap_capture.start()
+        renpy.show_screen("eui_remap_listen")
+        renpy.restart_interaction()
+
+    def eui_remap_slot_label(slot):
+        return L("st_ctl_slot").format(n=slot + 1)
+
+    _eui_remap_closed = [0]
+
+    def eui_remap_close(message=None):
+        import time
+        _eui_remap_closed[0] = time.time()
+        eui_remap_now["stage"] = None
+        renpy.hide_screen("eui_remap_listen")
+        if message:
+            renpy.notify(message)
+        renpy.restart_interaction()
+
+    def eui_remap_again():
+        eui_remap_now.update(stage="listen", keysym=None)
+        eui_remap_capture.start()
+        renpy.restart_interaction()
+
+    def eui_remap_captured(keysym):
+        now = eui_remap_now
+        now.update(stage="check", keysym=keysym, effects=eui_remap_effects(now["action"], now["slot"], keysym, now["remapper"]))
+        renpy.set_focus("eui_remap_listen", "rl_use" if eui_remap_allowed() else "rl_again")
+        renpy.restart_interaction()
+
+    def eui_remap_allowed():
+        e = eui_remap_now.get("effects")
+        return bool(e) and e["same"] is None and not e["fixed"]
+
+    def eui_remap_check_lines():
+        """[(text, is a warning)] about the pressed button, in plain words."""
+        now, e = eui_remap_now, eui_remap_now["effects"]
+        name = eui_pad_glyph(now["keysym"])[1]
+        titles = lambda actions: ", ".join(eui_remap_title(a) for a in actions)
+        if e["same"] is not None:
+            return [(L("st_listen_same").format(button=name, slot=eui_remap_slot_label(e["same"])), False)]
+        if e["fixed"]:
+            return [(L("st_listen_fixed").format(button=name, actions=titles(e["fixed"])), True)]
+        lines = []
+        if e["moved"]:
+            lines.append((L("st_listen_taken").format(actions=titles(e["moved"])), True))
+        if e["empty"]:
+            lines.append((L("st_listen_needed").format(actions=titles(e["empty"])), True))
+        return lines
+
+    def eui_remap_assign(action, slot, keysym, remapper):
+        """Put a button in a slot, replacing what was there and keeping the order of the other slots."""
         before = eui_action_keysyms(action, remapper, limit=None)
-        others = dict((a, eui_action_keysyms(a, remapper, limit=None)) for a in eui_remap_actions() if a != action)
-        existing = before[slot] if 0 <= slot < len(before) else None
-        renpy.call_in_new_context("eui_listen_for_remap", eui_remap_title(action), action, remapper)
-        after = eui_action_keysyms(action, remapper, limit=None)
-        added = [k for k in after if k not in before]
-        if existing and added and existing in after:
-            remapper.remove_button(existing, action)
-        _eui_dedupe(action, remapper)
-        if added:
-            # The backend moves a button off any action it would clash with; say so instead of doing it quietly.
-            for other, keysyms in others.items():
-                if added[0] in keysyms and added[0] not in eui_action_keysyms(other, remapper, limit=None):
-                    renpy.notify(L("st_remap_moved").format(button=eui_pad_glyph(added[0])[1], action=eui_remap_title(other)))
-                    break
+        old = before[slot] if 0 <= slot < len(before) else None
+        remapper.add_button(keysym, action)
+        if old and old != keysym:
+            remapper.remove_button(old, action)
+        for target in _eui_remap_targets(action):
+            _eui_dedupe(target, remapper)
+        # The backend adds at the end; put the button where the player asked for it.
+        bindings = remapper.get_current_bindings().get(action)
+        if bindings and old and keysym in bindings:
+            bindings.remove(keysym)
+            bindings.insert(min(slot, len(bindings)), keysym)
         _eui_remap_saved()
+
+    def eui_remap_commit():
+        now = eui_remap_now
+        if now.get("stage") != "check" or not eui_remap_allowed():
+            return
+        action, keysym, moved = now["action"], now["keysym"], now["effects"]["moved"]
+        eui_remap_assign(action, now["slot"], keysym, now["remapper"])
+        name = eui_pad_glyph(keysym)[1]
+        message = L("st_remap_done").format(button=name, action=eui_remap_title(action))
+        if moved:
+            message += " " + L("st_remap_moved").format(button=name, action=", ".join(eui_remap_title(a) for a in moved))
+        eui_remap_close(message)
+
+    def eui_remap_leave(remapper):
+        """Leaving Settings: a layout that lacks a required button is dropped, and says so."""
+        missing = eui_remap_missing(remapper) if remapper.temporary_bindings else None
+        remapper.finalize_keymap()
+        eui_remap_now["stage"] = None
+        renpy.hide_screen("eui_remap_listen")
+        if missing:
+            renpy.notify(L("st_remap_dropped").format(actions=missing))
+
+    class EuiRemapCapture(renpy.Displayable):
+        """Waits for one fresh controller press in the remap prompt. Held buttons only send repeats, which don't
+        count, and every controller event stays here while it waits, so nothing behind the prompt reacts. Gives up
+        by itself after EUI_REMAP_WAIT seconds, or when the controller is unplugged; nothing has changed then."""
+
+        def __init__(self, **properties):
+            super(EuiRemapCapture, self).__init__(**properties)
+            self.began = None
+
+        def start(self):
+            import time
+            self.began = time.time()
+            self.shown = None
+            renpy.redraw(self, 0)
+
+        def left(self):
+            import time
+            return max(0.0, EUI_REMAP_WAIT - (time.time() - (self.began or time.time())))
+
+        def render(self, width, height, st, at):
+            """The time left, as a line that gets shorter."""
+            rv = renpy.Render(width, 8)
+            if eui_remap_now["stage"] == "listen":
+                rv.blit(renpy.render(eui_line(EUI_LINE_STRONG), width, 8, st, at), (0, 0))
+                part = int(width * self.left() / EUI_REMAP_WAIT)
+                if part > 0:
+                    rv.blit(renpy.render(eui_line(EUI_ROSE), part, 8, st, at), (0, 0))
+                renpy.redraw(self, 0.1)
+            return rv
+
+        def event(self, ev, x, y, st):
+            now = eui_remap_now
+            if now.get("stage") is None:
+                return None
+            if now.get("had_pad") and not eui_pad_connected():
+                eui_remap_close(L("st_listen_unplugged"))
+                raise renpy.IgnoreEvent()
+            if now["stage"] != "listen":
+                return None
+            if self.left() <= 0:
+                eui_remap_close(L("st_listen_timeout"))
+                raise renpy.IgnoreEvent()
+            renpy.timeout(0.2)
+            if getattr(ev, "controller", None) is None:
+                return None
+            if EUI_REMAP_WAIT - self.left() >= EUI_REMAP_GUARD:
+                for keysym in pad_remap.RemapKey.POSSIBLE_KEYS:
+                    if renpy.map_event(ev, keysym):
+                        eui_remap_captured(keysym)
+                        break
+            raise renpy.IgnoreEvent()
+
+    eui_remap_capture = EuiRemapCapture()
 
     def eui_remap_clear(action, slot, remapper):
         if eui_remap_can_clear(action, slot, remapper):
@@ -443,12 +718,18 @@ init -14 python:
         """Restore one action's default buttons (the old RESTORE DEFAULT removed them all: bug #30)."""
         defaults = eui_remap_defaults(action)
         current = eui_action_keysyms(action, remapper, limit=None)
+        moved = []
+        for keysym in defaults:
+            if keysym not in current:
+                moved += [(keysym, a) for a in eui_remap_effects(action, 0, keysym, remapper)["moved"]]
         for keysym in defaults:
             if keysym not in current:
                 remapper.add_button(keysym, action)
         for keysym in current:
             if keysym not in defaults:
                 remapper.remove_button(keysym, action)
+        if moved:
+            renpy.notify(" ".join(L("st_remap_moved").format(button=eui_pad_glyph(k)[1], action=eui_remap_title(a)) for k, a in moved))
         _eui_remap_saved()
 
     def eui_remap_restore_all(remapper):
@@ -456,16 +737,34 @@ init -14 python:
         _eui_remap_saved()
 
     def eui_remap_missing(remapper):
-        names = remapper.get_missing_events_text() if remapper.missing_events else []
+        """The required actions without a button in an unfinished layout, by the names this page uses, or None."""
+        names = []
+        for action in remapper.missing_events or []:
+            if action in eui_remap_actions() and eui_remap_title(action) not in names:
+                names.append(eui_remap_title(action))
         return ", ".join(names) if names else None
+
+    def eui_remap_hint(action, slot, remapper):
+        """Why a command for this slot is off, or how to go on."""
+        lines = []
+        keysyms = eui_action_keysyms(action, remapper, limit=None)
+        if not eui_pad_connected():
+            lines.append(L("st_ctl_no_pad"))
+        if slot < len(keysyms) and not eui_remap_can_clear(action, slot, remapper):
+            lines.append(L("st_ctl_need_one"))
+        return " ".join(lines) or L("st_ctl_change_hint")
 
     # ------------------------------------------------------------------ Controller setup
 
     EUI_PAD_LAYOUTS = ["playstation", "xbox", "nintendo", "steam", "generic"]
 
+    def eui_layout_label(name=None):
+        name = str(name or getattr(persistent, "controller_layout", "generic") or "generic").lower()
+        return L("st_layout_generic") if name == "generic" else pref_controls_layout_label(name)
+
     def eui_layout_options():
         current = str(getattr(persistent, "controller_layout", "generic") or "generic").lower()
-        return [(pref_controls_layout_label(name), Function(pref_controls_set_layout, name), name == current)
+        return [(eui_layout_label(name), Function(pref_controls_set_layout, name), name == current)
                 for name in EUI_PAD_LAYOUTS]
 
     def eui_set_hold_to_skip(on):
@@ -498,16 +797,24 @@ init -14 python:
     EUI_TEST_MOUSE = {1: "st_kn_click_left", 2: "st_kn_click_middle", 3: "st_kn_click_right",
                       4: "st_kn_wheel_up", 5: "st_kn_wheel_down"}
     # lang: the language the names were written in; the page shows them only while it is still the chosen one.
-    eui_input_test_state = {"input": None, "glyph": None, "actions": [], "lang": None}
+    eui_input_test_state = {"input": None, "glyph": None, "actions": [], "lang": None, "pad": None}
 
-    def eui_volume_label_size(cards, width):
-        """One label size for all the volume cards, at which the longest name fits its card."""
-        return min(eui_fit_size(L(c[0]), "eui_label_text", EUI_SIZE_LABEL, width) for c in cards)
+    def eui_input_test_clear(*_args):
+        eui_input_test_state.update(input=None, glyph=None, actions=[], pad=None)
+
+    def eui_input_test_unplugged(*_args):
+        """A controller was unplugged: its last press no longer describes anything that is connected."""
+        if eui_input_test_state["pad"]:
+            eui_input_test_clear()
+
+    # Shortcuts that would leave the test or change the computer's screen; they are named but don't act there.
+    EUI_TEST_HELD_BACK = ("screenshot", "toggle_fullscreen", "hide_windows")
 
     class EuiInputTest(renpy.Displayable):
         """Shows what the last key, mouse button or controller button pressed does in the game. It reads the
         same keymaps the game uses (config.keymap and config.pad_bindings), so a remapped controller button
-        shows its new action. It only looks: every press still does what it normally does."""
+        shows its new action. Movement, Confirm, Back and the accessibility shortcuts still work, so nobody gets
+        stuck; a screenshot, full screen and hiding the interface are named but held back."""
 
         def render(self, width, height, st, at):
             return renpy.Render(0, 0)
@@ -562,8 +869,10 @@ init -14 python:
                 for action, label_key in EUI_TEST_ACTIONS:
                     if up in config.keymap.get(action, []) and L(label_key) not in done:
                         done.append(L(label_key))
-            eui_input_test_state.update(input=name, glyph=glyph, actions=done, lang=get_ui_lang())
+            eui_input_test_state.update(input=name, glyph=glyph, actions=done, lang=get_ui_lang(), pad=pad)
             renpy.restart_interaction()
+            if any(renpy.map_event(ev, action) for action in EUI_TEST_HELD_BACK):
+                raise renpy.IgnoreEvent()
             return None
 
     eui_input_test = EuiInputTest()
@@ -571,6 +880,8 @@ init -14 python:
     def eui_pad_connected():
         return pref_controls_has_gamepad()
 
-label eui_listen_for_remap(title, action, remapper):
-    call screen eui_remap_listen(title, action, remapper)
-    return
+# The page the player was on in Controls, reopened with the page (Gameplay > Reopen Settings on the last page).
+default persistent.pref_last_controls_page = None
+
+init 5 python:
+    pad_config.CONTROLLER_DISCONNECT_CALLBACKS.append(eui_input_test_unplugged)

@@ -29,6 +29,9 @@ init -15 python:
 
     EUI_CONFIRM_DANGER = set([layout.DELETE_SAVE, layout.OVERWRITE_SAVE])
 
+    # Prompts asked over the screen that opened them (dimmed, in the middle), not over the exit art.
+    EUI_CONFIRM_IN_PLACE = set()
+
     def eui_confirm_danger(message):
         return message in EUI_CONFIRM_DANGER
 
@@ -79,15 +82,28 @@ screen confirm(message, yes_action, no_action=None):
     $ cf_title, cf_body, cf_yes, cf_no = eui_confirm_text(message)
     $ cf_danger = eui_confirm_danger(message) and no_action is not None
 
-    add Solid("#000000")
-    add Transform(eui_confirm_art(message), xalign=0.5, yalign=0.5, fit="cover")
-    add Solid("#21192f8c") at eui_backdrop_fade
+    $ cf_in_place = message in EUI_CONFIRM_IN_PLACE
+    # Larger text gets a wider prompt; answers that don't fit side by side go one above the other.
+    $ cf_w = 760 if _preferences.font_size <= 1.2 else 1120
+    $ cf_answers = [cf_yes, cf_no] if no_action is not None else [L("confirm_ok")]
+    $ cf_btn = max([240] + [eui_pill_width(a, "md", 240) + 40 for a in cf_answers])
+    $ cf_stack = len(cf_answers) * (cf_btn + EUI_SPACE_MD) > cf_w - 96
+    $ cf_btn = min(cf_btn, cf_w - 96)
+    # The answer that has the focus also reads the question aloud.
+    $ cf_say = eui_spoken(cf_title, cf_body)
+
+    if cf_in_place:
+        add EuiContrast(Solid("#21192fb3"), Solid("#120c1ce0")) at eui_backdrop_fade
+    else:
+        add Solid("#000000")
+        add Transform(eui_confirm_art(message), xalign=0.5, yalign=0.5, fit="cover")
+        add Solid("#21192f8c") at eui_backdrop_fade
 
     frame:
         background eui_frame("stitched_shadow")
         xalign 0.5
-        yalign 0.78
-        xsize 760
+        yalign (0.5 if cf_in_place or _preferences.font_size > 1.2 else 0.78)
+        xsize cf_w
         padding (48, 36, 48, 36)
         at eui_pop_in
         vbox:
@@ -102,29 +118,38 @@ screen confirm(message, yes_action, no_action=None):
                     fixed:
                         xysize (56, 56)
                         xalign 0.5
-                        add eui_circle(56, EUI_ROSE_DEEP)
-                        text "!" style "eui_title_text" size 38 color EUI_CREAM align (0.5, 0.52)
+                        add eui_circle(56, eui_color(EUI_ROSE_DEEP))
+                        # Part of the badge's picture: it doesn't grow or move with the player's text settings.
+                        add Transform(Text("!", style="eui_title_text", size=int(round(38 / _preferences.font_size)), color=EUI_CREAM), subpixel=True):
+                            xalign 0.5
+                            ypos 28
+                            yanchor 0.48
+                            yoffset int(eui_label_nudge(38 / _preferences.font_size))
                 text cf_title style "eui_subheading_text" xalign 0.5 text_align 0.5:
                     if cf_danger:
-                        color EUI_ROSE_DEEP
+                        color eui_color(EUI_ROSE_DEEP)
                 if cf_body:
                     text cf_body style "eui_muted_text" size EUI_SIZE_BODY xalign 0.5 text_align 0.5
             hbox:
+                box_layout ("vertical" if cf_stack else "horizontal")
                 xalign 0.5
                 spacing EUI_SPACE_MD
                 if no_action is None:
-                    use eui_button(L("confirm_ok"), yes_action, kind="primary", xsize=240, default_focus=True)
+                    use eui_button(L("confirm_ok"), yes_action, kind="primary", xsize=cf_btn, default_focus=True, alt=cf_say + " " + L("confirm_ok"))
                 elif cf_danger:
                     # Destructive: the danger capsule is marked with an icon as well as colour; Cancel is the
                     # main (primary) button and keeps keyboard and controller focus.
-                    use eui_button(cf_yes, yes_action, kind="danger", icon="close_rose", xsize=240)
-                    use eui_button(cf_no, no_action, kind="primary", xsize=240, default_focus=True)
+                    use eui_button(cf_yes, yes_action, kind="danger", icon="close_rose", xsize=cf_btn)
+                    use eui_button(cf_no, no_action, kind="primary", xsize=cf_btn, default_focus=True, alt=cf_say + " " + cf_no)
                 else:
-                    use eui_button(cf_yes, yes_action, kind="primary", xsize=240)
+                    use eui_button(cf_yes, yes_action, kind="primary", xsize=cf_btn)
                     # The safe answer has keyboard and controller focus, so a stray Enter never quits or deletes.
-                    use eui_button(cf_no, no_action, xsize=240, default_focus=True)
+                    use eui_button(cf_no, no_action, xsize=cf_btn, default_focus=True, alt=cf_say + " " + cf_no)
 
     key "game_menu" action (no_action if no_action is not None else yes_action)
+    # The controller's B (Circle) button answers no as well.
+    if no_action is not None:
+        key pad_config.get_event("cancel") action no_action
 
 ## Notification toast (kit .toast, top centre).
 screen notify(message, timer=3.25):
