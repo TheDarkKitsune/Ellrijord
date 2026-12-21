@@ -1,0 +1,481 @@
+## Ellrijord UI kit (UI Pass 2): reusable widgets.
+##
+## Screens to `use` from any menu, DLC page or future feature. They draw the original kit components with
+## live data passed in by the caller: they hold no text of their own, so every label comes from the game's
+## language tables (L("...")) or the caller's data, in all five languages.
+##
+## Conventions
+##   * Actions decide the selected and sensitive state unless `selected` / `sensitive` are passed.
+##   * Sizes are 1080p virtual pixels; positions are left to the caller (wrap in a fixed, or pass pos).
+##   * Widgets with content take it by `transclude`:   use eui_panel(): text "..."
+##
+## Screen chrome:   eui_backdrop, eui_chrome, eui_hairline, eui_group_label
+## Containers:      eui_panel, eui_scroll, eui_modal, eui_journal, eui_empty_state
+## Controls:        eui_button, eui_icon_button, eui_tabs, eui_segmented, eui_nav_rail, eui_toggle,
+##                  eui_toggle_row, eui_checkbox, eui_slider, eui_slider_row, eui_select, eui_select_popup,
+##                  eui_row, eui_choice_button, eui_card_button
+## Display:         eui_progress, eui_tag, eui_ribbon, eui_keycap, eui_key_hint, eui_badge, eui_stat_card,
+##                  eui_dialogue_box, eui_nameplate, eui_toast
+
+init -15 python:
+
+    def eui_button_style(kind="normal", size="md"):
+        """The capsule style name for a kind ("normal", "primary", "ghost") and size (EUI_BUTTON_SIZES)."""
+        return "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
+
+    def eui_journal_pages(xsize, ysize, padding=56, gutter=40):
+        """The two page rectangles (x, y, w, h) inside an eui_journal of the given size."""
+        spine = int(round(xsize * 0.5))
+        page_w = spine - padding - gutter
+        page_h = ysize - 2 * padding
+        return [(padding, padding, page_w, page_h), (spine + gutter, padding, page_w, page_h)]
+
+    def eui_percent(value):
+        """A fraction (0..1) as a whole percentage, for slider labels."""
+        try:
+            return "{}%".format(int(round(float(value) * 100)))
+        except Exception:
+            return ""
+
+############################################################################
+## Screen chrome
+############################################################################
+
+## The blurred menu art under a plum tint (light, dark or twilight follows the main menu mode).
+screen eui_backdrop(mode=None, tint=EUI_BACKDROP_TINT):
+    add eui_backdrop_image(mode)
+    if tint:
+        add Solid(tint)
+
+## Screen title row: icon, Lora title in cream, the top-right return button and the gold hairline.
+screen eui_chrome(title, icon=None, back_label=None, back_action=None):
+    if icon:
+        add eui_icon(icon, 55) pos (63, 47)
+    text title style "eui_chrome_title_text" pos (133, 44)
+    if back_action is not None and back_label:
+        fixed:
+            pos (1600, 51)
+            xysize (253, 51)
+            use eui_button(back_label, back_action, size="md", xsize=253)
+    add Solid(EUI_GOLD_LINE) pos (64, 131) xysize (1789, 1)
+
+screen eui_hairline(xsize=600, color=EUI_LINE):
+    add Solid(color) xsize xsize ysize 1
+
+## Rose group label ("VOLUME MIXER"): the only uppercase text in the design.
+screen eui_group_label(label, color=None):
+    text eui_group_text(label) style "eui_group_text" color (color or EUI_ACCENT_TEXT)
+
+############################################################################
+## Containers
+############################################################################
+
+## kind: plain | card | stitched | panel (shadow) | stitched_panel (shadow) | hint | stat | pinned | history
+screen eui_panel(kind="plain", xsize=None, ysize=None, padding=None):
+    $ _eui_style = "eui_frame" if kind == "plain" else "eui_" + kind + "_frame"
+    if padding is None:
+        frame:
+            style _eui_style
+            xsize xsize
+            ysize ysize
+            transclude
+    else:
+        frame:
+            style _eui_style
+            xsize xsize
+            ysize ysize
+            padding padding
+            transclude
+
+screen eui_scroll(xsize=800, ysize=600):
+    viewport:
+        style_prefix "eui"
+        xysize (xsize, ysize)
+        scrollbars "vertical"
+        mousewheel True
+        draggable True
+        pagekeys True
+        transclude
+
+## A centred modal panel over a dimmed backdrop (kit .modal with popIn).
+screen eui_modal(title, close_action=None, close_label=None, xsize=1100, ysize=None, icon=None):
+    modal True
+    add Solid("#301e2261") at eui_backdrop_fade
+    frame:
+        style "eui_panel_frame"
+        xsize xsize
+        ysize ysize
+        align (0.5, 0.5)
+        at eui_pop_in
+        vbox:
+            spacing EUI_SPACE_LG
+            xfill True
+            side "l r":
+                xfill True
+                hbox:
+                    spacing EUI_SPACE_SM
+                    yalign 0.5
+                    if icon:
+                        add eui_icon(icon, 40) yalign 0.5
+                    text title style "eui_subheading_text" yalign 0.5
+                if close_action is not None:
+                    use eui_icon_button("close", close_action, tooltip=close_label)
+                else:
+                    null
+            transclude
+    if close_action is not None:
+        key "game_menu" action close_action
+
+## The journal book (Panels/journal): two pages on either side of the spine.
+## Content is placed by the caller inside the book's box; eui_journal_pages() gives the page rectangles.
+screen eui_journal(xsize=1660, ysize=780):
+    fixed:
+        xysize (xsize, ysize)
+        hbox:
+            add eui_frame("journal_left") xysize (xsize // 2, ysize)
+            add eui_frame("journal_right") xysize (xsize - xsize // 2, ysize)
+        add Frame(eui_image("derived/journal_spine"), 0, 12, 0, 12):
+            xpos int(round(xsize * 0.48))
+            xsize int(round(xsize * 0.04))
+            ysize ysize
+        fixed:
+            xysize (xsize, ysize)
+            transclude
+
+screen eui_empty_state(icon, title, message=None, xsize=640):
+    vbox:
+        spacing EUI_SPACE_SM
+        xalign 0.5
+        add eui_icon(icon, 72, alpha=0.75) xalign 0.5
+        text title style "eui_lead_text" xalign 0.5 text_align 0.5 xmaximum xsize
+        if message:
+            text message style "eui_muted_text" xalign 0.5 text_align 0.5 xmaximum xsize
+
+############################################################################
+## Controls
+############################################################################
+
+## Capsule button. kind: normal | primary | ghost; size: xs | sm | md | lg | xl.
+screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_variant=None,
+                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None):
+    $ _eui_st = eui_button_style(kind, size)
+    $ _eui_isz = EUI_BUTTON_SIZES[size][2]
+    button:
+        style _eui_st
+        action action
+        selected selected
+        sensitive sensitive
+        xsize xsize
+        tooltip tooltip
+        alt alt
+        at eui_lift
+        hbox:
+            spacing 10
+            align (0.5, 0.5)
+            if icon:
+                add eui_icon(icon, _eui_isz, icon_variant) yalign 0.5
+            text label style (_eui_st + "_text") yalign 0.5
+
+## Round icon button (46 px; the tooltip doubles as the accessible name).
+screen eui_icon_button(icon, action=None, tooltip=None, selected=None, sensitive=None, icon_variant=None):
+    button:
+        style "eui_icon_button"
+        action action
+        selected selected
+        sensitive sensitive
+        tooltip tooltip
+        alt tooltip
+        at eui_lift
+        add eui_icon(icon, 26, icon_variant) align (0.5, 0.5)
+
+## Tabs: a list of (label, action) or (label, action, icon), on the 2 px line-strong rule of the tab panel.
+screen eui_tabs(tabs, xsize=None, spacing=8):
+    fixed:
+        fit_first True
+        hbox:
+            spacing spacing
+            for _eui_t in tabs:
+                button:
+                    style "eui_tab"
+                    action _eui_t[1]
+                    hbox:
+                        spacing 10
+                        align (0.5, 0.5)
+                        if len(_eui_t) > 2 and _eui_t[2]:
+                            add eui_icon(_eui_t[2], 33) yalign 0.5
+                        text _eui_t[0] style "eui_tab_text"
+        if xsize:
+            add Solid(EUI_LINE_STRONG) xsize xsize ysize 2 yalign 1.0
+
+## Pill group (board pillTabs): the selected option uses the primary capsule. options: (label, action).
+screen eui_segmented(options, size="sm", spacing=8, xsize=None):
+    hbox:
+        spacing spacing
+        for _eui_o in options:
+            use eui_button(_eui_o[0], _eui_o[1], size=size, xsize=xsize)
+
+## Vertical navigation (Settings / Extras): items are (label, icon, action).
+screen eui_nav_rail(items, xsize=376, spacing=4):
+    vbox:
+        spacing spacing
+        xsize xsize
+        for _eui_i in items:
+            button:
+                style "eui_nav_button"
+                action _eui_i[2]
+                hbox:
+                    spacing 16
+                    yalign 0.5
+                    if _eui_i[1]:
+                        add eui_icon(_eui_i[1], 32) yalign 0.5
+                    text _eui_i[0] style "eui_nav_button_text"
+
+## A labelled row with a value and/or a control on the right (transclude), and a hairline below.
+screen eui_row(label, value=None, description=None, xsize=900, hairline=True):
+    vbox:
+        xsize xsize
+        spacing 6
+        side "l r":
+            xfill True
+            text label style "eui_row_text" yalign 0.5
+            hbox:
+                spacing EUI_SPACE_SM
+                yalign 0.5
+                if value is not None:
+                    text value style "eui_value_text" yalign 0.5
+                transclude
+        if description:
+            text description style "eui_muted_text"
+        if hairline:
+            add Solid(EUI_LINE) xsize xsize ysize 1
+
+screen eui_toggle(action, selected=None, sensitive=None, tooltip=None, alt=None):
+    button:
+        style "eui_toggle"
+        action action
+        selected selected
+        sensitive sensitive
+        tooltip tooltip
+        alt alt
+        null
+
+## A whole-row toggle (board toggle rows): the row is the button, so mouse, keyboard and controller
+## users get one large target.
+screen eui_toggle_row(label, action, description=None, xsize=900, selected=None, sensitive=None, tooltip=None):
+    button:
+        style "empty"
+        xsize xsize
+        action action
+        selected selected
+        sensitive sensitive
+        tooltip tooltip
+        vbox:
+            xsize xsize
+            spacing 6
+            side "l r":
+                xfill True
+                text label style "eui_row_text" yalign 0.5
+                frame:
+                    style "eui_toggle"
+                    null
+            if description:
+                text description style "eui_muted_text"
+            add Solid(EUI_LINE) xsize xsize ysize 1
+
+screen eui_checkbox(label, action, selected=None, sensitive=None, tooltip=None):
+    button:
+        style "empty"
+        action action
+        selected selected
+        sensitive sensitive
+        tooltip tooltip
+        hbox:
+            spacing 14
+            frame:
+                style "eui_checkbox"
+                null
+            text label style "eui_label_text" yalign 0.5
+
+screen eui_slider(value, xsize=400, vertical=False, ysize=300, sensitive=None, tooltip=None):
+    if vertical:
+        vbar value value style "eui_vslider" ysize ysize tooltip tooltip
+    else:
+        bar value value style "eui_slider" xsize xsize tooltip tooltip
+
+## Board dial: label and value text above the slider.
+screen eui_slider_row(label, value, value_text=None, xsize=600, tooltip=None):
+    vbox:
+        xsize xsize
+        spacing 4
+        side "l r":
+            xfill True
+            text label style "eui_label_text"
+            if value_text is not None:
+                text value_text style "eui_accent_text"
+            else:
+                null
+        bar value value style "eui_slider" xsize xsize tooltip tooltip
+
+## Select field: shows the current value; the action usually opens eui_select_popup.
+screen eui_select(value_label, action, xsize=280, sensitive=None, tooltip=None):
+    button:
+        style "eui_select"
+        xsize xsize
+        action action
+        sensitive sensitive
+        tooltip tooltip
+        text value_label style "eui_select_text"
+
+## Option list for a select field. options: (label, action); the chosen action runs and the list closes.
+screen eui_select_popup(options, pos=(0, 0), xsize=280):
+    modal True
+    zorder 200
+    button:
+        style "empty"
+        xfill True
+        yfill True
+        action Hide("eui_select_popup")
+    frame:
+        style "eui_card_frame"
+        pos pos
+        xsize xsize
+        padding (8, 8)
+        at eui_pop_in(EUI_MOTION_BASE)
+        vbox:
+            spacing 2
+            for _eui_o in options:
+                button:
+                    style "eui_row_button"
+                    ysize 52
+                    left_padding 16
+                    action [_eui_o[1], Hide("eui_select_popup")]
+                    text _eui_o[0] style "eui_row_button_text"
+    key "game_menu" action Hide("eui_select_popup")
+
+## Story choice (Dialogue/choice_*), with the optional pink number dot.
+screen eui_choice_button(caption, action, number=None, xsize=900, selected=None, sensitive=None):
+    button:
+        style "eui_choice_button"
+        xsize xsize
+        action action
+        selected selected
+        sensitive sensitive
+        at eui_lift
+        hbox:
+            spacing 18
+            yalign 0.5
+            if number is not None:
+                fixed:
+                    xysize (37, 37)
+                    yalign 0.5
+                    add eui_image("Dialogue/choice_number") xysize (37, 37)
+                    text str(number) style "eui_accent_text" align (0.5, 0.5)
+            text caption style "eui_choice_button_text"
+
+## Card button (Nine_Slice/card): content by transclude.
+screen eui_card_button(action, xsize=None, ysize=None, selected=None, sensitive=None, tooltip=None):
+    button:
+        style "eui_card_button"
+        xsize xsize
+        ysize ysize
+        action action
+        selected selected
+        sensitive sensitive
+        tooltip tooltip
+        at eui_lift
+        transclude
+
+############################################################################
+## Display
+############################################################################
+
+## kind "quest": Journal/quest_progress (7 px in the kit); kind "loading": Loading/bar (12 px).
+screen eui_progress(value, maximum=1.0, xsize=300, kind="quest", ysize=None):
+    fixed:
+        xysize (xsize, ysize or (10 if kind == "quest" else 12))
+        add EuiMeter(value, maximum, kind)
+
+screen eui_tag(label, fill=EUI_LAVENDER_2, color=EUI_PLUM_2, icon=None):
+    frame:
+        style "eui_tag_frame"
+        background eui_frame("pill", tint=fill)
+        hbox:
+            spacing 6
+            yalign 0.5
+            if icon:
+                add eui_icon(icon, 22) yalign 0.5
+            text label style "eui_tag_text" color color yalign 0.5
+
+screen eui_ribbon(label, color=EUI_ROSE_DEEP):
+    frame:
+        style "eui_ribbon_frame"
+        background eui_frame("round4", tint=color)
+        text label style "eui_ribbon_text" yalign 0.5
+
+screen eui_keycap(key, wide=False):
+    frame:
+        style "eui_keycap"
+        xminimum (58 if wide else 32)
+        text key style "eui_keycap_text"
+
+## Key hint: one or more key caps and what they do (for example "E  Interact").
+screen eui_key_hint(keys, label, dark=False):
+    hbox:
+        spacing 8
+        for _eui_k in keys:
+            use eui_keycap(_eui_k, wide=len(_eui_k) > 2)
+        text label style ("eui_on_dark_text" if dark else "eui_label_text") yalign 0.5
+
+## Round badge with an icon (board badgeIcon).
+screen eui_badge(icon, size=56, fill=EUI_LAVENDER_2):
+    fixed:
+        xysize (size, size)
+        add eui_circle(size, fill)
+        add eui_icon(icon, int(size * 0.64)) align (0.5, 0.5)
+
+screen eui_stat_card(value, label, icon=None, xsize=260):
+    frame:
+        style "eui_stat_frame"
+        xsize xsize
+        hbox:
+            spacing EUI_SPACE_SM
+            if icon:
+                add eui_icon(icon, 40) yalign 0.5
+            vbox:
+                spacing 0
+                text value style "eui_lead_text"
+                text label style "eui_caption_text"
+
+## Speaker nameplate (Dialogue/nameplate).
+screen eui_nameplate(who, color=None):
+    frame:
+        style "eui_nameplate_frame"
+        text who style "eui_name_text" color (color or EUI_ACCENT_TEXT) align (0.5, 0.5)
+
+## Dialogue box with its nameplate, for previews and as the base of the kit say screen (Phase B).
+screen eui_dialogue_box(who=None, what="", xsize=1500, ysize=230, who_color=None):
+    fixed:
+        xysize (xsize, ysize + 30)
+        frame:
+            style "eui_dialogue_frame"
+            xysize (xsize, ysize)
+            ypos 30
+            text what style "eui_dialogue_text"
+        if who:
+            fixed:
+                pos (40, 0)
+                fit_first True
+                use eui_nameplate(who, who_color)
+
+## Toast (Notifications/*). kind: default | collect | memory | task | warn.
+screen eui_toast(message, kind="default", icon=None):
+    frame:
+        background eui_frame("toast_" + kind)
+        ysize 52
+        padding (16, 0, 28, 0)
+        hbox:
+            spacing 12
+            yalign 0.5
+            if icon:
+                add eui_icon(icon, 30) yalign 0.5
+            text message style "eui_label_text" yalign 0.5
