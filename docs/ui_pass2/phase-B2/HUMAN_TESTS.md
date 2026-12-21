@@ -9,12 +9,12 @@ synthetic controller events. It can't hold a controller or hear speech. These ch
    page with the d-pad. Check that LB/RB (or L1/R1) change page and that B (Circle) leaves Settings.
 2. **Dropdowns.** On Display, open Screen mode with A (Cross). Check that focus starts on the current
    choice, that the d-pad moves through the list, and that B closes the list without changing anything.
-3. **Changing a button.** Go to Controls → Controller buttons. Pick *Roll back a line*, then Button 1,
+3. **Changing a button.** Go to Controls → Controller buttons. Pick *Go back a line*, then Button 1,
    then *Change button*.
    - The listening prompt should appear.
    - Press a button that isn't used, such as the right stick click. It should become Button 1, and
      *Changed* should appear on the row.
-   - Press the new button in the story to check it rolls back.
+   - Press the new button in the story to check it goes back a line.
 4. **Conflict.** Change *Hide the interface* to a button that another action already uses. A toast should
    name the action that lost the button.
 5. **Cancelling.** Start a change, then press Esc on the keyboard. Nothing should change.

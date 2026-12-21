@@ -170,12 +170,17 @@ screen my_feature():
 - **Escape square brackets.** `[` starts interpolation in Ren'Py text; write `[[` for a literal bracket.
 - **Plan for longer translations.** Widgets size to their text, so leave room: German labels are often 30 %
   longer.
-- **Rows never overlap.** `eui_row`, `eui_toggle_row` and `eui_slider_row` put the label left and the
-  control or value right. When the two don't fit on one line (large text, long translations), the control
-  moves to the next line instead of covering the label.
-- **Titles over a hairline.** Use `yoffset eui_title_lift(size)` (as `eui_chrome` and the Settings page
-  title do). Large text then grows upwards and the letters stay clear of the line below. For one-line
-  labels centred in a button, use `eui_label_nudge(size)`.
+- **Rows never overlap.** `eui_toggle_row` keeps its switch at the right and wraps the label, and
+  `eui_slider_row` does the same for values of up to 6 characters. In `eui_row`, and for longer slider
+  values, whatever doesn't fit moves to the next line.
+- **Titles over a hairline.** Use `size eui_title_size(size)` with `yoffset eui_title_lift(size)`. Titles then
+  grow to 125 % at most and stay clear of the line below.
+- **One-line labels centred in a control:** `yoffset eui_label_nudge(size)`. For the gap after a text, subtract
+  `eui_line_extra(size)` from the spacing.
+- **Fixed widths.** `eui_button(xsize=...)` shrinks a label that can't fit. To let a pill grow instead, pass
+  `xsize=eui_pill_width(label, size, minimum)`; to cap a free one, `xsize=eui_button_width(...)`. For other
+  text, use `eui_fit_size`.
+- **Test at 150 % text and 150 % line spacing, in German and French,** and scroll to the end of the page.
 
 ## Keyboard, controller and motion
 

@@ -4,10 +4,10 @@
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
-**Phase B2 (Settings) is in progress and not yet checkpointed** (stopped at a usage limit, 2026-12-21);
-see "B2: where it stopped" below.
-**Player-visible changes so far (all B1):** the main menu, confirmation prompts, notification toasts and
-the pause menu use the kit; the player's typed name is kept (bug #1); the strings of those screens are
+**Phase B2 (Settings) is complete and waits for the owner's visual review** (tag `ui-pass2-phase-B2`).
+B3 has not started.
+**Player-visible changes so far (B1 and B2):** the main menu, confirmation prompts, notification toasts,
+the pause menu and Settings use the kit; the player's typed name is kept (bug #1); the strings of those screens are
 localised in all five languages. No save, persistent key, unlock or story logic was changed.
 
 ## Checkpoints
@@ -21,6 +21,7 @@ localised in all five languages. No save, persistent key, unlock or story logic 
 | `ui/pass2` @ `5abac38` | Lora and Nunito fonts, first status file |
 | `ui/pass2` Phase A commits, tag `ui-pass2-phase-A` | Asset tool and kit art; tokens, assets, styles, motion; widgets; dev showcase and build rules; test and capture tools; docs and screenshots. See `git log ui-pass2-baseline..ui-pass2-phase-A`. |
 | `ui/pass2` B1 commits, tag `ui-pass2-phase-B1` | Bug #1 fix and test; kit polish; language strings; main menu; confirm, toasts and pause menu; B1 tests and tools; docs and screenshots. See `git log ui-pass2-phase-A..ui-pass2-phase-B1`. |
+| `ui/pass2` B2 commits, tag `ui-pass2-phase-B2` | B1 review corrections; Settings; large-text layout; B2 tests; docs and screenshots. See `git log ui-pass2-phase-B1..ui-pass2-phase-B2`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
@@ -332,41 +333,62 @@ The 202 new `st_*` strings are in all five tables. They still need a native spea
 - Spanish uses tú.
 - Brazilian Portuguese uses você.
 
-### B2: where it stopped (2026-12-21)
+### Large text review (2026-12-21)
 
-**Latest results:**
-- `tools/test_ui_b2.py` (one isolated run, 90 screenshots): **99 of 100 checks pass.** The checks cover:
-  - pages
-  - accessible names
-  - real sliders
-  - audio sync, mute all and ducking
-  - reset, and what it preserves
-  - keymap rows
-  - remapping, listening, Esc cancel and restore
-  - hold to skip
+Every page and Controls subpage was captured at 150 % text and 150 % line spacing: top and scrolled to the
+end in English and German, the top in French, Spanish and Portuguese, and the top in OpenDyslexic.
+
+| Found at 150 % | Now |
+|---|---|
+| Descenders of page titles crossed the hairline | Titles over a hairline grow to 125 % at most and rise with their size |
+| The select field's chevron was stretched (it is part of the kit picture) | The chevron keeps its size and place; only the field grows |
+| Done spilled over the panel's bottom edge | Centred in the footer |
+| The chosen-action column of Controller buttons ran off the panel | It scrolls, like the action list |
+| Subpage bodies ran over the footer hairline | Their height follows the subpage buttons |
+| A switch dropped under its label, on the left | Switches and short values stay at the right; the label wraps |
+| Key cap and "Button 1" labels sat too high | Centred |
+| "Ambience", "Seen text only", "Replay text", German "Auf Standard zurücksetzen" and two restore buttons touched or passed their edges | Pills grow with their label; labels in a fixed width shrink to fit |
+| The French footer note ran under Done | It shrinks to fit |
+| Uneven gaps after labels at larger line spacing | The extra line room is taken out of the gap |
+| The column divider scrolled away with the page | It stays in place |
+
+Also fixed at every size: "Test sound" was drawn double-bold, the input test kept its last result in the
+old language after a language change, and the language names lacked accents (Français, Español, Português).
+
+**Still true at 150 %:** pages scroll, so a line can be cut at the bottom edge of the scrolling area.
+
+### Verification (2026-12-21, all passed)
+
+- `tools/test_ui_b2.py`: **101 of 101 checks**, 143 screenshots, in one isolated run of the real game. It
+  covers:
+  - every page: accessible names, working actions, real sliders, the rail, reset asking first
+  - master volume and mixer sync, mute all, ducking
+  - reset values, and saves, progress and language surviving a reset
+  - shortcut rows, the input test, remapping (change through the prompt, restore one, restore all, Esc)
+  - hold to skip, scene transitions against reduce motion
   - keyboard focus and the dropdown
-  - the input test
-  - the prompts
-  - the previews matching the real say screen (difference 0.00)
-- **The one failure is the new row-edge pixel check** at its Display point (1140, 769). The Audio toggles
-  now pass. The sample point probably needs moving to the Scene transitions toggle's new row, but this has
-  not been checked.
-- `tools/test_ui_pass2.py`: passes. Worst fidelity is 1.306, lint is unchanged, and fonts and the release
-  simulation pass.
-- `tools/test_ui_b1.py`: all 34 checks pass.
+  - the Classic and KOMIC previews against the real say screen (difference 0.00)
+  - switches ending exactly at the right end of their rows
+- **The Display toggle check that failed at `4d5bef4` was a false alarm in the test.** The Scene transitions
+  switch spans x 1093-1152 and its row's hairline also ends at 1152. The old check sampled one pixel, which
+  fell on the near-white knob of a switch that is on and read as bare paper. The check now measures both
+  edges of five switches (within 1 px). It was confirmed to fail when a switch is moved 40 px.
+- `tools/test_ui_b1.py`: 34 of 34 checks.
+- `tools/test_ui_pass2.py`: 12 engine checks; 43 fidelity renders, worst mean 1.306 / 255 (unchanged);
+  fonts cover every string in all five languages; the release simulation passed.
+- `tools/build_ui_kit_assets.py --check`: 159 files match.
+- `tools/test_mc_profile.py`: 5 of 5 cases.
+- `tools/test_day2_exploration.py`: 39 checks on each route.
+- `tools/test_memory_minigame.py`: 242 assertions in each of its three art set-ups.
+- `tools/test_pc_desktop.py`: compile and lint, 76 navigation checks, 4 restart checks.
+- Lint: 0 warnings added or removed.
 
-**Next exact tasks:**
-1. Open `output/ui-pass2/b2/screenshots/settings-display-en_gb.png`. Fix the Display point in
-   `ROW_EDGE_POINTS` (`tools/test_ui_b2.py`), or fix the toggle if it really drifted. Rerun
-   `test_ui_b2.py`.
-2. Look over the 150 % captures again (rows now wrap, titles lift, volume cards widen).
-3. Run the other harnesses, one at a time: `test_mc_profile`, `test_day2_exploration`,
-   `test_memory_minigame` and `test_pc_desktop`.
-4. Run `sh <scratchpad>/work/b2_sheets.sh`. The script is in the session scratchpad; if it's gone, its
-   steps are the `make_before_after.py` pairs and contacts listed in it. It writes the before/after
-   pairs, contact sheets and full-size JPGs to `docs/ui_pass2/phase-B2/`.
-5. Fill in a "Verification" list for B2 here, then commit and tag `ui-pass2-phase-B2`. Do not push or
-   merge.
+**Not verified here:** a physical controller, spoken output and sound by ear. The steps are in
+[ui_pass2/phase-B2/HUMAN_TESTS.md](ui_pass2/phase-B2/HUMAN_TESTS.md).
+
+**Screenshots:** `docs/ui_pass2/phase-B2/` has `before-after/`, the contact sheets and `screens/`
+(full size). All 143 captures are in `output/ui-pass2/b2/screenshots`, and everything is packed in
+`output/ui-pass2/phase-B2.zip`.
 
 ## Engine findings (Ren'Py 8.5.3)
 
@@ -388,19 +410,20 @@ The 202 new `st_*` strings are in all five tables. They still need a native spea
   - A modal screen blocks the timer that ends `renpy.pause()`; wait with a higher-zorder timer screen.
   - `Return(None)` opens the main menu while `main_menu` is True; return a value.
   - Objects that can't be pickled must stay out of the store before `renpy.save()`; use `python hide:`.
+- **Volumes:** `preferences.get_mixer` returns the slider position on a decibel scale, not the volume (a volume
+  of 0.4 sits at 80 %).
+- **Dialogue styles:** a `Character` applies `say_window`, `say_label` and `say_dialogue` over the say screen's
+  own styles; only explicit properties win.
+- **Controller B** is `pad_config.get_event("cancel")`, not `game_menu`.
+- **Line spacing** (the preference) adds its room below each line, including the last.
+- **Test harnesses:** Page Up rolls back in the main context and reruns the Python block. Use Page Down.
 - **Release builds:**
   - `config.developer` is "auto": True from the SDK, False in built games.
   - `build.classify(pattern, None)` keeps a pattern out of every package; the first match wins.
 
-## Next exact tasks (after the B1 review)
+## Next exact tasks (after the B2 review)
 
-1. **B2:** the Settings shell and its six tabs from the kit, following the plan. Includes:
-   - bugs #13–16
-   - D-B6: reset with confirmation, an engine-backed master volume, reduced motion, and hiding
-     non-functional decorative settings while keeping their saved values
-   - D-B7: keyboard shortcuts read from the real keymap, with controller remapping kept
-   - D3: hiding the old interface options
-   - Then stop for review.
+1. Apply any corrections from the B2 review.
 2. **B3:** save and load, including D-B4 metadata and bugs #7 and #8 (ask first). Also D-B2 history,
    dialogue, choice, quick menu, input, D-B5 credits, and the D3 default and migration. Then stop for
    review.
@@ -414,6 +437,8 @@ assets:        python -B tools/build_ui_kit_assets.py [--check]
 phase A tests: python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 before shots:  python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
 B1 tests:      python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
+B2 tests:      python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2 [--only-probe]
+B2 sheets:     sh tools/make_b2_review.sh   (after the B2 tests)
 name test:     python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 sheets:        python -B tools/make_before_after.py --before <dir> --after <dir> --out <dir> NAME=BEFORE:AFTER
 showcase:      run the game from the SDK, press Shift+U
@@ -421,7 +446,9 @@ showcase:      run the game from the SDK, press Shift+U
 
 ## Open issues
 
-- **Nothing blocks B2** apart from the owner's review of B1.
+- **B3 waits** for the owner's review of B2. Save and load bugs #7 and #8 need approval first.
+- **B2 needs a person** for the controller, self-voicing and sound checks (`HUMAN_TESTS.md`).
+- **KOMIC's quick menu overlaps its own icons** (bug #42, B3).
 - **Credits from the main menu:** Credits opens the existing credits screen, whose Back button goes to
   Extras. This is fixed by the credits redesign (D-B5, B3).
 - **Load from the main menu** still opens the existing save and load screen until B3.
