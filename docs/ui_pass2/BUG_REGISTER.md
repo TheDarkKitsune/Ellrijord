@@ -1,8 +1,8 @@
 # UI Pass 2 — pre-existing bug register
 
 These bugs were already in the game before UI Pass 2 started (baseline `ui-pass2-baseline`, `a547cde`, plus
-the owner's work-in-progress commit `195537c`). **None of them is fixed in Phase A**, which changes nothing a
-player sees. Each row names the phase whose screen work touches the code involved. A fix that changes game
+the owner's work-in-progress commit `195537c`). **None of them was fixed in Phase A**, which changed nothing a
+player sees. Fixes made since then are marked in the Status column. Each row names the phase whose screen work touches the code involved. A fix that changes game
 logic, saved data or content is proposed at that phase and made only with the owner's approval.
 
 **Severity:**
@@ -18,7 +18,7 @@ logic, saved data or content is proposed at that phase and made only with the ow
 
 | # | Where | Issue | Sev. | Found | Planned | Status |
 |---|---|---|---|---|---|---|
-| 1 | `scripts/script.rpy:52,64-69` | `finalize_mc_profile()` calls `set_mc_gender()`, which overwrites the first name the player typed with Akari or Kaito. | High | audit | Outside the UI scope (profile logic). A separate one-line fix with approval. Best done right after B1, whose New Game flow is tested anyway. | open |
+| 1 | `scripts/script.rpy:52,64-73` | `finalize_mc_profile()` calls `set_mc_gender()`, which overwrites the first name the player typed with Akari or Kaito. | High | audit | B1, approved as a separate fix. | **fixed in B1**: the typed name (trimmed) is restored after the pronouns are set. An empty or blank name still becomes Akari or Kaito. The dead "Feniks" fallback, which `set_mc_gender()` always overwrote, is gone. Switching route on the profile screen still resets the name field to that route's default; the code comment there says this is intended. Test: `tools/test_mc_profile.py` drives the real screen's route button, input value and Confirm button for 5 cases and checks the stored name, `[mc_first_name]` in dialogue, the speaker name, the pronouns and `mc_profile_done`. On the unfixed code, 3 of the 5 cases fail. |
 | 2 | `custom_inventory_menu.rpy:1157-1158` | Opening the hub runs `inventory.ensure_shape(28, 7, False)`. This re-locks slots and drops any extra slots, including their items. | High | audit | D4 (Inventory). Ask before changing the call. | open |
 | 3 | `custom_secrets_codes.rpy` | FOGRESET and MUTEVAULT wipe the collectibles, gallery and music unlocks without confirmation. VOIDMODE sets a flag that nothing reads. | High | audit | C7. Route both codes through the new confirm modal. Report VOIDMODE to the owner. | open |
 | 4 | `custom_dlc_menu.rpy:217-368` | **Developer tool exposed to players.** The DLC "Dev" ownership panel is visible to everyone. Free DLC starts unowned, so neither story can be played without that panel. `academy_window_pack` is never granted. | High | audit, A-shots | C6, after decision D-C4. Gate the panel behind `config.developer` and decide the real ownership rules. Gating it before D-C4 would lock players out of both stories. | open |
@@ -40,6 +40,12 @@ logic, saved data or content is proposed at that phase and made only with the ow
 | 20 | `lang/de_de`, `fr_fr`, `es_es`, `pt_br` | `mm_twilight_mode` and `mm_tip_twilight_mode` are missing, so the twilight toggle falls back to English. The Phase A showcase shows "[en] TwilightMode" there. | Low | A-text | B1 (main menu) | open |
 | 21 | `backend/controller_support/controller_input.rpy:112` | `"<>,.?/\|"` is an invalid escape sequence. Python 3.12 prints a SyntaxWarning at every start, and a future Python will reject it. | Low | A-lint | E (one-character fix: a raw string) | open |
 | 22 | `scripts/script.rpy:4,387` | `default run_ui_test_demo = True`, but the label `ui_test_demo` doesn't exist. The call is guarded by `renpy.has_label`, so it's harmless, but lint reports it. | Low | A-lint | E (remove or set False, with approval) | open |
+
+### Found during B1
+
+| # | Where | Issue | Sev. | Found | Planned | Status |
+|---|---|---|---|---|---|---|
+| 23 | `custom_menus/custom_preferences.rpy:509-512` | The dialogue HUD hides the side portrait of any speaker whose name matches the player's typed name. Until bug #1 was fixed, the typed name never survived, so this couldn't happen. Now a player who names themselves after a cast member (for example "Aria") would lose that character's portrait whenever she speaks. | Low | B1 | D (dialogue HUD), by comparing the speaker object instead of the name; needs approval | open |
 
 ## Developer tools and release builds
 

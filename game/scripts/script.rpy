@@ -64,9 +64,13 @@ init python:
     def finalize_mc_profile():
         s = renpy.store
         n = (s.mc_first_name or "").strip()
-        s.mc_first_name = n if n else "Feniks"
         s.mc_last_name = "Kuzunoha"
+        # Pronouns follow the chosen route. set_mc_gender() also resets the name to the route default, so
+        # the typed name is restored afterwards (UI Pass 2 bug #1: the typed name used to be overwritten).
+        # An empty name still becomes the route default, Akari or Kaito, as before.
         set_mc_gender(s.mc_gender)
+        if n:
+            s.mc_first_name = n
 
 
 screen intro_press_any_to_continue():
