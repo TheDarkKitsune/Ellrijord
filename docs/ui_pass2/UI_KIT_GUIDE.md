@@ -272,6 +272,26 @@ preview are in `eui_dialogue.rpy`.
 - **A scrolling area needs a new key for each line or menu** (`for ... index id(...)`), or Ren'Py opens the next one where
   the last was left.
 
+## The Ellrijord dialogue style
+
+`eui_story_style.rpy` has everything of this style: `eui_story_window` (paper, name plate, portrait ring), `eui_story_text`,
+`eui_story_choice`, `eui_story_continue` and `eui_story_quick_menu`. The story and the Settings preview both use them, so change
+them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in the asset tool. The paper never gets fainter than
+`eui_story_alpha()` allows, which keeps the ink at 4.5:1 over black. New players still start with Classic: the default is in
+`custom_preferences.rpy`.
+
+## History, name, credits, save and load
+
+- **History** (`eui_history.rpy`) only reads `_history_list`. Rows take focus only while the game reads aloud.
+- **Name** (`eui_profile.rpy`). `eui_name_problem()` decides what a name may be; `EUI_NAME_SHOWN` lists the letters every story font
+  has. After changing a story font, run `test_ui_b3b.py --part name`, which checks that list. To move the focus from code,
+  use `eui_name_focus()`: `renpy.set_focus()` alone leaves the engine thinking that the mouse is in use.
+- **Credits** (`eui_credits.rpy`) reads people from `credits_entries` in `custom_credits_menu.rpy`. Details show once they are no longer the
+  placeholder text. Music, tools and fonts are lists at the top of the file.
+- **Save and load** (`eui_saves.rpy`). `eui_save_info(slot)` is all a card knows. `eui_save_note()` adds `ell` (day, time, place, name,
+  route, DLC) to the JSON of new saves; it never raises. Everything must keep working without it, because older saves have none.
+- The old screens are still there with `_legacy` in their names. Nothing opens them.
+
 ## Known limits
 
 - **One background object per style.** Ren'Py has one hover state, and a style's background object is
