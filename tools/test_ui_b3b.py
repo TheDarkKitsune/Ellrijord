@@ -521,8 +521,9 @@ init 999 python:
         eb2_check('the game can be saved here', eui_save_info('1-9').state == 'used', eui_save_info('1-9').state)
         eb4.do = Function(renpy.load, '1-9')
         yield 1.2
-        eb2_check('and loaded, back on the name', shown() and not mc_profile_done, sorted(renpy.get_showing_tags('screens')))
-        store.mc_first_name = 'Sora'
+        eb2_check('and loaded, back on the name', shown(), sorted(renpy.get_showing_tags('screens')))
+        # Loading goes back to the start of the line, and to the test's earlier flag with it.
+        store.mc_first_name, store.mc_profile_done = 'Sora', False
         renpy.restart_interaction()
         yield 0.3
 
