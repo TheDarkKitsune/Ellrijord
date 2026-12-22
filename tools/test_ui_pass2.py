@@ -26,10 +26,8 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-import subprocess
-import threading
 
-from test_day2_exploration import snapshot
+from engine import Command, launch, snapshot, tool
 from test_memory_minigame import lint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -241,44 +239,8 @@ def patch_start(project, label):
     start.write_text(text.replace('label start:\n', 'label start:\n    jump {}\n'.format(label), 1), encoding='utf-8')
 
 
-def run_hidden(command, env, timeout):
-    """test_day2_exploration.run_hidden with a configurable timeout: one hidden game window, always stopped."""
-    kwargs = {}
-    if os.name == 'nt':
-        info = subprocess.STARTUPINFO()
-        info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        info.wShowWindow = 0
-        kwargs.update(startupinfo=info, creationflags=subprocess.CREATE_NO_WINDOW)
-    process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **kwargs)
-    if os.name == 'nt':
-        def hide_windows():
-            import ctypes
-            from ctypes import wintypes
-            user32 = ctypes.windll.user32
-            callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
-
-            def visit(window, unused):
-                owner = wintypes.DWORD()
-                user32.GetWindowThreadProcessId(window, ctypes.byref(owner))
-                if owner.value == process.pid:
-                    user32.ShowWindow(window, 0)
-                return True
-            callback = callback_type(visit)
-            while process.poll() is None:
-                user32.EnumWindows(callback, 0)
-                threading.Event().wait(0.1)
-        threading.Thread(target=hide_windows, daemon=True).start()
-    try:
-        stdout, stderr = process.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        process.kill()
-        stdout, stderr = process.communicate()
-        return subprocess.CompletedProcess(command, 'timeout', stdout, stderr)
-    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
-
-
 def run_game(command, project, env, name, timeout=180):
-    completed = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'run'], env, timeout)
+    completed = launch(command, project, 'run', env, timeout)
     (project / (name + '-process.txt')).write_text(
         'exit: {}\n'.format(completed.returncode) + completed.stdout + completed.stderr, encoding='utf-8')
     return completed
@@ -354,8 +316,7 @@ def main():
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    sdk = args.sdk.resolve()
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    command = Command(args.sdk)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2',
                RENPY_DISABLE_SOUND='1', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
     baseline = baseline_counter(ROOT / 'docs/ui_pass2/baseline_lint.txt')
@@ -454,4 +415,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

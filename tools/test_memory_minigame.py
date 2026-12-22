@@ -18,7 +18,7 @@ import tempfile
 import zlib
 
 sys.dont_write_bytecode = True
-from test_day2_exploration import snapshot, run_hidden
+from engine import Command, launch, snapshot, tool
 
 
 HARNESS = r'''
@@ -419,11 +419,11 @@ def fixture_png(path, color):
 
 
 def lint(command, project, env):
-    compiled = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'compile'], env)
+    compiled = launch(command, project, 'compile', env)
     (project / 'compile.txt').write_text(compiled.stdout + compiled.stderr, encoding='utf-8')
     if compiled.returncode:
         raise RuntimeError('RenPy compile failed:\n' + compiled.stdout[-6000:] + compiled.stderr[-2000:])
-    result = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'lint'], env)
+    result = launch(command, project, 'lint', env)
     output = result.stdout + result.stderr
     (project / 'lint.txt').write_text(output, encoding='utf-8')
     if result.returncode:
@@ -444,7 +444,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).resolve().parents[1]
     day1_hash = hashlib.sha256((root / 'game/scripts/day1_intro.rpy').read_bytes()).hexdigest()
-    command = [str(args.sdk.resolve() / 'lib/py3-windows-x86_64/python.exe'), str(args.sdk.resolve() / 'renpy.py')]
+    command = Command(args.sdk)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2', RENPY_DISABLE_SOUND='1', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
     baseline_warnings = lint(command, args.baseline, env) if args.baseline else None
     for artwork in ('installed-art', 'art-fixtures', 'missing-card-art'):
@@ -481,7 +481,7 @@ def main():
                 source = start.read_text(encoding='utf-8-sig')
                 start.write_text(source.replace('label start:\n', 'label start:\n    jump _memory_test_start\n', 1), encoding='utf-8')
                 (project / 'game/zz_memory_test.rpy').write_text(HARNESS, encoding='utf-8')
-                result = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'run'], dict(env, ELL_MEMORY_ART='0' if artwork == 'missing-card-art' else '1'))
+                result = launch(command, project, 'run', dict(env, ELL_MEMORY_ART='0' if artwork == 'missing-card-art' else '1'))
                 (project / 'test-process.txt').write_text(result.stdout + result.stderr, encoding='utf-8')
                 if result.returncode or not (project / 'results.json').exists():
                     for filename in ('test-error.txt', 'errors.txt', 'traceback.txt', 'test-process.txt'):
@@ -500,4 +500,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

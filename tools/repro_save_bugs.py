@@ -4,7 +4,7 @@
 
 Everything happens in a temporary copy with its own saves. For #8 the copy's credits list is edited the way an update of
 the game would (one more name), and a save made before the edit is loaded after it: with the list as it is now (`default`),
-with `default` simply changed to `define`, and with the list under a new name. It prints what happened; it judges nothing.
+with `default` simply changed to `define`, and with the list under a new name. It prints what happened; it judges nothing. Both bugs are fixed since B3.2.1, so it needs --game with an older version.
 """
 import argparse
 import json
@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from test_day2_exploration import snapshot
+from engine import Command, snapshot, tool
 from test_ui_b3 import HARNESS as B3_HARNESS, busy_picture
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
@@ -129,9 +129,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--game', type=Path, default=ROOT / 'game')
     args = parser.parse_args()
-    sdk, out = args.sdk.resolve(), args.output.resolve()
+    out = args.output.resolve()
     (out / 'screenshots').mkdir(parents=True, exist_ok=True)
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    command = Command(args.sdk)
     env = dict(os.environ, SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
     env.pop('RENPY_DISABLE_SOUND', None)
     report = {}
@@ -145,7 +145,8 @@ def main():
         original = credits.read_text(encoding='utf-8-sig')
         head = 'default credits_entries = ['
         more = '\n    {"role": "BGM", "name": "@added_by_an_update", "avatar": None, "details": ""},'
-        assert original.count(head) == 1
+        if original.count(head) != 1:
+            raise SystemExit('Bugs #7 and #8 are fixed in this version (tools/test_ui_b3b.py and test_ui_compat.py test that). For this tool give --game an older one.')
 
         def play(part, name):
             (project / 'progress.txt').unlink(missing_ok=True)
@@ -171,4 +172,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

@@ -9,9 +9,9 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
-import threading
+
+from engine import Command, launch, snapshot, tool
 
 
 HARNESS = r'''
@@ -325,72 +325,11 @@ label _world_test_complete:
 '''
 
 
-def snapshot(source, target):
-    for path in source.rglob('*'):
-        relative = path.relative_to(source)
-        if any(p in {'cache', 'saves', '__pycache__'} for p in relative.parts):
-            continue
-        if path.suffix in {'.rpyc', '.rpymc', '.bak', '.old', '.new', '.pyc', '.pyo'}:
-            continue
-        dest = target / relative
-        if path.is_dir():
-            dest.mkdir(parents=True, exist_ok=True)
-        else:
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            if path.suffix in {'.rpy', '.rpym', '.py'}:
-                shutil.copy2(path, dest)
-            else:
-                try:
-                    os.link(path, dest)
-                except OSError:
-                    shutil.copy2(path, dest)
-    # Holding Shift while a game starts opens the engine's safe-mode menu, which nobody is here to answer. Someone typing or
-    # playing on this computer at that moment is enough, so the copy doesn't look.
-    (target / 'zz_test_no_safe_mode.rpy').write_text(
-        "init -999 python:\n    import sys as _test_sys\n    _test_sys.modules['renpy'].safe_mode_checked = True\n", encoding='utf-8')
-
-
-def run_hidden(command, env):
-    """Keep the native renderer's test window hidden on Windows."""
-    kwargs = {}
-    if os.name == 'nt':
-        info = subprocess.STARTUPINFO()
-        info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        info.wShowWindow = 0
-        kwargs.update(startupinfo=info, creationflags=subprocess.CREATE_NO_WINDOW)
-    process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **kwargs)
-    if os.name == 'nt':
-        def hide_windows():
-            import ctypes
-            from ctypes import wintypes
-            user32 = ctypes.windll.user32
-            callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
-            def visit(window, unused):
-                owner = wintypes.DWORD()
-                user32.GetWindowThreadProcessId(window, ctypes.byref(owner))
-                if owner.value == process.pid:
-                    user32.ShowWindow(window, 0)
-                return True
-            callback = callback_type(visit)
-            while process.poll() is None:
-                user32.EnumWindows(callback, 0)
-                threading.Event().wait(0.1)
-        threading.Thread(target=hide_windows, daemon=True).start()
-    try:
-        stdout, stderr = process.communicate(timeout=150)
-    except subprocess.TimeoutExpired:
-        process.kill()
-        stdout, stderr = process.communicate()
-        raise RuntimeError('RenPy test timed out.\n' + stdout[-2000:] + stderr[-2000:])
-    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    sdk = args.sdk.resolve()
     root = Path(__file__).resolve().parents[1]
     for gender in ('female', 'male'):
         with tempfile.TemporaryDirectory(prefix='ell-day2-' + gender + '-') as temp:
@@ -402,7 +341,7 @@ def main():
             (project / 'game/zz_world_test.rpy').write_text(HARNESS, encoding='utf-8')
             env = dict(os.environ, PYTHONFAULTHANDLER='1', ELL_TEST_GENDER=gender, SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2', RENPY_DISABLE_SOUND='1', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
             try:
-                completed = run_hidden([str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py'), str(project), '--savedir', str(project / 'isolated-saves'), 'run'], env)
+                completed = launch(Command(args.sdk), project, 'run', env)
                 (project / 'test-process.txt').write_text(completed.stdout + '\n' + completed.stderr, encoding='utf-8')
                 result = project / 'results.json'
                 if completed.returncode or not result.exists():
@@ -428,4 +367,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

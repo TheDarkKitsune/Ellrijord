@@ -11,9 +11,10 @@ from pathlib import Path
 import pickle
 import shutil
 import struct
-import subprocess
 import tempfile
 import zlib
+
+from engine import Command, launch, tool
 
 
 def png_bytes():
@@ -232,10 +233,7 @@ def main():
     parser.add_argument("--renderer", choices=("sw", "gl2"), default="sw",
                         help="Use gl2 to verify masking and output on the real GPU")
     args = parser.parse_args()
-    sdk = args.sdk.resolve()
-    python = sdk / "lib" / "py3-windows-x86_64" / "python.exe"
-    if not python.exists():
-        parser.error("SDK's bundled Windows Python was not found")
+    command = Command(args.sdk)
 
     with tempfile.TemporaryDirectory(prefix="ell-image-borders-") as temp:
         project = Path(temp)
@@ -281,8 +279,7 @@ def main():
         env = dict(os.environ, SDL_VIDEODRIVER="dummy" if args.renderer == "sw" else "windows",
                    SDL_AUDIODRIVER="dummy", RENPY_RENDERER=args.renderer, RENPY_DISABLE_SOUND="1")
         try:
-            completed = subprocess.run([str(python), str(sdk / "renpy.py"), str(project), "run"],
-                                       env=env, capture_output=True, text=True, timeout=45)
+            completed = launch(command, project, "run", env, timeout=45)
             results = project / "results.json"
             if completed.returncode or not results.exists():
                 print(completed.stdout)
@@ -301,4 +298,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    tool(main)

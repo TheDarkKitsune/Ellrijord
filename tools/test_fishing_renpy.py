@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from test_day2_exploration import snapshot, run_hidden
+from engine import Command, launch, snapshot, tool
 
 HARNESS = r'''
 define config.default_fullscreen = False
@@ -276,7 +276,7 @@ def main():
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     root=Path(__file__).resolve().parents[1]
-    command=[str(args.sdk.resolve()/"lib/py3-windows-x86_64/python.exe"),str(args.sdk.resolve()/"renpy.py")]
+    command=Command(args.sdk)
     env=dict(os.environ,PYTHONFAULTHANDLER="1",SDL_VIDEODRIVER="windows",SDL_AUDIODRIVER="dummy",RENPY_RENDERER="gl2",RENPY_DISABLE_SOUND="1",RENPY_SKIP_SPLASHSCREEN="1",RENPY_SKIP_MAIN_MENU="1")
     with tempfile.TemporaryDirectory(prefix="ell-fishing-") as temp:
         project=Path(temp)
@@ -285,7 +285,7 @@ def main():
         start.write_text(start.read_text(encoding="utf-8-sig").replace("label start:\n","label start:\n    jump _fishing_test_start\n",1),encoding="utf-8")
         (project/"game/zz_fishing_test.rpy").write_text(HARNESS,encoding="utf-8")
         try:
-            completed=run_hidden(command+[str(project),"--savedir",str(project/"isolated-saves"),"run"],env)
+            completed=launch(command,project,"run",env)
             (project/"test-process.txt").write_text(completed.stdout+completed.stderr,encoding="utf-8")
             if completed.returncode or not (project/"results.json").exists():
                 for name in ("test-error.txt","errors.txt","traceback.txt","test-process.txt"):
@@ -304,4 +304,5 @@ def main():
                     shutil.copy2(path,args.output/path.name)
 
 
-if __name__=="__main__": main()
+if __name__=="__main__":
+    tool(main)

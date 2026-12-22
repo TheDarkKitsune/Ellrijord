@@ -20,7 +20,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from test_day2_exploration import snapshot
+from engine import Command, snapshot, tool
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
 HARNESS = r'''
@@ -150,8 +150,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     out = args.output.resolve()
-    sdk = args.sdk.resolve()
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    command = Command(args.sdk)
     shots_out = out / 'screenshots'
     if shots_out.exists():
         shutil.rmtree(shots_out)
@@ -181,4 +180,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

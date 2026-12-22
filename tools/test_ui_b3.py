@@ -25,9 +25,9 @@ import shutil
 import tempfile
 import time
 
-from test_day2_exploration import snapshot
+from engine import Command, launch, snapshot, tool
 from test_ui_b2 import HARNESS as B2_HARNESS, check_size
-from test_ui_pass2 import ROOT, failure_details, patch_start, run_game, run_hidden
+from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
 PARTS = ['story'] + [part + ':' + style for part in ('stress', 'choices', 'paging', 'quick') for style in ('komic', 'classic', 'ellrijord')]
 
@@ -805,8 +805,8 @@ def main():
     if not args.sdk or not args.output:
         parser.error('--sdk and --output are needed')
     parts = args.part or list(PARTS)
-    out, sdk = args.output.resolve(), args.sdk.resolve()
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    out = args.output.resolve()
+    command = Command(args.sdk)
     shots_out = out / 'screenshots'
     shots_out.mkdir(parents=True, exist_ok=True)
     (out / 'logs').mkdir(exist_ok=True)
@@ -826,7 +826,7 @@ def main():
         busy_picture(project / 'game/eb3_busy.png')
         (project / 'game/zz_eb2_test.rpy').write_text(HARNESS, encoding='utf-8')
         # A script error would leave the game waiting on its error window; compiling first reports it in seconds.
-        compiled = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'compile'], env, 120)
+        compiled = launch(command, project, 'compile', env, 120)
         if compiled.returncode or (project / 'errors.txt').exists():
             failure_details(project, 'b3')
             raise SystemExit('The game does not compile (exit {}).'.format(compiled.returncode))
@@ -871,4 +871,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

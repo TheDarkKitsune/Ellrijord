@@ -33,7 +33,7 @@ import shutil
 import tempfile
 import time
 
-from test_day2_exploration import snapshot
+from engine import Command, snapshot, tool
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
 PARTS = ['pages', 'flow', 'audio', 'remap', 'contrast', 'reset', 'persist', 'restart',
@@ -1617,8 +1617,7 @@ def main():
     if 'restart' in parts and 'persist' not in parts:
         parts.insert(parts.index('restart'), 'persist')
     out = args.output.resolve()
-    sdk = args.sdk.resolve()
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    command = Command(args.sdk)
     shots_out = out / 'screenshots'
     shots_out.mkdir(parents=True, exist_ok=True)
     report_path = out / 'report.json'
@@ -1687,4 +1686,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

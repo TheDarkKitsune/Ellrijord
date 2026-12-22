@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from test_day2_exploration import snapshot, run_hidden
+from engine import Command, launch, snapshot, tool
 from test_memory_minigame import lint
 
 
@@ -320,8 +320,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).resolve().parents[1]
-    sdk = args.sdk.resolve()
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    command = Command(args.sdk)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2', RENPY_DISABLE_SOUND='1', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
     with tempfile.TemporaryDirectory(prefix='ell-pc-tests-') as temp:
         project = Path(temp)
@@ -341,7 +340,7 @@ def main():
             (project / 'game/zz_pc_test.rpy').write_text(HARNESS, encoding='utf-8')
             for phase in ('navigation', 'restart'):
                 run_env = dict(env, ELL_PC_RESTART='1' if phase == 'restart' else '0')
-                completed = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'run'], run_env)
+                completed = launch(command, project, 'run', run_env)
                 (project / (phase + '-process.txt')).write_text(completed.stdout + completed.stderr, encoding='utf-8')
                 report = project / ('restart-results.json' if phase == 'restart' else 'results.json')
                 if completed.returncode or not report.exists():
@@ -359,4 +358,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)

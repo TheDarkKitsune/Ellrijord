@@ -18,7 +18,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from test_day2_exploration import snapshot
+from engine import Command, snapshot, tool
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
 HARNESS = r'''
@@ -120,8 +120,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, required=True)
     args = parser.parse_args()
-    sdk = args.sdk.resolve()
-    command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py')]
+    command = Command(args.sdk)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy',
                RENPY_RENDERER='gl2', RENPY_DISABLE_SOUND='1', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
     with tempfile.TemporaryDirectory(prefix='ell-mc-profile-') as temp:
@@ -152,4 +151,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    tool(main)
