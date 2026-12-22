@@ -12,6 +12,7 @@ Outputs:
   * game/gui/ellrijord/<Folder>/<name>.png  unmodified copies of the curated kit PNG_2x files
   * game/gui/ellrijord/derived/*            assets built from the kit by this script, never edited by hand
   * game/gui/ellrijord/komic/*              the KOMIC art made stretchable and completed
+  * game/gui/ellrijord/classic/*            two pieces of Classic's art, darker behind the words
   * game/gui/ellrijord/assets.json          sha256 + source of every output
   * game/gui/ellrijord/PROVENANCE.md        human-readable provenance
 
@@ -545,6 +546,7 @@ def high_contrast_assets():
 
 
 KOMIC = ROOT / 'game/gui/KOMIC'
+CLASSIC = ROOT / 'game' / 'gui' / 'clean_ui' / 'gui'
 KOMIC_CORAL, KOMIC_PINK = (186, 70, 76), (222, 150, 170)     # its choice and quick-button edges
 
 
@@ -616,6 +618,41 @@ def komic_assets():
             else:
                 disc = circle((n, n), mid, 69, (248, 205, 215), ink, 6)
             out['quick_{}_{}'.format(name, state)] = (paint(disc, g, ink), 'KOMIC/QuickMenuButtons', 'quick menu, ' + name.replace('_', ' ') + ', ' + state)
+    return out
+
+
+def classic_assets():
+    """Classic's dialogue window and focused choice, darker only where words can stand (UI Pass 2 B3, bug #60).
+
+    Shapes, white lines and gradients are the original's: each original strength is mapped onto a narrower, darker range
+    inside the words' area, and fades back to the original outside it. 1x artwork, the same size as the original."""
+    out = {}
+    smooth = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+
+    def darken(path, tint, new_tint, words, low, new_low, new_high, reach):
+        """words: the first and last column text can use; reach: how far outside them the change fades out;
+        low: the original's strength at each end of the words, which becomes new_low."""
+        a = np.asarray(Image.open(path).convert('RGBA')).astype('float64')
+        rgb, alpha = a[..., 0], a[..., 3]
+        surface = 1 - np.clip((rgb - tint) / (255.0 - tint), 0, 1)       # 0 on the white line, 1 on the dark surface
+        high = alpha[surface > 0.99].max()
+        x = np.arange(a.shape[1])
+        inside = smooth(1 - np.maximum(words[0] - x, 0) / reach[0]) * smooth(1 - np.maximum(x - words[1], 0) / reach[1])
+        ends = np.where(x < a.shape[1] / 2, low[0], low[1])
+        target = new_low + (new_high - new_low) * np.clip((alpha - ends) / (high - ends), 0, 1)
+        lift = np.maximum(target - alpha, 0) * inside * surface * (alpha > 0)
+        grey = 255 - (255 - new_tint) * surface if tint != new_tint else rgb
+        rv = np.dstack([grey] * 3 + [alpha + lift]).clip(0, 255).round().astype('uint8')
+        return Image.fromarray(rv, 'RGBA')
+
+    # The window: words stand between 402 and 1634 of 1920 (with and without a portrait).
+    art = CLASSIC / 'textbox.png'
+    scale = 1905 / 1920.0
+    out['window'] = (darken(art, 0, 0, (int(398 * scale), int(1640 * scale)), (116, 66), 156, 192, (340, 250)),
+                     'clean_ui/gui/textbox.png', 'the dialogue window, darker behind the words')
+    # The focused choice: words stand 92 of 1185 from its ends; its grey goes from 108 to 100.
+    out['choice_hover'] = (darken(CLASSIC / 'button' / 'choice_hover_background.png', 108, 100, (76, 834), (128, 128), 230, 243, (66, 66)),
+                           'clean_ui/gui/button/choice_hover_background.png', 'story choice in focus, darker behind the words')
     return out
 
 
@@ -695,6 +732,10 @@ def build(out_dir):
         save_png(img, out_dir / 'komic' / (name + '.png'))
         record('komic/{}.png'.format(name), 'komic', source, note)
 
+    for name, (img, source, note) in sorted(classic_assets().items()):
+        save_png(img, out_dir / 'classic' / (name + '.png'))
+        record('classic/{}.png'.format(name), 'classic', source, note)
+
     for name, (img, note) in sorted(backdrops().items()):
         path = out_dir / 'derived' / (name + '.jpg')
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -725,9 +766,10 @@ def write_provenance(out_dir, rows, records):
         '* **drawn**: states the kit does not ship, drawn from the kit CSS and the Pass 2 board helpers.',
         '  {} files.'.format(len(kinds.get('drawn', []))),
         '* **komic**: the KOMIC style\'s own art (game/gui/KOMIC) made stretchable and completed. {} files.'.format(len(kinds.get('komic', []))),
+        '* **classic**: two pieces of the Classic style\'s own art, darker behind the words. {} files.'.format(len(kinds.get('classic', []))),
         '* **blur**: pre-blurred copies of the game\'s own main-menu art. {} files.'.format(len(kinds.get('blur', []))),
         '',
-        'All PNGs are 2x (`komic/window.png` is 1x); the game loads them with `oversample=2`, so their logical size is half the pixel size.',
+        'All PNGs are 2x (`komic/window.png` and `classic/*` are 1x); the game loads them with `oversample=2`, so their logical size is half the pixel size.',
         '',
         '## Drawing check',
         '',

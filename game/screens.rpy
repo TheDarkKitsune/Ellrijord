@@ -300,7 +300,8 @@ style window:
     yminimum 309
     top_padding 25
     bottom_padding 70
-    background Frame("gui/clean_ui/gui/textbox.png", left=0, right=0, top=100, bottom=60)
+    # gui/clean_ui/gui/textbox.png, a little darker behind the words (tools/build_ui_kit_assets.py, bug #60).
+    background Frame("gui/ellrijord/classic/window.png", left=0, right=0, top=100, bottom=60)
 
 style namebox:
     xpos 0.5
@@ -444,7 +445,8 @@ screen choice(items):
         $ _choice_hover_bg = eui_komic_choice(True)
     else:
         $ _choice_idle_bg = Frame(pref_choice_button_asset(), 35, 35)
-        $ _choice_hover_bg = Frame(pref_choice_button_asset(True), 35, 35)
+        # The original in focus, a little darker behind the words (bug #60).
+        $ _choice_hover_bg = Frame("gui/ellrijord/classic/choice_hover.png", 35, 35)
     $ _choice_text_color = "#fffaf4" if _hc else ("#f8fcff" if _is_komic else "#f0f0f0")
 
     if _choice_scrolls:

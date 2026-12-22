@@ -1066,7 +1066,7 @@ init -2 python:
 
         if style_name == "classic":
             return Fixed(
-                Transform(base_asset, size=(width, height), xalign=0.5, yalign=0.0, alpha=max(0.96, alpha)),
+                Transform("gui/ellrijord/classic/window.png", size=(width, height), xalign=0.5, yalign=0.0, alpha=max(0.96, alpha)),
                 Transform(Solid("#ffffff08"), xsize=width, ysize=height),
                 xsize=width,
                 ysize=height,
