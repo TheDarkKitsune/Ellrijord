@@ -712,6 +712,8 @@ screen auto_indicator():
     style_prefix "auto"
 
     frame:
+        id "auto_sign"
+        yoffset eui_sign_lift()
         hbox:
             spacing 5
 
@@ -728,6 +730,7 @@ screen skip_indicator():
     style_prefix "skip"
 
     frame:
+        yoffset eui_sign_lift()
         hbox:
             xanchor 1.0
             xpos 0.9
