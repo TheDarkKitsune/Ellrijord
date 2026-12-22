@@ -1,0 +1,207 @@
+## Ellrijord UI kit (UI Pass 2, B3): the "Ellrijord" dialogue style.
+##
+## The kit's cream, stitched paper for the words (light) and a night-plum plate for the speaker's name (void), with a
+## gold ring around the portrait. It is narrower than Classic and KOMIC, so more of the scene shows. A player chooses it
+## in Settings > Display; Classic stays the default (VISUAL_PREF_DEFAULTS in custom_preferences.rpy) until the owner decides.
+##
+## How the window grows, scrolls and turns pages is shared with the other styles (eui_dialogue.rpy). The window below is
+## the one the story and the Settings preview both draw.
+
+define EUI_STORY_LEFT = 260                 # the paper: left edge, width, bottom edge and least height
+define EUI_STORY_WIDE = 1400
+define EUI_STORY_BOTTOM = 996
+define EUI_STORY_LEAST = 226                # three lines at the usual text size
+define EUI_STORY_PAD = 72                   # paper edge to words, left and right
+define EUI_STORY_PAD_Y = 42                 # and above and below them
+define EUI_STORY_BESIDE_PORTRAIT = 226      # paper edge to words when there is a portrait
+define EUI_STORY_PLATE_IN = 27              # how far the name plate reaches down into the paper
+define EUI_STORY_PLATE_LEAST = 54
+define EUI_STORY_REACH = 40                 # the portrait and the shadow stand out this far to the left
+define EUI_STORY_BAR = (1008, 54)           # the quick menu: top, height
+define EUI_STORY_QUICK = ("back", "history", "auto", "skip", "save", "load", "quick_save", "quick_load", "menu", "settings")
+define EUI_STORY_NIGHT = "#21192f"
+
+init -15 python:
+    def eui_story_style(style_name=None):
+        """True when the Ellrijord dialogue style is chosen."""
+        return pref_dialogue_window_style_key(style_name) == "ellrijord"
+
+    def eui_story_alpha(opacity):
+        """The paper's strength for the Window opacity setting (0.4 to 1): 0.7 to 1. Ink on it stays above 4.5:1 over a
+        black scene at the lowest setting (tools/check_ui_contrast.py)."""
+        opacity = max(0.4, min(1.0, float(opacity or 0.0)))
+        return 0.7 + (opacity - 0.4) / 0.4 * 0.26 if opacity < 0.8 else 0.96 + (opacity - 0.8) / 0.2 * 0.04
+
+    def eui_story_paper():
+        if eui_high_contrast():
+            return eui_frame("shadow")
+        return Transform(eui_frame("dialogue_box"), alpha=eui_story_alpha(pref_visual_value("pref_textbox_opacity", 0.8)))
+
+    def eui_story_plate():
+        return Frame(eui_image("story/nameplate"), 25, 24) if not eui_high_contrast() else eui_hc_frame("cap_outline", (25, 24, 25, 24))
+
+    def eui_story_text(kind):
+        """The look of the speaker's "name" or the "words"; the same for the real window and its Settings preview."""
+        hc = eui_high_contrast()
+        if kind == "name":
+            # The characters' own pale colours are drawn over this one; the plate is dark so they all read.
+            return dict(font=EUI_FONT_SANS, instance="extrabold", size=EUI_SIZE_NAME, color=(EUI_WHITE if hc else EUI_ON_DARK),
+                        outlines=[], text_align=0.0, xalign=0.0, line_spacing=0)
+        return dict(font=EUI_FONT_SERIF, size=EUI_SIZE_DIALOGUE, line_spacing=8, color=(EUI_HC_INK if hc else EUI_TEXT), outlines=[],
+                    text_align=0.0, xalign=None, xpos=0, xanchor=0.0, ypos=0, yanchor=0.0, xsize=None, adjust_spacing=False)
+
+    def eui_story_measures(kind):
+        """The parts of that look that decide how much room the words take."""
+        return dict((k, v) for k, v in eui_story_text(kind).items() if k in ("font", "instance", "size", "line_spacing", "adjust_spacing"))
+
+    def eui_story_widths(portrait):
+        """(where the words start on the paper, how wide they may be, how wide a name may be)."""
+        start = EUI_STORY_BESIDE_PORTRAIT if portrait else EUI_STORY_PAD
+        return start, EUI_STORY_WIDE - start - EUI_STORY_PAD, EUI_STORY_WIDE - start - 120
+
+    def eui_story_choice(focus=False):
+        """A story choice's shape: paper with an edge that shows on any scene; rose in focus."""
+        name = "story/choice" + ("_hover" if focus else "") + ("_high_contrast" if eui_high_contrast() else "")
+        return EuiOutset(Frame(eui_image(name), 30, 28, 30, 32), 8, 6, 8, 10)
+
+    def eui_story_quick_labels():
+        """Do the quick menu's names fit beside their icons? If not, the name shows over the button in focus."""
+        if _preferences.font_size > 1.1 or eui_settings_large():
+            return False
+        names = [L("qm_" + n) for n in EUI_STORY_QUICK]
+        look = dict(style="eui_text", font=EUI_FONT_SANS, instance="bold", size=EUI_SIZE_CAPTION, layout="nobreak")
+        return sum(int(Text(n, substitute=False, **look).size(width=2000)[0]) + 58 for n in names) + 40 <= EUI_STORY_WIDE
+
+transform eui_story_bob(moving=True):
+    yoffset 0
+    pause 0.6
+    ease 0.45 yoffset (-7 if moving else 0)
+    ease 0.45 yoffset 0
+    repeat
+
+## The window: paper, name plate and portrait, around the words (transcluded).
+screen eui_story_window(who, layout, portrait=None):
+    $ _start, _wide, _name_wide = eui_story_widths(portrait is not None)
+    $ _paper_top = layout.plate - EUI_STORY_PLATE_IN if who else 0
+    window:
+        id "window"
+        style "empty"
+        xpos EUI_STORY_LEFT - EUI_STORY_REACH
+        xanchor 0.0
+        ypos 1080 - layout.height
+        yanchor 0.0
+        xysize (EUI_STORY_WIDE + 2 * EUI_STORY_REACH, layout.height - (1080 - EUI_STORY_BOTTOM))
+        padding (0, 0)
+        background None
+        fixed:
+            fixed:
+                pos (EUI_STORY_REACH, _paper_top)
+                xysize (EUI_STORY_WIDE, layout.paper)
+                add eui_story_paper()
+                # A moon and two stars, from the game's logo, on the paper's upper edge.
+                if not eui_high_contrast():
+                    add eui_icon("moon", 40) pos (EUI_STORY_WIDE - 92, -20)
+                    add eui_icon("star", 20) pos (EUI_STORY_WIDE - 122, -12)
+                    add eui_icon("sparkle", 18) pos (EUI_STORY_WIDE - 48, -6)
+            if portrait is not None:
+                fixed:
+                    xysize (208, 208)
+                    pos (EUI_STORY_REACH - 24, _paper_top + layout.paper - 208 - 10)
+                    add portrait align (0.5, 0.5)
+                    add eui_image("story/ring_high_contrast" if eui_high_contrast() else "story/ring")
+            if who:
+                frame:
+                    style "empty"
+                    pos (EUI_STORY_REACH + _start - 26, 0)
+                    yminimum EUI_STORY_PLATE_LEAST
+                    background eui_story_plate()
+                    padding (26, 6)
+                    text who id "who" xmaximum _name_wide yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_NAME) properties eui_story_text("name")
+            fixed:
+                pos (EUI_STORY_REACH + _start, _paper_top + EUI_STORY_PAD_Y)
+                xysize (_wide + 60, layout.view)
+                transclude
+
+## At the end of the words: a paw when the story waits, a note when there is more to read.
+screen eui_story_continue(more=False):
+    if more:
+        hbox:
+            anchor (0.5, 0.5)
+            pos (0.5, EUI_STORY_BOTTOM - 22)
+            spacing 10
+            text "▼" font EUI_KOMIC_FONT size 16 color eui_color(EUI_ACCENT_TEXT) yalign 0.5 yoffset eui_label_nudge(16)
+            text L("say_more") style "eui_text" size EUI_SIZE_CAPTION instance "bold" color eui_color(EUI_ACCENT_TEXT) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+    else:
+        add eui_icon("paw", 34) at eui_story_bob(not eui_reduced_motion()):
+            anchor (1.0, 1.0)
+            pos (EUI_STORY_LEFT + EUI_STORY_WIDE - 26, EUI_STORY_BOTTOM - 14)
+
+################################################################################
+## Quick menu
+################################################################################
+
+screen eui_story_quick_button(icon, label, action, named, alternate=None, selected=False, live=True):
+    $ _sign = eui_image("story/icon_%s%s" % (icon, "_on" if selected else ""))
+    $ _ink = EUI_WHITE if selected else eui_color(EUI_TEXT)
+    button:
+        style "empty"
+        yminimum 42
+        xminimum 54
+        yalign 0.5
+        padding (10, 0)
+        if live:
+            action action
+            if alternate is not None:
+                alternate alternate
+            hovered SetScreenVariable("clean_quick_tab", label)
+            unhovered SetScreenVariable("clean_quick_tab", None)
+        else:
+            # The Settings preview: a picture of the button.
+            action None
+        selected selected
+        alt label
+        background (Frame(eui_image("story/quick_on"), 25, 20) if selected else None)
+        hover_background (eui_hc_frame("cap_hover", (25, 20, 25, 20)) if eui_high_contrast() and not selected else Frame(eui_image("story/quick_on" if selected else "story/quick_hover"), 25, 20))
+        hbox:
+            align (0.5, 0.5)
+            spacing 8
+            add _sign xysize (26, 26) yalign 0.5
+            if named:
+                text label style "eui_text" size EUI_SIZE_CAPTION instance "bold" color _ink layout "nobreak" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+
+screen eui_story_quick_menu(clean_quick_tab=None, live=True):
+    $ _named = eui_story_quick_labels()
+    $ _top, _tall = EUI_STORY_BAR
+    fixed:
+        ypos _top
+        ysize _tall
+        frame:
+            style "empty"
+            xalign 0.5
+            ysize _tall
+            padding (12, 0)
+            background eui_story_choice()
+            hbox:
+                yalign 0.5
+                spacing (0 if _named else 8)
+                use eui_story_quick_button("back", L("qm_back"), Rollback(), _named, live=live)
+                use eui_story_quick_button("history", L("qm_history"), ShowMenu("history"), _named, live=live)
+                use eui_story_quick_button("auto", L("qm_auto"), Preference("auto-forward", "toggle"), _named, selected=(live and preferences.afm_enable), live=live)
+                use eui_story_quick_button("skip", L("qm_skip"), Skip(), _named, alternate=Skip(fast=True, confirm=True), selected=(live and bool(renpy.is_skipping())), live=live)
+                use eui_story_quick_button("save", L("qm_save"), ShowMenu("save"), _named, live=live)
+                use eui_story_quick_button("load", L("qm_load"), ShowMenu("load"), _named, live=live)
+                use eui_story_quick_button("quick_save", L("qm_quick_save"), QuickSave(), _named, live=live)
+                use eui_story_quick_button("quick_load", L("qm_quick_load"), QuickLoad(), _named, live=live)
+                use eui_story_quick_button("menu", L("qm_menu"), ShowMenu("showmenu"), _named, live=live)
+                use eui_story_quick_button("settings", L("qm_settings"), ShowMenu("preferences"), _named, live=live)
+    # Without names on the buttons, the one in focus says what it is, over itself.
+    if clean_quick_tab and not _named:
+        $ _names = [L("qm_" + n) for n in EUI_STORY_QUICK]
+        if clean_quick_tab in _names:
+            frame:
+                style "empty"
+                anchor (0.5, 1.0)
+                pos (960 + int((_names.index(clean_quick_tab) - (len(_names) - 1) / 2.0) * 62), _top - 6)
+                background eui_frame("round12", tint=EUI_STORY_NIGHT)
+                padding (14, 3)
+                text clean_quick_tab style "eui_text" size EUI_SIZE_CAPTION instance "bold" color EUI_WHITE layout "nobreak"

@@ -76,9 +76,20 @@ init -15 python:
         """What a line of dialogue needs. scrolls: the words don't fit the tallest window; then view is how tall their
         scrolling area is, a whole number of lines."""
 
-        def __init__(self, who, what, komic=None, asking=False):
-            self.komic = komic = pref_uses_komic_ui() if komic is None else komic
-            if komic:
+        def __init__(self, who, what, asking=False):
+            komic, story = pref_uses_komic_ui(), eui_story_style()
+            self.plate = 0          # the Ellrijord style's name plate, and below its paper
+            if story:
+                portrait = pref_dialogue_speaker_portrait(who) is not None
+                _start, self.width, name_width = eui_story_widths(portrait)
+                words = eui_story_measures("words")
+                under = 1080 - EUI_STORY_BOTTOM
+                around, least = under + 2 * EUI_STORY_PAD_Y, under + EUI_STORY_LEAST
+                if who:
+                    self.plate = max(EUI_STORY_PLATE_LEAST, 12 + eui_text_height(str(who), name_width, style="say_label", **eui_story_measures("name")))
+                    around += self.plate - EUI_STORY_PLATE_IN
+                    least += self.plate - EUI_STORY_PLATE_IN
+            elif komic:
                 name, words = eui_komic_text("name"), eui_komic_text("words")
                 for look in (name, words):
                     for k in ("xmaximum", "xsize", "xalign", "xpos", "xanchor", "ypos", "color"):
@@ -104,17 +115,19 @@ init -15 python:
             self.scrolls = self.words > room
             self.view = max(1, (room - one) // self.line + 1) * self.line + max(0, one - self.line) if self.scrolls else self.words
             self.height = max(least, around + self.view)
+            self.paper = self.height - (1080 - EUI_STORY_BOTTOM) - max(0, self.plate - EUI_STORY_PLATE_IN)
             # A page is a whole number of lines, one fewer than show, so the last line read stays in sight.
             self.page = max(self.line, (self.view // self.line - 1) * self.line)
-            # Would the words run under the Auto-Forward and Skipping signs? In KOMIC only once large text makes the signs wide.
-            self.under_signs = _preferences.font_size > 1.1 if komic else 1080 - self.height + around - 70 + self.view > 968
+            # Would the words run under the Auto-Forward and Skipping signs? In the Ellrijord style they would cover the paper's
+            # corner, so they always go above it. In KOMIC only once large text makes the signs wide.
+            self.under_signs = True if story else _preferences.font_size > 1.1 if komic else 1080 - self.height + around - 70 + self.view > 968
 
     def eui_sign_lift():
         """How far up the Auto-Forward and Skipping signs go from their usual place: above KOMIC's larger buttons and
-        their names, and above the window when its words would run under them."""
+        their names (or the Ellrijord style's row), and above the window when its words would run under them."""
         say = renpy.get_screen("say")
         layout = getattr(say.scope.get("say_adj"), "eui_layout", None) if say is not None else None
-        usual = 66 if pref_uses_komic_ui() else 0
+        usual = 66 if pref_uses_komic_ui() else 26 if eui_story_style() else 0
         return -(layout.height + 6 - 60) if layout is not None and layout.under_signs else -usual
 
     def eui_say_layout(who, what, adjustment):
@@ -203,10 +216,10 @@ init -15 python:
 
     # ------------------------------------------------------------------ story choices
 
-    def eui_choice_layout(items, text_size, least_width, most_width, pad, least_height, gap):
+    def eui_choice_layout(items, text_size, least_width, most_width, pad, least_height, gap, **font):
         """Where the story choices go: (width, text width, top, tallest list, scrolls). All choices are as wide as the
         longest needs, up to most_width; the list keeps its usual centre while it fits, and never covers the question."""
-        look = dict(style="choice_button_text", size=text_size)
+        look = dict(style="choice_button_text", size=text_size, **font)
         widest = max([least_width] + [int(Text(str(i.caption), substitute=False, **look).size(width=8000)[0]) + 2 * pad + 4 for i in items])
         width = min(most_width, widest)
         total = gap * (len(items) - 1)

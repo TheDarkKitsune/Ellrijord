@@ -1,4 +1,4 @@
-"""UI Pass 2 B3 checks and screenshots: the dialogue window, story choices and quick menu, in KOMIC and Classic.
+"""UI Pass 2 B3 checks and screenshots: the dialogue window, story choices and quick menu, in KOMIC, Classic and Ellrijord.
 
     python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3              every part
     python -B tools/test_ui_b3.py --sdk ... --output ... --part story --part choices                only these
@@ -8,7 +8,7 @@ Each part is one short run of the real game in an isolated copy (scripts, saves 
 project, real saves and preferences are never touched), one after another, never two games at once. The helpers and the
 launcher are those of tools/test_ui_b2.py. report.json has every part's checks and measurements.
 
-    story       plays real Day 1 scenes and menus in both styles: what is on the screen, where, and only one quick menu
+    story       plays real Day 1 scenes and menus in every style: what is on the screen, where, and only one quick menu
     stress:<style>      dialogue of every length, with and without names, at every text size, spacing and font, over
                 bright, dark and busy scenes, in high contrast and at 1280x720
     paging:<style>      a line too long for the screen, read to its end with the keyboard, a controller's events, the mouse and
@@ -29,8 +29,7 @@ from test_day2_exploration import snapshot
 from test_ui_b2 import HARNESS as B2_HARNESS, check_size
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game, run_hidden
 
-PARTS = ['story', 'stress:komic', 'stress:classic', 'choices:komic', 'choices:classic',
-         'paging:komic', 'paging:classic', 'quick:komic', 'quick:classic']
+PARTS = ['story'] + [part + ':' + style for part in ('stress', 'choices', 'paging', 'quick') for style in ('komic', 'classic', 'ellrijord')]
 
 HARNESS = B2_HARNESS + r'''
 init 999 python:
@@ -179,7 +178,7 @@ label _eb2_part_story:
     python:
         store.main_menu = False
         store.suppress_overlay = False
-        store.eb3_styles = ['komic', 'classic']
+        store.eb3_styles = ['komic', 'classic', 'ellrijord']
 label _eb3_story_next:
     if not eb3_styles:
         jump _eb2_done
@@ -343,7 +342,7 @@ init 999 python:
                 r = (eb3_rects(t, content, start) or [None])[0]
                 if r:
                     # Line spacing adds empty room under the last line; the letters end above it.
-                    r = (r[0], r[1], r[2], r[3] - 2 * eui_label_nudge(29 if style == 'komic' else gui.choice_button_text_size))
+                    r = (r[0], r[1], r[2], r[3] - 2 * eui_label_nudge(gui.choice_button_text_size if style == 'classic' else 29))
                 if box and r and (r[1] < box[1] + 8 or r[1] + r[3] > box[1] + box[3] - 8 or r[0] < box[0] + 12 or r[0] + r[2] > box[0] + box[2] - 12):
                     problems.append('words at %s reach the edge of their choice at %s' % (r, box))
                 # The coloured shape must be as tall as the choice, not only the clickable area.
@@ -787,6 +786,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--part', action='append', help='run only this part (can be repeated)')
     parser.add_argument('--game', type=Path, default=ROOT / 'game', help='the game folder to copy (an older checkout, for "before" pictures)')
+    parser.add_argument('--timeout', type=int, default=150, help='seconds before a part that is stuck is stopped')
     parser.add_argument('--list', action='store_true')
     args = parser.parse_args()
     if args.list:
@@ -830,7 +830,7 @@ def main():
             (project / 'part.txt').write_text(part)
             for old in report.get(part, {}).get('screenshots', []):
                 (shots_out / (old + '.png')).unlink(missing_ok=True)
-            completed = run_game(command, project, env, 'b3', timeout=150)
+            completed = run_game(command, project, env, 'b3', timeout=args.timeout)
             if (project / 'progress.txt').exists():
                 shutil.copy2(project / 'progress.txt', out / 'logs' / (part.replace(':', '-') + '.txt'))
             for shot in (project / 'shots').glob('*.png') if (project / 'shots').exists() else []:

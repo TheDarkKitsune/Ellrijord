@@ -414,6 +414,7 @@ init -2 python:
 
         return {
             "classic": "classic",
+            "ellrijord": "ellrijord",
             "soft": "komic",
             "dark_glass": "komic",
             "darkglass": "komic",

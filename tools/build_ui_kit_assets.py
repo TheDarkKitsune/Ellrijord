@@ -75,6 +75,8 @@ C = dict(
     # B2.1: the edge of a control the player can use (button, field, track, switch), at least 3:1 on paper,
     # paper-2 and white. Decorative lines keep the kit's line and line-strong.
     control=(169, 128, 117),
+    # B3: the edge of the story nameplate and portrait ring
+    gold=(232, 194, 122),
 )
 
 # High contrast (B2.1): dark edges on light surfaces; dark rose for "chosen"; gold for the outer focus ring,
@@ -582,8 +584,26 @@ def komic_assets():
                                 ring(size, box, r, -15, 4, cream)),
                            'KOMIC/Buttons/choice_hover.png', 'story choice in focus')
 
-    # Quick buttons: the original line icons on their disc, without the tiny English words the hover art had under
-    # them (mirrored on Back). Quick save, quick load and the menu had no KOMIC art: same line, same disc.
+    # Quick buttons: the original line icons on their disc.
+    icons = quick_glyphs()
+    icons.pop('history')
+    n = 144
+    ink, mid, rad = (40, 34, 42), (n / 2, n / 2), 64
+    for name, g in icons.items():
+        for state in ('idle', 'hover') + (('selected',) if name in ('auto', 'skip') else ()):
+            if state == 'idle':
+                disc = over(with_alpha(circle((n, n), mid, rad, white), 0.86), with_alpha(ring((n, n), (8, 8, 136, 136), 64, -3, 3, ink), 0.5))
+            elif state == 'hover':
+                disc = circle((n, n), mid, 71, white, KOMIC_CORAL, 8)
+            else:
+                disc = circle((n, n), mid, 69, (248, 205, 215), ink, 6)
+            out['quick_{}_{}'.format(name, state)] = (paint(disc, g, ink), 'KOMIC/QuickMenuButtons', 'quick menu, ' + name.replace('_', ' ') + ', ' + state)
+    return out
+
+
+def quick_glyphs():
+    """KOMIC's line icons as masks, without the tiny English words the hover art had under them (mirrored on Back).
+    Quick save, quick load and the menu had no KOMIC art: same line, same size."""
     n = 144
     def glyph(name):
         im = Image.open(KOMIC / 'QuickMenuButtons' / ('btn_' + name + '_idle.png')).convert('RGBA').crop((4, 6, 76, 78))
@@ -605,19 +625,39 @@ def komic_assets():
     lines = Image.new('L', (n, n), 0)
     for y in (52, 72, 92):
         lines = ImageChops.lighter(lines, mask((n, n), (46, y - 3.5, 98, y + 3.5), 3.5))
-    icons = dict(auto=glyph('continue'), skip=glyph('skip'), save=glyph('save'), load=glyph('load'), settings=glyph('options'), menu=lines)
+    icons = dict(auto=glyph('continue'), skip=glyph('skip'), save=glyph('save'), load=glyph('load'), settings=glyph('options'), menu=lines,
+                 history=glyph('history'))
     icons['back'] = icons['auto'].transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     icons['quick_save'], icons['quick_load'] = quick(icons['save']), quick(icons['load'])
-    ink, mid, rad = (40, 34, 42), (n / 2, n / 2), 64
-    for name, g in icons.items():
-        for state in ('idle', 'hover') + (('selected',) if name in ('auto', 'skip') else ()):
-            if state == 'idle':
-                disc = over(with_alpha(circle((n, n), mid, rad, white), 0.86), with_alpha(ring((n, n), (8, 8, 136, 136), 64, -3, 3, ink), 0.5))
-            elif state == 'hover':
-                disc = circle((n, n), mid, 71, white, KOMIC_CORAL, 8)
-            else:
-                disc = circle((n, n), mid, 69, (248, 205, 215), ink, 6)
-            out['quick_{}_{}'.format(name, state)] = (paint(disc, g, ink), 'KOMIC/QuickMenuButtons', 'quick menu, ' + name.replace('_', ' ') + ', ' + state)
+    return icons
+
+
+def story_assets():
+    """The Ellrijord dialogue style (UI Pass 2 B3): the kit's paper with a night-plum nameplate, the "void" beside the
+    "light". Its box is the kit's own dialogue box; these are the pieces the kit has no picture for."""
+    out = {}
+    gold, plum, cocoa, paper = C['gold'], (33, 25, 47), C['cocoa'], C['paper']
+    cap = ((320, 100), (0, 0, 320, 100), 50)
+    out['nameplate'] = (over(box_shape(*cap, plum, gold, 4)), 'drawn', "speaker's name: plum with a gold edge")
+    out['ring'] = (ring((416, 416), (12, 12, 404, 404), 196, -6, 10, gold), 'drawn', "gold ring around the speaker's portrait")
+    out['ring_high_contrast'] = (over(ring((416, 416), (12, 12, 404, 404), 196, 2, 6, HC['ink']), ring((416, 416), (12, 12, 404, 404), 196, -8, 10, C['white'])),
+                                 'drawn', 'the same in high contrast')
+    # Choices: paper with an edge that shows on paper-white scenes, and a soft shadow; rose in focus.
+    size, box = (288, 208), (16, 12, 272, 188)
+    shade = mask(size, (16, 20, 272, 196), 44).filter(ImageFilter.GaussianBlur(7))
+    shadow = paint(Image.new('RGBA', size, (0, 0, 0, 0)), shade, plum, 0.38)
+    out['choice'] = (over(shadow, box_shape(size, box, 44, paper, (169, 128, 117), 4)), 'drawn', 'story choice; outset 8/6/8/10')
+    out['choice_hover'] = (over(shadow, box_shape(size, box, 44, C['pink2'], C['rose_deep'], 8)), 'drawn', 'story choice in focus')
+    out['choice_high_contrast'] = (over(box_shape(size, box, 44, C['white'], HC['ink'], 8)), 'drawn', 'story choice, high contrast')
+    out['choice_hover_high_contrast'] = (over(box_shape(size, (8, 4, 280, 196), 52, HC['gold']), box_shape(size, box, 44, HC['accent'], HC['ink'], 6)),
+                                         'drawn', 'story choice in focus, high contrast')
+    # Quick menu: KOMIC's line icons, on their own, so every button of the row has its own sign.
+    out['quick_hover'] = (box_shape(*cap, C['pink2'], C['rose_deep'], 5), 'drawn', 'quick button in focus')
+    out['quick_on'] = (box_shape(*cap, C['rose_deep']), 'drawn', 'quick button that is on')
+    for name, g in quick_glyphs().items():
+        for state, ink in (('', cocoa), ('_on', C['white'])):
+            sign = paint(Image.new('RGBA', g.size, (0, 0, 0, 0)), g, ink).crop((30, 30, 114, 114) if not name.startswith('quick') else (24, 26, 120, 122))
+            out['icon_' + name + state] = (sign.resize((64, 64), Image.LANCZOS), 'KOMIC/QuickMenuButtons', 'quick menu sign, ' + name.replace('_', ' '))
     return out
 
 
@@ -734,6 +774,10 @@ def build(out_dir):
     for name, (img, source, note) in sorted(komic_assets().items()):
         save_png(img, out_dir / 'komic' / (name + '.png'))
         record('komic/{}.png'.format(name), 'komic', source, note)
+
+    for name, (img, source, note) in sorted(story_assets().items()):
+        save_png(img, out_dir / 'story' / (name + '.png'))
+        record('story/{}.png'.format(name), 'drawn' if source == 'drawn' else 'komic', source, note)
 
     for name, (img, source, note) in sorted(classic_assets().items()):
         save_png(img, out_dir / 'classic' / (name + '.png'))

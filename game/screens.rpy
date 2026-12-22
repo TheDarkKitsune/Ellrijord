@@ -101,6 +101,7 @@ screen say(who, what):
     timer 0.24 action SetScreenVariable("can_dismiss_line", True)
     key "dismiss" action If(can_dismiss_line, Return(), NullAction())
     $ _is_komic = pref_uses_komic_ui()
+    $ _is_story = eui_story_style()
     $ _hc = pref_custom_high_contrast_enabled()
     # The window grows upwards with its words; words that would need more than the screen scroll (ui_kit/eui_dialogue.rpy).
     default say_adj = eui_say_adjustment()
@@ -121,7 +122,16 @@ screen say(who, what):
     $ _has_speaker_portrait = (_speaker_portrait is not None)
     $ _clean_words = dict(font=_dialogue_font, size=gui.text_size, color=pref_dialogue_text_color(), adjust_spacing=False, outlines=[(2, _clean_text_outline, 0, 0)])
 
-    if _is_komic:
+    if _is_story:
+        # The Ellrijord style (ui_kit/eui_story_style.rpy).
+        use eui_story_window(who, _layout, pref_dialogue_speaker_portrait_displayable(who, size=(192, 192))):
+            if _layout.scrolls:
+                use eui_say_scroll(_layout, say_adj):
+                    text what id "what" xmaximum _layout.width properties eui_story_text("words")
+            else:
+                text what id "what" xmaximum _layout.width properties eui_story_text("words")
+        use eui_story_continue(eui_say_more(say_adj, _layout))
+    elif _is_komic:
         window:
             id "window"
             xalign 0.5
@@ -429,15 +439,25 @@ screen choice(items):
     style_prefix "choice"
     $ _is_komic = pref_uses_komic_ui()
     $ _hc = pref_custom_high_contrast_enabled()
+    $ _is_story = eui_story_style()
     $ _choice_text_size = 29 if _is_komic else gui.choice_button_text_size
     $ _choice_pad = 24 if _hc and not _is_komic else (46 if _is_komic else 92)
     $ _choice_height = 84 if _is_komic else 80
     $ _choice_gap = 20 if _is_komic else gui.choice_spacing
     # The choices keep their usual place and centre, grow with their words, and scroll when they can't all fit
     # (ui_kit/eui_dialogue.rpy).
-    $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(items, _choice_text_size, (600 if _is_komic else 1185), (1100 if _is_komic else 1185), _choice_pad, _choice_height, _choice_gap)
-    # High contrast (both styles): dark choices with a cream edge; the focused one is rose with a thick gold edge.
-    if _hc:
+    if _is_story:
+        $ _choice_text_size, _choice_pad, _choice_height, _choice_gap = 29, 56, 76, 18
+        $ _choice_font = dict(font=EUI_FONT_SANS, instance="bold")
+        $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(items, _choice_text_size, 720, 1160, _choice_pad, _choice_height, _choice_gap, **_choice_font)
+    else:
+        $ _choice_font = dict()
+        $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(items, _choice_text_size, (600 if _is_komic else 1185), (1100 if _is_komic else 1185), _choice_pad, _choice_height, _choice_gap)
+    # High contrast (Classic and KOMIC): dark choices with a cream edge; the focused one is rose with a thick gold edge.
+    if _is_story:
+        $ _choice_idle_bg = eui_story_choice()
+        $ _choice_hover_bg = eui_story_choice(True)
+    elif _hc:
         $ _choice_idle_bg = eui_hc_frame("game_choice")
         $ _choice_hover_bg = eui_hc_frame("game_choice_hover")
     elif _is_komic:
@@ -447,7 +467,8 @@ screen choice(items):
         # The originals, a little darker behind the words (bug #60).
         $ _choice_idle_bg = Frame("gui/ellrijord/classic/choice_idle.png", 35, 35)
         $ _choice_hover_bg = Frame("gui/ellrijord/classic/choice_hover.png", 35, 35)
-    $ _choice_text_color = "#fffaf4" if _hc else ("#f8fcff" if _is_komic else "#f0f0f0")
+    $ _choice_text_color = eui_color(EUI_TEXT) if _is_story else "#fffaf4" if _hc else ("#f8fcff" if _is_komic else "#f0f0f0")
+    $ _choice_hover_color = EUI_TEXT if _is_story and not _hc else "#ffffff"
 
     if _choice_scrolls:
         fixed:
@@ -460,7 +481,7 @@ screen choice(items):
                     xysize (_choice_width, _choice_room)
                     xalign 0.5
                     mousewheel "change"
-                    use eui_choice_list(_menu, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color)
+                    use eui_choice_list(_menu, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color, _choice_hover_color, _choice_font)
             vbar:
                 value YScrollValue("choice_view")
                 style "eui_vscrollbar"
@@ -472,9 +493,9 @@ screen choice(items):
             ypos _choice_top
             fit_first True
             xalign 0.5
-            use eui_choice_list(items, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color)
+            use eui_choice_list(items, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color, _choice_hover_color, _choice_font)
 
-screen eui_choice_list(items, width, text_width, height, gap, idle_bg, hover_bg, text_size, color):
+screen eui_choice_list(items, width, text_width, height, gap, idle_bg, hover_bg, text_size, color, hover_color="#ffffff", font={}):
     style_prefix "choice"
     vbox:
         ypos 0
@@ -498,9 +519,11 @@ screen eui_choice_list(items, width, text_width, height, gap, idle_bg, hover_bg,
                 text_text_align 0.5
                 text_xmaximum text_width
                 text_color color
-                text_hover_color "#ffffff"
+                text_hover_color hover_color
                 text_selected_color color
-                text_selected_hover_color "#ffffff"
+                text_selected_hover_color hover_color
+                text_font font.get("font", gui.choice_button_text_font)
+                text_instance font.get("instance")
 
 style choice_vbox is vbox
 style choice_button is button
@@ -545,6 +568,9 @@ screen quick_menu():
 
     if _show_quick and pref_uses_komic_ui():
         use eui_komic_quick_menu(clean_quick_tab)
+
+    elif _show_quick and eui_story_style():
+        use eui_story_quick_menu(clean_quick_tab)
 
     elif _show_quick:
         add Transform("gui/clean_ui/gui/quickmenu_ui.png", xalign=0.5, yalign=1.0)

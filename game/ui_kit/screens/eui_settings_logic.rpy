@@ -122,7 +122,7 @@ init -14 python:
     def eui_screen_mode_label():
         return L("st_mode_fullscreen") if preferences.fullscreen else L("st_mode_window")
 
-    EUI_WINDOW_STYLES = [("classic", "st_window_classic"), ("komic", "st_window_komic")]
+    EUI_WINDOW_STYLES = [("ellrijord", "st_window_ellrijord"), ("classic", "st_window_classic"), ("komic", "st_window_komic")]
     # Retired in Pass 2 (decision D3). A player who already uses one still sees it, selected, until they choose
     # another; the B3 migration decides what happens to it.
     EUI_WINDOW_RETIRED = {"bright": "st_window_bright", "fantasy": "st_window_fantasy", "minimal": "st_window_minimal"}
@@ -146,9 +146,9 @@ init -14 python:
         renpy.restart_interaction()
 
     def eui_window_opacity_adjustable():
-        """Only KOMIC draws its window at the chosen opacity. Classic, and the retired styles that the story draws
+        """Ellrijord and KOMIC draw their window at the chosen opacity. Classic, and the retired styles that the story draws
         as Classic, have a fixed look; the saved opacity is kept for when KOMIC is chosen again."""
-        return pref_uses_komic_ui()
+        return pref_uses_komic_ui() or eui_story_style()
 
     def eui_textbox_opacity():
         return float(pref_visual_value("pref_textbox_opacity", 0.8) or 0.0)
@@ -278,10 +278,10 @@ init -14 python:
         """A line drawn as screen say draws it for the chosen window style (font, size, colour, outline, position).
         With replay (Story & text), it types out at the player's text speed; a new one only when the speed, the
         style, the language or Replay changes, so hovering the screen doesn't restart it."""
-        komic = pref_uses_komic_ui()
+        komic, story = pref_uses_komic_ui(), eui_story_style()
         hc = pref_custom_high_contrast_enabled()
         cps = preferences.text_cps if replay is not None else 0
-        key = (line, replay, cps, komic, hc)
+        key = (line, replay, cps, komic, story, hc)
         rv = _eui_say_cache.get(key)
         if rv is None:
             if len(_eui_say_cache) > 12:
@@ -290,6 +290,8 @@ init -14 python:
             # properties then apply on top (checked against the real window by tools/test_ui_b2.py).
             if komic:
                 props = eui_komic_text("words")
+            elif story:
+                props = dict(eui_story_text("words"), xmaximum=eui_story_widths(False)[1])
             else:
                 props = dict(font=gui.text_font, size=gui.text_size, xalign=0.0, ypos=-8, color=pref_dialogue_text_color(), adjust_spacing=False,
                              outlines=[(2, "#000000f2" if hc else "#000000b0", 0, 0)])

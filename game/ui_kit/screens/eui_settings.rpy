@@ -232,8 +232,13 @@ transform eui_crop_zoom(x, w, h, z):
     zoom z
 
 screen eui_settings_say_preview(xsize, line, vx=340, vw=1240, vh=470):
+    $ st_line = "".join(str(t) for t in line.text)
     $ st_komic = pref_uses_komic_ui()
     $ st_hc = pref_custom_high_contrast_enabled()
+    $ st_story = eui_story_style()
+    if st_story and vw < 1500:
+        # This window is wider than the part of the screen that shows the others; same height of preview.
+        $ vx, vw, vh = 200, 1520, int(vh * 1520 / vw)
     $ st_z = xsize / float(vw)
     $ st_name = L("st_preview_speaker")
     fixed:
@@ -243,7 +248,12 @@ screen eui_settings_say_preview(xsize, line, vx=340, vw=1240, vh=470):
             at eui_crop_zoom(vx, vw, vh, st_z)
             add "scenes/Hallway.png"
             # Characters give the window the say_window style and the name the say_label style.
-            if st_komic:
+            if st_story:
+                use eui_story_window(st_name, EuiSayLayout(st_name, st_line)):
+                    add line
+                use eui_story_continue()
+                use eui_story_quick_menu(live=False)
+            elif st_komic:
                 window:
                     style "say_window"
                     xalign 0.5
