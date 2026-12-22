@@ -1,9 +1,10 @@
 """Builds the B3 dialogue evidence in docs/ui_pass2/phase-B3 from the last test run, and the archive with every screenshot.
 
     python -B tools/make_b3_review.py --shots output/ui-pass2/b3 --before output/ui-pass2/b3-before \
-        --settings output/ui-pass2/b3-settings --zip output/ui-pass2/phase-B3.zip
+        --classic-before output/ui-pass2/b3-classic-before --settings output/ui-pass2/b3-settings --zip output/ui-pass2/phase-B3.zip
 
---before is the same test run against the B2.1 checkpoint (tools/test_ui_b3.py --game). Sheets and the main full-size screens
+--classic-before is the run before Classic's art was darkened (bug #60); it also shows that KOMIC and high contrast stayed
+the same, pixel for pixel. --before is the same test run against the B2.1 checkpoint (tools/test_ui_b3.py --game). Sheets and the main full-size screens
 go to the docs folder with the raw test report; the archive also holds each screenshot at full size.
 """
 import argparse
@@ -16,7 +17,7 @@ import shutil
 import sys
 import zipfile
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_b2_1_review import LANGS, ROOT, Sheets  # noqa: E402
@@ -45,10 +46,27 @@ def translations():
     (DOCS / 'TRANSLATIONS_TO_REVIEW.md').write_text('\n'.join(out), encoding='utf-8', newline='\n')
 
 
+def unchanged(before, after):
+    """Every still picture of KOMIC and of high contrast must be the same as before Classic's art changed."""
+    def same(name):
+        a, b = [Image.open(d / name).convert('RGB') for d in (before, after)]
+        if 'choice' not in name:
+            for im in (a, b):
+                im.paste((0, 0, 0), (940, 1000, 980, 1040))      # the arrow under the words moves all the time
+        return name, a.size == b.size and ImageChops.difference(a, b).getbbox() is None
+    names = sorted(p.name for p in before.glob('*.png') if (p.name.startswith(('say-komic', 'choice-komic')) or p.name.startswith(('say-', 'choice-')) and 'high-contrast' in p.name)
+                   and (after / p.name).exists())
+    with ThreadPoolExecutor(4) as pool:
+        results = list(pool.map(same, names))
+    different = [n for n, ok in results if not ok]
+    print('KOMIC and high contrast: %d of %d pictures identical to before (the moving arrow left out)' % (len(names) - len(different), len(names)), different)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots', type=Path, required=True)
     parser.add_argument('--before', type=Path, required=True)
+    parser.add_argument('--classic-before', type=Path, required=True)
     parser.add_argument('--settings', type=Path, required=True)
     parser.add_argument('--zip', type=Path)
     args = parser.parse_args()
@@ -74,6 +92,14 @@ def main():
     pairs('classic', [('story-classic-breakfast-choices', 'Classic, story'), ('say-classic-100-story-name', "Classic · the story's longest line"),
                       ('say-classic-max-verylong-name', 'Classic · very long · text and spacing 150%'), ('choice-classic-max-long', 'Classic · long choices · text and spacing 150%'),
                       ('choice-classic-100-twelve', 'Classic · twelve choices')])
+
+    light = args.classic_before / 'screenshots'
+    for what, shots_, names in (('dialogue', 'say-classic-on-%s', 'Classic · dialogue'), ('focused-choice', 'choice-classic-long-on-%s', 'Classic · long choice in focus')):
+        items = []
+        for scene in ('bright', 'dark', 'busy', 'food'):
+            n, t = shots_ % scene, '%s · %s scene' % (names, dict(busy='complex', food='story').get(scene, scene))
+            items += [(light / (n + '.png'), t + ' · before'), (n, t + ' · after')]
+        add('before-after/classic-contrast-' + what, items, cols=2, width=960)
 
     for style, title in STYLES.items():
         def say(kind, small=''):
@@ -106,6 +132,8 @@ def main():
     for style in ('classic', 'komic', 'classic-high-contrast', 'komic-high-contrast', 'classic-text-150', 'komic-text-150'):
         items += [(probe / ('probe-say-%s.png' % style), 'Story line · ' + style), (probe / ('probe-preview-%s.png' % style), 'Settings preview at full size · ' + style)]
     add('sheets/settings-preview', items, cols=4, width=640)
+
+    unchanged(light, shots)
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda j: sheets.grid(j[0], j[1], **j[2]), jobs))

@@ -34,6 +34,12 @@ Made by `tools/check_ui_contrast.py`. Text needs 4.5:1. Edges, tracks and focus 
 | KOMIC | Story choice in focus, white scene | `#f8fcff` on `#1d171f` | 17.04 | 4.5 |
 | KOMIC | Coral edge of the choice in focus | `#ba464c` on `#1d171f` | 3.41 | 3.0 |
 | KOMIC | Cream edge of the choice in focus | `#fffaf4` on `#1d171f` | 16.94 | 3.0 |
+| Classic | Dialogue, weakest spot (x 402 to 1634), white scene | `#f6f1ee` on `#626262` | 5.44 | 4.5 |
+| Classic | Speaker's name (x 640 to 1280), white scene | `#ff82d7` on `#414141` | 4.58 | 4.5 |
+| Classic | Dialogue, last line under the bottom band, white scene | `#cdc8c6` on `#515151` | 4.79 | 4.5 |
+| Classic | Story choice in focus, weakest spot, white scene | `#ffffff` on `#737373` | 4.74 | 4.5 |
+| Classic | Choice in focus beside one that is not, middle, white scene | `#6b6b6b` on `#1a1a1a` | 3.27 | 3.0 |
+| Classic | Choice in focus beside one that is not, middle, black scene | `#5f5f5f` on `#000000` | 3.29 | 3.0 |
 
 ## Measured in screenshots
 

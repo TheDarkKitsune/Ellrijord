@@ -266,6 +266,8 @@ preview are in `eui_dialogue.rpy`.
   too tall. They stop above the question.
 - **KOMIC's look** is `eui_komic_window()`, `eui_komic_text()` and `eui_komic_choice()`. Change it there, and the story and
   the preview both follow. Its glow never gets fainter than `EUI_KOMIC_FAINTEST`, which keeps text at 4.5:1 over white.
+- **Classic's window and focused choice** are darker copies in `game/gui/ellrijord/classic/`, made by the asset tool from the originals
+  in `gui/clean_ui`. To change them, change `classic_assets()` and rerun it.
 - **One quick menu.** `quick_menu` draws the one of the chosen style. Never add buttons to `screen say`.
 - **A scrolling area needs a new key for each line or menu** (`for ... index id(...)`), or Ren'Py opens the next one where
   the last was left.

@@ -77,7 +77,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 21.4
+  "seconds": 20.6
  },
  "stress:komic": {
   "screenshots": [
@@ -185,7 +185,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 61.7
+  "seconds": 59.8
  },
  "stress:classic": {
   "screenshots": [
@@ -293,7 +293,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 60.5
+  "seconds": 60.3
  },
  "choices:komic": {
   "screenshots": [
@@ -326,13 +326,21 @@
    "choice-komic-water_lemon-100-long",
    "choice-komic-water_lemon-max-long",
    "choice-komic-on-bright",
+   "choice-komic-long-on-bright",
    "choice-komic-on-dark",
+   "choice-komic-long-on-dark",
    "choice-komic-on-busy",
+   "choice-komic-long-on-busy",
    "choice-komic-on-food",
+   "choice-komic-long-on-food",
    "choice-komic-high-contrast-on-bright",
+   "choice-komic-high-contrast-long-on-bright",
    "choice-komic-high-contrast-on-dark",
+   "choice-komic-high-contrast-long-on-dark",
    "choice-komic-high-contrast-on-busy",
+   "choice-komic-high-contrast-long-on-busy",
    "choice-komic-high-contrast-on-food",
+   "choice-komic-high-contrast-long-on-food",
    "choice-komic-100-short-720p",
    "choice-komic-100-long-720p",
    "choice-komic-100-seven-720p",
@@ -397,7 +405,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 59.4
+  "seconds": 68.1
  },
  "choices:classic": {
   "screenshots": [
@@ -430,13 +438,21 @@
    "choice-classic-water_lemon-100-long",
    "choice-classic-water_lemon-max-long",
    "choice-classic-on-bright",
+   "choice-classic-long-on-bright",
    "choice-classic-on-dark",
+   "choice-classic-long-on-dark",
    "choice-classic-on-busy",
+   "choice-classic-long-on-busy",
    "choice-classic-on-food",
+   "choice-classic-long-on-food",
    "choice-classic-high-contrast-on-bright",
+   "choice-classic-high-contrast-long-on-bright",
    "choice-classic-high-contrast-on-dark",
+   "choice-classic-high-contrast-long-on-dark",
    "choice-classic-high-contrast-on-busy",
+   "choice-classic-high-contrast-long-on-busy",
    "choice-classic-high-contrast-on-food",
+   "choice-classic-high-contrast-long-on-food",
    "choice-classic-100-short-720p",
    "choice-classic-100-long-720p",
    "choice-classic-100-seven-720p",
@@ -501,7 +517,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 60.1
+  "seconds": 68.7
  },
  "paging:komic": {
   "screenshots": [
@@ -605,7 +621,7 @@
    {
     "name": "komic: auto-forward turns the pages, then moves on",
     "ok": true,
-    "detail": "([(0.0, 0), (2.28, 320.0)], 3.85)"
+    "detail": "([(0.0, 0), (2.28, 320.0)], 3.84)"
    },
    {
     "name": "komic, auto-forward on, line, text 100: words inside the window, off the edges, clear of the quick menu",
@@ -738,7 +754,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 36.5
+  "seconds": 36.4
  },
  "paging:classic": {
   "screenshots": [
@@ -842,7 +858,7 @@
    {
     "name": "classic: auto-forward turns the pages, then moves on",
     "ok": true,
-    "detail": "([(0.0, 0), (2.27, 540), (2.94, 1080), (3.65, 1620), (4.31, 1714.0)], 4.98)"
+    "detail": "([(0.0, 0), (2.28, 540), (3.0, 1080), (3.66, 1620), (4.32, 1714.0)], 4.98)"
    },
    {
     "name": "classic, auto-forward on, line, text 100: words inside the window, off the edges, clear of the quick menu",
@@ -975,7 +991,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 52.0
+  "seconds": 51.8
  },
  "quick:komic": {
   "screenshots": [
@@ -1134,7 +1150,7 @@
     "detail": "[]"
    }
   ],
-  "seconds": 36.4
+  "seconds": 36.1
  },
  "quick:classic": {
   "screenshots": [
@@ -1283,6 +1299,6 @@
     "detail": "[]"
    }
   ],
-  "seconds": 32.2
+  "seconds": 31.9
  }
 }

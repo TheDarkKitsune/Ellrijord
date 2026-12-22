@@ -42,6 +42,7 @@ Controllers tried (model, wired or wireless): ______
 | 4.3 | Lower KOMIC's *Window opacity* to 40 % over a bright scene. | Still easy to read. | PENDING |
 | 4.4 | Turn on Auto-forward and read a few long lines at 150 %. | The Auto-Forward sign never covers words. | PENDING |
 | 4.5 | A real 1280×720 window or display. | Text and quick-menu buttons are readable and easy to click. | PENDING |
+| 4.6 | In Classic, read long lines and move over the choices in a bright scene. | Every word is easy to read, the choice in focus is obvious, and it still looks like Classic. | PENDING |
 
 ## 5. Your own game
 
