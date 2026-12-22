@@ -235,7 +235,7 @@ screen mc_profile_setup():
                 fixed:
                     $ nm_size = eui_fit_size(mc_first_name.replace("[", "[[") or "W", "eui_name_field_text", 46, 480)
                     if nm_empty:
-                        text eui_name_default() style "eui_name_field_text" color eui_color(EUI_TEXT_MUTED) xalign 0.5 yalign 0.5
+                        text eui_name_default() style "eui_name_field_text" color eui_color(EUI_TEXT_MUTED) xalign 0.5 yalign 0.5 yoffset eui_label_nudge(46)
                     input:
                         id "name_input"
                         value nm_value
@@ -244,8 +244,10 @@ screen mc_profile_setup():
                         copypaste True
                         style "eui_name_field_text"
                         size nm_size
+                        color eui_color(EUI_TEXT)
                         xalign 0.5
                         yalign 0.5
+                        yoffset eui_label_nudge(nm_size)
             frame:
                 # Room for two lines, so the panel doesn't move when a reason appears.
                 style "empty"
