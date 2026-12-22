@@ -1,0 +1,157 @@
+"""Contrast of the UI kit's colour pairs (UI Pass 2 B2.1, B2R-02 and B2R-12).
+
+    python -B tools/check_ui_contrast.py                                  the pairs, from game/ui_kit/eui_tokens.rpy
+    python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots --write docs/ui_pass2/phase-B2.1/CONTRAST.md
+
+With --shots it also measures real screenshots: inside each named box it takes the surface (the most common colour) and
+the colour furthest from it in luminance, so what is measured is what the player sees, art and anti-aliasing included.
+Text must reach 4.5:1, and the edges, tracks and focus rings that show where a control is must reach 3:1 (WCAG 2.2, AA).
+Fails when a pair is below its limit.
+"""
+import argparse
+from collections import Counter
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+TOKENS = ROOT / 'game/ui_kit/eui_tokens.rpy'
+TEXT, EDGE = 4.5, 3.0
+
+
+def tokens():
+    found = {}
+    for name, value in re.findall(r'^\s*(EUI_[A-Z0-9_]+) = "(#[0-9a-f]{6})(?:[0-9a-f]{2})?"', TOKENS.read_text(encoding='utf-8'), re.M):
+        found[name] = value
+    return found
+
+
+def luminance(rgb):
+    def line(c):
+        c = c / 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (line(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def ratio(a, b):
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def rgb(value):
+    return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
+
+
+# (theme, what, foreground token or colour, background token or colour, limit)
+PAIRS = [
+    ('Normal', 'Text on the panel', 'EUI_COCOA', 'EUI_PAPER', TEXT),
+    ('Normal', 'Descriptions on the panel', 'EUI_MUTED', 'EUI_PAPER', TEXT),
+    ('Normal', 'Group labels, values and chosen rows', 'EUI_ROSE_DEEP', 'EUI_PAPER', TEXT),
+    ('Normal', 'Chosen row text on its surface', 'EUI_ROSE_DEEP', 'EUI_PAPER_2', TEXT),
+    ('Normal', 'Text on the pink main button', 'EUI_COCOA', 'EUI_PINK', TEXT),
+    ('Normal', 'Page list on plum', 'EUI_ON_DARK', 'EUI_PLUM', TEXT),
+    ('Normal', 'Edge of buttons, fields, tracks and switches', 'EUI_CONTROL_LINE', 'EUI_PAPER', EDGE),
+    ('Normal', 'Focus ring', 'EUI_ROSE', 'EUI_PAPER', EDGE),
+    ('High contrast', 'Text and descriptions on the panel', 'EUI_HC_INK', 'EUI_PAPER', TEXT),
+    ('High contrast', 'Group labels and values', 'EUI_HC_ACCENT', 'EUI_PAPER', TEXT),
+    ('High contrast', 'Text on a chosen or hovered row', 'EUI_HC_INK', 'EUI_HC_TINT', TEXT),
+    ('High contrast', 'Chosen row text', 'EUI_HC_ACCENT', 'EUI_HC_TINT', TEXT),
+    ('High contrast', 'Text on a filled button', 'EUI_WHITE', 'EUI_HC_ACCENT', TEXT),
+    ('High contrast', 'Unavailable control text', 'EUI_HC_OFF_TEXT', '#efe8e2', TEXT),
+    ('High contrast', 'Page list on plum', 'EUI_WHITE', 'EUI_PLUM', TEXT),
+    ('High contrast', 'Edge of controls', 'EUI_HC_INK', 'EUI_WHITE', EDGE),
+    ('High contrast', 'Edge of rows that are not chosen, hairlines', 'EUI_HC_SOFT', 'EUI_PAPER', EDGE),
+    ('High contrast', 'Gold focus ring on a filled button', 'EUI_HC_GOLD', 'EUI_HC_ACCENT', EDGE),
+    ('High contrast', 'Gold lines on plum', 'EUI_HC_GOLD', 'EUI_PLUM', EDGE),
+    ('High contrast', 'Dialogue text on the window over white', '#fffaf4', '#1f2228', TEXT),
+]
+
+# (what, screenshot, box x0 y0 x1 y1, limit)
+SHOTS = [
+    ('Main button text, normal', 'settings-display-en_gb', (1575, 942, 1780, 968), TEXT),
+    ('Slider track edge, normal', 'settings-text-en_gb', (900, 362, 1040, 402), EDGE),
+    ('Button edge, normal', 'settings-display-en_gb', (760, 500, 800, 516), EDGE),
+    ('Description, normal', 'settings-display-en_gb', (513, 606, 1040, 634), TEXT),
+    ('Page list, chosen, high contrast', 'settings-display-high-contrast', (135, 175, 300, 212), TEXT),
+    ('Page list, other, high contrast', 'settings-display-high-contrast', (135, 268, 300, 305), TEXT),
+    ('Description, high contrast', 'settings-display-high-contrast', (513, 606, 1040, 634), TEXT),
+    ('Filled button text, high contrast', 'settings-display-high-contrast', (1570, 942, 1780, 968), TEXT),
+    ('Value, high contrast', 'settings-text-high-contrast', (1085, 330, 1153, 356), TEXT),
+    ('Slider track, high contrast', 'settings-text-high-contrast', (900, 374, 1140, 390), EDGE),
+    ('Reset button edge, high contrast', 'settings-display-high-contrast', (200, 946, 260, 962), EDGE),
+    ('Reset button text, high contrast', 'settings-display-high-contrast', (155, 958, 350, 986), TEXT),
+    ('Prompt text, high contrast', 'confirm-reset-settings-high-contrast', (640, 495, 1280, 525), TEXT),
+    ('Remap warning, high contrast', 'settings-remap-conflict-high-contrast', (640, 510, 1280, 545), TEXT),
+    ('Classic dialogue, high contrast', 'probe-say-classic-high-contrast', (420, 915, 1500, 1000), TEXT),
+    ('KOMIC dialogue, high contrast', 'probe-say-komic-high-contrast', (440, 930, 1500, 1000), TEXT),
+    ('Classic choice, high contrast', 'choice-classic-high-contrast', (740, 270, 1180, 315), TEXT),
+    ('Classic choice in focus, high contrast', 'choice-classic-high-contrast', (620, 384, 1300, 428), TEXT),
+    ('KOMIC choice, high contrast', 'choice-komic-high-contrast', (770, 240, 1150, 300), TEXT),
+    ('KOMIC dialogue at 40% over white', 'say-komic-40-on-bright', (440, 930, 1400, 1000), TEXT),
+    ('KOMIC dialogue at 40% over black', 'say-komic-40-on-dark', (440, 930, 1400, 1000), TEXT),
+]
+# Reported, not enforced: the normal KOMIC window over a bright scene belongs to the dialogue phase (B3).
+REPORT_ONLY = ('KOMIC dialogue at 40% over white', 'KOMIC dialogue at 40% over black')
+
+
+def measure(path, box):
+    from PIL import Image
+    colours = Counter(Image.open(path).convert('RGB').crop(box).get_flattened_data())
+    # The surface may be slightly graded: group by 8 levels.
+    surface = Counter()
+    for c, n in colours.items():
+        surface[tuple(v // 8 for v in c)] += n
+    key = surface.most_common(1)[0][0]
+    same = [(c, n) for c, n in colours.items() if tuple(v // 8 for v in c) == key]
+    back = max(same, key=lambda cn: cn[1])[0]
+    # A handful of stray pixels must not decide it: at least 0.1 % of the box.
+    need = max(4, sum(colours.values()) // 1000)
+    fore, count = back, 0
+    for c, n in sorted(colours.items(), key=lambda cn: -ratio(cn[0], back)):
+        count += n
+        fore = c
+        if count >= need:
+            break
+    return fore, back, ratio(fore, back)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--shots', type=Path)
+    parser.add_argument('--write', type=Path)
+    args = parser.parse_args()
+    known = tokens()
+    colour = lambda v: v if v.startswith('#') else known[v]
+    failed, rows, seen = [], [], []
+    for theme, what, fore, back, limit in PAIRS:
+        value = ratio(rgb(colour(fore)), rgb(colour(back)))
+        rows.append((theme, what, colour(fore), colour(back), value, limit))
+        if value < limit:
+            failed.append('%s, %s: %.2f' % (theme, what, value))
+    if args.shots:
+        for what, name, box, limit in SHOTS:
+            fore, back, value = measure(args.shots / (name + '.png'), box)
+            seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))
+            if value < limit and what not in REPORT_ONLY:
+                failed.append('%s (%s): %.2f' % (what, name, value))
+    lines = ['# Contrast', '', 'Made by `tools/check_ui_contrast.py`. Text needs 4.5:1. Edges, tracks and focus rings need 3:1.', '',
+             '## Colour pairs', '', '| Theme | Pair | Colours | Ratio | Needs |', '|---|---|---|---|---|']
+    lines += ['| %s | %s | `%s` on `%s` | %.2f | %.1f |' % r for r in rows]
+    if seen:
+        lines += ['', '## Measured in screenshots', '',
+                  'The most common colour in a small area of the real screen, and the colour furthest from it.', '',
+                  '| What | Screenshot | Colours | Ratio | Needs |', '|---|---|---|---|---|']
+        lines += ['| %s | `%s` | `%s` on `%s` | %.2f | %s |' % (w, n, f, b, v, 'reported only' if w in REPORT_ONLY else '%.1f' % l)
+                  for w, n, f, b, v, l in seen]
+    text = '\n'.join(lines) + '\n'
+    if args.write:
+        args.write.parent.mkdir(parents=True, exist_ok=True)
+        args.write.write_text(text, encoding='utf-8', newline='\n')
+    print(text)
+    if failed:
+        raise SystemExit('Too low: ' + '; '.join(failed))
+    print('All %d pairs pass.' % (len(rows) + len([s for s in seen if s[0] not in REPORT_ONLY])))
+
+
+if __name__ == '__main__':
+    main()
