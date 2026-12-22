@@ -743,12 +743,27 @@ label _eb2_part_audio:
         renpy.run(Preference('main volume', 0.7))
         eb2_capture('settings-audio-master-70', 'audio', check=eb2_functools.partial(eb2_check_audio_sync, 0.7))
         renpy.run(Preference('main volume', 1.0))
-        renpy.run(Preference('all mute', 'toggle'))
+        # Different levels, so a mixer that lost its own would show (B3: the setting is now called Mute game audio).
         _mixers = _preferences.get_all_mixers() + ['main']
-        eb2_check('Mute all mutes every mixer, sound effects included', all(_preferences.get_mute(m) for m in _mixers), dict((m, _preferences.get_mute(m)) for m in _mixers))
-        eb2_capture('settings-audio-muted', 'audio')
+        for _i, _m in enumerate(_mixers):
+            _preferences.set_volume(_m, 0.35 + 0.1 * _i)
+        _levels = dict((_m, _preferences.get_volume(_m)) for _m in _mixers)
         renpy.run(Preference('all mute', 'toggle'))
-        eb2_check('Mute all turns off again', not any(_preferences.get_mute(m) for m in _mixers))
+        eb2_check('Mute game audio keeps every level', _levels == dict((_m, _preferences.get_volume(_m)) for _m in _mixers), _levels)
+        eb2_check('Mute game audio mutes every mixer, sound effects included', all(_preferences.get_mute(m) for m in _mixers), dict((m, _preferences.get_mute(m)) for m in _mixers))
+        eb2_capture('settings-audio-muted', 'audio', check=eb2_functools.partial(eb2_check_texts, 'the muted page says Mute game audio and that levels are kept', [L('st_mute_all'), L('st_muted_note')]))
+        renpy.run(Preference('all mute', 'toggle'))
+        eb2_check('Mute game audio turns off again, with every level as it was', not any(_preferences.get_mute(m) for m in _mixers)
+                  and _levels == dict((_m, _preferences.get_volume(_m)) for _m in _mixers), _levels)
+        for _m in _mixers:
+            _preferences.set_volume(_m, 1.0)
+        _names = {'en_gb': 'Mute game audio', 'de_de': 'Spielton stummschalten', 'fr_fr': 'Couper le son du jeu',
+                  'es_es': 'Silenciar el audio del juego', 'pt_br': 'Silenciar o áudio do jogo'}
+        for _lang, _name in _names.items():
+            persistent.ui_lang = _lang
+            eb2_check('the mute switch is called "%s", and the note about muted mixers quotes it' % _name,
+                      L('st_mute_all') == _name and _name in L('st_muted_some'), (L('st_mute_all'), L('st_muted_some')))
+        persistent.ui_lang = 'en_gb'
         set_all_mute(True)
         eb2_check('the old screen\'s set_all_mute now mutes sfx too (bug #14)', _preferences.get_mute('sfx') and is_all_muted())
         set_all_mute(False)

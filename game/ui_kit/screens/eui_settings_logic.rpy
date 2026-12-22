@@ -5,7 +5,7 @@
 ## here touches saves, achievements, collectibles, gallery or music unlocks, DLC data or the story.
 ##
 ## Decisions applied (UI_PASS2_PLAN.md, D-B6 and D-B7):
-##   * Master volume is the engine's "main" mixer. Mute all uses the engine's own mute (all mixers and main).
+##   * Master volume is the engine's "main" mixer. Mute game audio uses the engine's own mute (all mixers and main).
 ##   * Reset to defaults asks first and uses the engine's own reset (see reset_preferences).
 ##   * Scene transitions (Display) is the engine's transitions preference; Reduce motion (Accessibility) is the
 ##     game's menu-animations setting, which the kit's animations follow. They are separate, so neither one
@@ -217,7 +217,7 @@ init -14 python:
     EUI_MIXER_NAMES = [("main", "st_vol_master"), ("music", "st_vol_music"), ("sfx", "st_vol_effects"), ("voice", "st_vol_voice")]
 
     def eui_audio_muted():
-        """True when nothing can be heard: Mute all, or the Master mixer muted."""
+        """True when nothing can be heard: Mute game audio, or the Master mixer muted."""
         return bool(_preferences.get_mute("main")) or is_all_muted()
 
     def eui_mute_text():
