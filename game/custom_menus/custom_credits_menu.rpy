@@ -91,7 +91,8 @@ screen credits_entry_card(entry, idx, avatar_pool, ring_image):
             xsize 250
 
 
-screen extra_credits_board():
+# UI Pass 2 B3: the credits are drawn by ui_kit/screens/eui_credits.rpy, from the list above; this is kept for reference.
+screen extra_credits_board_legacy():
     tag menu
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
     $ ring_image = ("gui/peaceful_vn_ui/render/png/round avatatr frame.png" if renpy.loadable("gui/peaceful_vn_ui/render/png/round avatatr frame.png") else ("gui/peaceful_vn_ui/render/png/avatar frame 2.png" if renpy.loadable("gui/peaceful_vn_ui/render/png/avatar frame 2.png") else None))

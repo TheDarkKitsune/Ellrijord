@@ -61,16 +61,7 @@ init python:
             s.mc_pronoun_subject_cap = "He"
             s.mc_pronoun_object_cap = "Him"
 
-    def finalize_mc_profile():
-        s = renpy.store
-        n = (s.mc_first_name or "").strip()
-        s.mc_last_name = "Kuzunoha"
-        # Pronouns follow the chosen route. set_mc_gender() also resets the name to the route default, so
-        # the typed name is restored afterwards (UI Pass 2 bug #1: the typed name used to be overwritten).
-        # An empty name still becomes the route default, Akari or Kaito, as before.
-        set_mc_gender(s.mc_gender)
-        if n:
-            s.mc_first_name = n
+    # finalize_mc_profile() is in ui_kit/screens/eui_profile.rpy, with the rules for names (UI Pass 2 B3).
 
 
 screen intro_press_any_to_continue():
@@ -92,7 +83,8 @@ screen intro_press_any_to_continue():
         size 46
 
 
-screen mc_profile_setup():
+# UI Pass 2 B3: replaced by ui_kit/screens/eui_profile.rpy; kept for reference.
+screen mc_profile_setup_legacy():
     modal True
     default hovered_gender = None
 

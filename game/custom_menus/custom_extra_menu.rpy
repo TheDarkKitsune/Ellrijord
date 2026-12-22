@@ -623,7 +623,7 @@ screen extra_menu():
 
             vbox at gentle_float(0.48, amp=4):
                 spacing 10
-                use ui_news_tile_button("", If(renpy.has_screen("extra_credits_board"), ShowMenu("extra_credits_board"), ShowMenu("extra_credits_legacy")), image=tile_credits, width=NEWS_TILE_W, height=NEWS_TILE_H, bg="#00000000", hover_bg="#00000000", text_style="news_tile_text", label_band_h=0, label_bg="#00000000", use_hover_anim=True)
+                use ui_news_tile_button("", If(renpy.has_screen("extra_credits_board"), ShowMenu("extra_credits_board", back="extra_menu"), ShowMenu("extra_credits_legacy")), image=tile_credits, width=NEWS_TILE_W, height=NEWS_TILE_H, bg="#00000000", hover_bg="#00000000", text_style="news_tile_text", label_band_h=0, label_bg="#00000000", use_hover_anim=True)
                 text "Credits" style "news_tile_text" xalign 0.5
 
     hbox:

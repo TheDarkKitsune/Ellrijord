@@ -563,6 +563,10 @@ screen quick_menu():
     # One quick menu, in the chosen dialogue style. KOMIC used to draw its own inside its window, under this one (bug #42).
     $ _show_quick = quick_menu and not renpy.variant("touch") and not renpy.get_screen("intro_press_any_to_continue") and not renpy.get_screen("mc_profile_setup")
 
+    # The controller's own history button (left trigger). Nothing listened to it before.
+    if quick_menu and not renpy.get_screen("intro_press_any_to_continue") and not renpy.get_screen("mc_profile_setup"):
+        key pad_config.get_event("history") action ShowMenu("history")
+
     if _show_quick and renpy.is_skipping():
         use skip_indicator
 
@@ -1072,7 +1076,8 @@ label history_screen:
     return
 
 
-screen history():
+# UI Pass 2 B3: history is in ui_kit/screens/eui_history.rpy, save and load in eui_saves.rpy; these are kept for reference.
+screen history_legacy():
 
     tag menu
     predict False
@@ -1092,11 +1097,11 @@ screen history():
 
 
 
-screen save():
+screen save_stock():
     tag menu
     use file_slots(_("Save"))
 
-screen load():
+screen load_stock():
     tag menu
     use file_slots(_("Load"))
 

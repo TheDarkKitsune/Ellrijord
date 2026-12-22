@@ -1,6 +1,6 @@
 # Save bugs #7 and #8: what they are, and how I would fix them
 
-**Status: the fixes wait for your approval.** Nothing below has been changed, except where it says so. Both bugs were
+**Status: the fixes wait for your approval.** Nothing below has been changed, except where it says so ("Now"). Both bugs were
 reproduced in the real game (build `5852efc`) with `tools/repro_save_bugs.py`, in a temporary copy with its own saves.
 
 ## #7a. Autosaves and quick saves can't be seen
@@ -25,8 +25,9 @@ reproduced in the real game (build `5852efc`) with `tools/repro_save_bugs.py`, i
   (`FileSave(..., action=...)`, and a check that the file is gone).
 - **Risk to saves.** None. No save file is read or written differently. Play times that were already lost this way can't be
   brought back.
-- **Now.** The new screens still do it in the old order. It shows only on saves made before this version, because
-  new saves carry their own play time (decision D-B4) and the screens show that one.
+- **Now.** The new screens still write that table in the old order, but players no longer see the mistake: Ren'Py has
+  always stored the play time inside each save, old saves included, and the new screens show that one. The table is only
+  used for a save that lacks it. So this is a clean-up of the stored data rather than something players notice.
 
 ## #8. Old saves bring back old lists
 

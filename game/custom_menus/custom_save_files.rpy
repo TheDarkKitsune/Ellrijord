@@ -109,12 +109,13 @@ style save_vscrollbar is vscrollbar:
     thumb Solid("#e5c770ee")
 
 
-screen save():
+# UI Pass 2 B3: save and load are in ui_kit/screens/eui_saves.rpy now; these two are kept for reference.
+screen save_legacy():
     tag menu
     use custom_file_slots("save")
 
 
-screen load():
+screen load_legacy():
     tag menu
     use custom_file_slots("load")
 

@@ -41,7 +41,11 @@ init -15 python:
         if keys is None:
             return (message or "", None, L("confirm_yes"), L("confirm_no"))
         title, body, yes, no = keys
-        return (L(title), L(body) if body else None, L(yes), L(no))
+        body = L(body) if body else None
+        if body and message in EUI_CONFIRM_IN_PLACE and _eui_sv.about and (renpy.get_screen("save") or renpy.get_screen("load")):
+            # Asked from the save or load screen: say which save.
+            body = _eui_sv.about + "\n" + body
+        return (L(title), body, L(yes), L(no))
 
     def eui_confirm_art(message):
         """The art behind the prompt, as before: Starlit Paws for its own prompts, otherwise the exit art."""
@@ -179,13 +183,15 @@ screen showmenu():
         at eui_pop_in
         vbox:
             xfill True
-            spacing 12
+            # Nine or ten entries: closer together when the text is large, so they stay on the screen.
+            spacing (4 if _preferences.font_size > 1.2 else 10)
             text L("pause_title") style "eui_title_text" size EUI_SIZE_HEADING xalign 0.5
             text L("pause_subtitle") style "eui_muted_text" xalign 0.5 text_align 0.5
             null height 14
             use eui_button(L("pause_return"), Return(), kind="primary", xsize=448, default_focus=True)
             use eui_button(L("pause_save"), ShowMenu("save"), icon="pin", xsize=448)
             use eui_button(L("pause_load"), ShowMenu("load"), icon="journal", xsize=448)
+            use eui_button(L("qm_history"), ShowMenu("history"), icon="note", xsize=448)
             if renpy.has_screen("codex"):
                 use eui_button(L("pause_codex"), ShowMenu("codex"), icon="note", xsize=448)
             use eui_button(L("pause_inventory"), ShowMenu("inventory_menu"), icon="book", xsize=448)
