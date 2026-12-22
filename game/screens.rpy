@@ -444,8 +444,8 @@ screen choice(items):
         $ _choice_idle_bg = eui_komic_choice()
         $ _choice_hover_bg = eui_komic_choice(True)
     else:
-        $ _choice_idle_bg = Frame(pref_choice_button_asset(), 35, 35)
-        # The original in focus, a little darker behind the words (bug #60).
+        # The originals, a little darker behind the words (bug #60).
+        $ _choice_idle_bg = Frame("gui/ellrijord/classic/choice_idle.png", 35, 35)
         $ _choice_hover_bg = Frame("gui/ellrijord/classic/choice_hover.png", 35, 35)
     $ _choice_text_color = "#fffaf4" if _hc else ("#f8fcff" if _is_komic else "#f0f0f0")
 

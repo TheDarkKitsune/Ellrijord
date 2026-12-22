@@ -622,7 +622,7 @@ def komic_assets():
 
 
 def classic_assets():
-    """Classic's dialogue window and focused choice, darker only where words can stand (UI Pass 2 B3, bug #60).
+    """Classic's dialogue window and story choices, darker only where words can stand (UI Pass 2 B3, bug #60).
 
     Shapes, white lines and gradients are the original's: each original strength is mapped onto a narrower, darker range
     inside the words' area, and fades back to the original outside it. 1x artwork, the same size as the original."""
@@ -653,6 +653,9 @@ def classic_assets():
     # The focused choice: words stand 92 of 1185 from its ends; its grey goes from 108 to 100.
     out['choice_hover'] = (darken(CLASSIC / 'button' / 'choice_hover_background.png', 108, 100, (76, 834), (128, 128), 230, 243, (66, 66)),
                            'clean_ui/gui/button/choice_hover_background.png', 'story choice in focus, darker behind the words')
+    # The others: the middle is dark enough as it is, so only the two ends change.
+    out['choice_idle'] = (darken(CLASSIC / 'button' / 'choice_idle_background.png', 0, 0, (76, 834), (128, 128), 150, 229, (66, 66)),
+                          'clean_ui/gui/button/choice_idle_background.png', 'story choice, darker behind the ends of long words')
     return out
 
 

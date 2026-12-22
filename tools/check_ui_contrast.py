@@ -153,7 +153,7 @@ def classic():
     folder = ROOT / 'game/gui/ellrijord/classic'
     window = np.asarray(Image.open(folder / 'window.png').convert('RGBA')).astype(float)[120:250]
     focus = np.asarray(Image.open(folder / 'choice_hover.png').convert('RGBA')).astype(float)[14:56]
-    idle = np.asarray(Image.open(ROOT / 'game/gui/clean_ui/gui/button/choice_idle_background.png').convert('RGBA')).astype(float)[14:56]
+    idle = np.asarray(Image.open(folder / 'choice_idle.png').convert('RGBA')).astype(float)[14:56]
 
     def over(art, x0, x1, scene, pick):
         part = art[:, x0:x1]
@@ -173,6 +173,8 @@ def classic():
     rows.append(('Classic', 'Dialogue, last line under the bottom band, white scene', code(fore), code(back), ratio(fore, back), TEXT))
     back = over(focus, 80, 830, 255, np.max)
     rows.append(('Classic', 'Story choice in focus, weakest spot, white scene', '#ffffff', code(back), ratio((255,) * 3, back), TEXT))
+    back = over(idle, 80, 830, 255, np.max)
+    rows.append(('Classic', 'Story choice not in focus, weakest spot, white scene', '#f0f0f0', code(back), ratio(rgb('#f0f0f0'), back), TEXT))
     for name, scene in (('white', 255), ('black', 0)):
         a, b = over(focus, 440, 470, scene, np.mean), over(idle, 440, 470, scene, np.mean)
         rows.append(('Classic', 'Choice in focus beside one that is not, middle, %s scene' % name, code(a), code(b), ratio(a, b), EDGE))

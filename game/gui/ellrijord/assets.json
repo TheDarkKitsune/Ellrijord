@@ -1832,6 +1832,13 @@
    "sha256": "4bb9925ffa6bc1056085f85e311f3e09de1bf5fc22117f0b59f69bd1db018808"
   },
   {
+   "path": "classic/choice_idle.png",
+   "kind": "classic",
+   "source": "clean_ui/gui/button/choice_idle_background.png",
+   "note": "story choice, darker behind the ends of long words",
+   "sha256": "74c69dea924c982b3dc8ed44c77e8161c86248056b00b6e5a83e238b66751ace"
+  },
+  {
    "path": "classic/window.png",
    "kind": "classic",
    "source": "clean_ui/gui/textbox.png",
