@@ -1,7 +1,9 @@
 # custom_credits_menu.rpy
 # Standalone credits board screen used by Extras -> Credits.
 
-default credits_entries = [
+# The list belongs to the game, not to the player, so it is `define`d: saves don't keep a copy, and a save from an older
+# version can't bring an old list back (bug #8). The old name, credits_entries, may still be inside older saves. Nothing reads it.
+define CREDITS_ENTRIES = [
     {"role": "BGM", "name": "@AlterClad", "avatar": None, "details": "Add contributor details here."},
     {"role": "BGM", "name": "@AlissOnTheMoon", "avatar": None, "details": "Add contributor details here."},
     {"role": "BGM", "name": "@MetalWeebcore", "avatar": None, "details": "Add contributor details here."},
@@ -98,7 +100,7 @@ screen extra_credits_board_legacy():
     $ ring_image = ("gui/peaceful_vn_ui/render/png/round avatatr frame.png" if renpy.loadable("gui/peaceful_vn_ui/render/png/round avatatr frame.png") else ("gui/peaceful_vn_ui/render/png/avatar frame 2.png" if renpy.loadable("gui/peaceful_vn_ui/render/png/avatar frame 2.png") else None))
     $ avatar_pool = _credits_avatar_pool()
     $ credits_cols = 5
-    $ credits_rows = [credits_entries[i:i + credits_cols] for i in range(0, len(credits_entries), credits_cols)]
+    $ credits_rows = [CREDITS_ENTRIES[i:i + credits_cols] for i in range(0, len(CREDITS_ENTRIES), credits_cols)]
     $ news_bg = "gui/news/new_background.png" if renpy.loadable("gui/news/new_background.png") else "gui/news/news_background.png"
 
     add im.Scale(news_bg, config.screen_width, config.screen_height)
@@ -171,8 +173,8 @@ screen extra_credits_detail(entry_index):
     modal True
     zorder 220
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
-    $ valid_index = (entry_index >= 0 and entry_index < len(credits_entries))
-    $ entry = (credits_entries[entry_index] if valid_index else {"role": "CREDITS", "name": "@credit", "details": "No details found."})
+    $ valid_index = (entry_index >= 0 and entry_index < len(CREDITS_ENTRIES))
+    $ entry = (CREDITS_ENTRIES[entry_index] if valid_index else {"role": "CREDITS", "name": "@credit", "details": "No details found."})
     $ role_title = entry.get("role", "CREDITS").replace("\n", " ")
     $ details_text = entry.get("details", "Add contributor details here.")
 

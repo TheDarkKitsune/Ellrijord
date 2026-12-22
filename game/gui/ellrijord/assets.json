@@ -2049,23 +2049,30 @@
    "sha256": "cc20b6f203013355ff1c36b3228bb9df3210569f5b067cba0fba8d4dfcb9ef59"
   },
   {
+   "path": "derived/backdrop_crystal.jpg",
+   "kind": "blur",
+   "source": "game/gui",
+   "note": "gui/news/news_background.png, cover 1920x1080, Gaussian blur 5.0",
+   "sha256": "5e7ad596c4a3da15d149a36faa64c4a47195f35842d098172e4e77924b1b0e7d"
+  },
+  {
    "path": "derived/backdrop_dark.jpg",
    "kind": "blur",
-   "source": "game/gui/menu",
+   "source": "game/gui",
    "note": "gui/menu/mainmenu_bg2.png, cover 1920x1080, Gaussian blur 13.3",
    "sha256": "d71aa369d40d259b7f86c2b3c0370599dc12b0a932fc971fbc9b4b2e4306b636"
   },
   {
    "path": "derived/backdrop_light.jpg",
    "kind": "blur",
-   "source": "game/gui/menu",
+   "source": "game/gui",
    "note": "gui/menu/mainmenu_bg.png, cover 1920x1080, Gaussian blur 13.3",
    "sha256": "6f0d33894e8ecb46d3c300273d21cb6768a0bc3a75d9626b064d19ec571337fe"
   },
   {
    "path": "derived/backdrop_twilight.jpg",
    "kind": "blur",
-   "source": "game/gui/menu",
+   "source": "game/gui",
    "note": "gui/menu/mainmenu_bg3.png, cover 1920x1080, Gaussian blur 13.3",
    "sha256": "38a95bea0bed0fe3d0ff4ec79cbe72574a303fb695cc9f5324bdd6cda5e20b5f"
   }

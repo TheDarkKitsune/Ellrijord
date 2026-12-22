@@ -262,14 +262,22 @@ init -14 python:
                  ("cinzel", "Cinzel"), ("water_lemon", "Water Lemon")]
 
     def eui_font_label(transform):
+        if not eui_font_there(transform):
+            transform = None
         for key, label in EUI_FONTS:
             if key == transform:
                 return L(label) if label.startswith("st_") else label
         return str(transform)
 
+    def eui_font_there(key):
+        """Water Lemon's licence is open (docs/ui_pass2/phase-B3-2-1/FONT_LICENCES.md). Without its files the game's own
+        fonts are used, and it isn't offered."""
+        return key != "water_lemon" or any(renpy.loadable("fonts/water_lemon/Water Lemon" + end) for end in (".otf", ".ttf"))
+
     def eui_font_options():
-        return [(eui_font_label(key), Preference("font transform", key), preferences.font_transform == key)
-                for key, label in EUI_FONTS]
+        now = preferences.font_transform if eui_font_there(preferences.font_transform) else None
+        return [(eui_font_label(key), Preference("font transform", key), now == key)
+                for key, label in EUI_FONTS if eui_font_there(key)]
 
     
     _eui_say_cache = {}

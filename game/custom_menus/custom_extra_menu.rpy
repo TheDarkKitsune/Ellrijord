@@ -140,7 +140,7 @@ init -2 python:
         return dict(sorted(out.items(), key=lambda kv: kv[0].lower()))
 
     def _character_thumb_for_name(cname, items):
-        thumb_map = globals().get("gallery_character_thumbs", {}) or {}
+        thumb_map = GALLERY_CHARACTER_THUMBS
         mapped = thumb_map.get(cname)
         if mapped and renpy.loadable(mapped):
             return mapped
@@ -491,10 +491,10 @@ screen extra_menu():
     tag menu
     default secrets_hovered = False
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
-    $ char_cfg_items = _gallery_items_from_list(gallery_character_images)
-    $ gameplay_cfg_items = _gallery_items_from_list(gallery_gameplay_images)
-    $ secret_cfg_items = _gallery_items_from_list(gallery_secret_images)
-    $ extra_cfg_items = _gallery_items_from_list(gallery_extra_images)
+    $ char_cfg_items = _gallery_items_from_list(GALLERY_CHARACTER_IMAGES)
+    $ gameplay_cfg_items = _gallery_items_from_list(GALLERY_GAMEPLAY_IMAGES)
+    $ secret_cfg_items = _gallery_items_from_list(GALLERY_SECRET_IMAGES)
+    $ extra_cfg_items = _gallery_items_from_list(GALLERY_EXTRA_IMAGES)
     $ char_preview_default = (char_cfg_items[0]["path"] if char_cfg_items else _gallery_with_placeholders("gui/gallery/characters", "Character", 1)[0]["path"])
     $ gameplay_preview_default = (gameplay_cfg_items[0]["path"] if gameplay_cfg_items else _gallery_with_placeholders("gui/gallery/gameplay", "Gameplay", 1)[0]["path"])
     $ secret_preview_default = (secret_cfg_items[0]["path"] if secret_cfg_items else _gallery_with_placeholders("gui/gallery/secret", "Secret", 1)[0]["path"])
@@ -784,10 +784,10 @@ screen gallery_card(card_id, title, subtitle, image, action,
 
 screen gallery_menu():
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
-    $ char_cfg_items = _gallery_items_from_list(gallery_character_images)
-    $ gameplay_cfg_items = _gallery_items_from_list(gallery_gameplay_images)
-    $ secret_cfg_items = _gallery_items_from_list(gallery_secret_images)
-    $ extra_cfg_items = _gallery_items_from_list(gallery_extra_images)
+    $ char_cfg_items = _gallery_items_from_list(GALLERY_CHARACTER_IMAGES)
+    $ gameplay_cfg_items = _gallery_items_from_list(GALLERY_GAMEPLAY_IMAGES)
+    $ secret_cfg_items = _gallery_items_from_list(GALLERY_SECRET_IMAGES)
+    $ extra_cfg_items = _gallery_items_from_list(GALLERY_EXTRA_IMAGES)
     $ chars_preview_default = (char_cfg_items[0]["path"] if char_cfg_items else _gallery_with_placeholders("gui/gallery/characters", "Character", 1)[0]["path"])
     $ gameplay_preview_default = (gameplay_cfg_items[0]["path"] if gameplay_cfg_items else _gallery_with_placeholders("gui/gallery/gameplay", "Gameplay", 1)[0]["path"])
     $ secret_preview_default = (secret_cfg_items[0]["path"] if secret_cfg_items else _gallery_with_placeholders("gui/gallery/secret", "Secret", 1)[0]["path"])
@@ -879,7 +879,7 @@ screen extra_image_gallery():
 screen extra_character_gallery():
     tag menu
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
-    $ raw_items = _gallery_items_from_list(gallery_character_images)
+    $ raw_items = _gallery_items_from_list(GALLERY_CHARACTER_IMAGES)
     $ char_map = _character_gallery_map([x["path"] for x in raw_items])
     $ char_names = list(char_map.keys())
     default cg_selected = (char_names[0] if char_names else "Character")
@@ -1046,9 +1046,9 @@ screen extra_image_gallery_grid(initial_tab="gameplay"):
     default ig_hover_name = ""
 
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
-    $ gameplay_cfg_items = _gallery_items_from_list(gallery_gameplay_images)
-    $ secret_cfg_items = _gallery_items_from_list(gallery_secret_images)
-    $ extra_cfg_items = _gallery_items_from_list(gallery_extra_images)
+    $ gameplay_cfg_items = _gallery_items_from_list(GALLERY_GAMEPLAY_IMAGES)
+    $ secret_cfg_items = _gallery_items_from_list(GALLERY_SECRET_IMAGES)
+    $ extra_cfg_items = _gallery_items_from_list(GALLERY_EXTRA_IMAGES)
     $ gameplay_items = (gameplay_cfg_items if gameplay_cfg_items else _gallery_with_placeholders("gui/gallery/gameplay", "Gameplay"))
     $ secret_items = (secret_cfg_items if secret_cfg_items else _gallery_with_placeholders("gui/gallery/secret", "Secret"))
     $ extra_items = (extra_cfg_items if extra_cfg_items else _gallery_with_placeholders("gui/gallery/extra", "Extra"))

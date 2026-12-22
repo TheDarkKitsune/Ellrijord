@@ -22,7 +22,7 @@ Derived assets come in three kinds:
             They are drawn from the kit's own CSS (Original_Source/styles.css) and the board renderer's
             dial/toggle helpers. The drawing code is first checked against kit PNGs it can reproduce
             (validate()); the build stops if it drifts.
-  * "blur"  pre-blurred copies of the game's main-menu art for the front-menu backdrops.
+  * "blur"  pre-blurred copies of the game's own art for the backdrops of menus and credits.
 """
 import argparse
 import filecmp
@@ -700,15 +700,17 @@ def classic_assets():
 
 
 def backdrops():
-    """Pre-blurred main-menu art (board: blur 10 at 1440x810 = 13.3 at 1920x1080)."""
+    """Pre-blurred main-menu art (board: blur 10 at 1440x810 = 13.3 at 1920x1080), and the crystal landscape behind the
+    credits, blurred less so that it stays a landscape."""
     out = {}
-    for mode, name in (('light', 'mainmenu_bg'), ('dark', 'mainmenu_bg2'), ('twilight', 'mainmenu_bg3')):
-        im = Image.open(MENU_ART / (name + '.png')).convert('RGB')
+    for mode, art, blur in (('light', 'menu/mainmenu_bg', 10 * BOARD), ('dark', 'menu/mainmenu_bg2', 10 * BOARD), ('twilight', 'menu/mainmenu_bg3', 10 * BOARD),
+                            ('crystal', 'news/news_background', 5.0)):
+        im = Image.open(MENU_ART.parent / (art + '.png')).convert('RGB')
         scale = max(1920 / im.width, 1080 / im.height)
         im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
         x, y = (im.width - 1920) // 2, (im.height - 1080) // 2
-        im = im.crop((x, y, x + 1920, y + 1080)).filter(ImageFilter.GaussianBlur(10 * BOARD))
-        out['backdrop_' + mode] = (im, 'gui/menu/{}.png, cover 1920x1080, Gaussian blur 13.3'.format(name))
+        im = im.crop((x, y, x + 1920, y + 1080)).filter(ImageFilter.GaussianBlur(blur))
+        out['backdrop_' + mode] = (im, 'gui/{}.png, cover 1920x1080, Gaussian blur {:.1f}'.format(art, blur))
     return out
 
 
@@ -787,7 +789,7 @@ def build(out_dir):
         path = out_dir / 'derived' / (name + '.jpg')
         path.parent.mkdir(parents=True, exist_ok=True)
         img.save(path, quality=90, optimize=True, subsampling=0)
-        record('derived/{}.jpg'.format(name), 'blur', 'game/gui/menu', note)
+        record('derived/{}.jpg'.format(name), 'blur', 'game/gui', note)
 
     manifest = dict(generator='tools/build_ui_kit_assets.py', resolution='PNG_2x (draw with oversample=2)',
                     validation=[dict(asset=r, mean=round(m, 3), max=p) for r, m, p in rows],
@@ -814,7 +816,7 @@ def write_provenance(out_dir, rows, records):
         '  {} files.'.format(len(kinds.get('drawn', []))),
         '* **komic**: the KOMIC style\'s own art (game/gui/KOMIC) made stretchable and completed. {} files.'.format(len(kinds.get('komic', []))),
         '* **classic**: two pieces of the Classic style\'s own art, darker behind the words. {} files.'.format(len(kinds.get('classic', []))),
-        '* **blur**: pre-blurred copies of the game\'s own main-menu art. {} files.'.format(len(kinds.get('blur', []))),
+        '* **blur**: pre-blurred copies of the game\'s own menu and news art. {} files.'.format(len(kinds.get('blur', []))),
         '',
         'All PNGs are 2x (`komic/window.png` and `classic/*` are 1x); the game loads them with `oversample=2`, so their logical size is half the pixel size.',
         '',

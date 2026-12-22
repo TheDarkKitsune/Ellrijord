@@ -135,7 +135,7 @@ init -2 python:
 
         unlock_type = data.get("type")
         if unlock_type == "secret_gallery":
-            paths = list(getattr(renpy.store, "gallery_secret_images", []) or [])
+            paths = list(GALLERY_SECRET_IMAGES)
             n = _unlock_gallery_paths(paths)
             renpy.store.secrets_feedback = "{}: {} image(s) unlocked.".format(data["title"], n)
         elif unlock_type == "all_music":
