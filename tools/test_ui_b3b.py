@@ -516,6 +516,16 @@ init 999 python:
         yield eb4_key(EB4_ESC, 0.8)
         eb2_check('and comes back with the name as it was', shown() and mc_first_name == before, mc_first_name)
 
+        # A save made while the name is being chosen comes back to it.
+        yield from eb4_save('1-9', EB4_SCENES[0])
+        eb2_check('the game can be saved here', eui_save_info('1-9').state == 'used', eui_save_info('1-9').state)
+        eb4.do = Function(renpy.load, '1-9')
+        yield 1.2
+        eb2_check('and loaded, back on the name', shown() and not mc_profile_done, sorted(renpy.get_showing_tags('screens')))
+        store.mc_first_name = 'Sora'
+        renpy.restart_interaction()
+        yield 0.3
+
         # The mouse.
         w, _ok = eb4_button('mc_profile_setup', 'name_akari')
         x, y, bw, bh = eb3_rect(w)
@@ -796,6 +806,22 @@ init 999 python:
         for kind, slot, pad in (('manual', '1-1', False), ('manual', '1-5', False), ('manual', '1-20', False), ('quick', 'quick-2', False), ('auto', 'auto-1', False), ('quick', 'quick-1', True)):
             yield from eb4_load_one(kind, slot, pad)
         eb2_check('loading changes no save file', not eb4_changed(start), eb4_changed(start))
+        # From the main menu: out goes back there, and loading needs no question because no story is running.
+        yield eb4_open('main_menu', 1.0)
+        store.main_menu = True
+        eb4.do = ShowMenu('load')
+        yield 0.9
+        eb2_check('load opens from the main menu', renpy.get_screen('load') and L('st_back_main_menu') in eb4_words('load'), sorted(renpy.get_showing_tags('screens')))
+        eb2_take('load-from-main-menu')
+        yield eb4_key(EB4_ESC, 1.0)
+        eb2_check('and goes back to it', renpy.get_screen('main_menu') and not renpy.get_screen('load'), sorted(renpy.get_showing_tags('screens')))
+        eb4.do = ShowMenu('load')
+        yield 0.9
+        for wid in ('sv_kind_quick', 'sv_quick-2'):
+            yield from eb4_press_id('load', wid)
+        yield eb4_key(13, 1.2)
+        eb2_check('a save loads from there without a question', eb4_said() == eb4.data['quick-2'] and not renpy.get_screen('confirm'), (eb4_said(), sorted(renpy.get_showing_tags('screens'))))
+        store.main_menu = False
         # Continue takes the newest readable save, whatever kind it is.
         eb2_check('the newest save is the same for Continue and for the Newest mark', eui_save_newest() == eui_continue_slot() and eui_continue_slot() == '1-20', eui_continue_slot())
         eb3.goto = '_eb2_done'
