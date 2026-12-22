@@ -428,51 +428,77 @@ screen choice(items):
     style_prefix "choice"
     $ _is_komic = pref_uses_komic_ui()
     $ _hc = pref_custom_high_contrast_enabled()
-    $ _choice_width = 600 if _is_komic else 1185
-    $ _choice_height = 100 if _is_komic else 80
-    $ _choice_text_width = (_choice_width - 48) if _hc else (500 if _is_komic else 1000)
     $ _choice_text_size = 29 if _is_komic else gui.choice_button_text_size
+    $ _choice_pad = 24 if _hc and not _is_komic else (46 if _is_komic else 92)
+    $ _choice_height = 84 if _is_komic else 80
+    $ _choice_gap = 20 if _is_komic else gui.choice_spacing
+    # The choices keep their usual place and centre, grow with their words, and scroll when they can't all fit
+    # (ui_kit/eui_dialogue.rpy).
+    $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(items, _choice_text_size, (600 if _is_komic else 1185), (1100 if _is_komic else 1185), _choice_pad, _choice_height, _choice_gap)
     # High contrast (both styles): dark choices with a cream edge; the focused one is rose with a thick gold edge.
-    $ _choice_idle_bg = (
-        eui_hc_frame("game_choice")
-        if _hc else
-        (Transform(pref_choice_button_asset(), size=(_choice_width, _choice_height))
-            if _is_komic else
-            Transform(Frame(pref_choice_button_asset(), 35, 35), xsize=_choice_width, ysize=_choice_height))
-    )
-    $ _choice_hover_bg = (
-        eui_hc_frame("game_choice_hover")
-        if _hc else
-        (Transform(pref_choice_button_asset(True), size=(_choice_width, _choice_height))
-            if _is_komic else
-            Transform(Frame(pref_choice_button_asset(True), 35, 35), xsize=_choice_width, ysize=_choice_height))
-    )
-    $ _choice_text_color = "#fffaf4" if _hc else ("#5f515a" if _is_komic else "#f0f0f0")
-    $ _choice_text_hover = "#ffffff" if _hc else ("#5f515a" if _is_komic else "#ffffff")
+    if _hc:
+        $ _choice_idle_bg = eui_hc_frame("game_choice")
+        $ _choice_hover_bg = eui_hc_frame("game_choice_hover")
+    elif _is_komic:
+        $ _choice_idle_bg = eui_komic_choice()
+        $ _choice_hover_bg = eui_komic_choice(True)
+    else:
+        $ _choice_idle_bg = Frame(pref_choice_button_asset(), 35, 35)
+        $ _choice_hover_bg = Frame(pref_choice_button_asset(True), 35, 35)
+    $ _choice_text_color = "#fffaf4" if _hc else ("#f8fcff" if _is_komic else "#f0f0f0")
 
+    if _choice_scrolls:
+        fixed:
+            xysize (_choice_width + 60, _choice_room)
+            xalign 0.5
+            ypos EUI_CHOICE_TOP
+            # Its own area for each menu, so a new list opens at its top.
+            for _menu index id(_menu) in [items]:
+                viewport id "choice_view":
+                    xysize (_choice_width, _choice_room)
+                    xalign 0.5
+                    mousewheel "change"
+                    use eui_choice_list(_menu, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color)
+            vbar:
+                value YScrollValue("choice_view")
+                style "eui_vscrollbar"
+                xalign 1.0
+                ysize _choice_room
+        add eui_choice_keys
+    else:
+        fixed:
+            ypos _choice_top
+            fit_first True
+            xalign 0.5
+            use eui_choice_list(items, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color)
+
+screen eui_choice_list(items, width, text_width, height, gap, idle_bg, hover_bg, text_size, color):
+    style_prefix "choice"
     vbox:
+        ypos 0
+        yanchor 0.0
+        spacing gap
         for i in items:
             textbutton i.caption:
                 action i.action
-                xminimum _choice_width
-                yminimum _choice_height
-                if _hc:
-                    # The button keeps its width and gets taller when large text needs more lines.
-                    xmaximum _choice_width
-                    padding (24, 10)
-                background _choice_idle_bg
-                hover_background _choice_hover_bg
-                insensitive_background _choice_idle_bg
-                selected_background _choice_hover_bg
-                selected_hover_background _choice_hover_bg
-                text_size _choice_text_size
+                xsize width
+                yminimum height
+                padding ((width - text_width) // 2, 12)
+                background idle_bg
+                hover_background hover_bg
+                insensitive_background idle_bg
+                selected_background hover_bg
+                selected_hover_background hover_bg
+                text_size text_size
                 text_xalign 0.5
                 text_yalign 0.5
-                text_xmaximum _choice_text_width
-                text_color _choice_text_color
-                text_hover_color _choice_text_hover
-                text_selected_color _choice_text_color
-                text_selected_hover_color _choice_text_hover
+                text_yoffset eui_label_nudge(text_size)
+                text_text_align 0.5
+                text_xmaximum text_width
+                text_color color
+                text_hover_color "#ffffff"
+                text_selected_color color
+                text_selected_hover_color "#ffffff"
 
 style choice_vbox is vbox
 style choice_button is button
