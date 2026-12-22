@@ -1,0 +1,1423 @@
+{
+ "play:history": {
+  "screenshots": [
+   "history-long",
+   "history-long-max",
+   "history-empty"
+  ],
+  "checks": [
+   {
+    "name": "history opens from the controller's history button",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Esc goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "B goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "the history button goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "Return to game goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "history opens from the menu",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Esc goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "B goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "the history button goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "Return to game goes back to the same line of the story",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", 3, 3)"
+   },
+   {
+    "name": "looking back changes no history",
+    "ok": true,
+    "detail": "(4, 4)"
+   },
+   {
+    "name": "every line that was read is there, speakers beside theirs",
+    "ok": true,
+    "detail": "[('Tsuki', \"It's nice to be home, isn't it?\"), (None, 'The kettle clicks off. Nobody gets up to pour it.'), ('Hana', 'So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said.'), ('Mirae', \"I remember the lanterns. I just don't remember who lit them.\")]"
+   },
+   {
+    "name": "Esc opens the pause menu",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the pause menu opens history",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and leaving it returns to the story",
+    "ok": true,
+    "detail": "I remember the lanterns. I just don't remember who lit them."
+   },
+   {
+    "name": "text 100: 250 long lines open in under 2 seconds",
+    "ok": true,
+    "detail": "0.69 s"
+   },
+   {
+    "name": "text 100: it opens at the newest line",
+    "ok": true,
+    "detail": "(33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: Page Up scrolls back",
+    "ok": true,
+    "detail": "(33075.0, 32275.0, 33075.0)"
+   },
+   {
+    "name": "text 100: Page Down scrolls forward",
+    "ok": true,
+    "detail": "(32275.0, 33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: Up scrolls back",
+    "ok": true,
+    "detail": "(33075.0, 32995.0, 33075.0)"
+   },
+   {
+    "name": "text 100: Down scrolls forward",
+    "ok": true,
+    "detail": "(32995.0, 33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: Home scrolls back",
+    "ok": true,
+    "detail": "(33075.0, 0, 33075.0)"
+   },
+   {
+    "name": "text 100: Home shows the first line",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "text 100: End scrolls forward",
+    "ok": true,
+    "detail": "(0, 33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: End shows the last line",
+    "ok": true,
+    "detail": "(33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: left shoulder scrolls back",
+    "ok": true,
+    "detail": "(33075.0, 32345.0, 33075.0)"
+   },
+   {
+    "name": "text 100: right shoulder scrolls forward",
+    "ok": true,
+    "detail": "(32345.0, 33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: d-pad up scrolls back",
+    "ok": true,
+    "detail": "(33075.0, 32995.0, 33075.0)"
+   },
+   {
+    "name": "text 100: d-pad down scrolls forward",
+    "ok": true,
+    "detail": "(32995.0, 33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: wheel up scrolls back",
+    "ok": true,
+    "detail": "(33075.0, 32995.0, 33075.0)"
+   },
+   {
+    "name": "text 100: wheel down scrolls forward",
+    "ok": true,
+    "detail": "(32995.0, 33075.0, 33075.0)"
+   },
+   {
+    "name": "text 100: scrolling answers within a third of a second",
+    "ok": true,
+    "detail": "0.07 s"
+   },
+   {
+    "name": "text max: 250 long lines open in under 2 seconds",
+    "ok": true,
+    "detail": "0.78 s"
+   },
+   {
+    "name": "text max: it opens at the newest line",
+    "ok": true,
+    "detail": "(87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: Page Up scrolls back",
+    "ok": true,
+    "detail": "(87855.0, 87055.0, 87855.0)"
+   },
+   {
+    "name": "text max: Page Down scrolls forward",
+    "ok": true,
+    "detail": "(87055.0, 87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: Up scrolls back",
+    "ok": true,
+    "detail": "(87855.0, 87775.0, 87855.0)"
+   },
+   {
+    "name": "text max: Down scrolls forward",
+    "ok": true,
+    "detail": "(87775.0, 87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: Home scrolls back",
+    "ok": true,
+    "detail": "(87855.0, 0, 87855.0)"
+   },
+   {
+    "name": "text max: Home shows the first line",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "text max: End scrolls forward",
+    "ok": true,
+    "detail": "(0, 87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: End shows the last line",
+    "ok": true,
+    "detail": "(87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: left shoulder scrolls back",
+    "ok": true,
+    "detail": "(87855.0, 87125.0, 87855.0)"
+   },
+   {
+    "name": "text max: right shoulder scrolls forward",
+    "ok": true,
+    "detail": "(87125.0, 87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: d-pad up scrolls back",
+    "ok": true,
+    "detail": "(87855.0, 87775.0, 87855.0)"
+   },
+   {
+    "name": "text max: d-pad down scrolls forward",
+    "ok": true,
+    "detail": "(87775.0, 87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: wheel up scrolls back",
+    "ok": true,
+    "detail": "(87855.0, 87775.0, 87855.0)"
+   },
+   {
+    "name": "text max: wheel down scrolls forward",
+    "ok": true,
+    "detail": "(87775.0, 87855.0, 87855.0)"
+   },
+   {
+    "name": "text max: scrolling answers within a third of a second",
+    "ok": true,
+    "detail": "0.07 s"
+   },
+   {
+    "name": "read aloud: it starts at the newest line and goes back one at a time, with the speaker",
+    "ok": true,
+    "detail": "[\"You are here. Mirae. I remember the lanterns. I just don't remember who lit them.\", 'Hana. So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said.', 'The kettle clicks off. Nobody gets up to pour it.', \"Tsuki. It's nice to be home, isn't it?\"]"
+   },
+   {
+    "name": "with nothing read yet it says so",
+    "ok": true,
+    "detail": "['History', 'Nothing to look back on yet', 'Dialogue you have read appears here.', 'Return to game']"
+   },
+   {
+    "name": "rollback still goes back a line",
+    "ok": true,
+    "detail": "So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said."
+   },
+   {
+    "name": "and forward again",
+    "ok": true,
+    "detail": "I remember the lanterns. I just don't remember who lit them."
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 46.2
+ },
+ "name": {
+  "screenshots": [
+   "name-controller",
+   "name-keyboard"
+  ],
+  "checks": [
+   {
+    "name": "'Sora': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "Sora"
+   },
+   {
+    "name": "'Sora' becomes 'Sora' in the story",
+    "ok": true,
+    "detail": "(True, 'Sora', 'I am Sora.')"
+   },
+   {
+    "name": "'': the first Enter confirms nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "'' becomes 'Akari' in the story",
+    "ok": true,
+    "detail": "(True, 'Akari', 'I am Akari.')"
+   },
+   {
+    "name": "'   ': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "   "
+   },
+   {
+    "name": "'   ' becomes 'Akari' in the story",
+    "ok": true,
+    "detail": "(True, 'Akari', 'I am Akari.')"
+   },
+   {
+    "name": "'  Sora   Lee ': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "  Sora   Lee "
+   },
+   {
+    "name": "'  Sora   Lee ' becomes 'Sora Lee' in the story",
+    "ok": true,
+    "detail": "(True, 'Sora Lee', 'I am Sora Lee.')"
+   },
+   {
+    "name": "'Zo\u00eb': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "Zo\u00eb"
+   },
+   {
+    "name": "'Zo\u00eb' becomes 'Zo\u00eb' in the story",
+    "ok": true,
+    "detail": "(True, 'Zo\u00eb', 'I am Zo\u00eb.')"
+   },
+   {
+    "name": "'Zoe\u0308': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "Zoe\u0308"
+   },
+   {
+    "name": "'Zoe\u0308' becomes 'Zo\u00eb' in the story",
+    "ok": true,
+    "detail": "(True, 'Zo\u00eb', 'I am Zo\u00eb.')"
+   },
+   {
+    "name": "\"O'Neil-Ruiz\": the first Enter confirms nothing",
+    "ok": true,
+    "detail": "O'Neil-Ruiz"
+   },
+   {
+    "name": "\"O'Neil-Ruiz\" becomes \"O'Neil-Ruiz\" in the story",
+    "ok": true,
+    "detail": "(True, \"O'Neil-Ruiz\", \"I am O'Neil-Ruiz.\")"
+   },
+   {
+    "name": "'7': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "7"
+   },
+   {
+    "name": "'7' becomes '7' in the story",
+    "ok": true,
+    "detail": "(True, '7', 'I am 7.')"
+   },
+   {
+    "name": "'50% Fox': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "50% Fox"
+   },
+   {
+    "name": "'50% Fox' becomes '50% Fox' in the story",
+    "ok": true,
+    "detail": "(True, '50% Fox', 'I am 50% Fox.')"
+   },
+   {
+    "name": "'{b}[[x]': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "bx"
+   },
+   {
+    "name": "'{b}[[x]' becomes 'bx' in the story",
+    "ok": true,
+    "detail": "(True, 'bx', 'I am bx.')"
+   },
+   {
+    "name": "'Abcdefghijklmnopqrstuvwxyz': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "Abcdefghijklmnopqrst"
+   },
+   {
+    "name": "'Abcdefghijklmnopqrstuvwxyz' becomes 'Abcdefghijklmnopqrst' in the story",
+    "ok": true,
+    "detail": "(True, 'Abcdefghijklmnopqrst', 'I am Abcdefghijklmnopqrst.')"
+   },
+   {
+    "name": "'WWWWWWWWWWWWWWWWWWWWWWWWW': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "WWWWWWWWWWWWWWWWWWWW"
+   },
+   {
+    "name": "'WWWWWWWWWWWWWWWWWWWWWWWWW' becomes 'WWWWWWWWWWWWWWWWWWWW' in the story",
+    "ok": true,
+    "detail": "(True, 'WWWWWWWWWWWWWWWWWWWW', 'I am WWWWWWWWWWWWWWWWWWWW.')"
+   },
+   {
+    "name": "'!!!': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "!!!"
+   },
+   {
+    "name": "'!!!' is refused, with the reason",
+    "ok": true,
+    "detail": "(False, '!!!', ['Choose your name', 'Select your protagonist', 'Akari Kuzunoha', 'She / Her', 'Chosen', 'Kaito Kuzunoha', 'He / Him', 'First name', '!!!<renpy.display.behavior.CaretBlink object at 0x000000000c6f3a10>', 'Use at least one letter or number.', 'Family name', 'Kuzunoha', 'Confirm'])"
+   },
+   {
+    "name": "'!!!': more Enters still confirm nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "'!!!' becomes 'Mira' in the story",
+    "ok": true,
+    "detail": "(True, 'Mira', 'I am Mira.')"
+   },
+   {
+    "name": "'...': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "..."
+   },
+   {
+    "name": "'...' is refused, with the reason",
+    "ok": true,
+    "detail": "(False, '...', ['Choose your name', 'Select your protagonist', 'Akari Kuzunoha', 'She / Her', 'Chosen', 'Kaito Kuzunoha', 'He / Him', 'First name', '...<renpy.display.behavior.CaretBlink object at 0x000000000c737b60>', 'Use at least one letter or number.', 'Family name', 'Kuzunoha', 'Confirm'])"
+   },
+   {
+    "name": "'...': more Enters still confirm nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "'...' becomes 'Mira' in the story",
+    "ok": true,
+    "detail": "(True, 'Mira', 'I am Mira.')"
+   },
+   {
+    "name": "'\u041c\u0438\u0440\u0430\u0439': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "\u041c\u0438\u0440\u0430\u0439"
+   },
+   {
+    "name": "'\u041c\u0438\u0440\u0430\u0439' is refused, with the reason",
+    "ok": true,
+    "detail": "(False, '\u041c\u0438\u0440\u0430\u0439', ['Choose your name', 'Select your protagonist', 'Akari Kuzunoha', 'She / Her', 'Chosen', 'Kaito Kuzunoha', 'He / Him', 'First name', '\u041c\u0438\u0440\u0430\u0439<renpy.display.behavior.CaretBlink object at 0x000000000c7369c0>', \"The story can't show: \u041c \u0438 \u0440 \u0430 \u0439\", 'Family name', 'Kuzunoha', 'Confirm'])"
+   },
+   {
+    "name": "'\u041c\u0438\u0440\u0430\u0439': more Enters still confirm nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "'\u041c\u0438\u0440\u0430\u0439' becomes 'Mira' in the story",
+    "ok": true,
+    "detail": "(True, 'Mira', 'I am Mira.')"
+   },
+   {
+    "name": "'\u7f8e\u6708': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "\u7f8e\u6708"
+   },
+   {
+    "name": "'\u7f8e\u6708' is refused, with the reason",
+    "ok": true,
+    "detail": "(False, '\u7f8e\u6708', ['Choose your name', 'Select your protagonist', 'Akari Kuzunoha', 'She / Her', 'Chosen', 'Kaito Kuzunoha', 'He / Him', 'First name', '\u7f8e\u6708<renpy.display.behavior.CaretBlink object at 0x000000000c99d4f0>', \"The story can't show: \u7f8e \u6708\", 'Family name', 'Kuzunoha', 'Confirm'])"
+   },
+   {
+    "name": "'\u7f8e\u6708': more Enters still confirm nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "'\u7f8e\u6708' becomes 'Mira' in the story",
+    "ok": true,
+    "detail": "(True, 'Mira', 'I am Mira.')"
+   },
+   {
+    "name": "'Mi\ud83e\udd8a': the first Enter confirms nothing",
+    "ok": true,
+    "detail": "Mi\ud83e\udd8a"
+   },
+   {
+    "name": "'Mi\ud83e\udd8a' is refused, with the reason",
+    "ok": true,
+    "detail": "(False, 'Mi\ud83e\udd8a', ['Choose your name', 'Select your protagonist', 'Akari Kuzunoha', 'She / Her', 'Chosen', 'Kaito Kuzunoha', 'He / Him', 'First name', 'Mi\ud83e\udd8a<renpy.display.behavior.CaretBlink object at 0x000000000c99d5e0>', \"The story can't show: \ud83e\udd8a\", 'Family name', 'Kuzunoha', 'Confirm'])"
+   },
+   {
+    "name": "'Mi\ud83e\udd8a': more Enters still confirm nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "'Mi\ud83e\udd8a' becomes 'Mira' in the story",
+    "ok": true,
+    "detail": "(True, 'Mira', 'I am Mira.')"
+   },
+   {
+    "name": "choosing the other character with 'Sora' typed gives 'Sora'",
+    "ok": true,
+    "detail": "('male', 'Sora')"
+   },
+   {
+    "name": "choosing the other character with 'Akari' typed gives 'Kaito'",
+    "ok": true,
+    "detail": "('male', 'Kaito')"
+   },
+   {
+    "name": "choosing the other character with 'Feniks' typed gives 'Kaito'",
+    "ok": true,
+    "detail": "('male', 'Kaito')"
+   },
+   {
+    "name": "choosing the other character with '' typed gives 'Kaito'",
+    "ok": true,
+    "detail": "('male', 'Kaito')"
+   },
+   {
+    "name": "Down reaches both characters, the keyboard button and Confirm",
+    "ok": true,
+    "detail": "['On-screen keyboard', 'Confirm.', 'Akari Kuzunoha. She / Her.', 'Sora Kuzunoha. He / Him. Chosen. selected', 'On-screen keyboard']"
+   },
+   {
+    "name": "d-pad down reaches both characters, the keyboard button and Confirm",
+    "ok": true,
+    "detail": "['Confirm.', 'Akari Kuzunoha. She / Her.', 'Sora Kuzunoha. He / Him. Chosen. selected', 'On-screen keyboard', 'Confirm.']"
+   },
+   {
+    "name": "the on-screen keyboard opens for a controller",
+    "ok": true,
+    "detail": "['eb3_driver', 'mc_profile_setup', 'onscreen_keyboard', 'quick_menu']"
+   },
+   {
+    "name": "a letter chosen there goes into the name",
+    "ok": true,
+    "detail": "('Sora', 'Soraq')"
+   },
+   {
+    "name": "its Done goes back to the name, and confirms nothing",
+    "ok": true,
+    "detail": "['eb3_driver', 'mc_profile_setup', 'quick_menu']"
+   },
+   {
+    "name": "Esc still opens the pause menu",
+    "ok": true,
+    "detail": "['eb3_driver', 'menu']"
+   },
+   {
+    "name": "and comes back with the name as it was",
+    "ok": true,
+    "detail": "Sora"
+   },
+   {
+    "name": "the game can be saved here",
+    "ok": true,
+    "detail": "used"
+   },
+   {
+    "name": "and loaded, back on the name",
+    "ok": true,
+    "detail": "['eb3_driver', 'mc_profile_setup', 'quick_menu']"
+   },
+   {
+    "name": "a click chooses a character",
+    "ok": true,
+    "detail": "female"
+   },
+   {
+    "name": "a click on Confirm goes on with the story",
+    "ok": true,
+    "detail": "(True, 'I am Sora.')"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every letter a name may have is in every story font",
+    "ok": true,
+    "detail": "{}"
+   }
+  ],
+  "seconds": 55.9
+ },
+ "play:credits": {
+  "screenshots": [
+   "credits-from-extra_menu",
+   "credits-from-main_menu"
+  ],
+  "checks": [
+   {
+    "name": "all 20 contributors and their roles are there",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "no note to the owner is shown to players",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Ren'Py and its licence, the tools, the music and the fonts are there",
+    "ok": true,
+    "detail": "['Music', 'Ellrijord OST', 'Alex Coldfire Music', 'Made with', \"Ren'Py 8.5.3.26051504\", 'This program contains free software under a number of licenses, including the MIT License and GNU Lesser General Public License. A complete list of software, including links to full source code, can be found {a=https://www.renpy.org/l/license}here{/a}.', \"Extended Music Room for Ren'Py\", 'Feniks @ feniksdev.com', \"Achievements for Ren'Py\", 'Feniks @ feniksdev.com', \"Controller Support Expansion for Ren'Py\", 'Feniks @ feniksdev.com', 'Fonts', 'Lora', 'Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name \"Lora\". SIL Open Font License, Version 1.1.', 'Nunito', 'Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito). SIL Open Font License, Version 1.1.', 'Cinzel', 'Copyright \u00a9 2012 Natanael Gama (www.ndiscovered.com), with Reserved Font Name \u201cCinzel\u201d. SIL Open Font License, Version 1.1.', 'Cinzel Decorative', 'Copyright \u00a9 2012 Natanael Gama (www.ndiscovered.com), with Reserved Font Name \u201cCinzel Decorative\u201d. SIL Open Font License, Version 1.1.', 'Water Lemon', 'Copyright (c) 2025 by Khurasan. All rights reserved. www.khurasanstudio.com', 'Return to game']"
+   },
+   {
+    "name": "credits: End scrolls",
+    "ok": true,
+    "detail": "(0, 1560.0, 1560.0)"
+   },
+   {
+    "name": "credits: Home scrolls",
+    "ok": true,
+    "detail": "(1560.0, 0, 1560.0)"
+   },
+   {
+    "name": "credits: Page Down scrolls",
+    "ok": true,
+    "detail": "(0, 590.0, 1560.0)"
+   },
+   {
+    "name": "credits: Page Up scrolls",
+    "ok": true,
+    "detail": "(590.0, 0.0, 1560.0)"
+   },
+   {
+    "name": "credits: Down scrolls",
+    "ok": true,
+    "detail": "(0.0, 59.0, 1560.0)"
+   },
+   {
+    "name": "credits: Up scrolls",
+    "ok": true,
+    "detail": "(59.0, 0.0, 1560.0)"
+   },
+   {
+    "name": "credits: right shoulder scrolls",
+    "ok": true,
+    "detail": "(0.0, 520.0, 1560.0)"
+   },
+   {
+    "name": "credits: left shoulder scrolls",
+    "ok": true,
+    "detail": "(520.0, 0, 1560.0)"
+   },
+   {
+    "name": "credits: d-pad down scrolls",
+    "ok": true,
+    "detail": "(0, 59.0, 1560.0)"
+   },
+   {
+    "name": "credits: wheel scrolls",
+    "ok": true,
+    "detail": "(59.0, 118.0, 1560.0)"
+   },
+   {
+    "name": "credits: Esc leaves them, back in the story",
+    "ok": true,
+    "detail": "So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said."
+   },
+   {
+    "name": "credits: B leaves them, back in the story",
+    "ok": true,
+    "detail": "So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said."
+   },
+   {
+    "name": "credits: the button leaves them, back in the story",
+    "ok": true,
+    "detail": "So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said."
+   },
+   {
+    "name": "extra_menu has a way to the credits",
+    "ok": true,
+    "detail": "[<store.ShowMenu object at 0x000000000c6878f0>]"
+   },
+   {
+    "name": "credits open from extra_menu",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and go back to extra_menu",
+    "ok": true,
+    "detail": "['eb3_driver', 'menu']"
+   },
+   {
+    "name": "main_menu has a way to the credits",
+    "ok": true,
+    "detail": "[<store.ShowMenu object at 0x000000000c5a91c0>]"
+   },
+   {
+    "name": "credits open from main_menu",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and go back to main_menu",
+    "ok": true,
+    "detail": "['eb3_driver', 'eui_now_playing', 'menu']"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 23.8
+ },
+ "play:saves:work": {
+  "screenshots": [
+   "save-done",
+   "save-delete"
+  ],
+  "checks": [
+   {
+    "name": "save: opens on manual saves, six to a page, at the first free slot",
+    "ok": true,
+    "detail": "(['1-1', '1-2', '1-3', '1-4', '1-5', '1-6'], 'Save 4. Empty slot. Chosen. selected')"
+   },
+   {
+    "name": "save: the pages go on as far as there are saves (1-20)",
+    "ok": true,
+    "detail": "[['1-1', '1-2', '1-3', '1-4', '1-5', '1-6'], ['1-7', '1-8', '1-9', '1-10', '1-11', '1-12'], ['1-13', '1-14', '1-15', '1-16', '1-17', '1-18'], ['1-19', '1-20']]"
+   },
+   {
+    "name": "save: Page Up and Down turn the pages",
+    "ok": true,
+    "detail": "(['1-19', '1-20'], ['1-13', '1-14', '1-15', '1-16', '1-17', '1-18'])"
+   },
+   {
+    "name": "save: the shoulder buttons turn the pages",
+    "ok": true,
+    "detail": "(['1-19', '1-20'], ['1-13', '1-14', '1-15', '1-16', '1-17', '1-18'])"
+   },
+   {
+    "name": "save: the wheel turn the pages",
+    "ok": true,
+    "detail": "(['1-19', '1-20'], ['1-13', '1-14', '1-15', '1-16', '1-17', '1-18'])"
+   },
+   {
+    "name": "looking at saves changes no file",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "save: the first press on a slot only chooses it",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "save: pressing it again saves there, and only there",
+    "ok": true,
+    "detail": "['1-6']"
+   },
+   {
+    "name": "save: the player is told",
+    "ok": true,
+    "detail": "['eb3_driver', 'menu', 'notify']"
+   },
+   {
+    "name": "a new save knows its day, time, name and play time",
+    "ok": true,
+    "detail": "{'slot': '1-6', 'label': 'Save 6', 'state': 'used', 'title': 'Day 1 \u00b7 Morning', 'place': None, 'name': 'Mirae', 'when': '22/12/2026 - 18:35', 'played': '00:00:04', 'picture': <renpy.display.im.ZipFileImage object at 0x000000000f3b7bc0>, 'mtime': 1797964543.2554343}"
+   },
+   {
+    "name": "the note holds plain facts only",
+    "ok": true,
+    "detail": "{'_save_name': '', '_renpy_version': [8, 5, 3, 26051504], '_version': '1.0', '_game_runtime': 4.3444225788116455, '_ctime': 1797964543.1977787, 'ell': {'day': 1, 'time': 'morning', 'route': 'female', 'name': 'Mirae'}}"
+   },
+   {
+    "name": "overwriting asks first and names the save",
+    "ok": true,
+    "detail": "! Overwrite this save? Save 2, Day 1 \u00b7 Morning, 22/12/2026 - 18:35\nThe save in this slot will be replaced. Overwrite Cancel"
+   },
+   {
+    "name": "the safe answer has the focus",
+    "ok": true,
+    "detail": "Overwrite this save? Save 2, Day 1 \u00b7 Morning, 22/12/2026 - 18:35\nThe save in this slot will be replaced. Cancel"
+   },
+   {
+    "name": "Cancel changes no file and stays on the screen",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "Overwrite replaces that save only",
+    "ok": true,
+    "detail": "(['1-2'], 'Save 2. Day 1 \u00b7 Morning. 22/12/2026 - 18:35. Newest. Chosen. selected')"
+   },
+   {
+    "name": "the Delete key asks first and names the save",
+    "ok": true,
+    "detail": "! Delete this save? Save 1, Day 1 \u00b7 Morning, 22/12/2026 - 18:35\nThis can't be undone. Delete Cancel"
+   },
+   {
+    "name": "Esc keeps the save, and the screen",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "Delete removes that save only",
+    "ok": true,
+    "detail": "['1-1']"
+   },
+   {
+    "name": "its slot is empty again",
+    "ok": true,
+    "detail": "empty"
+   },
+   {
+    "name": "a damaged save can be deleted",
+    "ok": true,
+    "detail": "['1-3']"
+   },
+   {
+    "name": "Esc goes back to the same line of the story",
+    "ok": true,
+    "detail": "It's nice to be home, isn't it?"
+   },
+   {
+    "name": "a save still works when its note can't be made",
+    "ok": true,
+    "detail": "{'_save_name': '', '_renpy_version': [8, 5, 3, 26051504], '_version': '1.0', '_game_runtime': 5.107777118682861, '_ctime': 1797964556.007487}"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 28.7
+ },
+ "play:saves:load": {
+  "screenshots": [
+   "load-confirm",
+   "load-from-main-menu"
+  ],
+  "checks": [
+   {
+    "name": "load: quick saves and autosaves can be seen, each kind on its own",
+    "ok": true,
+    "detail": "{'manual': ['1-1', '1-2', '1-3', '1-4', '1-5', '1-6'], 'quick': ['quick-1', 'quick-2'], 'auto': ['auto-1']}"
+   },
+   {
+    "name": "load: a damaged slot can't be loaded, and says why",
+    "ok": true,
+    "detail": "['Load game', 'Return to game', 'Manual saves', 'Quick saves', 'Autosaves', 'Save 3', \"This file is damaged. It can't be loaded, but you can delete it.\", 'Delete', 'Load', 'Save 1', 'Day 1 \u00b7 Morning', '22/12/2026 - 18:36', 'Save 2', 'Day 1 \u00b7 Morning', '22/12/2026 - 18:36', 'Save 3', \"Can't be read\", 'Save 4', 'Empty slot', 'Save 5']"
+   },
+   {
+    "name": "load: Delete is there only for a file (damaged)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "load: a empty slot can't be loaded, and says why",
+    "ok": true,
+    "detail": "['Load game', 'Return to game', 'Manual saves', 'Quick saves', 'Autosaves', 'Save 4', 'There is nothing here to load.', 'Delete', 'Load', 'Save 1', 'Day 1 \u00b7 Morning', '22/12/2026 - 18:36', 'Save 2', 'Day 1 \u00b7 Morning', '22/12/2026 - 18:36', 'Save 3', \"Can't be read\", 'Save 4', 'Empty slot', 'Save 5']"
+   },
+   {
+    "name": "load: Delete is there only for a file (empty)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "load: the d-pad moves between the cards",
+    "ok": true,
+    "detail": "('Save 5. 22/12/2026 - 18:36.', 'Next')"
+   },
+   {
+    "name": "load: B goes back to the story",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "nothing so far changed a file",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "1-1: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Save 1, Day 1 \u00b7 Morning, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "1-1 loads",
+    "ok": true,
+    "detail": "('The kettle clicks off. Nobody gets up to pour it.', 'The kettle clicks off. Nobody gets up to pour it.')"
+   },
+   {
+    "name": "1-5: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Save 5, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "1-5 loads",
+    "ok": true,
+    "detail": "('Eat before it gets cold, both of you.', 'Eat before it gets cold, both of you.')"
+   },
+   {
+    "name": "1-20: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Save 20, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "1-20 loads",
+    "ok": true,
+    "detail": "(\"It's nice to be home, isn't it?\", \"It's nice to be home, isn't it?\")"
+   },
+   {
+    "name": "quick-2: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Quick save 2, Day 1 \u00b7 Morning, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "quick-2 loads",
+    "ok": true,
+    "detail": "(\"I had always imagined that the road back to Ellrijord would be marked by something grand, like a gate of light or a song everyone could hear. Instead there was only the smell of rain on warm stone, my sister's hand in mine, and a small door that opened as if it had been waiting for us to finish growing up first.\", \"I had always imagined that the road back to Ellrijord would be marked by something grand, like a gate of light or a song everyone could hear. Instead there was only the smell of rain on warm stone, my sister's hand in mine, and a small door that opened as if it had been waiting for us to finish growing up first.\")"
+   },
+   {
+    "name": "auto-1: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Autosave 1, Day 1 \u00b7 Morning, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "auto-1 loads",
+    "ok": true,
+    "detail": "('Rain starts, quietly at first.', 'Rain starts, quietly at first.')"
+   },
+   {
+    "name": "quick-1: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Quick save 1, Day 1 \u00b7 Morning, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "quick-1 loads with a controller",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", \"I remember the lanterns. I just don't remember who lit them.\")"
+   },
+   {
+    "name": "loading changes no save file",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "the \"Now playing\" note is not over extra_credits_board",
+    "ok": true,
+    "detail": "['eb3_driver', 'menu']"
+   },
+   {
+    "name": "the \"Now playing\" note is not over preferences",
+    "ok": true,
+    "detail": "['eb3_driver', 'menu']"
+   },
+   {
+    "name": "the \"Now playing\" note is not over it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "load opens from the main menu",
+    "ok": true,
+    "detail": "['eb3_driver', 'menu']"
+   },
+   {
+    "name": "and goes back to it",
+    "ok": true,
+    "detail": "['eb3_driver', 'eui_now_playing', 'menu']"
+   },
+   {
+    "name": "a save loads from there without a question",
+    "ok": true,
+    "detail": "(\"I had always imagined that the road back to Ellrijord would be marked by something grand, like a gate of light or a song everyone could hear. Instead there was only the smell of rain on warm stone, my sister's hand in mine, and a small door that opened as if it had been waiting for us to finish growing up first.\", ['eb3_driver', 'quick_menu', 'say'])"
+   },
+   {
+    "name": "the newest save is the same for Continue and for the Newest mark",
+    "ok": true,
+    "detail": "1-20"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 51.5
+ },
+ "play:old:load": {
+  "screenshots": [
+   "load-older-saves",
+   "load-confirm"
+  ],
+  "checks": [
+   {
+    "name": "the older version's saves are all there",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': ['4b05f007f181ee3f6d0a97604c137a8a', '4b05f007f181ee3f6d0a97604c137a8a'], '1-11-LT1.save': ['c2d2b53ce50722c30adf15afc9778bfa', 'c2d2b53ce50722c30adf15afc9778bfa'], 'auto-1-LT1.save': ['160126f4f9e3c11c461984b12b66d392', '160126f4f9e3c11c461984b12b66d392'], 'quick-1-LT1.save': ['df863081b54b7e553c25edd5fa91016f', 'df863081b54b7e553c25edd5fa91016f']}"
+   },
+   {
+    "name": "each shows its picture, date and play time",
+    "ok": true,
+    "detail": "[{'slot': '1-1', 'label': 'Save 1', 'state': 'used', 'title': None, 'place': None, 'name': None, 'when': '22/12/2026 - 18:36', 'played': '00:00:00', 'picture': <renpy.display.im.ZipFileImage object at 0x00000000075b1c40>, 'mtime': 1797964615.416178}, {'slot': '1-11', 'label': 'Save 11', 'state': 'used', 'title': None, 'place': None, 'name': None, 'when': '22/12/2026 - 18:36', 'played': '00:00:01', 'picture': <renpy.display.im.ZipFileImage object at 0x00000000087bdb80>, 'mtime': 1797964615.9710715}, {'slot': 'quick-1', 'label': 'Quick save 1', 'state': 'used', 'title': None, 'place': None, 'name': None, 'when': '22/12/2026 - 18:36', 'played': '00:00:01', 'picture': <renpy.display.im.ZipFileImage object at 0x0000000008decaa0>, 'mtime': 1797964616.4999113}, {'slot': 'auto-1', 'label': 'Autosave 1', 'state': 'used', 'title': None, 'place': None, 'name': None, 'when': '22/12/2026 - 18:36', 'played': '00:00:02', 'picture': <renpy.display.im.ZipFileImage object at 0x00000000073b7fe0>, 'mtime': 1797964617.0520988}]"
+   },
+   {
+    "name": "and has none of the new notes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Save 1, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "1-1 loads",
+    "ok": true,
+    "detail": "('The kettle clicks off. Nobody gets up to pour it.', 'The kettle clicks off. Nobody gets up to pour it.')"
+   },
+   {
+    "name": "1-11: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Save 11, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "1-11 loads",
+    "ok": true,
+    "detail": "('So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said.', 'So we sat beneath the night sky with the empty candles, the half-eaten cake, and the kind of silence that felt like it already knew every word we could have said.')"
+   },
+   {
+    "name": "quick-1: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Quick save 1, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "quick-1 loads",
+    "ok": true,
+    "detail": "(\"I remember the lanterns. I just don't remember who lit them.\", \"I remember the lanterns. I just don't remember who lit them.\")"
+   },
+   {
+    "name": "auto-1: loading over the story asks first and names the save",
+    "ok": true,
+    "detail": "Load this save? Autosave 1, 22/12/2026 - 18:36\nAny unsaved progress will be lost. Load Cancel"
+   },
+   {
+    "name": "auto-1 loads",
+    "ok": true,
+    "detail": "(\"I had always imagined that the road back to Ellrijord would be marked by something grand, like a gate of light or a song everyone could hear. Instead there was only the smell of rain on warm stone, my sister's hand in mine, and a small door that opened as if it had been waiting for us to finish growing up first.\", \"I had always imagined that the road back to Ellrijord would be marked by something grand, like a gate of light or a song everyone could hear. Instead there was only the smell of rain on warm stone, my sister's hand in mine, and a small door that opened as if it had been waiting for us to finish growing up first.\")"
+   },
+   {
+    "name": "loading changed none of them",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 31.8
+ },
+ "looks:standard": {
+  "screenshots": [
+   "history",
+   "save",
+   "save-overwrite",
+   "load",
+   "load-quick",
+   "load-damaged",
+   "credits",
+   "credits-end",
+   "pause",
+   "history-max",
+   "save-max",
+   "save-overwrite-max",
+   "load-max",
+   "load-quick-max",
+   "load-damaged-max",
+   "credits-max",
+   "credits-end-max",
+   "pause-max",
+   "name",
+   "name-empty",
+   "name-long",
+   "name-refused",
+   "name-max",
+   "name-empty-max",
+   "name-long-max",
+   "name-refused-max"
+  ],
+  "checks": [
+   {
+    "name": "text 100: everything on history, save, load, credits and the pause menu fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "text max: everything on history, save, load, credits and the pause menu fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "text 100: everything on the name screen fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "text max: everything on the name screen fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 44.3
+ },
+ "looks:high-contrast": {
+  "screenshots": [
+   "history-high-contrast",
+   "save-high-contrast",
+   "save-overwrite-high-contrast",
+   "load-high-contrast",
+   "load-quick-high-contrast",
+   "load-damaged-high-contrast",
+   "credits-high-contrast",
+   "credits-end-high-contrast",
+   "pause-high-contrast",
+   "history-high-contrast-max",
+   "save-high-contrast-max",
+   "save-overwrite-high-contrast-max",
+   "load-high-contrast-max",
+   "load-quick-high-contrast-max",
+   "load-damaged-high-contrast-max",
+   "credits-high-contrast-max",
+   "credits-end-high-contrast-max",
+   "pause-high-contrast-max",
+   "name-high-contrast",
+   "name-empty-high-contrast",
+   "name-long-high-contrast",
+   "name-refused-high-contrast",
+   "name-high-contrast-max",
+   "name-empty-high-contrast-max",
+   "name-long-high-contrast-max",
+   "name-refused-high-contrast-max"
+  ],
+  "checks": [
+   {
+    "name": "text 100, high contrast: everything on history, save, load, credits and the pause menu fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "text max, high contrast: everything on history, save, load, credits and the pause menu fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "text 100, high contrast: everything on the name screen fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "text max, high contrast: everything on the name screen fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 41.7
+ },
+ "language:en_gb": {
+  "screenshots": [
+   "history-en_gb",
+   "save-en_gb",
+   "load-en_gb",
+   "credits-en_gb",
+   "history-en_gb-max",
+   "save-en_gb-max",
+   "load-en_gb-max",
+   "credits-en_gb-max",
+   "name-refused-en_gb",
+   "name-refused-en_gb-max"
+  ],
+  "checks": [
+   {
+    "name": "en_gb, text 100: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "en_gb, text max: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "en_gb has every new text",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "en_gb, text 100: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "en_gb, text max: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 37.0
+ },
+ "language:de_de": {
+  "screenshots": [
+   "history-de_de",
+   "save-de_de",
+   "load-de_de",
+   "credits-de_de",
+   "history-de_de-max",
+   "save-de_de-max",
+   "load-de_de-max",
+   "credits-de_de-max",
+   "name-refused-de_de",
+   "name-refused-de_de-max"
+  ],
+  "checks": [
+   {
+    "name": "de_de, text 100: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "de_de, text max: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "de_de has every new text",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "de_de, text 100: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "de_de, text max: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 35.7
+ },
+ "language:fr_fr": {
+  "screenshots": [
+   "history-fr_fr",
+   "save-fr_fr",
+   "load-fr_fr",
+   "credits-fr_fr",
+   "history-fr_fr-max",
+   "save-fr_fr-max",
+   "load-fr_fr-max",
+   "credits-fr_fr-max",
+   "name-refused-fr_fr",
+   "name-refused-fr_fr-max"
+  ],
+  "checks": [
+   {
+    "name": "fr_fr, text 100: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "fr_fr, text max: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "fr_fr has every new text",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "fr_fr, text 100: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "fr_fr, text max: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 35.7
+ },
+ "language:es_es": {
+  "screenshots": [
+   "history-es_es",
+   "save-es_es",
+   "load-es_es",
+   "credits-es_es",
+   "history-es_es-max",
+   "save-es_es-max",
+   "load-es_es-max",
+   "credits-es_es-max",
+   "name-refused-es_es",
+   "name-refused-es_es-max"
+  ],
+  "checks": [
+   {
+    "name": "es_es, text 100: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "es_es, text max: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "es_es has every new text",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "es_es, text 100: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "es_es, text max: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 36.2
+ },
+ "language:pt_br": {
+  "screenshots": [
+   "history-pt_br",
+   "save-pt_br",
+   "load-pt_br",
+   "credits-pt_br",
+   "history-pt_br-max",
+   "save-pt_br-max",
+   "load-pt_br-max",
+   "credits-pt_br-max",
+   "name-refused-pt_br",
+   "name-refused-pt_br-max"
+  ],
+  "checks": [
+   {
+    "name": "pt_br, text 100: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "pt_br, text max: everything on the screens fits",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "pt_br has every new text",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "pt_br, text 100: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "pt_br, text max: the name screen fits, with its keyboard button",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 38.0
+ }
+}

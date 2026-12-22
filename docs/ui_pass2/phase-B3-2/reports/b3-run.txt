@@ -1,0 +1,15 @@
+story                   19 of  19 checks passed,  12 screenshots, 32 s
+stress:komic            13 of  13 checks passed,  36 screenshots, 69 s
+stress:classic          13 of  13 checks passed,  36 screenshots, 68 s
+stress:ellrijord        13 of  13 checks passed,  36 screenshots, 66 s
+choices:komic           11 of  11 checks passed,  61 screenshots, 85 s
+choices:classic         11 of  11 checks passed,  61 screenshots, 85 s
+choices:ellrijord       11 of  11 checks passed,  61 screenshots, 84 s
+paging:komic            44 of  44 checks passed,  10 screenshots, 38 s
+paging:classic          44 of  44 checks passed,  10 screenshots, 54 s
+paging:ellrijord        44 of  44 checks passed,  10 screenshots, 48 s
+quick:komic             29 of  29 checks passed,   7 screenshots, 40 s
+quick:classic           27 of  27 checks passed,   7 screenshots, 35 s
+quick:ellrijord         29 of  29 checks passed,   7 screenshots, 39 s
+308 of 308 checks passed; 354 screenshots in .\output\ui-pass2\b3f\b3\screenshots
+All B3 checks passed.

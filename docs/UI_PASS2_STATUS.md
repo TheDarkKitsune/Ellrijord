@@ -6,11 +6,13 @@
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
 **Phase B2 (Settings)** was reviewed: the direction is liked, with changes asked for (tag `ui-pass2-phase-B2`).
 **Phase B2.1 (those changes) is approved** (tag `ui-pass2-phase-B2.1`).
-**Phase B3, first part (KOMIC dialogue, choices and quick menu) is complete and waits for the owner's review**
-(tag `ui-pass2-phase-B3-dialogue-2`, with Classic's darker art; first version `ui-pass2-phase-B3-dialogue`). The rest of B3 has not started.
-**Player-visible changes so far (B1 and B2):** the main menu, confirmation prompts, notification toasts,
-the pause menu and Settings use the kit; the player's typed name is kept (bug #1); the strings of those screens are
-localised in all five languages. No save, persistent key, unlock or story logic was changed.
+**Phase B3, first part (KOMIC dialogue, choices and quick menu) is approved** (tag `ui-pass2-phase-B3-dialogue-2`).
+**Phase B3, second part (the Ellrijord dialogue style, history, player name, credits, save and load) is complete and waits for the
+owner's review** (tag `ui-pass2-phase-B3-part2`). The next phase has not started.
+**Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
+dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
+the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
+(day, time, place, name) for the slot cards. No persistent key, unlock or story logic was changed.
 
 ## Checkpoints
 
@@ -26,6 +28,7 @@ localised in all five languages. No save, persistent key, unlock or story logic 
 | `ui/pass2` B2 commits, tag `ui-pass2-phase-B2` | B1 review corrections; Settings; large-text layout; B2 tests; docs and screenshots. See `git log ui-pass2-phase-B1..ui-pass2-phase-B2`. |
 | `ui/pass2` B2.1 commits, tag `ui-pass2-phase-B2.1` | High-contrast art; large-text layout and focus; two-step button changes; wording in five languages; tests and evidence. See `git log ui-pass2-phase-B2..ui-pass2-phase-B2.1`. |
 | `ui/pass2` B3 commits, tags `ui-pass2-phase-B3-dialogue` and `-2` | Mute game audio; KOMIC art; dialogue that fits; readable choices; one quick menu; tests and evidence. See `git log ui-pass2-phase-B2.1..ui-pass2-phase-B3-dialogue-2`. |
+| `ui/pass2` B3 second-part commits, tag `ui-pass2-phase-B3-part2` | Classic's long choices; the Ellrijord dialogue style; history, name, credits, save and load; tests and evidence. See `git log ui-pass2-phase-B3-dialogue-2..ui-pass2-phase-B3-part2`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
@@ -441,11 +444,22 @@ What changed, the test results and the questions for the owner are in
 Engine findings: a screen shown again keeps its scroll position unless the scrolling area has a new key; Left and Right pass
 over buttons whose boxes overlap by even a pixel; `config.afm_callback` can hold auto-forward back.
 
-## Next exact tasks (after the B3 dialogue review)
+## Phase B3 results, second part (new dialogue style, history, name, credits, save and load)
+
+What changed, the test results, the remaining bugs and the decisions for the owner are in
+[ui_pass2/phase-B3-2/B3_2_REVIEW.md](ui_pass2/phase-B3-2/B3_2_REVIEW.md); bugs #7 and #8 are written up in
+[ui_pass2/phase-B3-2/SAVE_BUGS.md](ui_pass2/phase-B3-2/SAVE_BUGS.md). How the parts work is in the kit guide.
+
+Engine findings: holding Shift while a game launches opens the safe-mode menu, which looks like a hang in a hidden test window (every
+test copy now skips that check); `renpy.set_focus()` leaves the focus type as "mouse"; the engine's `save_page_prev` and
+`save_page_next` are bound to the wheel only; a save holds the state from the start of the current line.
+
+## Next exact tasks (after the review of B3's second part)
 
 1. Apply any corrections.
-2. **Rest of B3**, each only when the owner asks for it: the D3 default and migration, D-B2 history, input, D-B5 credits, and
-   save and load with D-B4 metadata and bugs #7 and #8 (ask first).
+2. Only with the owner's yes: Ellrijord as the default for **new** players (existing players keep their style, so D3's one-time
+   migration is not done), bug #7b, and bug #8.
+3. The next phase, only when the owner asks for it.
 
 ## Commands
 
@@ -458,9 +472,11 @@ before shots:  python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --o
 B1 tests:      python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
 B2 tests:      python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1 [--part NAME ...] [--list]
 B3 tests:      python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3 [--part NAME ...] [--list]
-contrast:      python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots
+B3 part 2:     python -B tools/test_ui_b3b.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3f/b3b [--part NAME ...]
+contrast:      python -B tools/check_ui_contrast.py --shots output/ui-pass2/b3f/settings/screenshots --choices output/ui-pass2/b3f/b3/screenshots
 B2.1 evidence: python -B tools/make_b2_1_review.py --shots output/ui-pass2/b2.1 --before output/ui-pass2/b2/screenshots --zip output/ui-pass2/phase-B2.1.zip
 B3 evidence:   python -B tools/make_b3_review.py --shots output/ui-pass2/b3 --before output/ui-pass2/b3-before --classic-before output/ui-pass2/b3-classic-before --settings output/ui-pass2/b3-settings --zip output/ui-pass2/phase-B3.zip
+B3.2 evidence: python -B tools/make_b3b_review.py --run output/ui-pass2/b3f --before output/ui-pass2/b3b-before --zip output/ui-pass2/phase-B3-2.zip
 name test:     python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 sheets:        python -B tools/make_before_after.py --before <dir> --after <dir> --out <dir> NAME=BEFORE:AFTER
 showcase:      run the game from the SDK, press Shift+U
@@ -468,12 +484,9 @@ showcase:      run the game from the SDK, press Shift+U
 
 ## Open issues
 
-- **The rest of B3 waits** for the owner's review. Save and load bugs #7 and #8 need approval first.
+- **B3's second part waits** for the owner's review. What is left of bugs #7 and #8 needs approval first.
 - **B2.1 and B3 need a person** for the controller, self-voicing, sound, screen and translation checks
-  (`ui_pass2/phase-B2.1/HUMAN_TESTS.md`, `ui_pass2/phase-B3/HUMAN_TESTS.md`).
-- **Credits from the main menu:** Credits opens the existing credits screen, whose Back button goes to
-  Extras. This is fixed by the credits redesign (D-B5, B3).
-- **Load from the main menu** still opens the existing save and load screen until B3.
+  (`ui_pass2/phase-B2.1/HUMAN_TESTS.md`, `ui_pass2/phase-B3/HUMAN_TESTS.md`, `ui_pass2/phase-B3-2/HUMAN_TESTS.md`).
 - **Prompt text from other screens** (controller remap, Controls tab, DLC) is still English; see
   Localisation above.
 - **Translations** need a native speaker's review.

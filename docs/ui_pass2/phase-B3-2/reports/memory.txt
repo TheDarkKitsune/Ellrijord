@@ -1,0 +1,4 @@
+RenPy lint completed
+installed-art: passed 242 assertions (93 distinct); captured 17 screens
+art-fixtures: passed 242 assertions (93 distinct); captured 17 screens
+missing-card-art: passed 242 assertions (93 distinct); captured 17 screens

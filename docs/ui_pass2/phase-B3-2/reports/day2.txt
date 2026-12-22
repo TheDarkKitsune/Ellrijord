@@ -1,0 +1,2 @@
+female: passed 39 checks; captured 22 screens
+male: passed 39 checks; captured 22 screens

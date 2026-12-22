@@ -1,0 +1,1987 @@
+{
+ "story": {
+  "screenshots": [
+   "story-komic-dresser-dialogue",
+   "story-komic-dresser-choices",
+   "story-komic-breakfast-dialogue",
+   "story-komic-breakfast-choices",
+   "story-classic-dresser-dialogue",
+   "story-classic-dresser-choices",
+   "story-classic-breakfast-dialogue",
+   "story-classic-breakfast-choices",
+   "story-ellrijord-dresser-dialogue",
+   "story-ellrijord-dresser-choices",
+   "story-ellrijord-breakfast-dialogue",
+   "story-ellrijord-breakfast-choices"
+  ],
+  "checks": [
+   {
+    "name": "komic, dresser, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, dresser, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "komic, dresser: the choices are clear of the quick menu",
+    "ok": true,
+    "detail": "([('choice', 'Take the clothes', 'ChoiceReturn', (660, 311, 600, 84)), ('choice', 'Leave them there', 'ChoiceReturn', (660, 415, 600, 84))], [('quick_menu', 'Back', 'Rollback', (1400, 1016, 48, 48)), ('quick_menu', 'Auto-forward', 'ToggleField', (1452, 1016, 48, 48)), ('quick_menu', 'Skip', 'Skip', (1504, 1016, 48, 48)), ('quick_menu', 'Save', 'ShowMenu', (1570, 1016, 48, 48)), ('quick_menu', 'Load', 'ShowMenu', (1622, 1016, 48, 48)), ('quick_menu', 'Quick save', 'FileTakeScreenshot + FileSave', (1674, 1016, 48, 48)), ('quick_menu', 'Menu', 'ShowMenu', (1792, 1016, 48, 48)), ('quick_menu', 'Settings', 'ShowMenu', (1844, 1016, 48, 48))])"
+   },
+   {
+    "name": "komic, breakfast, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, breakfast, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, breakfast: the choices are clear of the quick menu",
+    "ok": true,
+    "detail": "([('choice', 'Talk about Aria', 'ChoiceReturn', (660, 259, 600, 84)), ('choice', 'Talk about Poko', 'ChoiceReturn', (660, 363, 600, 84)), ('choice', 'Talk about Mimi', 'ChoiceReturn', (660, 467, 600, 84))], [('quick_menu', 'Back', 'Rollback', (1400, 1016, 48, 48)), ('quick_menu', 'Auto-forward', 'ToggleField', (1452, 1016, 48, 48)), ('quick_menu', 'Skip', 'Skip', (1504, 1016, 48, 48)), ('quick_menu', 'Save', 'ShowMenu', (1570, 1016, 48, 48)), ('quick_menu', 'Load', 'ShowMenu', (1622, 1016, 48, 48)), ('quick_menu', 'Quick save', 'FileTakeScreenshot + FileSave', (1674, 1016, 48, 48)), ('quick_menu', 'Menu', 'ShowMenu', (1792, 1016, 48, 48)), ('quick_menu', 'Settings', 'ShowMenu', (1844, 1016, 48, 48))])"
+   },
+   {
+    "name": "classic, dresser, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, dresser, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, dresser: the choices are clear of the quick menu",
+    "ok": true,
+    "detail": "([('choice', 'Take the clothes', 'ChoiceReturn', (367, 309, 1185, 80)), ('choice', 'Leave them there', 'ChoiceReturn', (367, 422, 1185, 80))], [('quick_menu', 'Back', 'Rollback', (1647, 1032, 36, 36)), ('quick_menu', 'Skip', 'Skip', (1683, 1032, 36, 36)), ('quick_menu', 'Auto-forward', 'ToggleField', (1719, 1032, 36, 36)), ('quick_menu', 'Save', 'ShowMenu', (1755, 1032, 36, 36)), ('quick_menu', 'Quick save', 'FileTakeScreenshot + FileSave', (1791, 1032, 36, 36)), ('quick_menu', 'Settings', 'ShowMenu', (1864, 1032, 36, 36))])"
+   },
+   {
+    "name": "classic, breakfast, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, breakfast, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, breakfast: the choices are clear of the quick menu",
+    "ok": true,
+    "detail": "([('choice', 'Talk about Aria', 'ChoiceReturn', (367, 252, 1185, 80)), ('choice', 'Talk about Poko', 'ChoiceReturn', (367, 365, 1185, 80)), ('choice', 'Talk about Mimi', 'ChoiceReturn', (367, 478, 1185, 80))], [('quick_menu', 'Back', 'Rollback', (1647, 1032, 36, 36)), ('quick_menu', 'Skip', 'Skip', (1683, 1032, 36, 36)), ('quick_menu', 'Auto-forward', 'ToggleField', (1719, 1032, 36, 36)), ('quick_menu', 'Save', 'ShowMenu', (1755, 1032, 36, 36)), ('quick_menu', 'Quick save', 'FileTakeScreenshot + FileSave', (1791, 1032, 36, 36)), ('quick_menu', 'Settings', 'ShowMenu', (1864, 1032, 36, 36))])"
+   },
+   {
+    "name": "ellrijord, dresser, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, dresser, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, dresser: the choices are clear of the quick menu",
+    "ok": true,
+    "detail": "([('choice', 'Take the clothes', 'ChoiceReturn', (600, 320, 720, 76)), ('choice', 'Leave them there', 'ChoiceReturn', (600, 414, 720, 76))], [('quick_menu', 'Back', 'Rollback', (338, 1014, 99, 42)), ('quick_menu', 'History', 'ShowMenu', (437, 1014, 125, 42)), ('quick_menu', 'Auto-forward', 'ToggleField', (562, 1014, 184, 42)), ('quick_menu', 'Skip', 'Skip', (746, 1014, 93, 42)), ('quick_menu', 'Save', 'ShowMenu', (839, 1014, 99, 42)), ('quick_menu', 'Load', 'ShowMenu', (938, 1014, 101, 42)), ('quick_menu', 'Quick save', 'FileTakeScreenshot + FileSave', (1039, 1014, 154, 42)), ('quick_menu', 'Menu', 'ShowMenu', (1346, 1014, 105, 42)), ('quick_menu', 'Settings', 'ShowMenu', (1451, 1014, 131, 42))])"
+   },
+   {
+    "name": "ellrijord, breakfast, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, breakfast, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, breakfast: the choices are clear of the quick menu",
+    "ok": true,
+    "detail": "([('choice', 'Talk about Aria', 'ChoiceReturn', (600, 273, 720, 76)), ('choice', 'Talk about Poko', 'ChoiceReturn', (600, 367, 720, 76)), ('choice', 'Talk about Mimi', 'ChoiceReturn', (600, 461, 720, 76))], [('quick_menu', 'Back', 'Rollback', (338, 1014, 99, 42)), ('quick_menu', 'History', 'ShowMenu', (437, 1014, 125, 42)), ('quick_menu', 'Auto-forward', 'ToggleField', (562, 1014, 184, 42)), ('quick_menu', 'Skip', 'Skip', (746, 1014, 93, 42)), ('quick_menu', 'Save', 'ShowMenu', (839, 1014, 99, 42)), ('quick_menu', 'Load', 'ShowMenu', (938, 1014, 101, 42)), ('quick_menu', 'Quick save', 'FileTakeScreenshot + FileSave', (1039, 1014, 154, 42)), ('quick_menu', 'Menu', 'ShowMenu', (1346, 1014, 105, 42)), ('quick_menu', 'Settings', 'ShowMenu', (1451, 1014, 131, 42))])"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 32.1
+ },
+ "stress:komic": {
+  "screenshots": [
+   "say-komic-100-short-name",
+   "say-komic-100-story-none",
+   "say-komic-100-story-name",
+   "say-komic-100-story-longname",
+   "say-komic-100-long-name",
+   "say-komic-100-verylong-name",
+   "say-komic-100-extreme-name",
+   "say-komic-max-short-name",
+   "say-komic-max-story-none",
+   "say-komic-max-story-name",
+   "say-komic-max-story-longname",
+   "say-komic-max-long-name",
+   "say-komic-max-verylong-name",
+   "say-komic-max-extreme-name",
+   "say-komic-dejavusans-100-story",
+   "say-komic-dejavusans-max-story",
+   "say-komic-opendyslexic-100-story",
+   "say-komic-opendyslexic-max-story",
+   "say-komic-cinzel-100-story",
+   "say-komic-cinzel-max-story",
+   "say-komic-water_lemon-100-story",
+   "say-komic-water_lemon-max-story",
+   "say-komic-on-bright",
+   "say-komic-on-dark",
+   "say-komic-on-busy",
+   "say-komic-on-food",
+   "say-komic-max-on-food",
+   "say-komic-high-contrast-on-bright",
+   "say-komic-high-contrast-on-dark",
+   "say-komic-high-contrast-on-busy",
+   "say-komic-high-contrast-on-food",
+   "say-komic-high-contrast-max-on-food",
+   "say-komic-100-story-720p",
+   "say-komic-100-long-720p",
+   "say-komic-max-story-720p",
+   "say-komic-max-long-720p"
+  ],
+  "checks": [
+   {
+    "name": "komic, text 100: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text 125: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text 150: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text sp150: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text max: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font dejavusans: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font opendyslexic: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font cinzel: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font water_lemon: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic: bright, dark and busy scenes (5 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, high contrast: bright, dark and busy scenes (5 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic at 1280x720 (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 68.7
+ },
+ "stress:classic": {
+  "screenshots": [
+   "say-classic-100-short-name",
+   "say-classic-100-story-none",
+   "say-classic-100-story-name",
+   "say-classic-100-story-longname",
+   "say-classic-100-long-name",
+   "say-classic-100-verylong-name",
+   "say-classic-100-extreme-name",
+   "say-classic-max-short-name",
+   "say-classic-max-story-none",
+   "say-classic-max-story-name",
+   "say-classic-max-story-longname",
+   "say-classic-max-long-name",
+   "say-classic-max-verylong-name",
+   "say-classic-max-extreme-name",
+   "say-classic-dejavusans-100-story",
+   "say-classic-dejavusans-max-story",
+   "say-classic-opendyslexic-100-story",
+   "say-classic-opendyslexic-max-story",
+   "say-classic-cinzel-100-story",
+   "say-classic-cinzel-max-story",
+   "say-classic-water_lemon-100-story",
+   "say-classic-water_lemon-max-story",
+   "say-classic-on-bright",
+   "say-classic-on-dark",
+   "say-classic-on-busy",
+   "say-classic-on-food",
+   "say-classic-max-on-food",
+   "say-classic-high-contrast-on-bright",
+   "say-classic-high-contrast-on-dark",
+   "say-classic-high-contrast-on-busy",
+   "say-classic-high-contrast-on-food",
+   "say-classic-high-contrast-max-on-food",
+   "say-classic-100-story-720p",
+   "say-classic-100-long-720p",
+   "say-classic-max-story-720p",
+   "say-classic-max-long-720p"
+  ],
+  "checks": [
+   {
+    "name": "classic, text 100: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text 125: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text 150: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text sp150: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text max: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font dejavusans: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font opendyslexic: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font cinzel: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font water_lemon: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic: bright, dark and busy scenes (5 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, high contrast: bright, dark and busy scenes (5 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic at 1280x720 (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 67.5
+ },
+ "stress:ellrijord": {
+  "screenshots": [
+   "say-ellrijord-100-short-name",
+   "say-ellrijord-100-story-none",
+   "say-ellrijord-100-story-name",
+   "say-ellrijord-100-story-longname",
+   "say-ellrijord-100-long-name",
+   "say-ellrijord-100-verylong-name",
+   "say-ellrijord-100-extreme-name",
+   "say-ellrijord-max-short-name",
+   "say-ellrijord-max-story-none",
+   "say-ellrijord-max-story-name",
+   "say-ellrijord-max-story-longname",
+   "say-ellrijord-max-long-name",
+   "say-ellrijord-max-verylong-name",
+   "say-ellrijord-max-extreme-name",
+   "say-ellrijord-dejavusans-100-story",
+   "say-ellrijord-dejavusans-max-story",
+   "say-ellrijord-opendyslexic-100-story",
+   "say-ellrijord-opendyslexic-max-story",
+   "say-ellrijord-cinzel-100-story",
+   "say-ellrijord-cinzel-max-story",
+   "say-ellrijord-water_lemon-100-story",
+   "say-ellrijord-water_lemon-max-story",
+   "say-ellrijord-on-bright",
+   "say-ellrijord-on-dark",
+   "say-ellrijord-on-busy",
+   "say-ellrijord-on-food",
+   "say-ellrijord-max-on-food",
+   "say-ellrijord-high-contrast-on-bright",
+   "say-ellrijord-high-contrast-on-dark",
+   "say-ellrijord-high-contrast-on-busy",
+   "say-ellrijord-high-contrast-on-food",
+   "say-ellrijord-high-contrast-max-on-food",
+   "say-ellrijord-100-story-720p",
+   "say-ellrijord-100-long-720p",
+   "say-ellrijord-max-story-720p",
+   "say-ellrijord-max-long-720p"
+  ],
+  "checks": [
+   {
+    "name": "ellrijord, text 100: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text 125: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text 150: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text sp150: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text max: every length with every kind of name stays readable (15 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font dejavusans: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font opendyslexic: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font cinzel: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font water_lemon: long lines stay readable (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord: bright, dark and busy scenes (5 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, high contrast: bright, dark and busy scenes (5 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord at 1280x720 (4 states)",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 66.2
+ },
+ "choices:komic": {
+  "screenshots": [
+   "choice-komic-100-short",
+   "choice-komic-100-long",
+   "choice-komic-100-seven",
+   "choice-komic-100-twelve",
+   "choice-komic-high-contrast-100-short",
+   "choice-komic-high-contrast-100-long",
+   "choice-komic-high-contrast-100-seven",
+   "choice-komic-high-contrast-100-twelve",
+   "choice-komic-100-short-question",
+   "choice-komic-100-long-question",
+   "choice-komic-125-long-on-bright",
+   "choice-komic-150-long-on-bright",
+   "choice-komic-max-short",
+   "choice-komic-max-long",
+   "choice-komic-max-seven",
+   "choice-komic-max-twelve",
+   "choice-komic-max-long-on-bright",
+   "choice-komic-high-contrast-max-short",
+   "choice-komic-high-contrast-max-long",
+   "choice-komic-high-contrast-max-seven",
+   "choice-komic-high-contrast-max-twelve",
+   "choice-komic-max-short-question",
+   "choice-komic-max-long-question",
+   "choice-komic-dejavusans-100-long",
+   "choice-komic-dejavusans-100-long-on-bright",
+   "choice-komic-dejavusans-max-long",
+   "choice-komic-dejavusans-max-long-on-bright",
+   "choice-komic-opendyslexic-100-long",
+   "choice-komic-opendyslexic-100-long-on-bright",
+   "choice-komic-opendyslexic-max-long",
+   "choice-komic-opendyslexic-max-long-on-bright",
+   "choice-komic-cinzel-100-long",
+   "choice-komic-cinzel-100-long-on-bright",
+   "choice-komic-cinzel-max-long",
+   "choice-komic-cinzel-max-long-on-bright",
+   "choice-komic-water_lemon-100-long",
+   "choice-komic-water_lemon-100-long-on-bright",
+   "choice-komic-water_lemon-max-long",
+   "choice-komic-water_lemon-max-long-on-bright",
+   "choice-komic-on-bright",
+   "choice-komic-long-on-bright",
+   "choice-komic-on-dark",
+   "choice-komic-long-on-dark",
+   "choice-komic-on-busy",
+   "choice-komic-long-on-busy",
+   "choice-komic-on-food",
+   "choice-komic-long-on-food",
+   "choice-komic-high-contrast-on-bright",
+   "choice-komic-high-contrast-long-on-bright",
+   "choice-komic-high-contrast-on-dark",
+   "choice-komic-high-contrast-long-on-dark",
+   "choice-komic-high-contrast-on-busy",
+   "choice-komic-high-contrast-long-on-busy",
+   "choice-komic-high-contrast-on-food",
+   "choice-komic-high-contrast-long-on-food",
+   "choice-komic-100-short-720p",
+   "choice-komic-100-long-720p",
+   "choice-komic-100-seven-720p",
+   "choice-komic-max-short-720p",
+   "choice-komic-max-long-720p",
+   "choice-komic-max-seven-720p"
+  ],
+  "checks": [
+   {
+    "name": "komic, text 100: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text 125: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text 150: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text sp150: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, text max: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font dejavusans: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font opendyslexic: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font cinzel: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, font water_lemon: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic: choices at 1280x720",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 84.8
+ },
+ "choices:classic": {
+  "screenshots": [
+   "choice-classic-100-short",
+   "choice-classic-100-long",
+   "choice-classic-100-seven",
+   "choice-classic-100-twelve",
+   "choice-classic-high-contrast-100-short",
+   "choice-classic-high-contrast-100-long",
+   "choice-classic-high-contrast-100-seven",
+   "choice-classic-high-contrast-100-twelve",
+   "choice-classic-100-short-question",
+   "choice-classic-100-long-question",
+   "choice-classic-125-long-on-bright",
+   "choice-classic-150-long-on-bright",
+   "choice-classic-max-short",
+   "choice-classic-max-long",
+   "choice-classic-max-seven",
+   "choice-classic-max-twelve",
+   "choice-classic-max-long-on-bright",
+   "choice-classic-high-contrast-max-short",
+   "choice-classic-high-contrast-max-long",
+   "choice-classic-high-contrast-max-seven",
+   "choice-classic-high-contrast-max-twelve",
+   "choice-classic-max-short-question",
+   "choice-classic-max-long-question",
+   "choice-classic-dejavusans-100-long",
+   "choice-classic-dejavusans-100-long-on-bright",
+   "choice-classic-dejavusans-max-long",
+   "choice-classic-dejavusans-max-long-on-bright",
+   "choice-classic-opendyslexic-100-long",
+   "choice-classic-opendyslexic-100-long-on-bright",
+   "choice-classic-opendyslexic-max-long",
+   "choice-classic-opendyslexic-max-long-on-bright",
+   "choice-classic-cinzel-100-long",
+   "choice-classic-cinzel-100-long-on-bright",
+   "choice-classic-cinzel-max-long",
+   "choice-classic-cinzel-max-long-on-bright",
+   "choice-classic-water_lemon-100-long",
+   "choice-classic-water_lemon-100-long-on-bright",
+   "choice-classic-water_lemon-max-long",
+   "choice-classic-water_lemon-max-long-on-bright",
+   "choice-classic-on-bright",
+   "choice-classic-long-on-bright",
+   "choice-classic-on-dark",
+   "choice-classic-long-on-dark",
+   "choice-classic-on-busy",
+   "choice-classic-long-on-busy",
+   "choice-classic-on-food",
+   "choice-classic-long-on-food",
+   "choice-classic-high-contrast-on-bright",
+   "choice-classic-high-contrast-long-on-bright",
+   "choice-classic-high-contrast-on-dark",
+   "choice-classic-high-contrast-long-on-dark",
+   "choice-classic-high-contrast-on-busy",
+   "choice-classic-high-contrast-long-on-busy",
+   "choice-classic-high-contrast-on-food",
+   "choice-classic-high-contrast-long-on-food",
+   "choice-classic-100-short-720p",
+   "choice-classic-100-long-720p",
+   "choice-classic-100-seven-720p",
+   "choice-classic-max-short-720p",
+   "choice-classic-max-long-720p",
+   "choice-classic-max-seven-720p"
+  ],
+  "checks": [
+   {
+    "name": "classic, text 100: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text 125: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text 150: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text sp150: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, text max: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font dejavusans: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font opendyslexic: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font cinzel: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, font water_lemon: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic: choices at 1280x720",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 84.7
+ },
+ "choices:ellrijord": {
+  "screenshots": [
+   "choice-ellrijord-100-short",
+   "choice-ellrijord-100-long",
+   "choice-ellrijord-100-seven",
+   "choice-ellrijord-100-twelve",
+   "choice-ellrijord-high-contrast-100-short",
+   "choice-ellrijord-high-contrast-100-long",
+   "choice-ellrijord-high-contrast-100-seven",
+   "choice-ellrijord-high-contrast-100-twelve",
+   "choice-ellrijord-100-short-question",
+   "choice-ellrijord-100-long-question",
+   "choice-ellrijord-125-long-on-bright",
+   "choice-ellrijord-150-long-on-bright",
+   "choice-ellrijord-max-short",
+   "choice-ellrijord-max-long",
+   "choice-ellrijord-max-seven",
+   "choice-ellrijord-max-twelve",
+   "choice-ellrijord-max-long-on-bright",
+   "choice-ellrijord-high-contrast-max-short",
+   "choice-ellrijord-high-contrast-max-long",
+   "choice-ellrijord-high-contrast-max-seven",
+   "choice-ellrijord-high-contrast-max-twelve",
+   "choice-ellrijord-max-short-question",
+   "choice-ellrijord-max-long-question",
+   "choice-ellrijord-dejavusans-100-long",
+   "choice-ellrijord-dejavusans-100-long-on-bright",
+   "choice-ellrijord-dejavusans-max-long",
+   "choice-ellrijord-dejavusans-max-long-on-bright",
+   "choice-ellrijord-opendyslexic-100-long",
+   "choice-ellrijord-opendyslexic-100-long-on-bright",
+   "choice-ellrijord-opendyslexic-max-long",
+   "choice-ellrijord-opendyslexic-max-long-on-bright",
+   "choice-ellrijord-cinzel-100-long",
+   "choice-ellrijord-cinzel-100-long-on-bright",
+   "choice-ellrijord-cinzel-max-long",
+   "choice-ellrijord-cinzel-max-long-on-bright",
+   "choice-ellrijord-water_lemon-100-long",
+   "choice-ellrijord-water_lemon-100-long-on-bright",
+   "choice-ellrijord-water_lemon-max-long",
+   "choice-ellrijord-water_lemon-max-long-on-bright",
+   "choice-ellrijord-on-bright",
+   "choice-ellrijord-long-on-bright",
+   "choice-ellrijord-on-dark",
+   "choice-ellrijord-long-on-dark",
+   "choice-ellrijord-on-busy",
+   "choice-ellrijord-long-on-busy",
+   "choice-ellrijord-on-food",
+   "choice-ellrijord-long-on-food",
+   "choice-ellrijord-high-contrast-on-bright",
+   "choice-ellrijord-high-contrast-long-on-bright",
+   "choice-ellrijord-high-contrast-on-dark",
+   "choice-ellrijord-high-contrast-long-on-dark",
+   "choice-ellrijord-high-contrast-on-busy",
+   "choice-ellrijord-high-contrast-long-on-busy",
+   "choice-ellrijord-high-contrast-on-food",
+   "choice-ellrijord-high-contrast-long-on-food",
+   "choice-ellrijord-100-short-720p",
+   "choice-ellrijord-100-long-720p",
+   "choice-ellrijord-100-seven-720p",
+   "choice-ellrijord-max-short-720p",
+   "choice-ellrijord-max-long-720p",
+   "choice-ellrijord-max-seven-720p"
+  ],
+  "checks": [
+   {
+    "name": "ellrijord, text 100: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text 125: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text 150: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text sp150: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, text max: short, long and many choices fit, apart, inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font dejavusans: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font opendyslexic: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font cinzel: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, font water_lemon: long choices fit inside their shapes",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord: choices at 1280x720",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 84.0
+ },
+ "paging:komic": {
+  "screenshots": [
+   "paging-komic-middle",
+   "paging-komic-end",
+   "auto-komic-100-line",
+   "auto-komic-100-story",
+   "auto-komic-100-verylong",
+   "auto-komic-max-line",
+   "auto-komic-max-story",
+   "auto-komic-max-verylong",
+   "paging-komic-choices-end",
+   "paging-komic-question-end"
+  ],
+  "checks": [
+   {
+    "name": "komic, keyboard: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "komic, keyboard: pages turn by whole lines",
+    "ok": true,
+    "detail": "([576, 576, 576, 384.0], 64)"
+   },
+   {
+    "name": "komic, keyboard: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 576, 1152, 1728, 2112.0], 'view': 644, 'words': 2756, 'advanced': 1}"
+   },
+   {
+    "name": "komic, controller: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "komic, controller: pages turn by whole lines",
+    "ok": true,
+    "detail": "([576, 576, 576, 384.0], 64)"
+   },
+   {
+    "name": "komic, controller: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 576, 1152, 1728, 2112.0], 'view': 644, 'words': 2756, 'advanced': 1}"
+   },
+   {
+    "name": "komic, mouse: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "komic, mouse: pages turn by whole lines",
+    "ok": true,
+    "detail": "([576, 576, 576, 384.0], 64)"
+   },
+   {
+    "name": "komic, mouse: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 576, 1152, 1728, 2112.0], 'view': 644, 'words': 2756, 'advanced': 1}"
+   },
+   {
+    "name": "komic: reading aloud gets every word of a line that scrolls",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "komic: a note says there is more below",
+    "ok": true,
+    "detail": "['Tsuki', 'I had always imagined that the road back', '\u25bc', 'More below']"
+   },
+   {
+    "name": "komic: arrow keys scroll down and up",
+    "ok": true,
+    "detail": "[0, 64, 128, 64]"
+   },
+   {
+    "name": "komic: d-pad scroll down and up",
+    "ok": true,
+    "detail": "[64, 128, 192, 128]"
+   },
+   {
+    "name": "komic: mouse wheel scroll down and up",
+    "ok": true,
+    "detail": "[128, 192.4, 256.8, 192.4]"
+   },
+   {
+    "name": "komic: the note goes at the end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "komic: past the end, down moves on to the quick menu",
+    "ok": true,
+    "detail": "('Button', 2112.0, 2112.0, 2756, 644)"
+   },
+   {
+    "name": "komic: while a line types, the first press shows it all and the next turns the page",
+    "ok": true,
+    "detail": "(True, (False, 0, 0), 320.0, 0)"
+   },
+   {
+    "name": "komic: auto-forward turns the pages, then moves on",
+    "ok": true,
+    "detail": "([(0.0, 0), (2.28, 320.0)], 3.89)"
+   },
+   {
+    "name": "komic, auto-forward on, line, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, auto-forward on, line, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 907, 390, 47), (782, 896, 356, 33), [])"
+   },
+   {
+    "name": "komic, auto-forward on, line, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, auto-forward on, story, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, auto-forward on, story, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 907, 390, 47), (463, 896, 993, 62), [])"
+   },
+   {
+    "name": "komic, auto-forward on, story, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, auto-forward on, verylong, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, auto-forward on, verylong, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 907, 390, 47), (442, 708, 1036, 294), [])"
+   },
+   {
+    "name": "komic, auto-forward on, verylong, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, auto-forward on, line, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, auto-forward on, line, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 679, 516, 84), (695, 934, 529, 68), [])"
+   },
+   {
+    "name": "komic, auto-forward on, line, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, auto-forward on, story, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, auto-forward on, story, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 551, 516, 84), (442, 806, 1036, 196), [])"
+   },
+   {
+    "name": "komic, auto-forward on, story, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, auto-forward on, verylong, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, auto-forward on, verylong, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 103, 516, 84), (420, 358, 1048, 644), [])"
+   },
+   {
+    "name": "komic, auto-forward on, verylong, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic, keyboard: a long list opens at its top",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "komic: keyboard reaches all twelve choices, each in full view",
+    "ok": true,
+    "detail": "(['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'], [], ['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'])"
+   },
+   {
+    "name": "komic: keyboard chooses the last one",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "name": "komic, controller: a long list opens at its top",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "komic: controller reaches all twelve choices, each in full view",
+    "ok": true,
+    "detail": "(['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'], [], ['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'])"
+   },
+   {
+    "name": "komic: controller chooses the last one",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "name": "komic: a long question over choices can be read to its end with the keys",
+    "ok": true,
+    "detail": "[0, 64, 128, 192, 256, 320, 384, 448, 512.0]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 38.5
+ },
+ "paging:classic": {
+  "screenshots": [
+   "paging-classic-middle",
+   "paging-classic-end",
+   "auto-classic-100-line",
+   "auto-classic-100-story",
+   "auto-classic-100-verylong",
+   "auto-classic-max-line",
+   "auto-classic-max-story",
+   "auto-classic-max-verylong",
+   "paging-classic-choices-end",
+   "paging-classic-question-end"
+  ],
+  "checks": [
+   {
+    "name": "classic, keyboard: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "classic, keyboard: pages turn by whole lines",
+    "ok": true,
+    "detail": "([540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 4.0], 90)"
+   },
+   {
+    "name": "classic, keyboard: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 540, 1080, 1620, 2160, 2700, 3240, 3780, 4320, 4860, 5400, 5940, 6480, 6484.0], 'view': 630, 'words': 7110, 'advanced': 1}"
+   },
+   {
+    "name": "classic, controller: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "classic, controller: pages turn by whole lines",
+    "ok": true,
+    "detail": "([540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 4.0], 90)"
+   },
+   {
+    "name": "classic, controller: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 540, 1080, 1620, 2160, 2700, 3240, 3780, 4320, 4860, 5400, 5940, 6480, 6484.0], 'view': 630, 'words': 7110, 'advanced': 1}"
+   },
+   {
+    "name": "classic, mouse: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "classic, mouse: pages turn by whole lines",
+    "ok": true,
+    "detail": "([540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 540, 4.0], 90)"
+   },
+   {
+    "name": "classic, mouse: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 540, 1080, 1620, 2160, 2700, 3240, 3780, 4320, 4860, 5400, 5940, 6480, 6484.0], 'view': 630, 'words': 7110, 'advanced': 1}"
+   },
+   {
+    "name": "classic: reading aloud gets every word of a line that scrolls",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "classic: a note says there is more below",
+    "ok": true,
+    "detail": "['Tsuki', 'I had always imagined that the road back', '\u25bc', 'More below']"
+   },
+   {
+    "name": "classic: arrow keys scroll down and up",
+    "ok": true,
+    "detail": "[0, 90, 180, 90]"
+   },
+   {
+    "name": "classic: d-pad scroll down and up",
+    "ok": true,
+    "detail": "[90, 180, 270, 180]"
+   },
+   {
+    "name": "classic: mouse wheel scroll down and up",
+    "ok": true,
+    "detail": "[180, 243.0, 306.0, 243.0]"
+   },
+   {
+    "name": "classic: the note goes at the end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "classic: past the end, down moves on to the quick menu",
+    "ok": true,
+    "detail": "('ImageButton', 6484.0, 6484.0, 7110, 630)"
+   },
+   {
+    "name": "classic: while a line types, the first press shows it all and the next turns the page",
+    "ok": true,
+    "detail": "(True, (False, 0, 0), 540, 0)"
+   },
+   {
+    "name": "classic: auto-forward turns the pages, then moves on",
+    "ok": true,
+    "detail": "([(0.0, 0), (2.28, 540), (2.97, 1080), (3.69, 1620), (4.35, 1714.0)], 5.03)"
+   },
+   {
+    "name": "classic, auto-forward on, line, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, auto-forward on, line, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 973, 390, 47), (633, 884, 607, 44), [])"
+   },
+   {
+    "name": "classic, auto-forward on, line, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, auto-forward on, story, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, auto-forward on, story, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 688, 390, 47), (633, 846, 995, 164), [])"
+   },
+   {
+    "name": "classic, auto-forward on, story, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, auto-forward on, verylong, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, auto-forward on, verylong, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 168, 390, 47), (633, 326, 978, 684), [])"
+   },
+   {
+    "name": "classic, auto-forward on, verylong, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, auto-forward on, line, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, auto-forward on, line, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 652, 516, 84), (633, 916, 909, 94), [])"
+   },
+   {
+    "name": "classic, auto-forward on, line, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, auto-forward on, story, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, auto-forward on, story, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 202, 516, 84), (633, 466, 969, 544), [])"
+   },
+   {
+    "name": "classic, auto-forward on, story, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, auto-forward on, verylong, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, auto-forward on, verylong, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 112, 516, 84), (633, 380, 1008, 630), [])"
+   },
+   {
+    "name": "classic, auto-forward on, verylong, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic, keyboard: a long list opens at its top",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "classic: keyboard reaches all twelve choices, each in full view",
+    "ok": true,
+    "detail": "(['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'], [], ['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'])"
+   },
+   {
+    "name": "classic: keyboard chooses the last one",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "name": "classic, controller: a long list opens at its top",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "classic: controller reaches all twelve choices, each in full view",
+    "ok": true,
+    "detail": "(['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'], [], ['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'])"
+   },
+   {
+    "name": "classic: controller chooses the last one",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "name": "classic: a long question over choices can be read to its end with the keys",
+    "ok": true,
+    "detail": "[0, 90, 180, 270, 360, 450, 540, 630, 720, 810, 900, 990, 1080, 1170, 1260, 1350, 1440, 1530, 1620, 1710, 1800, 1890, 1894.0]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 53.9
+ },
+ "paging:ellrijord": {
+  "screenshots": [
+   "paging-ellrijord-middle",
+   "paging-ellrijord-end",
+   "auto-ellrijord-100-line",
+   "auto-ellrijord-100-story",
+   "auto-ellrijord-100-verylong",
+   "auto-ellrijord-max-line",
+   "auto-ellrijord-max-story",
+   "auto-ellrijord-max-verylong",
+   "paging-ellrijord-choices-end",
+   "paging-ellrijord-question-end"
+  ],
+  "checks": [
+   {
+    "name": "ellrijord, keyboard: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "ellrijord, keyboard: pages turn by whole lines",
+    "ok": true,
+    "detail": "([535, 535, 535, 535, 535, 535, 535, 535, 535, 428.0], 107)"
+   },
+   {
+    "name": "ellrijord, keyboard: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 535, 1070, 1605, 2140, 2675, 3210, 3745, 4280, 4815, 5243.0], 'view': 642, 'words': 5885, 'advanced': 1}"
+   },
+   {
+    "name": "ellrijord, controller: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "ellrijord, controller: pages turn by whole lines",
+    "ok": true,
+    "detail": "([535, 535, 535, 535, 535, 535, 535, 535, 535, 428.0], 107)"
+   },
+   {
+    "name": "ellrijord, controller: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 535, 1070, 1605, 2140, 2675, 3210, 3745, 4280, 4815, 5243.0], 'view': 642, 'words': 5885, 'advanced': 1}"
+   },
+   {
+    "name": "ellrijord, mouse: a long line opens at its beginning",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "ellrijord, mouse: pages turn by whole lines",
+    "ok": true,
+    "detail": "([535, 535, 535, 535, 535, 535, 535, 535, 535, 428.0], 107)"
+   },
+   {
+    "name": "ellrijord, mouse: every page is shown before the story moves on",
+    "ok": true,
+    "detail": "{'pages': [0, 535, 1070, 1605, 2140, 2675, 3210, 3745, 4280, 4815, 5243.0], 'view': 642, 'words': 5885, 'advanced': 1}"
+   },
+   {
+    "name": "ellrijord: reading aloud gets every word of a line that scrolls",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "ellrijord: a note says there is more below",
+    "ok": true,
+    "detail": "['Tsuki', 'I had always imagined that the road back', '\u25bc', 'More below']"
+   },
+   {
+    "name": "ellrijord: arrow keys scroll down and up",
+    "ok": true,
+    "detail": "[0, 107, 214, 107]"
+   },
+   {
+    "name": "ellrijord: d-pad scroll down and up",
+    "ok": true,
+    "detail": "[107, 214, 321, 214]"
+   },
+   {
+    "name": "ellrijord: mouse wheel scroll down and up",
+    "ok": true,
+    "detail": "[214, 278.2, 342.4, 278.2]"
+   },
+   {
+    "name": "ellrijord: the note goes at the end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "ellrijord: past the end, down moves on to the quick menu",
+    "ok": true,
+    "detail": "('Button', 5243.0, 5243.0, 5885, 642)"
+   },
+   {
+    "name": "ellrijord: while a line types, the first press shows it all and the next turns the page",
+    "ok": true,
+    "detail": "(True, (False, 0, 0), 535, 0)"
+   },
+   {
+    "name": "ellrijord: auto-forward turns the pages, then moves on",
+    "ok": true,
+    "detail": "([(0.0, 0), (2.36, 535), (3.18, 1070), (4.02, 1284.0)], 4.84)"
+   },
+   {
+    "name": "ellrijord, auto-forward on, line, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, auto-forward on, line, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 690, 390, 47), (486, 812, 463, 53), [])"
+   },
+   {
+    "name": "ellrijord, auto-forward on, line, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, auto-forward on, story, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, auto-forward on, story, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 673, 390, 47), (486, 795, 1076, 159), [])"
+   },
+   {
+    "name": "ellrijord, auto-forward on, story, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, auto-forward on, verylong, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, auto-forward on, verylong, text 100: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1530, 196, 390, 47), (486, 318, 1094, 636), [])"
+   },
+   {
+    "name": "ellrijord, auto-forward on, verylong, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, auto-forward on, line, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, auto-forward on, line, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 602, 516, 84), (486, 812, 706, 107), [])"
+   },
+   {
+    "name": "ellrijord, auto-forward on, line, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, auto-forward on, story, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, auto-forward on, story, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 316, 516, 84), (486, 526, 1038, 428), [])"
+   },
+   {
+    "name": "ellrijord, auto-forward on, story, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, auto-forward on, verylong, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, auto-forward on, verylong, text max: the Auto-Forward sign is clear of the words and buttons",
+    "ok": true,
+    "detail": "((1404, 102, 516, 84), (486, 312, 1110, 642), [])"
+   },
+   {
+    "name": "ellrijord, auto-forward on, verylong, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord, keyboard: a long list opens at its top",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "ellrijord: keyboard reaches all twelve choices, each in full view",
+    "ok": true,
+    "detail": "(['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'], [], ['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'])"
+   },
+   {
+    "name": "ellrijord: keyboard chooses the last one",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "name": "ellrijord, controller: a long list opens at its top",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "name": "ellrijord: controller reaches all twelve choices, each in full view",
+    "ok": true,
+    "detail": "(['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'], [], ['Lantern 1: gold', 'Lantern 2: rose', 'Lantern 3: mint', 'Lantern 4: sky', 'Lantern 5: plum', 'Lantern 6: pearl', 'Lantern 7: amber', 'Lantern 8: a colour I have no word for, though I am sure I have seen it before', 'Lantern 9: silver', 'Lantern 10: coral', 'Lantern 11: jade', 'Lantern 12: the one that never went out'])"
+   },
+   {
+    "name": "ellrijord: controller chooses the last one",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "name": "ellrijord: a long question over choices can be read to its end with the keys",
+    "ok": true,
+    "detail": "[0, 107, 214, 321, 428, 535, 642, 749, 856, 963, 1070, 1177, 1284, 1391, 1498.0]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 47.5
+ },
+ "quick:komic": {
+  "screenshots": [
+   "quick-komic",
+   "quick-komic-hidden",
+   "quick-komic-settings-1",
+   "quick-komic-settings-2",
+   "quick-komic-settings-3",
+   "quick-komic-focus",
+   "quick-komic-auto"
+  ],
+  "checks": [
+   {
+    "name": "komic, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic: every quick button has a spoken name",
+    "ok": true,
+    "detail": "['Back', 'Auto-forward', 'Skip', 'Save', 'Load', 'Quick save', 'Menu', 'Settings']"
+   },
+   {
+    "name": "komic: Back goes one line back, Page Down forward again",
+    "ok": true,
+    "detail": "('Line two.', 'Line three.', 'Line three.')"
+   },
+   {
+    "name": "komic: the controller shoulders go back and forward too",
+    "ok": true,
+    "detail": "('Line two.', 'Line three.')"
+   },
+   {
+    "name": "komic: Save opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "komic: Load opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "komic: Menu opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "komic: Settings opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "komic, back from the menus: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, back from the menus: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 8}"
+   },
+   {
+    "name": "komic: Quick save and Quick load",
+    "ok": true,
+    "detail": "(True, 'Line four.', True, 'Line three.')"
+   },
+   {
+    "name": "komic, after loading: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic, after loading: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "komic: H hides the words and the quick menu, a press brings both back",
+    "ok": true,
+    "detail": "(0, None, 'Line three.')"
+   },
+   {
+    "name": "komic: back from Settings with classic, text max, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "komic: back from Settings with classic, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic: back from Settings with classic, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 7}"
+   },
+   {
+    "name": "komic: back from Settings with komic, text max, high contrast, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "komic: back from Settings with komic, text max, high contrast: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic: back from Settings with komic, text max, high contrast: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "komic: back from Settings with komic, text 100, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "komic: back from Settings with komic, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "komic: back from Settings with komic, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "komic: the keyboard reaches every quick button",
+    "ok": true,
+    "detail": "(['Back', 'Auto-forward', 'Skip', 'Save', 'Load', 'Quick save', 'Quick load', 'Menu', 'Settings'], ['Back', 'Settings', 'Menu', 'Quick load', 'Quick save', 'Load', 'Save', 'Skip', 'Auto-forward'])"
+   },
+   {
+    "name": "komic: Auto-forward turns on, moves the story, and turns off",
+    "ok": true,
+    "detail": "(True, 'And one more.', False)"
+   },
+   {
+    "name": "komic: Skip runs on to the next choice",
+    "ok": true,
+    "detail": "None"
+   },
+   {
+    "name": "komic: one quick menu with the choices",
+    "ok": true,
+    "detail": "[('quick_menu', 'Back'), ('quick_menu', 'Auto-forward'), ('quick_menu', 'Skip'), ('quick_menu', 'Save'), ('quick_menu', 'Load'), ('quick_menu', 'Quick save'), ('quick_menu', 'Quick load'), ('quick_menu', 'Menu'), ('quick_menu', 'Settings')]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 39.6
+ },
+ "quick:classic": {
+  "screenshots": [
+   "quick-classic",
+   "quick-classic-hidden",
+   "quick-classic-settings-1",
+   "quick-classic-settings-2",
+   "quick-classic-settings-3",
+   "quick-classic-focus",
+   "quick-classic-auto"
+  ],
+  "checks": [
+   {
+    "name": "classic, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic: every quick button has a spoken name",
+    "ok": true,
+    "detail": "['Back', 'Skip', 'Auto-forward', 'Save', 'Quick save', 'Settings']"
+   },
+   {
+    "name": "classic: Back goes one line back, Page Down forward again",
+    "ok": true,
+    "detail": "('Line two.', 'Line three.', 'Line three.')"
+   },
+   {
+    "name": "classic: the controller shoulders go back and forward too",
+    "ok": true,
+    "detail": "('Line two.', 'Line three.')"
+   },
+   {
+    "name": "classic: Save opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "classic: Settings opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "classic, back from the menus: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, back from the menus: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 6}"
+   },
+   {
+    "name": "classic: Quick save and Quick load",
+    "ok": true,
+    "detail": "(True, 'Line four.', True, 'Line three.')"
+   },
+   {
+    "name": "classic, after loading: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic, after loading: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 7}"
+   },
+   {
+    "name": "classic: H hides the words and the quick menu, a press brings both back",
+    "ok": true,
+    "detail": "(0, None, 'Line three.')"
+   },
+   {
+    "name": "classic: back from Settings with komic, text max, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "classic: back from Settings with komic, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic: back from Settings with komic, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "classic: back from Settings with classic, text max, high contrast, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "classic: back from Settings with classic, text max, high contrast: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic: back from Settings with classic, text max, high contrast: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 7}"
+   },
+   {
+    "name": "classic: back from Settings with classic, text 100, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "classic: back from Settings with classic, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "classic: back from Settings with classic, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 7}"
+   },
+   {
+    "name": "classic: the keyboard reaches every quick button",
+    "ok": true,
+    "detail": "(['Back', 'Skip', 'Auto-forward', 'Save', 'Quick save', 'Quick load', 'Settings'], ['Back', 'Settings', 'Quick load', 'Quick save', 'Save', 'Auto-forward', 'Skip'])"
+   },
+   {
+    "name": "classic: Auto-forward turns on, moves the story, and turns off",
+    "ok": true,
+    "detail": "(True, 'And one more.', False)"
+   },
+   {
+    "name": "classic: Skip runs on to the next choice",
+    "ok": true,
+    "detail": "None"
+   },
+   {
+    "name": "classic: one quick menu with the choices",
+    "ok": true,
+    "detail": "[('quick_menu', 'Back'), ('quick_menu', 'Skip'), ('quick_menu', 'Auto-forward'), ('quick_menu', 'Save'), ('quick_menu', 'Quick save'), ('quick_menu', 'Quick load'), ('quick_menu', 'Settings')]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 34.7
+ },
+ "quick:ellrijord": {
+  "screenshots": [
+   "quick-ellrijord",
+   "quick-ellrijord-hidden",
+   "quick-ellrijord-settings-1",
+   "quick-ellrijord-settings-2",
+   "quick-ellrijord-settings-3",
+   "quick-ellrijord-focus",
+   "quick-ellrijord-auto"
+  ],
+  "checks": [
+   {
+    "name": "ellrijord, first line: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, first line: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord: every quick button has a spoken name",
+    "ok": true,
+    "detail": "['Back', 'History', 'Auto-forward', 'Skip', 'Save', 'Load', 'Quick save', 'Menu', 'Settings']"
+   },
+   {
+    "name": "ellrijord: Back goes one line back, Page Down forward again",
+    "ok": true,
+    "detail": "('Line two.', 'Line three.', 'Line three.')"
+   },
+   {
+    "name": "ellrijord: the controller shoulders go back and forward too",
+    "ok": true,
+    "detail": "('Line two.', 'Line three.')"
+   },
+   {
+    "name": "ellrijord: Save opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "ellrijord: Load opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "ellrijord: Menu opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "ellrijord: Settings opens, and Esc comes back to the same line",
+    "ok": true,
+    "detail": "(True, 'Line three.')"
+   },
+   {
+    "name": "ellrijord, back from the menus: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, back from the menus: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord: Quick save and Quick load",
+    "ok": true,
+    "detail": "(True, 'Line four.', True, 'Line three.')"
+   },
+   {
+    "name": "ellrijord, after loading: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord, after loading: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 10}"
+   },
+   {
+    "name": "ellrijord: H hides the words and the quick menu, a press brings both back",
+    "ok": true,
+    "detail": "(0, None, 'Line three.')"
+   },
+   {
+    "name": "ellrijord: back from Settings with komic, text max, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "ellrijord: back from Settings with komic, text max: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord: back from Settings with komic, text max: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 9}"
+   },
+   {
+    "name": "ellrijord: back from Settings with ellrijord, text max, high contrast, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "ellrijord: back from Settings with ellrijord, text max, high contrast: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord: back from Settings with ellrijord, text max, high contrast: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 10}"
+   },
+   {
+    "name": "ellrijord: back from Settings with ellrijord, text 100, the same line shows in the new style",
+    "ok": true,
+    "detail": "('Line three.',)"
+   },
+   {
+    "name": "ellrijord: back from Settings with ellrijord, text 100: words inside the window, off the edges, clear of the quick menu",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "ellrijord: back from Settings with ellrijord, text 100: one quick menu, no buttons on top of each other",
+    "ok": true,
+    "detail": "{'screens': ['quick_menu'], 'overlapping': [], 'buttons': 10}"
+   },
+   {
+    "name": "ellrijord: the keyboard reaches every quick button",
+    "ok": true,
+    "detail": "(['Back', 'History', 'Auto-forward', 'Skip', 'Save', 'Load', 'Quick save', 'Quick load', 'Menu', 'Settings'], ['Back', 'Settings', 'Menu', 'Quick load', 'Quick save', 'Load', 'Save', 'Skip', 'Auto-forward', 'History'])"
+   },
+   {
+    "name": "ellrijord: Auto-forward turns on, moves the story, and turns off",
+    "ok": true,
+    "detail": "(True, 'And one more.', False)"
+   },
+   {
+    "name": "ellrijord: Skip runs on to the next choice",
+    "ok": true,
+    "detail": "None"
+   },
+   {
+    "name": "ellrijord: one quick menu with the choices",
+    "ok": true,
+    "detail": "[('quick_menu', 'Back'), ('quick_menu', 'History'), ('quick_menu', 'Auto-forward'), ('quick_menu', 'Skip'), ('quick_menu', 'Save'), ('quick_menu', 'Load'), ('quick_menu', 'Quick save'), ('quick_menu', 'Quick load'), ('quick_menu', 'Menu'), ('quick_menu', 'Settings')]"
+   },
+   {
+    "name": "every screenshot has its real output size (1920x1080 or 1280x720)",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "seconds": 38.8
+ }
+}

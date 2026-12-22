@@ -1,0 +1,7 @@
+lint: 0 added, 0 removed against the baseline
+engine: 12 checks passed, 17 screenshots, 43 renders
+pixels: 43 components compared, worst mean 1.306 (native_loading_track)
+fonts: every interface character in all five languages is in Lora and Nunito
+release: developer=False shortcut=False showcase opened=False
+without dev folder: lint 0 added warnings
+All UI Pass 2 Phase A checks passed. Report: .\output\ui-pass2\b3f\phase-A\report.json

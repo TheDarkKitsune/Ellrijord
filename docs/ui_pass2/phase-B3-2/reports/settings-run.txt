@@ -1,0 +1,27 @@
+pages                   64 of  64 checks passed,  15 screenshots, 22 s
+flow                    30 of  30 checks passed,  24 screenshots, 33 s
+audio                   70 of  70 checks passed,  18 screenshots, 19 s
+remap                   41 of  41 checks passed,  13 screenshots, 24 s
+contrast                 4 of   4 checks passed,  45 screenshots, 37 s
+reset                   11 of  11 checks passed,   5 screenshots, 8 s
+persist                  1 of   1 checks passed,   0 screenshots, 4 s
+restart                 39 of  39 checks passed,   1 screenshots, 5 s
+layout:en_gb:1080p       5 of   5 checks passed,  64 screenshots, 56 s
+layout:de_de:1080p       5 of   5 checks passed,  68 screenshots, 57 s
+layout:fr_fr:1080p       5 of   5 checks passed,  69 screenshots, 58 s
+layout:es_es:1080p       5 of   5 checks passed,  68 screenshots, 57 s
+layout:pt_br:1080p       5 of   5 checks passed,  68 screenshots, 58 s
+layout:en_gb:720p        2 of   2 checks passed,  56 screenshots, 41 s
+layout:de_de:720p        2 of   2 checks passed,  60 screenshots, 44 s
+layout:fr_fr:720p        2 of   2 checks passed,  61 screenshots, 45 s
+layout:es_es:720p        2 of   2 checks passed,  60 screenshots, 44 s
+layout:pt_br:720p        2 of   2 checks passed,  60 screenshots, 44 s
+fonts                    4 of   4 checks passed,  73 screenshots, 57 s
+reach:en_gb:normal      16 of  16 checks passed,   0 screenshots, 92 s
+reach:en_gb:normalpad   16 of  16 checks passed,   0 screenshots, 94 s
+reach:en_gb:max         16 of  16 checks passed,   0 screenshots, 109 s
+reach:de_de:maxpad      16 of  16 checks passed,   0 screenshots, 104 s
+reach:de_de:maxod       16 of  16 checks passed,   0 screenshots, 101 s
+probe                   13 of  13 checks passed,  32 screenshots, 38 s
+392 of 392 checks passed; 860 screenshots in .\output\ui-pass2\b3f\settings\screenshots
+All B2 checks passed.
