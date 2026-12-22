@@ -43,12 +43,6 @@ PARTS = ['pages', 'flow', 'audio', 'remap', 'contrast', 'reset', 'persist', 'res
 
 HARNESS = r'''
 define config.default_fullscreen = False
-# Holding Shift while a game starts opens the engine's safe-mode menu, and nobody is here to answer it. Someone typing on
-# this computer at that moment is enough, so the test copy doesn't look.
-init -1000 python:
-    import sys as eb2_sys
-    eb2_sys.modules['renpy'].safe_mode_checked = True
-
 # Sound stays on, through SDL's dummy output: turning it off also turns config.has_voice off, which hid the Voice
 # slider from every B2 capture (B2R-01).
 define config.autosave_on_choice = False
