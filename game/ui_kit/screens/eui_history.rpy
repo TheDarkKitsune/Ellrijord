@@ -6,6 +6,7 @@
 ##   * Arrow keys, Page Up and Page Down, Home and End, the mouse wheel and the bar scroll; on a controller the d-pad and
 ##     sticks scroll and the shoulder buttons turn pages.
 ##   * Read aloud (self-voicing), each line can be focused on its own and is spoken with its speaker.
+##   * Away from the newest line, "Back to latest" goes there. Narration has a thin line beside it, and quieter ink.
 ## Reached from the pause menu, the Ellrijord style's quick menu, and the controller's own history button (left trigger).
 
 define EUI_HI_VIEW = (1660, 800)
@@ -32,6 +33,27 @@ init python:
         else:
             value = adjustment.value + pages * max(60, adjustment.page - 70)
         adjustment.change(max(0, min(adjustment.range, value)))
+
+    def eui_history_away(adjustment):
+        """The newest line is out of sight, or partly."""
+        return adjustment.range > 0 and adjustment.value < adjustment.range - 40
+
+    _eui_history_was = [False]
+
+    def eui_history_moved(value):
+        """Scrolled: draw the screen again only when "Back to latest" has to come or go."""
+        shown = renpy.get_screen("history")
+        adjustment = shown.scope.get("hi_adj") if shown else None
+        if adjustment is not None and eui_history_away(adjustment) != _eui_history_was[0]:
+            _eui_history_was[0] = not _eui_history_was[0]
+            renpy.restart_interaction()
+
+    def eui_history_latest(adjustment):
+        """Back to the newest line. The button goes away, so the focus goes to the way out, as when history opens."""
+        eui_page_scroll(adjustment, end=1)
+        renpy.display.focus.focus_type = renpy.display.focus.pending_focus_type = "keyboard"
+        renpy.set_focus("history", "hist_back")
+        renpy.restart_interaction()
 
 ## One line. `latest` marks the one the story is waiting on.
 screen eui_history_line(who, what, latest, large):
@@ -61,9 +83,14 @@ screen eui_history_line(who, what, latest, large):
                             text who style "eui_name_text" size EUI_SIZE_BODY xalign (0.0 if large else 1.0) text_align (0.0 if large else 1.0) substitute False
                         if latest:
                             text L("hist_now") style "eui_muted_text" xalign 1.0 text_align 1.0
-            text what style "eui_serif_text" size 28 line_spacing 6 xmaximum (EUI_HI_WORDS + EUI_HI_NAME if large else EUI_HI_WORDS) substitute False:
-                # Narration has no name; it is also a shade quieter.
-                color eui_color(EUI_TEXT if who else EUI_TEXT_MUTED)
+            frame:
+                style "empty"
+                # Narration has no name. It is a shade quieter, and a thin line runs beside it.
+                if not who:
+                    foreground Transform(eui_line(EUI_LINE_STRONG), xsize=3, xpos=0)
+                    left_padding 22
+                text what style "eui_serif_text" size 28 line_spacing 6 xmaximum ((EUI_HI_WORDS + EUI_HI_NAME if large else EUI_HI_WORDS) - (0 if who else 22)) substitute False:
+                    color eui_color(EUI_TEXT if who else EUI_TEXT_MUTED)
 
 screen history():
     tag menu
@@ -71,11 +98,13 @@ screen history():
     predict False
 
     default hi_lines = eui_history_lines()
-    default hi_adj = ui.adjustment()
+    default hi_adj = ui.adjustment(changed=eui_history_moved)
 
     $ hi_large = eui_settings_large()
     $ hi_read = bool(preferences.self_voicing)
     $ hi_back_w = eui_pill_width(L("st_back_game"), "md", 268)
+    $ hi_away = _eui_history_was[0] = eui_history_away(hi_adj)
+    $ hi_latest_w = max(268, eui_pill_width(L("hist_latest"), "md", 0) + 38)
 
     use eui_backdrop()
     use eui_chrome(L("qm_history"), "journal")
@@ -126,6 +155,14 @@ screen history():
         xanchor 1.0
         xysize (hi_back_w, 56)
         use eui_button(L("st_back_game"), Return(), xsize=hi_back_w, default_focus=(not hi_read), button_id="hist_back")
+
+    # Only while older lines are in sight.
+    if hi_away:
+        fixed:
+            pos (1853 - hi_back_w - 20, 48)
+            xanchor 1.0
+            xysize (hi_latest_w, 56)
+            use eui_button(L("hist_latest"), Function(eui_history_latest, hi_adj), icon="sparkle", xsize=hi_latest_w, button_id="hist_latest")
 
     key "K_HOME" action Function(eui_page_scroll, hi_adj, end=0)
     key "K_END" action Function(eui_page_scroll, hi_adj, end=1)
