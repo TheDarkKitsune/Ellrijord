@@ -347,7 +347,7 @@ def snapshot(source, target):
     # Holding Shift while a game starts opens the engine's safe-mode menu, which nobody is here to answer. Someone typing or
     # playing on this computer at that moment is enough, so the copy doesn't look.
     (target / 'zz_test_no_safe_mode.rpy').write_text(
-        "init -1000 python:\n    import sys as _test_sys\n    _test_sys.modules['renpy'].safe_mode_checked = True\n", encoding='utf-8')
+        "init -999 python:\n    import sys as _test_sys\n    _test_sys.modules['renpy'].safe_mode_checked = True\n", encoding='utf-8')
 
 
 def run_hidden(command, env):

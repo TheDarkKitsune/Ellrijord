@@ -70,7 +70,7 @@ PAIRS = [
 SHOTS = [
     ('Main button text, normal', 'settings-display-en_gb', (1575, 942, 1780, 968), TEXT),
     ('Slider track edge, normal', 'settings-text-en_gb', (900, 362, 1040, 402), EDGE),
-    ('Button edge, normal', 'settings-display-en_gb', (760, 500, 800, 516), EDGE),
+    ('Button edge, normal', 'settings-display-en_gb', (960, 500, 1000, 516), EDGE),
     ('Description, normal', 'settings-display-en_gb', (513, 606, 1040, 634), TEXT),
     ('Page list, chosen, high contrast', 'settings-display-high-contrast', (135, 175, 300, 212), TEXT),
     ('Page list, other, high contrast', 'settings-display-high-contrast', (135, 268, 300, 305), TEXT),
