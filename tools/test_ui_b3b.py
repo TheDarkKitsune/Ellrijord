@@ -1035,7 +1035,7 @@ def main():
         patch_start(project, '_eb2_start')
         busy_picture(project / 'game/eb3_busy.png')
         (project / 'game/zz_eb2_test.rpy').write_text(HARNESS, encoding='utf-8')
-        compiled = run_hidden(command + [str(project), 'compile'], env, 120)
+        compiled = run_hidden(command + [str(project), '--savedir', str(project / 'isolated-saves'), 'compile'], env, 120)
         if compiled.returncode or (project / 'errors.txt').exists():
             failure_details(project, 'b3b')
             raise SystemExit('The game does not compile (exit {}).'.format(compiled.returncode))
