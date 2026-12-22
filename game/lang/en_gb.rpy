@@ -515,5 +515,15 @@ init -1 python:
         "st_pad_down": "Down",
         "st_listen_title": "Press a controller button",
         "st_listen_hint": "Nothing changes until you confirm. This closes by itself after 10 seconds; Esc or Cancel closes it now.",
+        "say_more": "More below",
+        "qm_back": "Back",
+        "qm_auto": "Auto-forward",
+        "qm_skip": "Skip",
+        "qm_save": "Save",
+        "qm_load": "Load",
+        "qm_quick_save": "Quick save",
+        "qm_quick_load": "Quick load",
+        "qm_menu": "Menu",
+        "qm_settings": "Settings",
     })
 

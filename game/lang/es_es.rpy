@@ -515,5 +515,15 @@ init -1 python:
         "st_pad_down": "Abajo",
         "st_listen_title": "Pulsa un botón del mando",
         "st_listen_hint": "Nada cambia hasta que confirmes. Se cierra solo a los 10 segundos; Esc o Cancelar lo cierran ya.",
+        "say_more": "Hay más abajo",
+        "qm_back": "Atrás",
+        "qm_auto": "Avance automático",
+        "qm_skip": "Saltar",
+        "qm_save": "Guardar",
+        "qm_load": "Cargar",
+        "qm_quick_save": "Guardado rápido",
+        "qm_quick_load": "Carga rápida",
+        "qm_menu": "Menú",
+        "qm_settings": "Ajustes",
     })
 

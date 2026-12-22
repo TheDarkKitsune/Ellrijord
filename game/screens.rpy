@@ -102,10 +102,11 @@ screen say(who, what):
     key "dismiss" action If(can_dismiss_line, Return(), NullAction())
     $ _is_komic = pref_uses_komic_ui()
     $ _hc = pref_custom_high_contrast_enabled()
-    $ _window_width = pref_dialogue_window_width()
-    $ _window_height = pref_dialogue_window_height()
-    $ _dialogue_font = "DejaVuSans.ttf" if _is_komic else gui.text_font
-    $ _name_font = "DejaVuSans.ttf" if _is_komic else gui.name_text_font
+    # The window grows upwards with its words; words that would need more than the screen scroll (ui_kit/eui_dialogue.rpy).
+    default say_adj = eui_say_adjustment()
+    $ _layout = eui_say_layout(who, what, say_adj)
+    $ _dialogue_font = gui.text_font
+    $ _name_font = gui.name_text_font
     $ _clean_name_left = pref_ui_asset("namebox_left", fallback="gui/clean_ui/gui/namebox_left.png")
     $ _clean_name_right = pref_ui_asset("namebox_right", fallback="gui/clean_ui/gui/namebox_right.png")
     $ _clean_side_width = 213
@@ -118,75 +119,37 @@ screen say(who, what):
     $ _center_single_word = pref_dialogue_should_center(what)
     $ _speaker_portrait = (None if _is_komic else pref_dialogue_speaker_portrait_displayable(who, size=(_clean_side_width, _clean_side_height)))
     $ _has_speaker_portrait = (_speaker_portrait is not None)
-    $ _komic_canvas_width = 1920
-    $ _komic_center_x = 960
-    $ _komic_content_y = 40 if who is not None else 92
-    $ _komic_content_spacing = 14 if who is not None else 0
-    $ _komic_text_width = 1040 if who is not None else 1120
-    $ _komic_text_size = 24
-    $ _komic_text_yoffset = -39
-    $ _komic_name_width = 720
-    $ _komic_name_size = 32
-    $ _komic_name_color = "#fffaf2" if _hc else "#f5fbff"
-    $ _komic_text_outline = "#000000f2" if _hc else "#15394fb0"
-    $ _komic_name_outline = "#000000f6" if _hc else "#102f42d8"
-    $ _komic_icons_right = 1780
-    $ _komic_icons_bottom = (_window_height - 18)
-    $ _komic_ctc_y = (_window_height - 42)
+    $ _clean_words = dict(font=_dialogue_font, size=gui.text_size, color=pref_dialogue_text_color(), adjust_spacing=False, outlines=[(2, _clean_text_outline, 0, 0)])
 
     if _is_komic:
         window:
             id "window"
             xalign 0.5
             yalign 1.0
-            ysize _window_height
-            background pref_dialogue_window_background(width=_window_width, height=_window_height)
+            xsize 1920
+            yminimum EUI_KOMIC_HEIGHT
+            padding (0, EUI_KOMIC_PAD_TOP, 0, EUI_KOMIC_PAD_BOTTOM)
+            background eui_komic_window()
 
-            fixed:
-                xsize _komic_canvas_width
-                ysize _window_height
+            vbox:
+                xalign 0.5
+                # A line with a name starts at the top, so the name stays in its place; narration sits in the middle.
+                yalign (0.0 if who is not None else 0.5)
+                spacing EUI_KOMIC_GAP
 
-                vbox:
-                    xanchor 0.5
-                    xpos _komic_center_x
-                    ypos _komic_content_y
-                    xsize _komic_text_width
-                    spacing _komic_content_spacing
+                if who is not None:
+                    text who id "who" properties eui_komic_text("name")
 
-                    if who is not None:
-                        text who id "who" style "komic_say_label":
-                            xalign 0.5
-                            xsize _komic_name_width
-                            font _name_font
-                            size _komic_name_size
-                            color _komic_name_color
-                            outlines [ (2, _komic_name_outline, 0, 0) ]
+                if _layout.scrolls:
+                    use eui_say_scroll(_layout, say_adj):
+                        text what id "what" properties eui_komic_text("words")
+                else:
+                    text what id "what" properties eui_komic_text("words")
 
-                    text what id "what" style "komic_say_dialogue":
-                        xalign 0.5
-                        xsize _komic_text_width
-                        yoffset _komic_text_yoffset
-                        font _dialogue_font
-                        size _komic_text_size
-                        color pref_dialogue_text_color()
-                        outlines [ (2, _komic_text_outline, 0, 0) ]
-                        adjust_spacing False
-
-                hbox:
-                    xanchor 1.0
-                    xpos _komic_icons_right
-                    yanchor 1.0
-                    ypos _komic_icons_bottom
-                    spacing 8
-
-                    use komic_quick_icon_button("continue", Preference("auto-forward", "toggle"), selected=preferences.afm_enable)
-                    use komic_quick_icon_button("continue", Rollback(), flipped=True, sensitive=renpy.can_rollback())
-                    use komic_quick_icon_button("skip", Skip(), alternate_action=Skip(fast=True, confirm=True), selected=renpy.is_skipping())
-                    use komic_quick_icon_button("save", ShowMenu("save"))
-                    use komic_quick_icon_button("load", ShowMenu("load"))
-                    use komic_quick_icon_button("options", ShowMenu("showmenu"))
-
-                add Transform(pref_komic_ctc_displayable(), xalign=0.5, yanchor=1.0, ypos=_komic_ctc_y, xsize=18, ysize=36)
+        if eui_say_more(say_adj, _layout):
+            use eui_say_more_note
+        else:
+            add Transform(pref_komic_ctc_displayable(), xalign=0.5, yanchor=1.0, ypos=1038, xsize=18, ysize=36)
     else:
         frame:
             id "window"
@@ -216,6 +179,7 @@ screen say(who, what):
                                 add Transform(_clean_name_left) yalign 0.5
 
                                 text who id "who":
+                                    xmaximum 900
                                     font _name_font
                                     size gui.name_text_size
                                     bold True
@@ -224,17 +188,11 @@ screen say(who, what):
 
                                 add Transform(_clean_name_right) yalign 0.5
 
-                        text what id "what":
-                            xpos 0
-                            xsize 1000
-                            text_align 0.0
-                            yanchor 0.0
-                            ypos 0
-                            font _dialogue_font
-                            size gui.text_size
-                            color pref_dialogue_text_color()
-                            adjust_spacing False
-                            outlines [ (2, _clean_text_outline, 0, 0) ]
+                        if _layout.scrolls:
+                            use eui_say_scroll(_layout, say_adj):
+                                text what id "what" xpos 0 xsize 1000 text_align 0.0 yanchor 0.0 ypos 0 properties _clean_words
+                        else:
+                            text what id "what" xpos 0 xsize 1000 text_align 0.0 yanchor 0.0 ypos 0 properties _clean_words
 
                     if not renpy.variant("small"):
                         fixed:
@@ -263,6 +221,7 @@ screen say(who, what):
                                 add Transform(_clean_name_right, xzoom=-1) yalign 0.5
 
                                 text who id "who":
+                                    xmaximum 1300
                                     font _name_font
                                     size gui.name_text_size
                                     bold True
@@ -273,24 +232,27 @@ screen say(who, what):
                     else:
                         null height 10
 
-                    text what id "what":
-                        font _dialogue_font
-                        size gui.text_size
-                        color pref_dialogue_text_color()
-                        adjust_spacing False
-                        ypos -8
-                        xalign (0.5 if _center_single_word else 0.0)
-                        text_align (0.5 if _center_single_word else 0.0)
-                        outlines [ (2, _clean_text_outline, 0, 0) ]
+                    if _layout.scrolls:
+                        use eui_say_scroll(_layout, say_adj):
+                            text what id "what" xalign 0.0 ypos 0 text_align 0.0 properties _clean_words
+                    else:
+                        text what id "what":
+                            ypos -8
+                            xalign (0.5 if _center_single_word else 0.0)
+                            text_align (0.5 if _center_single_word else 0.0)
+                            properties _clean_words
 
-        text "▼":
-            at clean_ctc_appear
-            xalign 0.5
-            yalign 0.955
-            font "DejaVuSans.ttf"
-            color "#ffffff"
-            size 24
-            outlines [ (1, "#00000088", 0, 0) ]
+        if eui_say_more(say_adj, _layout):
+            use eui_say_more_note
+        else:
+            text "▼":
+                at clean_ctc_appear
+                xalign 0.5
+                yalign 0.955
+                font "DejaVuSans.ttf"
+                color "#ffffff"
+                size 24
+                outlines [ (1, "#00000088", 0, 0) ]
 
     $ _bag_btn_idle = "gui/hud/Player_male_btn.png" if getattr(store, "mc_gender", "male") == "male" else "gui/hud/Player_female_btn.png"
     $ _bag_btn_hover = ("gui/hud/Player_male_btn_hover.png" if getattr(store, "mc_gender", "male") == "male" else "gui/hud/Player_female_btn_hover.png")
@@ -314,6 +276,9 @@ screen say(who, what):
                 idle _bag_idle_display
                 hover _bag_hover_display
                 action ShowMenu("inventory_menu")
+
+    if _layout.scrolls:
+        add EuiSayScroll(say_adj, _layout)
 
 init python:
     config.character_id_prefixes.append('namebox')
@@ -544,9 +509,16 @@ screen quick_menu():
     zorder 200
     default clean_quick_tab = None
 
-    if quick_menu and not renpy.variant("touch") and not renpy.get_screen("intro_press_any_to_continue") and not renpy.get_screen("mc_profile_setup"):
-        if renpy.is_skipping():
-            use skip_indicator
+    # One quick menu, in the chosen dialogue style. KOMIC used to draw its own inside its window, under this one (bug #42).
+    $ _show_quick = quick_menu and not renpy.variant("touch") and not renpy.get_screen("intro_press_any_to_continue") and not renpy.get_screen("mc_profile_setup")
+
+    if _show_quick and renpy.is_skipping():
+        use skip_indicator
+
+    if _show_quick and pref_uses_komic_ui():
+        use eui_komic_quick_menu(clean_quick_tab)
+
+    elif _show_quick:
         add Transform("gui/clean_ui/gui/quickmenu_ui.png", xalign=0.5, yalign=1.0)
 
         vbox:
@@ -564,13 +536,17 @@ screen quick_menu():
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/return_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Back"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_back")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_back"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action If(renpy.can_rollback(), Rollback(), NullAction())
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/skip_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Skip"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_skip")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_skip"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action Skip()
                     alternate Skip(fast=True, confirm=True)
@@ -578,32 +554,42 @@ screen quick_menu():
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/auto_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Auto Forward"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_auto")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_auto"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action Preference("auto-forward", "toggle")
                     selected preferences.afm_enable
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/save_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Save"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_save")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_save"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action ShowMenu("save")
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/qsave_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Quick Save"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_quick_save")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_quick_save"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action QuickSave()
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/load_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Quick Load"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_quick_load")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_quick_load"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action QuickLoad()
 
                 imagebutton auto "gui/clean_ui/gui/buttons_navigation/settings_%s.png":
                     at clean_quick_menu_atl
-                    hovered SetScreenVariable("clean_quick_tab", _("Settings"))
+                    keyboard_focus_insets (4, 4, 4, 4)
+                    alt L("qm_settings")
+                    hovered SetScreenVariable("clean_quick_tab", L("qm_settings"))
                     unhovered SetScreenVariable("clean_quick_tab", None)
                     action ShowMenu("preferences")
 
@@ -1259,24 +1245,3 @@ screen quick_menu():
 style window:
     variant "small"
     background "gui/phone/textbox.png"
-screen komic_quick_icon_button(icon_name, action, alternate_action=None, selected=False, xsize=50, ysize=62, flipped=False, sensitive=True):
-    $ _idle = pref_komic_quick_button_asset(icon_name)
-    $ _hover = pref_komic_quick_button_asset(icon_name, hovered=True)
-    $ _idle_transform = Transform(_idle, xsize=xsize, ysize=ysize, fit="contain", xzoom=(-1.0 if flipped else 1.0))
-    $ _hover_transform = Transform(_hover, xsize=xsize, ysize=ysize, fit="contain", xzoom=(-1.0 if flipped else 1.0))
-
-    button:
-        xpadding 0
-        ypadding 0
-        xsize xsize
-        ysize ysize
-        sensitive sensitive
-        action action
-        if alternate_action is not None:
-            alternate alternate_action
-        selected selected
-        background _idle_transform
-        insensitive_background _idle_transform
-        hover_background _hover_transform
-        selected_background _hover_transform
-        selected_hover_background _hover_transform

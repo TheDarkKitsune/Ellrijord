@@ -515,5 +515,15 @@ init -1 python:
         "st_pad_down": "Bas",
         "st_listen_title": "Appuyez sur un bouton de la manette",
         "st_listen_hint": "Rien ne change avant votre confirmation. Se ferme seul après 10 secondes, ou tout de suite avec Échap ou Annuler.",
+        "say_more": "La suite est plus bas",
+        "qm_back": "Retour",
+        "qm_auto": "Avance automatique",
+        "qm_skip": "Passer",
+        "qm_save": "Sauvegarder",
+        "qm_load": "Charger",
+        "qm_quick_save": "Sauvegarde rapide",
+        "qm_quick_load": "Chargement rapide",
+        "qm_menu": "Menu",
+        "qm_settings": "Paramètres",
     })
 

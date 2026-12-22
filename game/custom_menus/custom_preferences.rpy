@@ -1072,7 +1072,7 @@ init -2 python:
                 ysize=height,
             )
         if style_name == "komic":
-            return Transform(base_asset, size=(width, height), xalign=0.5, yalign=0.0, alpha=max(0.58, alpha))
+            return Transform(eui_komic_window(), xysize=(width, height), xalign=0.5, yalign=0.0)
         if style_name == "soft":
             return Fixed(
                 base,

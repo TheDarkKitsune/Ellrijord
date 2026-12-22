@@ -234,8 +234,6 @@ transform eui_crop_zoom(x, w, h, z):
 screen eui_settings_say_preview(xsize, line, vx=340, vw=1240, vh=470):
     $ st_komic = pref_uses_komic_ui()
     $ st_hc = pref_custom_high_contrast_enabled()
-    $ st_w = pref_dialogue_window_width()
-    $ st_h = pref_dialogue_window_height()
     $ st_z = xsize / float(vw)
     $ st_name = L("st_preview_speaker")
     fixed:
@@ -250,20 +248,15 @@ screen eui_settings_say_preview(xsize, line, vx=340, vw=1240, vh=470):
                     style "say_window"
                     xalign 0.5
                     yalign 1.0
-                    ysize st_h
-                    background pref_dialogue_window_background(width=st_w, height=st_h)
-                    fixed:
-                        xysize (1920, st_h)
-                        vbox:
-                            xanchor 0.5
-                            xpos 960
-                            ypos 40
-                            xsize 1040
-                            spacing 14
-                            text st_name style "say_label" xalign 0.5 xsize 720 font "DejaVuSans.ttf" size 32:
-                                color ("#fffaf2" if st_hc else "#f5fbff")
-                                outlines [(2, "#000000f6" if st_hc else "#102f42d8", 0, 0)]
-                            add line
+                    xsize 1920
+                    yminimum EUI_KOMIC_HEIGHT
+                    padding (0, EUI_KOMIC_PAD_TOP, 0, EUI_KOMIC_PAD_BOTTOM)
+                    background eui_komic_window()
+                    vbox:
+                        xalign 0.5
+                        spacing EUI_KOMIC_GAP
+                        text st_name style "say_label" properties eui_komic_text("name")
+                        add line
             else:
                 frame:
                     style "say_window"
@@ -284,8 +277,8 @@ screen eui_settings_say_preview(xsize, line, vx=340, vw=1240, vh=470):
                                     outlines [(2, "#000000f6" if st_hc else "#24101fb8", 0, 0)]
                                 add pref_ui_asset("namebox_right", fallback="gui/clean_ui/gui/namebox_right.png") yalign 0.5
                         add line
-            # The quick menu's band, which the story always draws under the window (screen quick_menu).
-            add Transform("gui/clean_ui/gui/quickmenu_ui.png", xalign=0.5, yalign=1.0)
+                # Classic's quick menu draws this band under the window (screen quick_menu).
+                add Transform("gui/clean_ui/gui/quickmenu_ui.png", xalign=0.5, yalign=1.0)
         add eui_line(EUI_LINE_STRONG) xysize (xsize, 1)
         add eui_line(EUI_LINE_STRONG) xysize (xsize, 1) yalign 1.0
 

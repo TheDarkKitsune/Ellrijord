@@ -289,13 +289,12 @@ init -14 python:
             # Characters give the line the say_dialogue style, over the screen's own style; the screen's
             # properties then apply on top (checked against the real window by tools/test_ui_b2.py).
             if komic:
-                props = dict(font="DejaVuSans.ttf", size=24, xalign=0.5, xsize=1040, yoffset=-39,
-                             outlines=[(2, "#000000f2" if hc else "#15394fb0", 0, 0)])
+                props = eui_komic_text("words")
             else:
-                props = dict(font=gui.text_font, size=gui.text_size, xalign=0.0, ypos=-8,
+                props = dict(font=gui.text_font, size=gui.text_size, xalign=0.0, ypos=-8, color=pref_dialogue_text_color(), adjust_spacing=False,
                              outlines=[(2, "#000000f2" if hc else "#000000b0", 0, 0)])
             props["style"] = "say_dialogue"
-            rv = Text(line, color=pref_dialogue_text_color(), adjust_spacing=False, slow=bool(cps),
+            rv = Text(line, slow=bool(cps),
                       slow_cps=(cps or None), **props)
             _eui_say_cache[key] = rv
         return rv

@@ -515,5 +515,15 @@ init -1 python:
         "st_pad_down": "Unten",
         "st_listen_title": "Controller-Taste drücken",
         "st_listen_hint": "Nichts ändert sich, bevor Sie bestätigen. Schließt sich nach 10 Sekunden von selbst, mit Esc oder Abbrechen sofort.",
+        "say_more": "Weiter unten steht mehr",
+        "qm_back": "Zurück",
+        "qm_auto": "Automatisch weiterlesen",
+        "qm_skip": "Überspringen",
+        "qm_save": "Speichern",
+        "qm_load": "Laden",
+        "qm_quick_save": "Schnellspeichern",
+        "qm_quick_load": "Schnellladen",
+        "qm_menu": "Menü",
+        "qm_settings": "Einstellungen",
     })
 

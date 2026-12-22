@@ -515,5 +515,15 @@ init -1 python:
         "st_pad_down": "Baixo",
         "st_listen_title": "Aperte um botão do controle",
         "st_listen_hint": "Nada muda até você confirmar. Fecha sozinho após 10 segundos; Esc ou Cancelar fecham agora.",
+        "say_more": "Há mais abaixo",
+        "qm_back": "Voltar",
+        "qm_auto": "Avanço automático",
+        "qm_skip": "Pular",
+        "qm_save": "Salvar",
+        "qm_load": "Carregar",
+        "qm_quick_save": "Salvamento rápido",
+        "qm_quick_load": "Carregamento rápido",
+        "qm_menu": "Menu",
+        "qm_settings": "Configurações",
     })
 
