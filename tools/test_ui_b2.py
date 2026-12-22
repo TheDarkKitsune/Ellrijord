@@ -199,7 +199,10 @@ init 999 python:
         buttons, bars, texts = eb2_walk()
         nameless = [b[0] for b in buttons if not b[1]]
         eb2_check('%s: every button has an accessible name' % where, not nameless, nameless)
-        dead = [b[1] for b in buttons if b[0] in ('NoneType', 'NullAction')]
+        # The Ellrijord preview has a picture of its quick menu: ten buttons that must not take the focus or a press.
+        pictured = [b for b in buttons if b[0] == 'NoneType' and pref_dialogue_window_style_key() == 'ellrijord' and b[1] in [L('qm_' + q) for q in EUI_STORY_QUICK]]
+        eb2_check('%s: the quick menu in the preview is a picture only' % where, len(pictured) in (0, 10) and not [b for b in pictured if b[3].focusable], [(b[1], b[3].focusable) for b in pictured])
+        dead = [b[1] for b in buttons if b[0] in ('NoneType', 'NullAction') and b not in pictured]
         eb2_check('%s: every button does something' % where, not dead, dead)
         fake = [b for b in bars if b[0] not in EB2_REAL_BARS]
         eb2_check('%s: every slider changes a real preference' % where, not fake, [(b[0], b[1]) for b in fake])
@@ -1286,7 +1289,7 @@ label _eb2_part_reset:
         eb2_check('reset: master volume, mutes and transitions back to default',
                   _p.get_mixer('main') == 1.0 and not _p.get_mute('sfx') and _p.transitions == 2, (_p.get_mixer('main'), _p.get_mute('sfx'), _p.transitions))
         eb2_check('reset: text size 100% and reading-aloud ducking 50% (bug #15)', _p.font_size == 1.0 and _p.self_voicing_volume_drop == 0.5, (_p.font_size, _p.self_voicing_volume_drop))
-        eb2_check('reset: Classic window, animations on', pref_dialogue_window_style_key() == 'classic' and not eui_reduced_motion())
+        eb2_check('reset: Ellrijord window, animations on', pref_dialogue_window_style_key() == 'ellrijord' and not eui_reduced_motion())
         eb2_check('reset: default controller buttons and Hold to skip off (bug #36)',
                   not [a for a in eui_remap_actions() if eui_remap_edited(a, _rm2)] and not persistent.hold_to_skip)
         eb2_check('reset leaves progress, unlocks and DLC data alone', eb2_progress() == _progress, eb2_progress())
@@ -1349,7 +1352,8 @@ label _eb2_part_restart:
         eb2_capture('settings-after-restart-fr_fr', 'controls', 'buttons', delay=0.8)
         eb2_check('High contrast text colours are applied from the start', str(style.eui_text.color) != str(None) and _eui_contrast_state[0])
         # The state an older version could have saved.
-        for _old, _now in (('soft', 'komic'), ('dark_glass', 'komic'), ('bright', 'bright'), ('minimal', 'minimal'), (None, 'classic')):
+        # None is only there before the first start: the game then fills it in, for a known player with Classic (test_ui_compat.py, players).
+        for _old, _now in (('soft', 'komic'), ('dark_glass', 'komic'), ('bright', 'bright'), ('minimal', 'minimal'), (None, 'ellrijord')):
             persistent.pref_dialogue_window_style = _old
             eb2_check('window style saved as %r still works' % (_old,), pref_dialogue_window_style_key() == _now, pref_dialogue_window_style_key())
         persistent.pref_last_settings_tab = 'visuals'

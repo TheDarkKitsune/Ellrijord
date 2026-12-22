@@ -81,7 +81,7 @@ init 999 python:
         step = emp_case['step']
         emp_case['step'] += 1
         if step == 0:
-            emp_click(emp_find_button('mc_profile_setup', lambda a: a.callable is set_mc_gender and a.args == (emp_case['gender'],)))
+            emp_click(emp_find_button('mc_profile_setup', lambda a: a.callable is eui_name_choose and a.args == (emp_case['gender'],)))
         elif step == 1:
             # What the input widget does on each keypress.
             VariableInputValue('mc_first_name', returnable=False).set_text(emp_case['typed'])

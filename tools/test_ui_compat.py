@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import zipfile
 import time
 
 from engine import Command, launch, snapshot, tool
@@ -210,27 +211,20 @@ init 999 python:
         yield lambda: renpy.quit()
 
     def cx_size():
-        """The same moment saved without the old lists and with them (as `default` stored them)."""
-        import copy
+        """The same scene, played from its start, saved without the old lists or with them (as `default` stored them). They are set
+        before the scene: a save holds what was there when the current line began."""
         yield 0.5
+        if cx_read('plan.json')['lists']:
+            store.credits_entries = renpy.revertable.RevertableList(renpy.revertable.RevertableDict(e) for e in CREDITS_ENTRIES)
+            store.gallery_secret_images = renpy.revertable.RevertableList(renpy.revertable.RevertableDict(e) for e in GALLERY_SECRET_IMAGES)
+            store.gallery_character_images, store.gallery_gameplay_images, store.gallery_extra_images = [], [], []
+            store.gallery_character_thumbs = {}
         yield lambda: renpy.jump('day1_opening')
         for _i in range(6):
             yield 'next'
         yield 0.3
-        sizes = {}
-        for name in ('without', 'with', 'without again'):
-            if name == 'with':
-                store.credits_entries = renpy.revertable.RevertableList(renpy.revertable.RevertableDict(e) for e in CREDITS_ENTRIES)
-                store.gallery_secret_images = renpy.revertable.RevertableList(renpy.revertable.RevertableDict(e) for e in GALLERY_SECRET_IMAGES)
-                store.gallery_character_images, store.gallery_gameplay_images, store.gallery_extra_images = [], [], []
-                store.gallery_character_thumbs = {}
-            elif name == 'without again':
-                for k in ('credits_entries', 'gallery_secret_images', 'gallery_character_images', 'gallery_gameplay_images', 'gallery_extra_images', 'gallery_character_thumbs'):
-                    delattr(store, k)
-            renpy.save('1-1', extra_info='', include_screenshot=False)
-            sizes[name] = cx_os.path.getsize(cx_os.path.join(config.savedir, '1-1-LT1.save'))
-            yield 0.1
-        cx_write('sizes.json', sizes)
+        renpy.save('1-1', extra_info='', include_screenshot=False)
+        cx_write('sizes.json', dict(size=cx_os.path.getsize(cx_os.path.join(config.savedir, '1-1-LT1.save')), line=cx_story()['(line)']))
         yield lambda: renpy.quit()
 
     def cx_back():
@@ -333,6 +327,12 @@ def scripts_of(game):
     return [p for p in game.rglob('*') if p.suffix in ('.rpy', '.rpym') and p.name not in ('zz_cx_test.rpy', 'zz_test_no_safe_mode.rpy')]
 
 
+def holds_credits(save):
+    """Whether a save file has its own copy of the credits list in it: one of the names is in its stored state."""
+    with zipfile.ZipFile(save) as z:
+        return b'@YorshCP' in z.read('log')
+
+
 def put_version(game, tag):
     """Today's copy becomes the version of `tag`: its scripts, and its own art where that changed."""
     for p in scripts_of(game):
@@ -424,9 +424,11 @@ def main():
                 made = run(project, 'make', 'made.json')
                 made['version_tag'] = tag
                 (project / 'made.json').write_text(json.dumps(made))
+                own = {p.name: holds_credits(p) for p in sorted((project / 'isolated-saves').glob('*.save'))}
                 put_today(project / 'game', args.game, extra=True)
                 compiled(project)
-                checks = run(project, 'load', 'results.json')['checks']
+                checks = [dict(name='every save of the older version has its own old credits list in it', ok=bool(own) and all(own.values()), detail=str(own))]
+                checks += run(project, 'load', 'results.json')['checks']
                 if tag == TAGS[-1]:
                     put_version(project / 'game', tag)
                     patch_start(project, '_cx_start')
@@ -434,7 +436,16 @@ def main():
                     checks += run(project, 'back', 'back.json')
                     put_today(project / 'game', args.game)
                     compiled(project)
-                    extra['save size in bytes, same moment'] = run(project, 'size', 'sizes.json')
+                    sizes, held, lines = {}, {}, set()
+                    for name in ('without', 'with'):
+                        (project / 'plan.json').write_text(json.dumps(dict(lists=name == 'with')))
+                        shutil.rmtree(project / 'isolated-saves')
+                        got = run(project, 'size', 'sizes.json')
+                        sizes[name] = got['size']
+                        lines.add(str(got['line']))
+                        held[name] = holds_credits(project / 'isolated-saves/1-1-LT1.save')
+                    checks.append(dict(name='a new game\'s save no longer has the credits list in it', ok=held == {'without': False, 'with': True} and len(lines) == 1, detail=str((held, lines))))
+                    extra['save size in bytes, same moment'] = sizes
             elif part == 'font':
                 project = fresh(temp, 'font')
                 said = {}

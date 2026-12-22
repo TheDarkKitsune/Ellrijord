@@ -1,6 +1,6 @@
 """Builds the evidence for UI Pass 2 B3.2.1, in docs/ui_pass2/phase-B3-2-1, and the archive with every screenshot.
 
-    python -B tools/make_b321_review.py --run output/ui-pass2/b321 --before output/ui-pass2/b3f/b3b --zip output/ui-pass2/phase-B3-2-1.zip
+    python -B tools/make_b321_review.py --run output/ui-pass2/b321-final --before output/ui-pass2/b3f/b3b --zip output/ui-pass2/phase-B3-2-1.zip
 
 --run is the folder of the final run: b3b/ (history, name, credits, saves), b3/ (dialogue), settings/ (test_ui_b2) and one
 text file for each other suite. isolation/ and compat/ hold the results of
