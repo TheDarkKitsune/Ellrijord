@@ -2,18 +2,24 @@
 ## custom_menus/custom_save_files.rpy, which stay there as custom_file_slots for reference.
 ##
 ## No save is renamed, moved or rewritten:
-##   * Manual saves keep their names, 1-1 to 1-11 and on. A page shows six of them.
+##   * Manual saves keep their names, 1-1 to 1-11 and on. A page shows six of them. When every slot is used, the save screen
+##     has one page more, so there is always room for another save.
 ##   * Quick saves (quick-1 to quick-10) and autosaves (auto-1 to auto-10) have always been written; now they can be seen,
 ##     loaded and deleted (the first half of bug #7).
 ##   * New saves also note the day, the time of day, the place, the character and the DLC (decision D-B4), beside what
 ##     Ren'Py notes itself. Older saves show their number and date instead.
-##   * Overwriting, deleting and loading over a running story ask first, over this screen, and name the save.
+##   * Overwriting, deleting and loading over a running story ask first, over this screen, and name the save. They ask even
+##     when a player turned prompts off (EUI_CONFIRM_ALWAYS).
+##   * What a save doesn't hold is shown as not recorded, never guessed.
 ## The play time comes from the save file, where Ren'Py has always put it. The older table in persistent data
-## (save_slot_playtime) is still kept up to date in the same order as before; its fix waits for the owner (bug #7).
+## (save_slot_playtime) is only read for a save without one. It changes after a save or a deletion has worked, never before
+## (bug #7). A save or deletion that fails says so, and changes nothing.
 
 define EUI_SV_KINDS = [("manual", "save_manual", "pin"), ("quick", "save_quick", "sparkle"), ("auto", "save_auto", "moon")]
 define EUI_SV_PREFIX = {"manual": "1-", "quick": "quick-", "auto": "auto-"}
 define EUI_SV_LEAST = 12            # manual slots, at the least
+define EUI_SV_PAGE = 6
+define EUI_SV_LAST = 9996           # above this a number is a time stamp from an old tool, not a slot: listed, never counted up to
 
 init -15 python:
     import types as _eui_sv_types
@@ -21,7 +27,7 @@ init -15 python:
     import time as _eui_sv_time
 
     # Which slot was last chosen; kept while the game runs, never saved.
-    _eui_sv = _eui_sv_types.SimpleNamespace(slot={}, about=None)
+    _eui_sv = _eui_sv_types.SimpleNamespace(slot={}, about=None, details=None, scrolls=False)
 
     # ------------------------------------------------------------------ what a new save notes about itself
 
@@ -48,12 +54,16 @@ init -15 python:
     def eui_save_kind(slot):
         return "quick" if slot.startswith("quick-") else "auto" if slot.startswith("auto-") else "manual"
 
-    def eui_save_slots(kind):
-        """The slots of a kind, in order. Manual: every number up to 12, or as far as there are saves. The others: those
-        that exist, newest (1) first."""
+    def eui_save_slots(kind, mode="load"):
+        """The slots of a kind, in order. Manual: every number up to 12, or to the end of the last page with a save on it;
+        to save, one page more when all of those are used. The others: those that exist, newest (1) first."""
         found = sorted(eui_save_number(s) for s in renpy.list_slots() if _eui_re.match(_eui_re.escape(EUI_SV_PREFIX[kind]) + r"\d+$", s))
         if kind == "manual":
-            found = range(1, max([EUI_SV_LEAST] + found) + 1)
+            used = [n for n in found if 1 <= n <= EUI_SV_LAST]
+            last = -(-max([EUI_SV_LEAST] + used) // EUI_SV_PAGE) * EUI_SV_PAGE
+            if mode == "save" and len(used) >= last:
+                last += EUI_SV_PAGE
+            found = list(range(1, last + 1)) + [n for n in found if n > EUI_SV_LAST]
         return [EUI_SV_PREFIX[kind] + str(n) for n in found]
 
     def eui_save_label(slot):
@@ -98,6 +108,20 @@ init -15 python:
             rv.played = "{:02d}:{:02d}:{:02d}".format(seconds // 3600, seconds % 3600 // 60, seconds % 60)
         return rv
 
+    def eui_save_facts(info, newest, on_card=False):
+        """[(label, value)] for the details of a used slot. on_card: its card is in sight, so what stands there is left out."""
+        unknown = L("save_unknown")
+        rv = []
+        if not (on_card and info.title):
+            rv.append((L("save_where"), info.title or unknown))
+        rv.append((L("save_place"), info.place or unknown))
+        rv.append((L("save_who"), info.name or unknown))
+        if not on_card:
+            rv.append((L("save_time_label"), info.when))
+        rv.append((L("play_time_label"), info.played or unknown))
+        rv.append((L("save_state"), L("save_state_newest") if newest else L("save_state_ok")))
+        return rv
+
     def eui_save_spoken(info, chosen, newest):
         state = {"empty": L("save_empty_slot"), "broken": L("save_broken")}.get(info.state)
         return eui_spoken(info.label, state, info.title, info.place, info.when, L("save_newest") if newest else None, L("save_chosen") if chosen else None)
@@ -109,18 +133,46 @@ init -15 python:
     # ------------------------------------------------------------------ doing things
 
     def eui_save_actions(slot, mode):
-        """(main action or None, delete action or None) for a slot. The play-time table is written before the prompt, as it
-        always was (bug #7)."""
-        kind, number = eui_save_kind(slot), eui_save_number(slot)
-        manual = kind == "manual"
-        delete = None
-        if renpy.can_load(slot):
-            delete = [Function(eui_save_about, slot)] + ([Function(_clear_slot_playtime, number)] if manual else []) + [FileDelete(slot, slot=True)]
-        if mode == "save":
-            main = [Function(eui_save_about, slot), Function(_record_slot_playtime, number), FileSave(slot, slot=True, action=Function(eui_save_done, slot))] if manual else None
+        """(main action or None, delete action or None) for a slot."""
+        about = Function(eui_save_about, slot)
+        delete = [about, Confirm(layout.DELETE_SAVE, Function(eui_save_delete, slot))] if renpy.can_load(slot) else None
+        if mode == "load":
+            main = [about, FileLoad(slot, slot=True)] if eui_save_info(slot).state == "used" else None
+        elif eui_save_kind(slot) != "manual" or main_menu or _in_replay or not config.save:
+            main = None
+        elif renpy.can_load(slot):
+            # Anything in the slot is asked about, a damaged file too. (Ren'Py's own FileSave replaces those without asking.)
+            main = [about, Confirm(layout.OVERWRITE_SAVE, Function(eui_save_write, slot))]
         else:
-            main = [Function(eui_save_about, slot), FileLoad(slot, slot=True)] if eui_save_info(slot).state == "used" else None
+            main = Function(eui_save_write, slot)
         return main, delete
+
+    def eui_save_failed(message):
+        renpy.display.log.write("eui_saves: %s", message)
+        renpy.display.log.exception()
+        pm_notify(message, sound_type="error")
+        renpy.restart_interaction()
+
+    def eui_save_write(slot):
+        """Saves. The engine writes beside the old file and swaps them at the end, so one that fails leaves the old save."""
+        try:
+            renpy.save(slot, extra_info=save_name)
+        except Exception:
+            return eui_save_failed(L("save_failed").format(slot=eui_save_label(slot)))
+        _record_slot_playtime(eui_save_number(slot))
+        eui_save_done(slot)
+        renpy.restart_interaction()
+
+    def eui_save_delete(slot):
+        try:
+            renpy.unlink_save(slot)
+            if renpy.can_load(slot):
+                raise IOError("still there: " + slot)
+        except Exception:
+            return eui_save_failed(L("save_delete_failed").format(slot=eui_save_label(slot)))
+        if eui_save_kind(slot) == "manual":
+            _clear_slot_playtime(eui_save_number(slot))
+        renpy.restart_interaction()
 
     def eui_save_about(slot):
         """The save the next prompt is about; the prompt names it."""
@@ -132,7 +184,15 @@ init -15 python:
 
     def eui_save_choose(mode, kind, slot):
         _eui_sv.slot[mode, kind] = slot
+        if _eui_sv.details is not None:
+            _eui_sv.details.change(0)       # its details from the top
         renpy.restart_interaction()
+
+    def eui_save_ranged(adjustment):
+        """The details began or stopped needing a scroll bar: draw the screen again with or without it."""
+        if (adjustment.range > 0) != _eui_sv.scrolls:
+            _eui_sv.scrolls = adjustment.range > 0
+            renpy.restart_interaction()
 
     def eui_save_first(mode, kind, slots):
         """The slot that is chosen when a page opens: the last one used, or the newest save (load), or the first free one."""
@@ -149,10 +209,43 @@ init -15 python:
         newest = eui_save_newest() if mode == "load" else None
         return eui_save_kind(newest) if newest else "manual"
 
+    class EuiDetailsKeys(renpy.Displayable):
+        """Up and Down for the details, when they are what is chosen, with an outline then. Ren'Py's own arrowkeys would take these
+        keys from the whole screen for as long as there is something to scroll."""
+
+        def __init__(self, screen, viewport, **properties):
+            super(EuiDetailsKeys, self).__init__(**properties)
+            self.screen, self.viewport, self.shown = screen, viewport, False
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(width, height)
+            if self.shown:
+                rv.blit(renpy.render(eui_frame("focus_round"), width, height, st, at), (0, 0))
+            return rv
+
+        def event(self, ev, x, y, st):
+            view = renpy.get_widget(self.screen, self.viewport)
+            chosen = view is not None and renpy.display.focus.get_focused() is view
+            shown = chosen and renpy.display.focus.focus_type == "keyboard"
+            if shown != self.shown:
+                self.shown = shown
+                renpy.redraw(self, 0)
+            if chosen:
+                for name, step in (("focus_up", -80), ("focus_down", 80)):
+                    if renpy.map_event(ev, name):
+                        at = view.yadjustment.value
+                        view.yadjustment.change(max(0, min(view.yadjustment.range, at + step)))
+                        if view.yadjustment.value != at:
+                            raise renpy.IgnoreEvent()
+            return None
+
 init 1 python:
     if eui_save_note not in config.save_json_callbacks:
         config.save_json_callbacks.append(eui_save_note)
     EUI_CONFIRM_IN_PLACE.update((layout.OVERWRITE_SAVE, layout.DELETE_SAVE, layout.LOADING))
+    EUI_CONFIRM_ALWAYS.update((layout.OVERWRITE_SAVE, layout.DELETE_SAVE, layout.LOADING))
+    # Ren'Py's questions about a save from another computer are about safety: never answered for the player.
+    EUI_CONFIRM_ALWAYS.update((gui.UNKNOWN_TOKEN, gui.TRUST_TOKEN))
 
 ## A slot: its picture, what it is, and when it was made. At large text the words go beside the picture.
 screen eui_save_card(info, mode, kind, chosen, newest, size, default):
@@ -180,8 +273,14 @@ screen eui_save_card(info, mode, kind, chosen, newest, size, default):
                 if info.picture is not None:
                     add Transform(info.picture, xysize=(_pw, _ph), fit="cover") align (0.5, 0.5)
                 else:
-                    add EuiContrast(Solid("#f6e9e3"), Solid("#ffffff"))
-                    add eui_icon("close_rose" if info.state == "broken" else "bow", 56, alpha=(1.0 if info.state == "broken" else 0.55)) align (0.5, 0.5)
+                    if info.state == "broken":
+                        add EuiContrast(Solid("#f2d9dd"), Solid("#ffffff"))
+                        add eui_circle(76, eui_color(EUI_ROSE_DEEP)) align (0.5, 0.5)
+                        add eui_icon("close_white", 40) align (0.5, 0.5)
+                    else:
+                        # Empty: an outline to be filled.
+                        add eui_frame("hint") xysize (_pw, _ph)
+                        add eui_icon("bow", 56, alpha=0.55) align (0.5, 0.5)
                 if newest:
                     fixed:
                         fit_first True
@@ -194,8 +293,8 @@ screen eui_save_card(info, mode, kind, chosen, newest, size, default):
                 text info.label style "eui_accent_text" size eui_fit_size(info.label, "eui_accent_text", EUI_SIZE_CAPTION, _room)
                 text _title style "eui_body_text" instance ("extrabold" if info.state == "used" else None) size eui_fit_size(_title, "eui_ribbon_text", EUI_SIZE_BODY, int(_room * 0.8)) substitute False:
                     if info.state != "used":
-                        color eui_color(EUI_TEXT_MUTED)
-                if info.state == "used" and info.title:
+                        color eui_color(EUI_ACCENT_TEXT if info.state == "broken" else EUI_TEXT_MUTED)
+                if info.state == "broken" or info.state == "used" and info.title:
                     text info.when style "eui_muted_text" size EUI_SIZE_CAPTION
         if _delete:
             key "save_delete" action _delete
@@ -209,9 +308,9 @@ screen eui_save_fact(label, value, wide):
 
 screen eui_saves(mode, sv_kind, sv_page):
     $ sv_large = eui_settings_large()
-    $ sv_slots = eui_save_slots(sv_kind)
+    $ sv_slots = eui_save_slots(sv_kind, mode)
     $ sv_slot = eui_save_first(mode, sv_kind, sv_slots)
-    $ sv_each = 6
+    $ sv_each = EUI_SV_PAGE
     $ sv_pages = max(1, -(-len(sv_slots) // sv_each))
     # Opens at the page with the chosen slot. Changing the page doesn't change the choice.
     $ sv_at = min(sv_pages - 1, sv_page if sv_page is not None else (sv_slots.index(sv_slot) // sv_each if sv_slot else 0))
@@ -224,7 +323,13 @@ screen eui_saves(mode, sv_kind, sv_page):
     $ sv_out = ShowMenu("main_menu") if main_menu else Return()
     $ sv_out_label = L("st_back_main_menu") if main_menu else L("st_back_game")
     $ sv_out_w = eui_pill_width(sv_out_label, "md", 268)
-    $ sv_do = L("save_now") if mode == "save" else L("confirm_load_yes")
+    $ sv_state = sv_info.state if sv_info else "empty"
+    $ sv_do = (L("save_now") if sv_state == "empty" else L("save_overwrite")) if mode == "save" else L("save_cant_load") if sv_state == "broken" else L("confirm_load_yes")
+    # The details take the room between the kinds and the buttons. They scroll when large text needs more; the buttons stay in sight.
+    default sv_adj = ui.adjustment(ranged=eui_save_ranged)
+    $ _eui_sv.details = sv_adj
+    # What is drawn now, for eui_save_ranged(): a new adjustment starts with a range, and must be put right when it has none.
+    $ sv_scrolls = _eui_sv.scrolls = sv_adj.range > 0
 
     # The main menu's "Now playing" note would sit over the title. From there this screen replaces the menu.
     on "show" action Hide("eui_now_playing")
@@ -243,7 +348,8 @@ screen eui_saves(mode, sv_kind, sv_page):
         pos (65, 155)
         xysize (440, 860)
         padding (28, 24)
-        fixed:
+        side "t c b":
+            spacing 16
             vbox:
                 xsize 384
                 spacing 16
@@ -256,7 +362,7 @@ screen eui_saves(mode, sv_kind, sv_page):
                                 style "eui_nav_button"
                                 yminimum 58
                                 id ("sv_kind_" + _kind)
-                                action [SetScreenVariable("sv_kind", _kind), SetScreenVariable("sv_page", None)]
+                                action [SetScreenVariable("sv_kind", _kind), SetScreenVariable("sv_page", None), Function(sv_adj.change, 0)]
                                 selected sv_kind == _kind
                                 alt L(_key)
                                 hbox:
@@ -265,32 +371,38 @@ screen eui_saves(mode, sv_kind, sv_page):
                                     add eui_icon(_icon, 28) yalign 0.5
                                     text L(_key) style "eui_nav_button_text" size eui_fit_size(L(_key), "eui_nav_button_text", EUI_SIZE_BODY, 280) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
                     add eui_line() xysize (384, 1)
-                if sv_info is not None:
-                    text sv_info.label style "eui_lead_text" size eui_title_size(EUI_SIZE_LEAD)
-                    if sv_info.state == "used" and sv_large:
-                        # Short of room: what the card doesn't say.
-                        vbox:
-                            for _fact in (sv_info.title, sv_info.place, sv_info.played):
-                                if _fact:
-                                    text _fact style "eui_body_text" size eui_fit_size(_fact, "eui_body_text", EUI_SIZE_BODY, 384) substitute False
-                    elif sv_info.state == "used":
-                        vbox:
-                            spacing 10
-                            if sv_info.title:
-                                use eui_save_fact(L("save_where"), sv_info.title + (("\n" + sv_info.place) if sv_info.place else ""), 384)
-                            if sv_info.name:
-                                use eui_save_fact(L("save_who"), sv_info.name, 384)
-                            use eui_save_fact(L("save_time_label"), sv_info.when, 384)
-                            if sv_info.played:
-                                use eui_save_fact(L("play_time_label"), sv_info.played, 384)
-                    elif sv_info.state == "broken":
-                        text L("save_broken_body") style "eui_muted_text" xmaximum 384
-                    else:
-                        text (L("save_empty_body") if mode == "save" else L("save_empty_load")) style "eui_muted_text" xmaximum 384
-                    if mode == "save" and not (sv_large and sv_info.state == "used"):
-                        text L("save_others_note") style "eui_muted_text" size EUI_SIZE_CAPTION xmaximum 384
+            fixed:
+                xsize 402
+                viewport:
+                    id "sv_details"
+                    xsize 384
+                    yfill True
+                    yadjustment sv_adj
+                    mousewheel "change"
+                    draggable sv_scrolls
+                    properties {"keyboard_focus": sv_scrolls}
+                    vbox:
+                        xsize 384
+                        spacing 10
+                        if sv_info is not None:
+                            text sv_info.label style "eui_lead_text" size eui_title_size(EUI_SIZE_LEAD)
+                            if sv_info.state == "used":
+                                for _label, _value in eui_save_facts(sv_info, sv_slot == sv_newest, sv_slot in sv_shown):
+                                    use eui_save_fact(_label, _value, 376)
+                            elif sv_info.state == "broken":
+                                text L("save_broken_body") style "eui_muted_text" xmaximum 376
+                            else:
+                                text (L("save_empty_body") if mode == "save" else L("save_empty_load")) style "eui_muted_text" xmaximum 376
+                            if mode == "save":
+                                text L("save_others_note") style "eui_muted_text" size EUI_SIZE_CAPTION xmaximum 376
+                add EuiDetailsKeys(mode, "sv_details") xpos -12 xysize (396, 1.0)
+                if sv_scrolls:
+                    vbar:
+                        adjustment sv_adj
+                        style "eui_vscrollbar"
+                        xpos 388
+                        yfill True
             vbox:
-                yalign 1.0
                 xsize 384
                 spacing 14
                 use eui_button(L("save_action_delete_short"), sv_delete, kind="danger", icon="close_rose", xsize=384, sensitive=bool(sv_delete), button_id="sv_delete")

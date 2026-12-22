@@ -198,7 +198,7 @@ screen custom_file_slots(mode="save"):
             ysize 74
             use ui_png_button(
                 (L("save_action_load") if mode == "load" else "SAVE GAME"),
-                (FileAction(selected_slot) if mode == "load" else [Function(_record_slot_playtime, selected_slot), FileSave(selected_slot)]),
+                (FileAction(selected_slot) if mode == "load" else FileSave(selected_slot, action=Function(_record_slot_playtime, selected_slot))),
                 xsize=440,
                 ysize=74,
                 text_style="ui_btn_text_small",
@@ -225,14 +225,14 @@ screen custom_file_slots(mode="save"):
             ypos 690
             xsize 360
             ysize 58
-            use ui_png_button(L("save_action_overwrite"), [Function(_record_slot_playtime, selected_slot), FileSave(selected_slot)], xsize=360, ysize=58, text_style="ui_btn_text_small", use_alt=mm_alt, disabled=(mode != "save"))
+            use ui_png_button(L("save_action_overwrite"), FileSave(selected_slot, action=Function(_record_slot_playtime, selected_slot)), xsize=360, ysize=58, text_style="ui_btn_text_small", use_alt=mm_alt, disabled=(mode != "save"))
 
         fixed:
             xpos 540
             ypos 690
             xsize 320
             ysize 58
-            use ui_png_button(L("save_action_delete"), [Function(_clear_slot_playtime, selected_slot), FileDelete(selected_slot)], xsize=320, ysize=58, text_style="ui_btn_text_small", use_alt=mm_alt, disabled=(not FileLoadable(selected_slot)))
+            use ui_png_button(L("save_action_delete"), [Function(eui_save_about, "1-%d" % selected_slot), Confirm(layout.DELETE_SAVE, Function(eui_save_delete, "1-%d" % selected_slot))], xsize=320, ysize=58, text_style="ui_btn_text_small", use_alt=mm_alt, disabled=(not FileLoadable(selected_slot)))
 
     hbox:
         xalign 0.5

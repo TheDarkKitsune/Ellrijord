@@ -4,6 +4,7 @@
 ## confirm_legacy, notify_legacy and showmenu_legacy. Behaviour is unchanged:
 ##   * confirm: modal at zorder 200, the exit / Starlit Paws art behind it, answered at once with yes when the
 ##     player turned confirmation prompts off, a single button when there is no "no" action, Esc = no.
+##     Overwriting, deleting and loading over a running story always ask (B3.2.1).
 ##   * notify: zorder 205, hides itself after its timer. pm_notify() now also passes its kind (error ->
 ##     warning toast, success -> tick), so the toast matches the sound it already played.
 ##   * showmenu: every entry kept, in the same order, with the same actions and keys.
@@ -31,6 +32,9 @@ init -15 python:
 
     # Prompts asked over the screen that opened them (dimmed, in the middle), not over the exit art.
     EUI_CONFIRM_IN_PLACE = set()
+
+    # Prompts that are asked even when the player turned prompts off: what they lose can't be brought back.
+    EUI_CONFIRM_ALWAYS = set()
 
     def eui_confirm_danger(message):
         return message in EUI_CONFIRM_DANGER
@@ -77,7 +81,7 @@ init -15 python:
 
 ## Confirmation prompt (kit .panel.stitched.confirm, over the game's own exit art).
 screen confirm(message, yes_action, no_action=None):
-    if not pref_visual_bool("pref_confirm_prompts", True):
+    if message not in EUI_CONFIRM_ALWAYS and not pref_visual_bool("pref_confirm_prompts", True):
         timer 0.01 action yes_action
 
     modal True
