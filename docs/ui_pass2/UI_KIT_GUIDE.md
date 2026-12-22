@@ -240,7 +240,8 @@ python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
 ```
 
-`test_ui_pass2.py` runs everything in temporary copies and never touches real saves. It checks:
+Every tool starts the game through `tools/engine.py`, on a temporary copy with its own saves, and refuses to run while the real game is
+open. Never start `renpy.py` on the project from a script. `test_ui_pass2.py` checks the kit. It checks:
 - lint, with no added warnings
 - 43 engine renders against the kit PNGs (mean difference limit 1.5/255)
 - 17 showcase screenshots at 1080p and 720p, all five languages, and keyboard focus
@@ -277,8 +278,8 @@ preview are in `eui_dialogue.rpy`.
 `eui_story_style.rpy` has everything of this style: `eui_story_window` (paper, name plate, portrait ring), `eui_story_text`,
 `eui_story_choice`, `eui_story_continue` and `eui_story_quick_menu`. The story and the Settings preview both use them, so change
 them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in the asset tool. The paper never gets fainter than
-`eui_story_alpha()` allows, which keeps the ink at 4.5:1 over black. New players still start with Classic: the default is in
-`custom_preferences.rpy`.
+`eui_story_alpha()` allows, which keeps the ink at 4.5:1 over black. New players start with it and Reset gives it: the default is in
+`custom_preferences.rpy`. `eui_known_player()` in `eui_story_style.rpy` runs before anything else and lets everybody else keep what they had.
 
 ## History, name, credits, save and load
 
@@ -286,10 +287,14 @@ them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in t
 - **Name** (`eui_profile.rpy`). `eui_name_problem()` decides what a name may be; `EUI_NAME_SHOWN` lists the letters every story font
   has. After changing a story font, run `test_ui_b3b.py --part name`, which checks that list. To move the focus from code,
   use `eui_name_focus()`: `renpy.set_focus()` alone leaves the engine thinking that the mouse is in use.
-- **Credits** (`eui_credits.rpy`) reads people from `credits_entries` in `custom_credits_menu.rpy`. Details show once they are no longer the
-  placeholder text. Music, tools and fonts are lists at the top of the file.
+- **Credits** (`eui_credits.rpy`) reads people from `CREDITS_ENTRIES` in `custom_credits_menu.rpy`. Details show once they are no longer the
+  placeholder text. `EUI_CR_SECTIONS` says which roles go under which heading; a role that isn't in it is shown under
+  "More contributors". Music, tools and fonts are lists at the top of the file.
 - **Save and load** (`eui_saves.rpy`). `eui_save_info(slot)` is all a card knows. `eui_save_note()` adds `ell` (day, time, place, name,
   route, DLC) to the JSON of new saves; it never raises. Everything must keep working without it, because older saves have none.
+  `eui_save_write()` and `eui_save_delete()` do the work and then change the play-time table, never the other way round.
+- **Lists that never change during play** are `define`d in capitals, never `default`. A `default` list is stored in every save, and an old
+  save then brings the old list back (bug #8).
 - The old screens are still there with `_legacy` in their names. Nothing opens them.
 
 ## Known limits

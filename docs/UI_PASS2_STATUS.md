@@ -57,8 +57,8 @@ checked out to inspect that checkpoint.
 screens.
 - The kit dialogue box becomes "Ellrijord", the default in the existing Dialogue Window Style list.
   Classic and KOMIC stay selectable.
-- A one-time, flagged migration moves players still on the old default "classic" to it, once. Anyone who
-  then picks Classic or KOMIC keeps that choice.
+- ~~A one-time, flagged migration moves players still on the old default "classic" to it.~~ Replaced by the owner's decision for
+  B3.2.1: only new players start with it.
 - B2 hides the old options that only restyled Settings. Their `persistent.pref_*` values stay untouched.
 
 ### What was built (all new files; see [ui_pass2/UI_KIT_GUIDE.md](ui_pass2/UI_KIT_GUIDE.md))
@@ -454,18 +454,30 @@ Engine findings: holding Shift while a game launches opens the safe-mode menu, w
 test copy now skips that check); `renpy.set_focus()` leaves the focus type as "mouse"; the engine's `save_page_prev` and
 `save_page_next` are bound to the wheel only; a save holds the state from the start of the current line.
 
-## Next exact tasks (after the review of B3's second part)
+## Phase B3.2.1 (refinement, data protection, save compatibility)
 
-1. Apply any corrections.
-2. Only with the owner's yes: Ellrijord as the default for **new** players (existing players keep their style, so D3's one-time
-   migration is not done), bug #7b, and bug #8.
+The brief's twelve points, results and open decisions: `ui_pass2/phase-B3-2-1/B3_2_1_REVIEW.md`. How the test runs reached the real
+player data, and what stops it now: `ui_pass2/phase-B3-2-1/DATA_PROTECTION.md`.
+
+- Every tool starts the game through `tools/engine.py`. It refuses to run while the real game is open.
+- New players start with the Ellrijord dialogue style; everybody else keeps theirs. D3's one-time move is **not** done.
+- `tools/test_ui_compat.py` plays older versions, saves in them, and loads those saves in this one.
+
+## Next exact tasks
+
+1. Finish B3.2.1: tests from the final build, review package, local tag. Then stop for the owner's approval.
+2. The serious bugs #2, #3, #4 and #6 (`ui_pass2/phase-B3-2-1/SERIOUS_BUGS_PLAN.md`) and the Water Lemon licence, after the owner's
+   decisions and before any public release.
 3. The next phase, only when the owner asks for it.
 
 ## Commands
 
 ```
 SDK=C:/Users/Galax/Desktop/renpy-8.5.1-sdk   (this is actually 8.5.3)
-lint:          <SDK>/lib/py3-windows-x86_64/python.exe <SDK>/renpy.py <project> lint
+NEVER start renpy.py on this folder from a script, not even for lint or compile: it reads and writes the real player data.
+lint:          part of the phase A tests below, on a throwaway copy
+isolation:     python -B tools/test_isolation.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b321/isolation
+old saves:     python -B tools/test_ui_compat.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b321/compat [--part NAME ...]
 assets:        python -B tools/build_ui_kit_assets.py [--check]
 phase A tests: python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 before shots:  python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
@@ -484,7 +496,7 @@ showcase:      run the game from the SDK, press Shift+U
 
 ## Open issues
 
-- **B3's second part waits** for the owner's review. What is left of bugs #7 and #8 needs approval first.
+- **Water Lemon's licence** is a release blocker (`ui_pass2/phase-B3-2-1/FONT_LICENCES.md`).
 - **B2.1 and B3 need a person** for the controller, self-voicing, sound, screen and translation checks
   (`ui_pass2/phase-B2.1/HUMAN_TESTS.md`, `ui_pass2/phase-B3/HUMAN_TESTS.md`, `ui_pass2/phase-B3-2/HUMAN_TESTS.md`).
 - **Prompt text from other screens** (controller remap, Controls tab, DLC) is still English; see
