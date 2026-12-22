@@ -1,0 +1,56 @@
+# Contrast
+
+Made by `tools/check_ui_contrast.py`. Text needs 4.5:1. Edges, tracks and focus rings need 3:1.
+
+## Colour pairs
+
+| Theme | Pair | Colours | Ratio | Needs |
+|---|---|---|---|---|
+| Normal | Text on the panel | `#4a3631` on `#fffaf4` | 10.86 | 4.5 |
+| Normal | Descriptions on the panel | `#7a625a` on `#fffaf4` | 5.44 | 4.5 |
+| Normal | Group labels, values and chosen rows | `#a33f62` on `#fffaf4` | 5.87 | 4.5 |
+| Normal | Chosen row text on its surface | `#a33f62` on `#fdf1ea` | 5.50 | 4.5 |
+| Normal | Text on the pink main button | `#4a3631` on `#f2b8c6` | 6.68 | 4.5 |
+| Normal | Page list on plum | `#fffaf4` on `#21192f` | 16.25 | 4.5 |
+| Normal | Edge of buttons, fields, tracks and switches | `#a98075` on `#fffaf4` | 3.35 | 3.0 |
+| Normal | Focus ring | `#c4567a` on `#fffaf4` | 4.08 | 3.0 |
+| High contrast | Text and descriptions on the panel | `#2a1a17` on `#fffaf4` | 16.08 | 4.5 |
+| High contrast | Group labels and values | `#7a2446` on `#fffaf4` | 9.33 | 4.5 |
+| High contrast | Text on a chosen or hovered row | `#2a1a17` on `#f7d3dc` | 12.16 | 4.5 |
+| High contrast | Chosen row text | `#7a2446` on `#f7d3dc` | 7.06 | 4.5 |
+| High contrast | Text on a filled button | `#ffffff` on `#7a2446` | 9.68 | 4.5 |
+| High contrast | Unavailable control text | `#5f504b` on `#efe8e2` | 6.33 | 4.5 |
+| High contrast | Page list on plum | `#ffffff` on `#21192f` | 16.87 | 4.5 |
+| High contrast | Edge of controls | `#2a1a17` on `#ffffff` | 16.69 | 3.0 |
+| High contrast | Edge of rows that are not chosen, hairlines | `#6e4b44` on `#fffaf4` | 7.35 | 3.0 |
+| High contrast | Gold focus ring on a filled button | `#ffd76a` on `#7a2446` | 7.00 | 3.0 |
+| High contrast | Gold lines on plum | `#ffd76a` on `#21192f` | 12.20 | 3.0 |
+| High contrast | Dialogue text on the window over white | `#fffaf4` on `#1f2228` | 15.35 | 4.5 |
+
+## Measured in screenshots
+
+The most common colour in a small area of the real screen, and the colour furthest from it.
+
+| What | Screenshot | Colours | Ratio | Needs |
+|---|---|---|---|---|
+| Main button text, normal | `settings-display-en_gb` | `#4a3631` on `#ee92aa` | 5.01 | 4.5 |
+| Slider track edge, normal | `settings-text-en_gb` | `#a98075` on `#fffaf4` | 3.35 | 3.0 |
+| Button edge, normal | `settings-display-en_gb` | `#a98075` on `#fffaf4` | 3.35 | 3.0 |
+| Description, normal | `settings-display-en_gb` | `#7a625a` on `#fffaf4` | 5.44 | 4.5 |
+| Page list, chosen, high contrast | `settings-display-high-contrast` | `#7a2446` on `#f7d3dc` | 7.06 | 4.5 |
+| Page list, other, high contrast | `settings-display-high-contrast` | `#ffffff` on `#181122` | 18.39 | 4.5 |
+| Description, high contrast | `settings-display-high-contrast` | `#2a1a17` on `#fffaf4` | 16.08 | 4.5 |
+| Filled button text, high contrast | `settings-display-high-contrast` | `#ffffff` on `#7a2446` | 9.68 | 4.5 |
+| Value, high contrast | `settings-text-high-contrast` | `#7a2446` on `#fffaf4` | 9.33 | 4.5 |
+| Slider track, high contrast | `settings-text-high-contrast` | `#2a1a17` on `#fffaf4` | 16.08 | 3.0 |
+| Reset button edge, high contrast | `settings-display-high-contrast` | `#fffaf4` on `#120c1c` | 18.48 | 3.0 |
+| Reset button text, high contrast | `settings-display-high-contrast` | `#fffaf4` on `#120c1c` | 18.48 | 4.5 |
+| Prompt text, high contrast | `confirm-reset-settings-high-contrast` | `#2a1a17` on `#fffaf4` | 16.08 | 4.5 |
+| Remap warning, high contrast | `settings-remap-conflict-high-contrast` | `#7a2446` on `#fffaf4` | 9.33 | 4.5 |
+| Classic dialogue, high contrast | `probe-say-classic-high-contrast` | `#fffaf2` on `#1a1317` | 17.58 | 4.5 |
+| KOMIC dialogue, high contrast | `probe-say-komic-high-contrast` | `#fffaf2` on `#151015` | 18.09 | 4.5 |
+| Classic choice, high contrast | `choice-classic-high-contrast` | `#fffaf4` on `#120c1c` | 18.48 | 4.5 |
+| Classic choice in focus, high contrast | `choice-classic-high-contrast` | `#ffffff` on `#54142e` | 13.85 | 4.5 |
+| KOMIC choice, high contrast | `choice-komic-high-contrast` | `#fffaf4` on `#120c1c` | 18.48 | 4.5 |
+| KOMIC dialogue at 40% over white | `say-komic-40-on-bright` | `#f8fcff` on `#77736d` | 4.57 | reported only |
+| KOMIC dialogue at 40% over black | `say-komic-40-on-dark` | `#f8fcff` on `#050509` | 19.73 | reported only |

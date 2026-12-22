@@ -4,7 +4,8 @@
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
-**Phase B2 (Settings) is complete and waits for the owner's visual review** (tag `ui-pass2-phase-B2`).
+**Phase B2 (Settings)** was reviewed: the direction is liked, with changes asked for (tag `ui-pass2-phase-B2`).
+**Phase B2.1 (those changes) is complete and waits for the owner's review** (tag `ui-pass2-phase-B2.1`).
 B3 has not started.
 **Player-visible changes so far (B1 and B2):** the main menu, confirmation prompts, notification toasts,
 the pause menu and Settings use the kit; the player's typed name is kept (bug #1); the strings of those screens are
@@ -22,6 +23,7 @@ localised in all five languages. No save, persistent key, unlock or story logic 
 | `ui/pass2` Phase A commits, tag `ui-pass2-phase-A` | Asset tool and kit art; tokens, assets, styles, motion; widgets; dev showcase and build rules; test and capture tools; docs and screenshots. See `git log ui-pass2-baseline..ui-pass2-phase-A`. |
 | `ui/pass2` B1 commits, tag `ui-pass2-phase-B1` | Bug #1 fix and test; kit polish; language strings; main menu; confirm, toasts and pause menu; B1 tests and tools; docs and screenshots. See `git log ui-pass2-phase-A..ui-pass2-phase-B1`. |
 | `ui/pass2` B2 commits, tag `ui-pass2-phase-B2` | B1 review corrections; Settings; large-text layout; B2 tests; docs and screenshots. See `git log ui-pass2-phase-B1..ui-pass2-phase-B2`. |
+| `ui/pass2` B2.1 commits, tag `ui-pass2-phase-B2.1` | High-contrast art; large-text layout and focus; two-step button changes; wording in five languages; tests and evidence. See `git log ui-pass2-phase-B2..ui-pass2-phase-B2.1`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
@@ -421,9 +423,16 @@ old language after a language change, and the language names lacked accents (Fra
   - `config.developer` is "auto": True from the SDK, False in built games.
   - `build.classify(pattern, None)` keeps a pattern out of every package; the first match wins.
 
-## Next exact tasks (after the B2 review)
+## Phase B2.1 results (Settings refinement)
 
-1. Apply any corrections from the B2 review.
+The issue register (B2R-01 to B2R-13), the changes by file, the test results and the questions for the owner are in
+[ui_pass2/phase-B2.1/B2_1_REVIEW.md](ui_pass2/phase-B2.1/B2_1_REVIEW.md). Where that differs from the B2 section above,
+B2.1 is right: Voice is always shown, there is one exit instead of two, and a controller can cancel or wait out the
+button prompt.
+
+## Next exact tasks (after the B2.1 review)
+
+1. Apply any corrections from the B2.1 review.
 2. **B3:** save and load, including D-B4 metadata and bugs #7 and #8 (ask first). Also D-B2 history,
    dialogue, choice, quick menu, input, D-B5 credits, and the D3 default and migration. Then stop for
    review.
@@ -437,8 +446,9 @@ assets:        python -B tools/build_ui_kit_assets.py [--check]
 phase A tests: python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 before shots:  python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
 B1 tests:      python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
-B2 tests:      python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2 [--only-probe]
-B2 sheets:     sh tools/make_b2_review.sh   (after the B2 tests)
+B2 tests:      python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1 [--part NAME ...] [--list]
+contrast:      python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots
+B2.1 evidence: python -B tools/make_b2_1_review.py --shots output/ui-pass2/b2.1 --before output/ui-pass2/b2/screenshots --zip output/ui-pass2/phase-B2.1.zip
 name test:     python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 sheets:        python -B tools/make_before_after.py --before <dir> --after <dir> --out <dir> NAME=BEFORE:AFTER
 showcase:      run the game from the SDK, press Shift+U
@@ -446,8 +456,11 @@ showcase:      run the game from the SDK, press Shift+U
 
 ## Open issues
 
-- **B3 waits** for the owner's review of B2. Save and load bugs #7 and #8 need approval first.
-- **B2 needs a person** for the controller, self-voicing and sound checks (`HUMAN_TESTS.md`).
+- **B3 waits** for the owner's review of B2.1. Save and load bugs #7 and #8 need approval first.
+- **B2.1 needs a person** for the controller, self-voicing, sound and translation checks
+  (`ui_pass2/phase-B2.1/HUMAN_TESTS.md`).
+- **KOMIC in the story** runs off the screen at large text (#53) and has unreadable normal choice text (#54). Both are
+  older than Pass 2's Settings work and wait for B3.
 - **KOMIC's quick menu overlaps its own icons** (bug #42, B3).
 - **Credits from the main menu:** Credits opens the existing credits screen, whose Back button goes to
   Extras. This is fixed by the credits redesign (D-B5, B3).

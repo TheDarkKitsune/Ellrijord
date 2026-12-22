@@ -180,6 +180,11 @@ screen my_feature():
 - **Fixed widths.** `eui_button(xsize=...)` shrinks a label that can't fit. To let a pill grow instead, pass
   `xsize=eui_pill_width(label, size, minimum)`; to cap a free one, `xsize=eui_button_width(...)`. For other
   text, use `eui_fit_size`.
+- **Two columns become one at large text.** `eui_settings_large()` is True above 120 % (sooner in OpenDyslexic, which
+  is wider). Use the full width then; don't shrink text to fit.
+- **Numbers.** `eui_percent(0.8)` and `eui_decimal(5.1)` write them as the chosen language does (80 %, 5,1).
+- **Prompts over the screen that asked.** Add the message to `EUI_CONFIRM_IN_PLACE` to dim the page behind the prompt
+  instead of showing the exit art.
 - **Test at 150 % text and 150 % line spacing, in German and French,** and scroll to the end of the page.
 
 ## Keyboard, controller and motion
@@ -193,6 +198,22 @@ screen my_feature():
 - **Controller cancel.** The controller's B (Circle) button is the game's own custom event, not
   `game_menu`. A screen that closes on Esc should also have
   `key pad_config.get_event("cancel") action ...`, as Settings and `eui_dropdown_menu` do.
+
+- **Scrolling pages need `EuiScrollKeys`** (`eui_scroll.rpy`). Without it, the keyboard and controller can't reach
+  a control that is scrolled out of view. Give each viewport an `id`, define one
+  `EuiScrollKeys("my_screen", ["my_view"])` and `add` it last in the screen. It also puts focus back after a prompt
+  or list closes. `eui_focus_on("widget_id")` moves focus to a control and scrolls to it.
+
+## High contrast
+
+- **It follows the setting at once.** `eui_high_contrast()` is the switch. Frames from `eui_frame`, sliders,
+  toggles, icons and the kit's styles change by themselves; the art is in `gui/ellrijord/high_contrast/`.
+- **Colours written in a screen don't.** Wrap them: `color eui_color(EUI_ROSE_DEEP)`. Use `eui_line()` for a hairline
+  and `EuiContrast(normal, high)` for any other pair.
+- **Never show a state by colour alone.** Chosen pills and options get a tick, chosen rows a bar, and switches say On
+  or Off.
+- **Edges a player needs** to see where a control is use `EUI_CONTROL_LINE` (3:1 on paper). `EUI_LINE` is for
+  decoration. Run `python -B tools/check_ui_contrast.py` after changing a colour.
 
 ## The component showcase (developer only)
 
@@ -211,7 +232,8 @@ python -B tools/build_ui_kit_assets.py [--check]
 python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
 python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
 python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
-python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2
+python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1 [--part NAME ...]
+python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots
 python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
 ```
@@ -223,7 +245,7 @@ python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEF
 - font coverage
 - a release simulation, and lint with the dev folder removed
 
-`test_ui_b2.py` does the same for Settings (see the B2 section of the status file).
+`test_ui_b2.py` does the same for Settings, in short parts that can be run alone (`--list` names them).
 `capture_ui_before.py` records every current screen in both routes, as the baseline for side-by-side
 comparison. `test_ui_b1.py` checks the B1 screens' behaviour and captures them (see the B1 section of
 `docs/UI_PASS2_STATUS.md`). `make_before_after.py` builds the side-by-side review sheets.
