@@ -1,0 +1,9 @@
+saves:ui-pass2-baseline               39 of  39 checks passed, 197 s  
+saves:ui-pass2-phase-B1               39 of  39 checks passed, 185 s  
+saves:ui-pass2-phase-B2.1             39 of  39 checks passed, 181 s  
+saves:ui-pass2-phase-B3-dialogue-2    39 of  39 checks passed, 227 s  
+saves:ui-pass2-phase-B3-part2         42 of  42 checks passed, 297 s  {'save size in bytes, same moment': {'without': 11185, 'with': 11764}}
+players                               22 of  22 checks passed, 720 s  
+font                                   4 of   4 checks passed, 17 s  
+All compatibility checks passed.
+real player data: 91 files, unchanged byte for byte

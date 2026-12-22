@@ -1,0 +1,42 @@
+ok   refused before the engine starts: the real save folder
+ok   refused before the engine starts: the real folder for all games
+ok   refused before the engine starts: the saves beside the real game
+ok   refused before the engine starts: the same with other letters, slashes and dots
+ok   refused before the engine starts: RENPY_PATH_TO_SAVES set to the real folder
+ok   refused before the engine starts: RENPY_MULTIPERSISTENT set to the real folder
+ok   refused before the engine starts: run of the real project
+ok   refused before the engine starts: compile of the real project
+ok   refused before the engine starts: lint of the real project
+ok   refused before the engine starts: a project outside the temp folder
+ok   refused before the engine starts: a save folder outside the copy
+ok   refused before the engine starts: a copy whose saves folder is a link to protected data
+ok   no engine was started for any of them
+ok   the real folder is known even when APPDATA says otherwise
+ok   compile works in isolation
+ok   lint works in isolation
+ok   a game starts and ends in isolation
+ok   its save folders are all in the copy
+ok   it saved there
+ok   processes it starts get the same places
+ok   keys, script backups and shared data are in the copy too
+ok   stopped inside the engine: overwriting a file
+ok   stopped inside the engine: deleting a file
+ok   stopped inside the engine: renaming over a file
+ok   stopped inside the engine: listing the folder
+ok   stopped inside the engine: moving the save folder while the game runs
+ok   a save folder that disappears is not replaced by a real one
+ok   its crash report opens no window that stays behind
+ok   a crash is reported as one
+ok   a stuck game is ended
+ok   the guard refuses to start without its set-up
+ok   the guard refuses to start without --savedir
+ok   the guard checks the engine's own answer before it starts
+ok   a tool ended by force takes its game with it
+ok   two at once both finish
+ok   the second game starts after the first ended
+ok   each has its own save data
+ok   every tool starts the engine through engine.py
+ok   the decoy was never changed
+real player data: 91 files, unchanged byte for byte
+ok   real player data is byte for byte the same
+40 of 40 checks passed

@@ -1,0 +1,37 @@
+ok   no save to continue from yet
+ok   main menu keeps every entry (no save)
+ok   no Continue without a save
+ok   New game is the main action without a save
+ok   every main-menu button has an accessible name
+ok   now playing note shows
+ok   pm_notify success gives the default toast
+ok   inventory toast says what happened: Added Notebook x1.
+ok   pm_notify error gives the warn toast
+ok   inventory toast says what happened: Added Notebook x1. 1 more didn't fit.
+ok   pm_notify error gives the warn toast
+ok   inventory toast says what happened: No room in the inventory for Notebook.
+ok   pm_notify remove gives the default toast
+ok   inventory toast says what happened: Removed Notebook x1.
+ok   pm_notify error gives the warn toast
+ok   inventory toast says what happened: Removed Notebook x1. 2 more weren't there.
+ok   renpy.notify gives the default toast
+ok   a toast shows its message as written
+ok   pause menu keeps every entry in order
+ok   Return to game has the default focus
+ok   confirm: the safe answer has the default focus
+ok   confirm: Delete is marked as destructive and Cancel keeps the focus
+ok   confirm: Esc answers no
+ok   confirm: prompts turned off answer yes at once
+ok   Continue picks the newest valid save, skipping a damaged newer file
+ok   main menu keeps every entry (save)
+ok   Continue loads the newest valid save
+ok   Continue comes first
+ok   every main-menu button has an accessible name
+ok   now playing note shows
+ok   keyboard focus reaches the main menu
+ok   mode toggle cycles light, dark, twilight
+ok   reduced motion: no petals
+ok   Continue loads the newest save end to end and the game resumes
+56 screenshots in .\output\ui-pass2\b321-last\b1\screenshots
+All B1 checks passed.
+real player data: 91 files, unchanged byte for byte

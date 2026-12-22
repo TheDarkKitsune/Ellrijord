@@ -1,0 +1,64 @@
+Passed 62 real-engine checks
+  uniform metadata
+  partial sides default to zero
+  asymmetric metadata
+  empty object is unchanged
+  absent sidecar is unchanged
+  zero is an active frame
+  images directory fallback
+  first image without metadata wins
+  case insensitive paths
+  archived metadata is indexed
+  image_size stays compatible
+  Image idempotence
+  invalid metadata 0 identifies filename
+  invalid metadata 1 identifies filename
+  invalid metadata 2 identifies filename
+  invalid metadata 3 identifies filename
+  invalid metadata 4 identifies filename
+  invalid metadata 5 identifies filename
+  invalid metadata 6 identifies filename
+  invalid metadata 7 identifies filename
+  invalid metadata 8 identifies filename
+  filename automatically slices
+  protected corner and stretched regions
+  partial border renders
+  asymmetric border renders
+  zero border stretches
+  Transform xysize preserves borders
+  explicit Frame uses metadata once
+  explicit Image inside Frame
+  explicit Frame without metadata unchanged
+  empty sidecar preserves explicit Frame
+  declared image
+  automatically registered image
+  archived image and metadata render
+  archived automatically registered image
+  dynamic filename
+  dynamic filename inside Frame
+  hover prefix inside Frame
+  tiny destination clamps borders
+  pickled image
+  pickled frame
+  Frame tile option preserved
+  translated metadata
+  translated image without sidecar
+  no metadata IO after init
+  settings border size 694x190
+  settings top left corner visible 694x190
+  settings top right corner visible 694x190
+  settings bottom left corner visible 694x190
+  settings bottom right corner visible 694x190
+  settings border size 734x258
+  settings top left corner visible 734x258
+  settings top right corner visible 734x258
+  settings bottom left corner visible 734x258
+  settings bottom right corner visible 734x258
+  settings border size 280x760
+  settings top left corner visible 280x760
+  settings top right corner visible 280x760
+  settings bottom left corner visible 280x760
+  settings bottom right corner visible 280x760
+  settings corner proportions remain fixed 1
+  settings corner proportions remain fixed 2
+real player data: 91 files, unchanged byte for byte

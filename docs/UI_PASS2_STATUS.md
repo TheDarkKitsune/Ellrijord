@@ -7,8 +7,10 @@
 **Phase B2 (Settings)** was reviewed: the direction is liked, with changes asked for (tag `ui-pass2-phase-B2`).
 **Phase B2.1 (those changes) is approved** (tag `ui-pass2-phase-B2.1`).
 **Phase B3, first part (KOMIC dialogue, choices and quick menu) is approved** (tag `ui-pass2-phase-B3-dialogue-2`).
-**Phase B3, second part (the Ellrijord dialogue style, history, player name, credits, save and load) is complete and waits for the
-owner's review** (tag `ui-pass2-phase-B3-part2`). The next phase has not started.
+**Phase B3, second part (the Ellrijord dialogue style, history, player name, credits, save and load) is approved in principle**
+(tag `ui-pass2-phase-B3-part2`).
+**Phase B3.2.1 (refinement, data protection, save compatibility) is complete and waits for the owner's approval**
+(tag `ui-pass2-phase-B3.2.1`). The next phase has not started.
 **Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
@@ -29,6 +31,7 @@ the strings of those screens are localised in all five languages. Existing saves
 | `ui/pass2` B2.1 commits, tag `ui-pass2-phase-B2.1` | High-contrast art; large-text layout and focus; two-step button changes; wording in five languages; tests and evidence. See `git log ui-pass2-phase-B2..ui-pass2-phase-B2.1`. |
 | `ui/pass2` B3 commits, tags `ui-pass2-phase-B3-dialogue` and `-2` | Mute game audio; KOMIC art; dialogue that fits; readable choices; one quick menu; tests and evidence. See `git log ui-pass2-phase-B2.1..ui-pass2-phase-B3-dialogue-2`. |
 | `ui/pass2` B3 second-part commits, tag `ui-pass2-phase-B3-part2` | Classic's long choices; the Ellrijord dialogue style; history, name, credits, save and load; tests and evidence. See `git log ui-pass2-phase-B3-dialogue-2..ui-pass2-phase-B3-part2`. |
+| `ui/pass2` B3.2.1 commits, tag `ui-pass2-phase-B3.2.1` | Tests that can't reach real player data; bugs #7b and #8; Ellrijord for new players; save and load, history, name and credits refined; font licences; plan for the serious bugs. See `git log ui-pass2-phase-B3-part2..ui-pass2-phase-B3.2.1`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
@@ -465,7 +468,7 @@ player data, and what stops it now: `ui_pass2/phase-B3-2-1/DATA_PROTECTION.md`.
 
 ## Next exact tasks
 
-1. Finish B3.2.1: tests from the final build, review package, local tag. Then stop for the owner's approval.
+1. Wait for the owner's approval of B3.2.1 and the decisions in section 3 of its review.
 2. The serious bugs #2, #3, #4 and #6 (`ui_pass2/phase-B3-2-1/SERIOUS_BUGS_PLAN.md`) and the Water Lemon licence, after the owner's
    decisions and before any public release.
 3. The next phase, only when the owner asks for it.

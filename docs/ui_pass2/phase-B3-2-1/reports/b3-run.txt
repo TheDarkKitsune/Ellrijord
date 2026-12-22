@@ -1,0 +1,16 @@
+story                   19 of  19 checks passed,  12 screenshots, 33 s
+stress:komic            13 of  13 checks passed,  36 screenshots, 71 s
+stress:classic          13 of  13 checks passed,  36 screenshots, 165 s
+stress:ellrijord        13 of  13 checks passed,  36 screenshots, 78 s
+choices:komic           11 of  11 checks passed,  61 screenshots, 363 s
+choices:classic         11 of  11 checks passed,  61 screenshots, 242 s
+choices:ellrijord       11 of  11 checks passed,  61 screenshots, 90 s
+paging:komic            44 of  44 checks passed,  10 screenshots, 81 s
+paging:classic          44 of  44 checks passed,  10 screenshots, 92 s
+paging:ellrijord        44 of  44 checks passed,  10 screenshots, 72 s
+quick:komic             29 of  29 checks passed,   7 screenshots, 74 s
+quick:classic           27 of  27 checks passed,   7 screenshots, 181 s
+quick:ellrijord         29 of  29 checks passed,   7 screenshots, 39 s
+308 of 308 checks passed; 354 screenshots in .\output\ui-pass2\b321-last\b3\screenshots
+All B3 checks passed.
+real player data: 91 files, unchanged byte for byte

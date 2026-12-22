@@ -1,0 +1,19 @@
+play:history            67 of  67 checks passed,   6 screenshots, 80 s
+name                    65 of  65 checks passed,   3 screenshots, 66 s
+play:credits            27 of  27 checks passed,   2 screenshots, 164 s
+play:saves:work         56 of  56 checks passed,   6 screenshots, 67 s
+play:saves:load         31 of  31 checks passed,   2 screenshots, 205 s
+play:saves:details      51 of  51 checks passed,   4 screenshots, 67 s
+play:old:load           16 of  16 checks passed,   3 screenshots, 267 s
+looks:standard           5 of   5 checks passed,  26 screenshots, 42 s
+looks:high-contrast      5 of   5 checks passed,  26 screenshots, 65 s
+looks:standard:720p      5 of   5 checks passed,  26 screenshots, 239 s
+looks:high-contrast:720p   5 of   5 checks passed,  26 screenshots, 76 s
+language:en_gb           6 of   6 checks passed,  10 screenshots, 162 s
+language:de_de           6 of   6 checks passed,  10 screenshots, 74 s
+language:fr_fr           6 of   6 checks passed,  10 screenshots, 37 s
+language:es_es           6 of   6 checks passed,  10 screenshots, 37 s
+language:pt_br           6 of   6 checks passed,  10 screenshots, 36 s
+363 of 363 checks passed; 180 screenshots in .\output\ui-pass2\b321-last\b3b\screenshots
+All B3 part 2 checks passed.
+real player data: 91 files, unchanged byte for byte

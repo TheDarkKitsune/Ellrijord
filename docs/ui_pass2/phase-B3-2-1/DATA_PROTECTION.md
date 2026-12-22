@@ -68,4 +68,23 @@ net for mistakes, not a wall against hostile code. The tests also need Windows.
 
 ## Verification
 
-RESULTS_HERE
+**Your real files are byte for byte the same before and after every test session since the protection was in place.**
+
+| What was checked | Result |
+|---|---|
+| Isolation test (`test_isolation.py`, report in `reports/isolation.json`) | 40 of 40 |
+| Test sessions from 20:24 on 22 December, the final run included | Every one found 91 files before and the same 91 after: same SHA-256, size and date |
+| The state before the first of those sessions, against the state after the last | Identical |
+| The backup of 19:51 | All 91 files still match their checksums |
+
+The isolation test asks for forbidden places on purpose: your real save folder, the saves beside the game, the same path in other
+spellings, a link to it, and settings that point there. Each time the run was refused before the engine started. It also crashes a game,
+hangs one, stops a tool by force, takes the save folder away while the game runs, and starts two runs at once. None of them reached
+protected data. For these trials the "real" data was a stand-in folder, apart from checking that your real paths are refused.
+
+**The backup of 19:51 and your files today are not the same, and that is expected.** Your game was open when I made it. Your files
+were last changed between 19:55 and 20:22: five new autosaves, the older ones moved along, and `persistent` saved. No test ran in that
+time, because the tools refuse to start while the game is open. So today's files are the newer ones: **don't copy the backup
+over them.**
+
+One session record from 19:54, before you played on, also shows no change.
