@@ -71,7 +71,8 @@ init -2 python:
         "pref_menu_animations": True,
         "pref_transition_speed": 0.55,
         "pref_cursor_style": "classic",
-        "pref_dialogue_window_style": "classic",
+        # New players, and Reset to defaults. Players from before this style keep what they had (ui_kit/eui_story_style.rpy).
+        "pref_dialogue_window_style": "ellrijord",
         "pref_theme_accent": "gold",
         "pref_button_glow": "low",
         "pref_panel_border_style": "simple",

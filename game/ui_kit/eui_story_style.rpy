@@ -1,8 +1,9 @@
 ## Ellrijord UI kit (UI Pass 2, B3): the "Ellrijord" dialogue style.
 ##
 ## The kit's cream, stitched paper for the words (light) and a night-plum plate for the speaker's name (void), with a
-## gold ring around the portrait. It is narrower than Classic and KOMIC, so more of the scene shows. A player chooses it
-## in Settings > Display; Classic stays the default (VISUAL_PREF_DEFAULTS in custom_preferences.rpy) until the owner decides.
+## gold ring around the portrait. It is narrower than Classic and KOMIC, so more of the scene shows. It is what new
+## players start with, and what Reset to defaults gives (VISUAL_PREF_DEFAULTS in custom_preferences.rpy). Everybody else
+## keeps the style they had: see eui_known_player() below.
 ##
 ## How the window grows, scrolls and turns pages is shared with the other styles (eui_dialogue.rpy). The window below is
 ## the one the story and the Settings preview both draw.
@@ -20,6 +21,25 @@ define EUI_STORY_REACH = 40                 # the portrait and the shadow stand 
 define EUI_STORY_BAR = (1008, 54)           # the quick menu: top, height
 define EUI_STORY_QUICK = ("back", "history", "auto", "skip", "save", "load", "quick_save", "quick_load", "menu", "settings")
 define EUI_STORY_NIGHT = "#21192f"
+
+# Before anything else of the game writes to the persistent data.
+init -999 python:
+    def eui_known_player():
+        """True when somebody has played on this computer before, in any version. An update is not a new game.
+
+        Every version so far has written its settings (pref_...) and its `default persistent.` values at its first start, so
+        any value of the game's own is proof. So is what Ren'Py remembers about pictures and sounds, and so is a save. What it
+        remembers about lines read (_seen_ever) is not: starting the game puts an entry there, on a new computer too."""
+        kept = vars(persistent)
+        if any(value is not None for name, value in kept.items() if not name.startswith("_")):
+            return True
+        if any(kept.get(name) for name in ("_seen_images", "_seen_audio", "_seen_translates", "_chosen")):
+            return True
+        return bool(renpy.list_slots())
+
+    # The style is asked for once, here. A player from before the choice existed had Classic, so that is what they keep.
+    if persistent.pref_dialogue_window_style is None:
+        persistent.pref_dialogue_window_style = "classic" if eui_known_player() else "ellrijord"
 
 init -15 python:
     def eui_story_style(style_name=None):
