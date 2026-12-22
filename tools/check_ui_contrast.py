@@ -91,6 +91,7 @@ SHOTS = [
     ('KOMIC dialogue at 40% over black', 'say-komic-40-on-dark', (440, 930, 1400, 1000), TEXT),
 ]
 REPORT_ONLY = ()
+STORY_PAPER = 'derived/dialogue_box.png'
 
 
 def measure(path, box):
@@ -181,9 +182,95 @@ def classic():
     return rows
 
 
+def along_choices(shots):
+    """[(screenshot, lowest ratio, colours)]: the long choices over a bright scene in the game itself, measured in windows
+    of 100 pixels along their whole text area, in every font and at every text size that test_ui_b3.py photographs."""
+    import numpy as np
+    from PIL import Image
+    rows = []
+    for path in sorted(shots.glob('choice-*long-on-bright.png')):
+        if 'high-contrast' in path.name:
+            continue
+        image = Image.open(path).convert('RGB')
+        a = np.asarray(image).astype(float)
+        # Rows of a choice: most of the text area differs from the bright scene around it.
+        half = 500 if '-classic' in path.name else 300
+        x0, x1 = 960 - half, 960 + half
+        scene = np.array([0xfb, 0xf7, 0xee], float)
+        inside = (np.abs(a[:880, x0:x1] - scene).max(axis=2) > (40 if '-ellrijord' not in path.name else 2)).mean(axis=1) > 0.6
+        bands, start = [], None
+        for y, on in enumerate(list(inside) + [False]):
+            if on and start is None:
+                start = y
+            elif not on and start is not None:
+                if y - start >= 40:
+                    bands.append((start + 14, y - 14))
+                start = None
+        worst = None
+        for top, bottom in bands:
+            for x in range(x0, x1, 100):
+                fore, back, value = measure(path, (x, top, x + 100, bottom))
+                # Windows without letters say nothing.
+                if value > 2.5 and (worst is None or value < worst[1]):
+                    worst = (path.stem, value, fore, back)
+        rows.append(worst or (path.stem, 0.0, (0, 0, 0), (0, 0, 0)))
+    return rows
+
+
+def story():
+    """The Ellrijord style: ink on its paper at every opacity over a pure black scene (the paper is light, so black is the
+    hard case), the names on their plate, the choices, and the quick menu."""
+    import numpy as np
+    from PIL import Image
+    known, art = tokens(), ROOT / 'game/gui/ellrijord'
+    code = lambda c: '#%02x%02x%02x' % tuple(int(round(v)) for v in c)
+    pixels = lambda path: np.asarray(Image.open(path).convert('RGBA')).astype(float)
+    source = (ROOT / 'game/ui_kit/eui_story_style.rpy').read_text(encoding='utf-8')
+    body = re.search(r'return (0\.7 \+ .*)', source).group(1)
+    rows = []
+
+    def worst(image, fore, scene, strength=1.0):
+        """The surface behind the words where it is hardest to read against, over this scene."""
+        h, w = image.shape[:2]
+        part = image[h // 3:h - h // 3, w // 3:w - w // 3].reshape(-1, 4)
+        alpha = part[:, 3:4] / 255 * strength
+        seen = part[:, :3] * alpha + scene * (1 - alpha)
+        return min((tuple(int(round(v)) for v in c) for c in np.unique(seen.round(), axis=0)), key=lambda c: ratio(rgb(fore), c))
+    paper = pixels(art / STORY_PAPER)
+    ink, night_text = known['EUI_COCOA'], known['EUI_ON_DARK']
+    for opacity in (0.4, 0.6, 0.8, 1.0):
+        strength = eval(body, {'opacity': opacity})
+        back = worst(paper, ink, 0, strength)
+        rows.append(('Ellrijord', 'Dialogue at %d%% opacity, black scene' % (opacity * 100), ink, code(back), ratio(rgb(ink), back), TEXT))
+    plate = pixels(art / 'story/nameplate.png')
+    names = [('the usual colour', night_text)] + re.findall(r'^define (\w+) = Character\([^\n]*?color="(#[0-9a-f]{6})"', ''.join(
+        f.read_text(encoding='utf-8-sig') for f in (ROOT / 'game/scripts').rglob('*.rpy')), re.M)
+    for who, colour in names:
+        back = worst(plate, colour, 255)
+        rows.append(('Ellrijord', "Speaker's name, %s, white scene" % who, colour, code(back), ratio(rgb(colour), back), TEXT))
+    for name, what, fore in (('choice', 'Story choice', ink), ('choice_hover', 'Story choice in focus', ink), ('quick_hover', 'Quick menu, in focus', ink), ('quick_on', 'Quick menu, switched on', '#ffffff')):
+        for scene, value in (('white', 255), ('black', 0)):
+            under = pixels(art / ('story/%s.png' % name))
+            if name.startswith('quick'):
+                bar = worst(pixels(art / 'story/choice.png'), fore, value)
+                back = worst(under, fore, np.array(bar, float))
+            else:
+                back = worst(under, fore, value)
+            rows.append(('Ellrijord', '%s, %s scene' % (what, scene), fore, code(back), ratio(rgb(fore), back), TEXT))
+    # What shows the focus is the edge: rose and twice as thick, where the others have a thin brown one.
+    focus = Image.open(art / 'story/choice_hover.png').convert('RGBA')
+    edge, inside = focus.getpixel((focus.width // 2, 16))[:3], focus.getpixel((focus.width // 2, focus.height // 2))[:3]
+    rows.append(('Ellrijord', 'Edge of the choice in focus, on its own surface', code(edge), code(inside), ratio(edge, inside), EDGE))
+    rows.append(('Ellrijord', 'Edge of the choice in focus, beside the paper of the others', code(edge), known['EUI_PAPER'], ratio(edge, rgb(known['EUI_PAPER'])), EDGE))
+    usual = Image.open(art / 'story/choice.png').convert('RGBA')
+    rows.append(('Ellrijord', 'Edge of a choice, on its paper', code(usual.getpixel((usual.width // 2, 13))[:3]), known['EUI_PAPER'], ratio(usual.getpixel((usual.width // 2, 13))[:3], rgb(known['EUI_PAPER'])), EDGE))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots', type=Path)
+    parser.add_argument('--choices', type=Path, help='screenshots of test_ui_b3.py, to measure long choices over a bright scene')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -194,7 +281,7 @@ def main():
         rows.append((theme, what, colour(fore), colour(back), value, limit))
         if value < limit:
             failed.append('%s, %s: %.2f' % (theme, what, value))
-    for row in komic() + classic():
+    for row in komic() + classic() + story():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
@@ -213,6 +300,13 @@ def main():
                   '| What | Screenshot | Colours | Ratio | Needs |', '|---|---|---|---|---|']
         lines += ['| %s | `%s` | `%s` on `%s` | %.2f | %s |' % (w, n, f, b, v, 'reported only' if w in REPORT_ONLY else '%.1f' % l)
                   for w, n, f, b, v, l in seen]
+    if args.choices:
+        lines += ['', '## Long choices over a bright scene, measured in the game', '',
+                  'The lowest value in any window of 100 pixels along the words, in focus and not. Text needs 4.5:1.', '', '| Screenshot | Colours | Lowest ratio |', '|---|---|---|']
+        for name, value, fore, back in along_choices(args.choices):
+            lines.append('| `%s` | `#%02x%02x%02x` on `#%02x%02x%02x` | %.2f |' % ((name,) + tuple(fore) + tuple(back) + (value,)))
+            if value < TEXT:
+                failed.append('%s: %.2f' % (name, value))
     text = '\n'.join(lines) + '\n'
     if args.write:
         args.write.parent.mkdir(parents=True, exist_ok=True)

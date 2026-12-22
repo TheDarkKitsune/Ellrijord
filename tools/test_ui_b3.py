@@ -369,6 +369,11 @@ init 999 python:
                     bad += eb3_check_choices(name, len(EB3_CHOICES[items]), style)
                     if size in ('100', 'max'):
                         eb2_take(name)
+                if size in ('125', '150', 'max') and not hc:
+                    yield eb3_menu('long', back='bright')
+                    eb2_focus_named('Tell')
+                    yield 0.3
+                    eb2_take('choice-%s-%s-long-on-bright' % (style, size))
             for items, caption in (('short', "How should I answer?"), ('long', EB3_LINES['story'])):
                 eb3_look(size, style, False)
                 yield eb3_menu(items, caption, who='Tsuki')
@@ -385,6 +390,11 @@ init 999 python:
                 name = 'choice-%s-%s-%s-long' % (style, font, size)
                 bad += eb3_check_choices(name, len(EB3_CHOICES['long']), style)
                 eb2_take(name)
+                # Over a bright scene, for check_ui_contrast.py: long choices, one in focus.
+                yield eb3_menu('long', back='bright')
+                eb2_focus_named('Tell')
+                yield 0.3
+                eb2_take(name + '-on-bright')
             eb2_check('%s, font %s: long choices fit inside their shapes' % (style, font), not bad, bad)
         for hc in (False, True):
             eb3_look('100', style, hc)
