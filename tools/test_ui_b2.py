@@ -1502,7 +1502,8 @@ label _eb2_part_probe:
     python:
         store.main_menu = False
         store.eb2_pairs = []
-    $ store.eb2_todo = [('classic', True, 1.0, 1.0), ('komic', True, 1.0, 1.0), ('classic', False, 1.5, 1.5), ('komic', False, 1.5, 1.5), ('bright', False, 1.0, 1.0), ('fantasy', False, 1.0, 1.0), ('minimal', False, 1.0, 1.0)]
+    $ store.eb2_todo = [('classic', True, 1.0, 1.0), ('komic', True, 1.0, 1.0), ('classic', False, 1.5, 1.5), ('komic', False, 1.5, 1.5), ('bright', False, 1.0, 1.0), ('fantasy', False, 1.0, 1.0), ('minimal', False, 1.0, 1.0),
+                        ('ellrijord', False, 1.0, 1.0), ('ellrijord', True, 1.0, 1.0), ('ellrijord', False, 1.5, 1.5)]
     scene expression "scenes/Hallway.png"
 label _eb2_pair:
     if eb2_todo:
@@ -1520,14 +1521,15 @@ label _eb2_pair:
         pref_set_custom_high_contrast(False)
         eb2_text()
         persistent.pref_dialogue_window_style = 'komic'
-    # Real dialogue over a bright and a dark scene, at the lowest and highest KOMIC opacity.
-    $ store.eb2_todo = [(o, s, n) for o in (0.4, 1.0) for s, n in (('#f6efe2', 'bright'), ('#0b0a12', 'dark'))]
+    # Real dialogue over a bright and a dark scene, at the lowest and highest opacity.
+    $ store.eb2_todo = [(o, s, n, w) for w in ('komic', 'ellrijord') for o in (0.4, 1.0) for s, n in (('#f6efe2', 'bright'), ('#0b0a12', 'dark'))]
 label _eb2_grounds:
     if eb2_todo:
         $ store.eb2_now = eb2_todo.pop(0)
         $ persistent.pref_textbox_opacity = eb2_now[0]
+        $ persistent.pref_dialogue_window_style = eb2_now[3]
         scene expression Solid(eb2_now[1])
-        $ renpy.show_screen('eb2_wait', delay=0.7, shot='say-komic-%d-on-%s' % (eb2_now[0] * 100, eb2_now[2]))
+        $ renpy.show_screen('eb2_wait', delay=0.7, shot='say-%s-%d-on-%s' % (eb2_now[3], eb2_now[0] * 100, eb2_now[2]))
         $ eb2_probe_who(L('st_preview_line'), interact=True)
         $ renpy.hide_screen('eb2_wait')
         jump _eb2_grounds
@@ -1542,7 +1544,8 @@ label _eb2_grounds:
 # The name and text area of the dialogue window: no quick buttons (right), arrow or bottom edge.
 PROBE_BOX = (300, 1080 - 300, 1620, 1080 - 70)
 PROBE_LIMIT = 2.5
-PROBE_PAIRS = ['classic', 'komic', 'classic-high-contrast', 'komic-high-contrast', 'classic-text-150', 'komic-text-150', 'bright', 'fantasy', 'minimal']
+PROBE_PAIRS = ['classic', 'komic', 'classic-high-contrast', 'komic-high-contrast', 'classic-text-150', 'komic-text-150', 'bright', 'fantasy', 'minimal',
+               'ellrijord', 'ellrijord-high-contrast', 'ellrijord-text-150']
 
 
 def compare_preview(shots, style):

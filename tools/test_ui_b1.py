@@ -209,10 +209,11 @@ init 999 python:
     def eb1_check_pause():
         buttons = eb1_buttons('showmenu')
         actions = [b[0] for b in buttons]
-        want = ['Return', 'ShowMenu(save)', 'ShowMenu(load)', 'ShowMenu(inventory_menu)', 'ShowMenu(preferences)',
-                'MainMenu(confirm=True)', 'Quit(confirm=True)']
+        # History since B3 (decision D-B2).
+        want = ['Return', 'ShowMenu(save)', 'ShowMenu(load)', 'ShowMenu(history)', 'ShowMenu(inventory_menu)',
+                'ShowMenu(preferences)', 'MainMenu(confirm=True)', 'Quit(confirm=True)']
         if renpy.has_screen('codex'):
-            want.insert(3, 'ShowMenu(codex)')
+            want.insert(4, 'ShowMenu(codex)')
         eb1_check('pause menu keeps every entry in order', actions == want, actions)
         eb1_check('Return to game has the default focus', bool(buttons) and buttons[0][2], buttons[:1])
 

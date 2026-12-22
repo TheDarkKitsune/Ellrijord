@@ -89,6 +89,9 @@ SHOTS = [
     ('KOMIC choice, high contrast', 'choice-komic-high-contrast', (770, 240, 1150, 300), TEXT),
     ('KOMIC dialogue at 40% over white', 'say-komic-40-on-bright', (440, 930, 1400, 1000), TEXT),
     ('KOMIC dialogue at 40% over black', 'say-komic-40-on-dark', (440, 930, 1400, 1000), TEXT),
+    ('Ellrijord dialogue at 40% over white', 'say-ellrijord-40-on-bright', (340, 805, 1400, 870), TEXT),
+    ('Ellrijord dialogue at 40% over black', 'say-ellrijord-40-on-dark', (340, 805, 1400, 870), TEXT),
+    ('Ellrijord dialogue, high contrast', 'probe-say-ellrijord-high-contrast', (340, 805, 1400, 870), TEXT),
 ]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
