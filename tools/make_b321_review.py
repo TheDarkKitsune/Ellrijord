@@ -96,7 +96,10 @@ def main():
         Image.open(p).convert('RGB').save(DOCS / 'screens' / (p.stem + '.jpg'), quality=90)
     (DOCS / 'reports').mkdir()
     for part in ('b3b', 'b3', 'settings', 'compat', 'isolation'):
-        shutil.copyfile(args.run / part / 'report.json', DOCS / 'reports' / (part + '.json'))
+        words = (args.run / part / 'report.json').read_text(encoding='utf-8')
+        words = re.sub(r'[A-Za-z]:(?:\\\\|\\|/)+Users(?:\\\\|\\|/)+[^\\/\s"\']+', '~', words)
+        json.loads(words)
+        (DOCS / 'reports' / (part + '.json')).write_text(words, encoding='utf-8', newline='\n')
     for p in sorted(args.run.glob('*.txt')):
         # The commit and each suite's own words, without this computer's folders.
         words = p.read_text(encoding='utf-8', errors='replace').replace(str(ROOT), '.').replace(ROOT.as_posix(), '.')

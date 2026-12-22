@@ -10,8 +10,9 @@
 ##   * With a controller, a button opens the game's on-screen keyboard.
 
 define EUI_NAME_LONGEST = 20
-define EUI_NAME_OTHER = BrightnessMatrix(-0.12) * SaturationMatrix(0.55)      # the character who isn't chosen
-define EUI_NAME_NEAR = BrightnessMatrix(-0.03) * SaturationMatrix(0.85)       # and with the pointer on them
+# Tinted, not made darker with BrightnessMatrix: that takes the same amount from every colour and turns their dark clothes black.
+define EUI_NAME_OTHER = TintMatrix("#a8a5b2") * SaturationMatrix(0.6)     # the character who isn't chosen
+define EUI_NAME_NEAR = TintMatrix("#e2e0e8") * SaturationMatrix(0.85)     # and with the pointer on them
 # Letters and signs that Cinzel, Cinzel Decorative, Lora and Nunito all have (checked by tools/test_ui_b3b.py).
 define EUI_NAME_SHOWN = ("0020-007E 00A1-00AC 00AE-00B4 00B6-0107 010A-0113 0116-011B 011E-0123 0126-0127 012A-012B 012E-0132 "
     "0136-0137 0139-0148 014A-014D 0150-015B 015E-0167 016A-016B 016E-017E 0192 0218-021B 1E80-1E85 1EF2-1EF3 2018-201A 201C-201E")
