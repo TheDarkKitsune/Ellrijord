@@ -90,8 +90,7 @@ SHOTS = [
     ('KOMIC dialogue at 40% over white', 'say-komic-40-on-bright', (440, 930, 1400, 1000), TEXT),
     ('KOMIC dialogue at 40% over black', 'say-komic-40-on-dark', (440, 930, 1400, 1000), TEXT),
 ]
-# Reported, not enforced: the normal KOMIC window over a bright scene belongs to the dialogue phase (B3).
-REPORT_ONLY = ('KOMIC dialogue at 40% over white', 'KOMIC dialogue at 40% over black')
+REPORT_ONLY = ()
 
 
 def measure(path, box):
@@ -115,6 +114,38 @@ def measure(path, box):
     return fore, back, ratio(fore, back)
 
 
+def komic():
+    """[(theme, what, fore, back, ratio, limit)]: KOMIC's words where its glow is weakest behind them, over a pure white
+    scene. Narration can fill the whole area, so that is what is measured; a name stands in the middle of its top line."""
+    import numpy as np
+    from PIL import Image
+    text = (ROOT / 'game/ui_kit/eui_dialogue.rpy').read_text(encoding='utf-8')
+    number = lambda name: float(re.search(r'define %s = ([0-9.]+)' % name, text).group(1))
+    side, edge = (int(v) for v in re.search(r'EUI_KOMIC_WINDOW = \((\d+), (\d+)\)', text).groups())
+    glow = np.asarray(Image.open(ROOT / 'game/gui/ellrijord/komic/window.png').getchannel('A')).astype(float) / 255
+    height, top, bottom, width = [int(number('EUI_KOMIC_' + n)) for n in ('HEIGHT', 'PAD_TOP', 'PAD_BOTTOM', 'WIDTH')]
+    row = lambda y: y if y < edge else (edge if y < height - edge else glow.shape[0] - (height - y))
+    col = lambda x: x if x < side else (side if x < 1920 - side else glow.shape[1] - (1920 - x))
+    rows, left = [], (1920 - width) // 2
+    for opacity in (0.4, 0.6, 0.8, 1.0):
+        faint = number('EUI_KOMIC_FAINTEST')
+        strength = opacity if opacity >= 0.8 else faint + (opacity - 0.4) / 0.4 * (0.8 - faint)
+        # Letters start a few pixels inside the area.
+        weakest = min(glow[row(y), col(x)] for y in range(top + 6, height - bottom - 6, 2) for x in range(left + 4, left + width - 4, 4)) * strength
+        grey = round(255 * (1 - weakest))
+        rows.append(('KOMIC', 'Dialogue at %d%% opacity, weakest spot, white scene' % (opacity * 100), '#f8fcff', '#%02x%02x%02x' % ((grey,) * 3),
+                     ratio((248, 252, 255), (grey,) * 3), TEXT))
+    for name, what in (('choice', 'Story choice, white scene'), ('choice_hover', 'Story choice in focus, white scene')):
+        art = Image.open(ROOT / ('game/gui/ellrijord/komic/%s.png' % name)).convert('RGBA')
+        r_, g_, b_, a_ = art.getpixel((art.width // 2, art.height // 2))
+        back = tuple(round(v * a_ / 255 + 255 * (1 - a_ / 255)) for v in (r_, g_, b_))
+        rows.append(('KOMIC', what, '#f8fcff', '#%02x%02x%02x' % back, ratio((248, 252, 255), back), TEXT))
+        if name == 'choice_hover':
+            rows.append(('KOMIC', 'Coral edge of the choice in focus', '#ba464c', '#%02x%02x%02x' % back, ratio((186, 70, 76), back), EDGE))
+            rows.append(('KOMIC', 'Cream edge of the choice in focus', '#fffaf4', '#%02x%02x%02x' % back, ratio((255, 250, 244), back), EDGE))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots', type=Path)
@@ -128,6 +159,10 @@ def main():
         rows.append((theme, what, colour(fore), colour(back), value, limit))
         if value < limit:
             failed.append('%s, %s: %.2f' % (theme, what, value))
+    for row in komic():
+        rows.append(row)
+        if row[4] < row[5]:
+            failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
     if args.shots:
         for what, name, box, limit in SHOTS:
             fore, back, value = measure(args.shots / (name + '.png'), box)
