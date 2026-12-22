@@ -810,8 +810,17 @@ init 999 python:
         # From the main menu: out goes back there, and loading needs no question because no story is running.
         yield eb4_open('main_menu', 1.0)
         store.main_menu = True
+        # The menu's note about its music goes when another screen takes the menu's place.
+        for menu in ('extra_credits_board', 'preferences'):
+            renpy.show_screen('eui_now_playing', text='Now playing: a test')
+            eb4.do = ShowMenu(menu)
+            yield 0.9
+            eb2_check('the "Now playing" note is not over ' + menu, renpy.get_screen(menu) and not renpy.get_screen('eui_now_playing'), sorted(renpy.get_showing_tags('screens')))
+            yield eb4_open('main_menu', 1.0)
+        renpy.show_screen('eui_now_playing', text='Now playing: a test')
         eb4.do = ShowMenu('load')
         yield 0.9
+        eb2_check('the "Now playing" note is not over it', not renpy.get_screen('eui_now_playing'))
         eb2_check('load opens from the main menu', renpy.get_screen('load') and L('st_back_main_menu') in eb4_words('load'), sorted(renpy.get_showing_tags('screens')))
         eb2_take('load-from-main-menu')
         yield eb4_key(EB4_ESC, 1.0)

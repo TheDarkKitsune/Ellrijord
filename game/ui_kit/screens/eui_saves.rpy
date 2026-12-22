@@ -226,7 +226,9 @@ screen eui_saves(mode, sv_kind, sv_page):
     $ sv_out_w = eui_pill_width(sv_out_label, "md", 268)
     $ sv_do = L("save_now") if mode == "save" else L("confirm_load_yes")
 
+    # The main menu's "Now playing" note would sit over the title. From there this screen replaces the menu.
     on "show" action Hide("eui_now_playing")
+    on "replace" action Hide("eui_now_playing")
     use eui_backdrop()
     use eui_chrome(L("pause_save") if mode == "save" else L("pause_load"), "journal")
     fixed:

@@ -35,7 +35,7 @@ screen preferences():
     on "show" action [Function(ensure_visual_pref_defaults), Function(pref_disable_engine_high_contrast),
                       Function(pref_refresh_accessibility_styles), Function(eui_settings_opened), Hide("eui_now_playing")]
     on "replace" action [Function(ensure_visual_pref_defaults), Function(pref_disable_engine_high_contrast),
-                         Function(pref_refresh_accessibility_styles), Function(eui_settings_opened)]
+                         Function(pref_refresh_accessibility_styles), Function(eui_settings_opened), Hide("eui_now_playing")]
     # An unfinished remap (one that left a required action without a button) is dropped on the way out, and says so.
     on "hide" action Function(eui_remap_leave, st_remapper)
     on "replaced" action Function(eui_remap_leave, st_remapper)

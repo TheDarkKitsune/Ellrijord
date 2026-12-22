@@ -83,7 +83,9 @@ screen extra_credits_board(back="main_menu"):
     $ cr_label = L("cr_back_extras") if back == "extra_menu" else L("st_back_main_menu") if main_menu else L("st_back_game")
     $ cr_back_w = eui_pill_width(cr_label, "md", 300)
 
+    # The main menu's "Now playing" note would sit over the title. From there this screen replaces the menu.
     on "show" action Hide("eui_now_playing")
+    on "replace" action Hide("eui_now_playing")
     use eui_backdrop()
 
     frame:
