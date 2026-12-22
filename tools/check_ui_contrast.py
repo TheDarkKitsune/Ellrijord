@@ -196,11 +196,11 @@ def along_choices(shots):
             continue
         image = Image.open(path).convert('RGB')
         a = np.asarray(image).astype(float)
-        # Rows of a choice: most of the text area differs from the bright scene around it.
+        # Rows of a choice: its surface differs from the bright scene around it (white letters hardly do).
         half = 500 if '-classic' in path.name else 300
         x0, x1 = 960 - half, 960 + half
         scene = np.array([0xfb, 0xf7, 0xee], float)
-        inside = (np.abs(a[:880, x0:x1] - scene).max(axis=2) > (40 if '-ellrijord' not in path.name else 2)).mean(axis=1) > 0.6
+        inside = (np.abs(a[:880, x0:x1] - scene).max(axis=2) > (40 if '-ellrijord' not in path.name else 2)).mean(axis=1) > 0.3
         bands, start = [], None
         for y, on in enumerate(list(inside) + [False]):
             if on and start is None:
@@ -210,11 +210,14 @@ def along_choices(shots):
                     bands.append((start + 14, y - 14))
                 start = None
         worst = None
+        if len(bands) != 3:
+            raise SystemExit('%s: expected three choices, found %s' % (path.name, bands))
         for top, bottom in bands:
+            letters = measure(path, (x0, top, x1, bottom))[0]
             for x in range(x0, x1, 100):
                 fore, back, value = measure(path, (x, top, x + 100, bottom))
-                # Windows without letters say nothing.
-                if value > 2.5 and (worst is None or value < worst[1]):
+                # Windows without letters, or with no more than the soft edge of one, say nothing.
+                if ratio(fore, letters) < 1.3 and (worst is None or value < worst[1]):
                     worst = (path.stem, value, fore, back)
         rows.append(worst or (path.stem, 0.0, (0, 0, 0), (0, 0, 0)))
     return rows
