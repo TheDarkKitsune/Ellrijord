@@ -394,6 +394,10 @@ init 999 python:
                 eb2_focus_named('Wait')
                 yield 0.3
                 eb2_take('choice-%s%s-on-%s' % (style, '-high-contrast' if hc else '', back))
+                yield eb3_menu('long', back=back)
+                eb2_focus_named('Tell')
+                yield 0.3
+                eb2_take('choice-%s%s-long-on-%s' % (style, '-high-contrast' if hc else '', back))
         renpy.set_physical_size((1280, 720))
         yield 0.5
         bad = []

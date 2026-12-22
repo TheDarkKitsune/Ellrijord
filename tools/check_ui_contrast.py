@@ -146,6 +146,39 @@ def komic():
     return rows
 
 
+def classic():
+    """The same for Classic: its words, names and focused choice where the art is weakest behind them, over pure white."""
+    import numpy as np
+    from PIL import Image
+    folder = ROOT / 'game/gui/ellrijord/classic'
+    window = np.asarray(Image.open(folder / 'window.png').convert('RGBA')).astype(float)[120:250]
+    focus = np.asarray(Image.open(folder / 'choice_hover.png').convert('RGBA')).astype(float)[14:56]
+    idle = np.asarray(Image.open(ROOT / 'game/gui/clean_ui/gui/button/choice_idle_background.png').convert('RGBA')).astype(float)[14:56]
+
+    def over(art, x0, x1, scene, pick):
+        part = art[:, x0:x1]
+        seen = (part[..., 0] * part[..., 3] + scene * (255 - part[..., 3])) / 255
+        return (int(round(float(pick(seen)))),) * 3
+    code = lambda c: '#%02x%02x%02x' % c
+    rows = []
+    at = lambda x: int(x * 1905 / 1920)
+    for what, fore, x0, x1 in (('Dialogue, weakest spot (x 402 to 1634), white scene', '#f6f1ee', 402, 1634),
+                               ("Speaker's name (x 640 to 1280), white scene", '#ff82d7', 640, 1280)):
+        back = over(window, at(x0), at(x1), 255, np.max)
+        rows.append(('Classic', what, fore, code(back), ratio(rgb(fore), back), TEXT))
+    # The band along the bottom of the screen lies over the last line and dims words and window alike (letters end at y 1002).
+    band = np.asarray(Image.open(ROOT / 'game/gui/clean_ui/gui/quickmenu_ui.png').convert('RGBA')).astype(float)
+    keep = 1 - band[1002 - (1080 - band.shape[0]), :, 3].max() / 255
+    fore, back = [tuple(int(round(v * keep)) for v in c) for c in (rgb('#f6f1ee'), over(window, at(402), at(1634), 255, np.max))]
+    rows.append(('Classic', 'Dialogue, last line under the bottom band, white scene', code(fore), code(back), ratio(fore, back), TEXT))
+    back = over(focus, 80, 830, 255, np.max)
+    rows.append(('Classic', 'Story choice in focus, weakest spot, white scene', '#ffffff', code(back), ratio((255,) * 3, back), TEXT))
+    for name, scene in (('white', 255), ('black', 0)):
+        a, b = over(focus, 440, 470, scene, np.mean), over(idle, 440, 470, scene, np.mean)
+        rows.append(('Classic', 'Choice in focus beside one that is not, middle, %s scene' % name, code(a), code(b), ratio(a, b), EDGE))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots', type=Path)
@@ -159,7 +192,7 @@ def main():
         rows.append((theme, what, colour(fore), colour(back), value, limit))
         if value < limit:
             failed.append('%s, %s: %.2f' % (theme, what, value))
-    for row in komic():
+    for row in komic() + classic():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
