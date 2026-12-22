@@ -13,6 +13,7 @@ DLC pages and future features. Nothing in it is player-visible until a screen us
 | `game/ui_kit/eui_motion.rpy` | -26 | `eui_motion()` (honours reduced motion), `eui_lift`, transforms `eui_fade_in`, `eui_slide_in`, `eui_pop_in`, `eui_toast_motion`, `eui_backdrop_fade` |
 | `game/ui_kit/eui_styles.rpy` | offset -20, then 1 | `eui_*` styles: text roles, capsule buttons of every size, tabs, rows, choice, cards, toggles, sliders, frames |
 | `game/ui_kit/eui_widgets.rpy` | -15 | Screens to `use`: chrome, panels, controls, display pieces |
+| `game/ui_kit/eui_dialogue.rpy` | -15, then 1 | Dialogue and choices (B3): how tall a line needs its window, lines and choice lists that scroll, KOMIC's look and quick menu |
 | `game/ui_kit/eui_build.rpy` | 0 | Build rules: `game/ui_kit/dev/**` and the asset notes are left out of distributions |
 | `game/ui_kit/screens/eui_main_menu.rpy` | -15 | The main menu (B1); the old one is `main_menu_legacy` |
 | `game/ui_kit/screens/eui_overlays.rpy` | -15 | `confirm`, `notify` and the pause menu `showmenu` (B1); the old ones are `*_legacy` |
@@ -233,6 +234,7 @@ python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pas
 python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/before
 python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
 python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1 [--part NAME ...]
+python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3 [--part NAME ...]
 python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots
 python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
@@ -246,9 +248,27 @@ python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEF
 - a release simulation, and lint with the dev folder removed
 
 `test_ui_b2.py` does the same for Settings, in short parts that can be run alone (`--list` names them).
+`test_ui_b3.py` plays the story's dialogue, choices and quick menu in both styles; `--game` runs it against an older checkout.
 `capture_ui_before.py` records every current screen in both routes, as the baseline for side-by-side
 comparison. `test_ui_b1.py` checks the B1 screens' behaviour and captures them (see the B1 section of
 `docs/UI_PASS2_STATUS.md`). `make_before_after.py` builds the side-by-side review sheets.
+
+## Dialogue and choices
+
+`screen say`, `screen choice` and `screen quick_menu` are in `game/screens.rpy`; the parts they share with the Settings
+preview are in `eui_dialogue.rpy`.
+
+- **Room for the words.** `eui_say_layout(who, what, adjustment)` measures the line at the player's size, spacing and font.
+  The window grows upwards to at most `EUI_SAY_TALLEST` (`EUI_SAY_TALLEST_ASKING` while choices show).
+- **A line that needs more turns its pages.** Continue shows the next page and moves the story on only from the last
+  one, whichever way it is pressed. Up and down, or the wheel, move by a line. Auto-forward gives each page its reading time.
+- **Choices** come from `eui_choice_layout`: one width for all, heights from their words, and a list that scrolls when it is
+  too tall. They stop above the question.
+- **KOMIC's look** is `eui_komic_window()`, `eui_komic_text()` and `eui_komic_choice()`. Change it there, and the story and
+  the preview both follow. Its glow never gets fainter than `EUI_KOMIC_FAINTEST`, which keeps text at 4.5:1 over white.
+- **One quick menu.** `quick_menu` draws the one of the chosen style. Never add buttons to `screen say`.
+- **A scrolling area needs a new key for each line or menu** (`for ... index id(...)`), or Ren'Py opens the next one where
+  the last was left.
 
 ## Known limits
 
