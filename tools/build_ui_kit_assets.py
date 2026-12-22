@@ -6,10 +6,12 @@
 Inputs (read only):
   * Ellrijord_UI_Redesign_Pass2_Claude_Kit/ui_src/Ellrijord_UI_Kit/PNG_2x  (the original components)
   * game/gui/menu/mainmenu_bg*.png                                          (the game's own menu art)
+  * game/gui/KOMIC/*                                                        (the KOMIC style's own art)
 
 Outputs:
   * game/gui/ellrijord/<Folder>/<name>.png  unmodified copies of the curated kit PNG_2x files
   * game/gui/ellrijord/derived/*            assets built from the kit by this script, never edited by hand
+  * game/gui/ellrijord/komic/*              the KOMIC art made stretchable and completed
   * game/gui/ellrijord/assets.json          sha256 + source of every output
   * game/gui/ellrijord/PROVENANCE.md        human-readable provenance
 
@@ -82,6 +84,7 @@ HC = dict(
 )
 
 BOARD = 4.0 / 3.0  # the boards use a 1440x810 grid; the game canvas is 1920x1080
+KOMIC_WINDOW = (620, 110)     # the glow's side and top/bottom parts, in game pixels (EUI_KOMIC_WINDOW in eui_dialogue.rpy)
 TWO_X = 2.0        # everything below is drawn in PNG_2x pixels
 
 
@@ -541,6 +544,81 @@ def high_contrast_assets():
     return out
 
 
+KOMIC = ROOT / 'game/gui/KOMIC'
+KOMIC_CORAL, KOMIC_PINK = (186, 70, 76), (222, 150, 170)     # its choice and quick-button edges
+
+
+def komic_assets():
+    """KOMIC's own window glow, choice pill and quick buttons, made to fit any amount of text (UI Pass 2 B3)."""
+    out = {}
+
+    # The window: textbox.png's glow cut at its darkest row and column, so it can stretch there. 1x artwork.
+    art = Image.open(KOMIC / 'textbox.png').convert('RGBA')
+    side, edge = KOMIC_WINDOW
+    cx, cy = art.width // 2, 110      # 110 is the darkest row
+    alpha = np.asarray(art.getchannel('A')).astype('float32')
+    # Smoothed first: the painted glow's grain would become streaks where it stretches.
+    spread = np.exp(-np.arange(-12, 13) ** 2 / 50.0)
+    spread /= spread.sum()
+    for axis in (0, 1):
+        pad = [(12, 12) if i == axis else (0, 0) for i in (0, 1)]
+        alpha = np.apply_along_axis(np.convolve, axis, np.pad(alpha, pad, mode='edge'), spread, 'valid').astype('float32')
+    fit = lambda a, w, h: np.asarray(Image.fromarray(a, 'F').resize((w, h), Image.LANCZOS))
+    rows = np.concatenate([fit(alpha[:cy + 1, :], art.width, edge), fit(alpha[cy:cy + 1, :], art.width, 2), fit(alpha[cy:, :], art.width, edge)])
+    full = np.concatenate([fit(rows[:, :cx + 1], side, rows.shape[0]), fit(rows[:, cx:cx + 1], 2, rows.shape[0]), fit(rows[:, cx:], side, rows.shape[0])], axis=1)
+    glow = Image.new('RGBA', (full.shape[1], full.shape[0]), (0, 0, 0, 0))
+    glow.putalpha(Image.fromarray(full.clip(0, 255).round().astype('uint8')))
+    out['window'] = (glow, 'KOMIC/textbox.png', 'the window glow, stretchable in the middle; 1x')
+
+    # Story choices: the pill at more than 75% black, with an edge that shows on dark scenes; coral and cream in focus.
+    size, r = (240, 176), 84
+    box = (0, 0) + size
+    white, cream = (255, 255, 255), C['paper']
+    out['choice'] = (over(with_alpha(box_shape(size, box, r, (10, 9, 14)), 0.88), with_alpha(ring(size, box, r, -4, 4, white), 0.6)),
+                     'KOMIC/Buttons/choice_idle.png', 'story choice')
+    out['choice_hover'] = (over(with_alpha(box_shape(size, box, r, (22, 16, 24)), 0.97), ring(size, box, r, -11, 11, KOMIC_CORAL),
+                                ring(size, box, r, -15, 4, cream)),
+                           'KOMIC/Buttons/choice_hover.png', 'story choice in focus')
+
+    # Quick buttons: the original line icons on their disc, without the tiny English words the hover art had under
+    # them (mirrored on Back). Quick save, quick load and the menu had no KOMIC art: same line, same disc.
+    n = 144
+    def glyph(name):
+        im = Image.open(KOMIC / 'QuickMenuButtons' / ('btn_' + name + '_idle.png')).convert('RGBA').crop((4, 6, 76, 78))
+        a = np.asarray(im).astype(float)
+        dark = np.clip((255 - a[..., 0]) / 199.0, 0, 1) * (a[..., 3] > 210)
+        return Image.fromarray((dark * 255).round().astype('uint8')).resize((n, n), Image.LANCZOS)
+
+    def quick(g):
+        """The same icon a little smaller, up and to the left, with a bolt beside it."""
+        small, m = g.resize((116, 116), Image.LANCZOS), Image.new('L', (n, n), 0)
+        m.paste(small, (4, 8))
+        cut, bolt = Image.new('L', (n * SS, n * SS), 0), Image.new('L', (n * SS, n * SS), 0)
+        pts = [(x * SS, y * SS) for x, y in ((106, 64), (84, 98), (98, 98), (90, 124), (116, 86), (101, 86), (110, 64))]
+        ImageDraw.Draw(cut).line(pts + pts[:1], fill=255, width=12 * SS, joint='curve')
+        for d in (ImageDraw.Draw(cut), ImageDraw.Draw(bolt)):
+            d.polygon(pts, fill=255)
+        return ImageChops.lighter(ImageChops.subtract(m, cut.reduce(SS)), bolt.reduce(SS))
+
+    lines = Image.new('L', (n, n), 0)
+    for y in (52, 72, 92):
+        lines = ImageChops.lighter(lines, mask((n, n), (46, y - 3.5, 98, y + 3.5), 3.5))
+    icons = dict(auto=glyph('continue'), skip=glyph('skip'), save=glyph('save'), load=glyph('load'), settings=glyph('options'), menu=lines)
+    icons['back'] = icons['auto'].transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    icons['quick_save'], icons['quick_load'] = quick(icons['save']), quick(icons['load'])
+    ink, mid, rad = (40, 34, 42), (n / 2, n / 2), 64
+    for name, g in icons.items():
+        for state in ('idle', 'hover') + (('selected',) if name in ('auto', 'skip') else ()):
+            if state == 'idle':
+                disc = over(with_alpha(circle((n, n), mid, rad, white), 0.86), with_alpha(ring((n, n), (8, 8, 136, 136), 64, -3, 3, ink), 0.5))
+            elif state == 'hover':
+                disc = circle((n, n), mid, 71, white, KOMIC_CORAL, 8)
+            else:
+                disc = circle((n, n), mid, 69, (248, 205, 215), ink, 6)
+            out['quick_{}_{}'.format(name, state)] = (paint(disc, g, ink), 'KOMIC/QuickMenuButtons', 'quick menu, ' + name.replace('_', ' ') + ', ' + state)
+    return out
+
+
 def backdrops():
     """Pre-blurred main-menu art (board: blur 10 at 1440x810 = 13.3 at 1920x1080)."""
     out = {}
@@ -613,6 +691,10 @@ def build(out_dir):
         save_png(img, out_dir / 'high_contrast' / (name + '.png'))
         record('high_contrast/{}.png'.format(name), 'drawn', 'high-contrast palette', 'high-contrast ' + name.replace('_', ' '))
 
+    for name, (img, source, note) in sorted(komic_assets().items()):
+        save_png(img, out_dir / 'komic' / (name + '.png'))
+        record('komic/{}.png'.format(name), 'komic', source, note)
+
     for name, (img, note) in sorted(backdrops().items()):
         path = out_dir / 'derived' / (name + '.jpg')
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -642,9 +724,10 @@ def write_provenance(out_dir, rows, records):
         '  at their own period instead of stretching). {} files.'.format(len(kinds.get('crop', []))),
         '* **drawn**: states the kit does not ship, drawn from the kit CSS and the Pass 2 board helpers.',
         '  {} files.'.format(len(kinds.get('drawn', []))),
+        '* **komic**: the KOMIC style\'s own art (game/gui/KOMIC) made stretchable and completed. {} files.'.format(len(kinds.get('komic', []))),
         '* **blur**: pre-blurred copies of the game\'s own main-menu art. {} files.'.format(len(kinds.get('blur', []))),
         '',
-        'All PNGs are 2x; the game loads them with `oversample=2`, so their logical size is half the pixel size.',
+        'All PNGs are 2x (`komic/window.png` is 1x); the game loads them with `oversample=2`, so their logical size is half the pixel size.',
         '',
         '## Drawing check',
         '',

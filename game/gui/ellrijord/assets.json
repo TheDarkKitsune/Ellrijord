@@ -1664,6 +1664,167 @@
    "sha256": "876177f655b61286744335cea7820fad2f204c37d4076e04f77339c098fc0b39"
   },
   {
+   "path": "komic/choice.png",
+   "kind": "komic",
+   "source": "KOMIC/Buttons/choice_idle.png",
+   "note": "story choice",
+   "sha256": "dbd40e882ec7f2ac2eee68b71315071554c2bd56a7283f6e5c56febebdd49f4a"
+  },
+  {
+   "path": "komic/choice_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/Buttons/choice_hover.png",
+   "note": "story choice in focus",
+   "sha256": "86d92e8cb002d7ef6494b131aab5c67a15faafa6cb557455017b0d4c945b7eca"
+  },
+  {
+   "path": "komic/quick_auto_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, auto, hover",
+   "sha256": "783a685286fe27ac59cf7f1a6c6d8db6177cda02ce3b0caf84484c1600cd5640"
+  },
+  {
+   "path": "komic/quick_auto_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, auto, idle",
+   "sha256": "c294c1a6ec0553233ce5882584340fc52b54e6d2c898018efc9a1265ecd0dff0"
+  },
+  {
+   "path": "komic/quick_auto_selected.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, auto, selected",
+   "sha256": "fc5c4f915d3381a43a4ea65dfe52e8c6bf7742081484136536dfc8614f160374"
+  },
+  {
+   "path": "komic/quick_back_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, back, hover",
+   "sha256": "65a8205c35259c847c2be3fd5a6bb86aff553d2702c9a2e9c947fb40862af506"
+  },
+  {
+   "path": "komic/quick_back_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, back, idle",
+   "sha256": "7a24581007e3200eb9dc0eb8656e9d31411b32ddcba35a85ef62c1f003a582e7"
+  },
+  {
+   "path": "komic/quick_load_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, load, hover",
+   "sha256": "38b5a1466c953b44ee2cfdf13f6c0f4c7b8ac3942bd9252d23f6438f317ce0dd"
+  },
+  {
+   "path": "komic/quick_load_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, load, idle",
+   "sha256": "42704c70b24aab5bad783ce5108d3f6055a13f56bc6b12e2930b3168d9a4a965"
+  },
+  {
+   "path": "komic/quick_menu_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, menu, hover",
+   "sha256": "c40bfda5b6ecc8bc2bd7caa72cec58b2c1edd942d4eeab8d84ebdc63ee7b64cb"
+  },
+  {
+   "path": "komic/quick_menu_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, menu, idle",
+   "sha256": "ddecb53028ce5eeffd7a735596d1fbbb0ddc497ed46f8663c12dfe6c5e7b4ce3"
+  },
+  {
+   "path": "komic/quick_quick_load_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, quick load, hover",
+   "sha256": "6424395de26e6732426849448f8d127f9aa0c65919d6e149cdca5d91f3f63599"
+  },
+  {
+   "path": "komic/quick_quick_load_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, quick load, idle",
+   "sha256": "9ec20c600260f85f973160b34f774c49d43429643b5ac7d01911966529c1eec9"
+  },
+  {
+   "path": "komic/quick_quick_save_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, quick save, hover",
+   "sha256": "9e760da981c102e58531f0e07fc441d8b8dfce4380fbd5b924e0fae6caf4a8f0"
+  },
+  {
+   "path": "komic/quick_quick_save_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, quick save, idle",
+   "sha256": "09aa6df5dc94bffa860eb2164f0b481983a4c698887dec93dc24dc070f52313d"
+  },
+  {
+   "path": "komic/quick_save_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, save, hover",
+   "sha256": "1cbbf771cdaab14f00ca4e40350cbd93689ed2d43c2e7a5704252381413ca9c3"
+  },
+  {
+   "path": "komic/quick_save_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, save, idle",
+   "sha256": "e16ad52003c33b679d76e11e2ffecd9e8f4ee577cc7c436415718108ad091294"
+  },
+  {
+   "path": "komic/quick_settings_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, settings, hover",
+   "sha256": "bc1f39729d12010392e57bc0be0093c0ef2812bd5dee91213deeec18dac6eb1e"
+  },
+  {
+   "path": "komic/quick_settings_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, settings, idle",
+   "sha256": "05dc9b1848a488e7320c5f264590a5d30479c6df18571617061215dc85fdcac4"
+  },
+  {
+   "path": "komic/quick_skip_hover.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, skip, hover",
+   "sha256": "2900e890476f3060627ac348a65f5c76527ea3691adba5d4fa3534069ae79183"
+  },
+  {
+   "path": "komic/quick_skip_idle.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, skip, idle",
+   "sha256": "5fb853d0a54b111d76432f124cdc9f69bb89a142758eef334996a0ae17a44f56"
+  },
+  {
+   "path": "komic/quick_skip_selected.png",
+   "kind": "komic",
+   "source": "KOMIC/QuickMenuButtons",
+   "note": "quick menu, skip, selected",
+   "sha256": "4f3ab665ce150df9d29c0ea50eeb495a13b3571c74e600c506a0dfb484700ce6"
+  },
+  {
+   "path": "komic/window.png",
+   "kind": "komic",
+   "source": "KOMIC/textbox.png",
+   "note": "the window glow, stretchable in the middle; 1x",
+   "sha256": "608cd92f4ae51acee918b8067330453d036ce87d783e9374093d2684ad384187"
+  },
+  {
    "path": "derived/backdrop_dark.jpg",
    "kind": "blur",
    "source": "game/gui/menu",
