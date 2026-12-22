@@ -1,7 +1,7 @@
 ## UI Pass 2, B3: the player's name and character, in the kit style. It replaces script.rpy's mc_profile_setup (kept there
 ## as mc_profile_setup_legacy) and does the same work: set_mc_gender(), finalize_mc_profile(), mc_profile_done.
 ##
-##   * An empty name still means the character's own, Akari or Kaito; now the screen says so.
+##   * The name starts empty. An empty name means the character's own, Akari or Kaito, and the screen says so.
 ##   * A name the story couldn't show is refused, with the reason, before it can be confirmed: no letter or digit in it, or
 ##     letters that the dialogue fonts don't have. Braces and square brackets, which Ren'Py reads as code, can't be typed.
 ##   * Choosing the other character keeps a name the player typed.
@@ -10,7 +10,8 @@
 ##   * With a controller, a button opens the game's on-screen keyboard.
 
 define EUI_NAME_LONGEST = 20
-define EUI_NAME_DEFAULTS = ("Akari", "Kaito", "Feniks")     # names nobody typed: the two characters' and the start value
+define EUI_NAME_OTHER = BrightnessMatrix(-0.12) * SaturationMatrix(0.55)      # the character who isn't chosen
+define EUI_NAME_NEAR = BrightnessMatrix(-0.03) * SaturationMatrix(0.85)       # and with the pointer on them
 # Letters and signs that Cinzel, Cinzel Decorative, Lora and Nunito all have (checked by tools/test_ui_b3b.py).
 define EUI_NAME_SHOWN = ("0020-007E 00A1-00AC 00AE-00B4 00B6-0107 010A-0113 0116-011B 011E-0123 0126-0127 012A-012B 012E-0132 "
     "0136-0137 0139-0148 014A-014D 0150-015B 015E-0167 016A-016B 016E-017E 0192 0218-021B 1E80-1E85 1EF2-1EF3 2018-201A 201C-201E")
@@ -48,17 +49,16 @@ init -15 python:
     def eui_name_default(gender=None):
         return "Akari" if (gender or store.mc_gender) == "female" else "Kaito"
 
-    _eui_name_kept = [None]
+    def eui_name_start():
+        """When the screen opens: nobody has typed the name that is there, so the field is empty."""
+        if not store.mc_profile_done and store.mc_first_name in ("Akari", "Kaito"):
+            store.mc_first_name = ""
 
-    def eui_name_keep():
-        """Before the character changes: remember a name the player typed (set_mc_gender puts the default in its place)."""
-        name = store.mc_first_name or ""
-        _eui_name_kept[0] = name if eui_name_clean(name) and name not in EUI_NAME_DEFAULTS else None
-
-    def eui_name_restore():
-        if _eui_name_kept[0]:
-            store.mc_first_name = _eui_name_kept[0]
-        _eui_name_kept[0] = None
+    def eui_name_choose(gender):
+        """The other character. What the player typed stays; set_mc_gender() would put the character's own name there."""
+        typed = store.mc_first_name
+        set_mc_gender(gender)
+        store.mc_first_name = typed
 
     def eui_name_focus(wid):
         """Move the keyboard's focus. The engine only notes "keyboard" when it moves the focus itself."""
@@ -158,17 +158,22 @@ screen eui_profile_character(gender, art, pronouns, button_id, hovered_gender=No
         id button_id
         style "empty"
         xysize (560, 876)
-        action [Function(eui_name_keep), Function(set_mc_gender, gender), Function(eui_name_restore)]
+        action Function(eui_name_choose, gender)
         hovered SetScreenVariable("hovered_gender", gender)
         unhovered SetScreenVariable("hovered_gender", None)
         selected _on
         alt eui_spoken(_shown, pronouns, L("name_chosen") if _on else None)
         fixed:
+            if _on:
+                # The chosen one stands on a card that ends behind the name: a veil of light with a rose edge. The night sky still shows through.
+                add eui_frame("round12", tint="#c9a6ff", alpha=0.20) pos (44, 40) xysize (472, 800)
+                add eui_frame("focus_round") pos (44, 40) xysize (472, 800)
             if art is not None:
                 if _on and not eui_reduced_motion():
                     for _x, _y in ((-3, 0), (3, 0), (0, -3), (0, 3)):
                         add Transform(art, fit="contain", xalign=0.5, yalign=1.0, xsize=560, ysize=876, xoffset=_x, yoffset=_y, matrixcolor=TintMatrix("#ba7dff")) at profile_glow_pulse
-                add Transform(art, fit="contain", xalign=0.5, yalign=1.0, xsize=560, ysize=876, alpha=(1.0 if _on or hovered_gender == gender else 0.6))
+                # The other one is solid too: a little darker and less coloured, and less so under the pointer.
+                add Transform(art, fit="contain", xalign=0.5, yalign=1.0, xsize=560, ysize=876, matrixcolor=(None if _on else EUI_NAME_NEAR if hovered_gender == gender else EUI_NAME_OTHER))
             frame:
                 style "empty"
                 align (0.5, 1.0)
@@ -226,6 +231,12 @@ screen mc_profile_setup():
         vbox:
             xfill True
             spacing 14
+            hbox:
+                xalign 0.5
+                spacing 14
+                add eui_line(EUI_LINE_STRONG) xysize (150, 1) yalign 0.5
+                add eui_icon("sparkle", 26) yalign 0.5
+                add eui_line(EUI_LINE_STRONG) xysize (150, 1) yalign 0.5
             text L("name_first") style "eui_accent_text"
             frame:
                 style "empty"
@@ -248,6 +259,9 @@ screen mc_profile_setup():
                         xalign 0.5
                         yalign 0.5
                         yoffset eui_label_nudge(nm_size)
+                        if nm_empty:
+                            # The cursor stands before the greyed name, not in it.
+                            xoffset -(eui_text_size(eui_name_default(), "eui_name_field_text")[0] // 2 + 6)
             frame:
                 # Room for two lines, so the panel doesn't move when a reason appears.
                 style "empty"

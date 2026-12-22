@@ -4,7 +4,8 @@ default intro_story_video = "Story.webm"
 default run_ui_test_demo = True
 default mc_profile_done = False
 
-default mc_first_name = "Feniks"
+# The name before one is chosen: the chosen character's own, Kaito or Akari (set_mc_gender). The name screen starts empty.
+default mc_first_name = "Kaito"
 # Keep this as your fixed family/last name.
 default mc_last_name = "Kuzunoha"
 
@@ -379,6 +380,7 @@ label start:
         centered "Video not found: [intro_story_video]"
     call screen intro_press_any_to_continue
     if not mc_profile_done:
+        $ eui_name_start()
         call screen mc_profile_setup
     if run_ui_test_demo and renpy.has_label("ui_test_demo"):
         call ui_test_demo
