@@ -14,10 +14,11 @@
 **The serious bugs #2, #3, #4, #67, #73 and #74 are fixed and approved as a development milestone, not for public release** (tag `ui-pass2-serious-bugs`):
 [ui_pass2/serious-bugs/RESULTS.md](ui_pass2/serious-bugs/RESULTS.md). The music room's developer panel (#12) is hidden from
 players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)); approved on 2026-12-23. Starlit Paws (#6) has its own list: [ui_pass2/STARLIT_PAWS.md](ui_pass2/STARLIT_PAWS.md).
-**Phase C (the rest of the interface) is planned and waits for the owner's approval:** [ui_pass2/phase-C/PLAN.md](ui_pass2/phase-C/PLAN.md), after a
-[comparison with the owner's designs](ui_pass2/phase-C/DESIGN_COMPARISON.md), which come before any new concept. Nothing in the game
-has changed for it. The remaining release blockers are set aside until the interface is complete and stay open.
-**Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
+**Phase C (the rest of the interface): the order of work is approved** (2026-12-23): [ui_pass2/phase-C/PLAN.md](ui_pass2/phase-C/PLAN.md), after a
+[comparison with the owner's designs](ui_pass2/phase-C/DESIGN_COMPARISON.md), which come before any new concept.
+**Stage 0 (the finished screens follow the owner's designs) is done and waits for review:** [ui_pass2/phase-C/stage0/REVIEW.md](ui_pass2/phase-C/stage0/REVIEW.md).
+No later stage has been started. The remaining release blockers are set aside until the interface is complete and stay open.
+**Player-visible changes so far (B1 to B3, and Phase C Stage 0):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
 (day, time, place, name) for the slot cards. No persistent key, unlock or story logic was changed.
@@ -475,7 +476,8 @@ player data, and what stops it now: `ui_pass2/phase-B3-2-1/DATA_PROTECTION.md`.
 
 ## Next exact tasks
 
-1. Wait for the owner's choice of what comes next. Open before a release: `ui_pass2/RELEASE_BLOCKERS.md`.
+1. Wait for the owner's review of Phase C Stage 0 (`ui_pass2/phase-C/stage0/REVIEW.md`). Then C0 and Stage 1, only when approved. Decision 12
+   (collectible totals) needs a check of the actual totals and of players' progress before C8. Open before a release: `ui_pass2/RELEASE_BLOCKERS.md`.
 2. Later, when asked: items that don't fit in the bag go to storage (decision D). Starlit Paws only after its content is agreed with the owner;
    the same goes for story text, places of collectibles and credits.
 3. The next phase, only when the owner asks for it.
@@ -500,6 +502,8 @@ contrast:      python -B tools/check_ui_contrast.py --shots output/ui-pass2/b3f/
 B2.1 evidence: python -B tools/make_b2_1_review.py --shots output/ui-pass2/b2.1 --before output/ui-pass2/b2/screenshots --zip output/ui-pass2/phase-B2.1.zip
 B3 evidence:   python -B tools/make_b3_review.py --shots output/ui-pass2/b3 --before output/ui-pass2/b3-before --classic-before output/ui-pass2/b3-classic-before --settings output/ui-pass2/b3-settings --zip output/ui-pass2/phase-B3.zip
 B3.2 evidence: python -B tools/make_b3b_review.py --run output/ui-pass2/b3f --before output/ui-pass2/b3b-before --zip output/ui-pass2/phase-B3-2.zip
+stage 0 shots: python -B tools/capture_ui_stage0.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-C/stage0/after [--look standard|max|contrast|both] [--only PART,PART]
+stage 0 sheets: python -B tools/make_stage0_review.py --before output/ui-pass2/phase-C/stage0/before --after output/ui-pass2/phase-C/stage0/after
 name test:     python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 sheets:        python -B tools/make_before_after.py --before <dir> --after <dir> --out <dir> NAME=BEFORE:AFTER
 showcase:      run the game from the SDK, press Shift+U

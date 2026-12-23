@@ -10,8 +10,9 @@ spacing show. None of the screens under "To redesign" follows the high-contrast 
 Main menu, "now playing" note, confirmation, notifications, pause menu, Settings (six pages, button remapping), dialogue in three styles, choices,
 text entry, quick menu, auto and skip signs, history, player name, credits, save, load.
 
-Newer designs exist for: pause menu, confirmation, reset, notifications, Settings from the story, changing a button, large text with high contrast, history,
-classic and KOMIC dialogue and choices, Ellrijord choices, protagonist, narration, player name (steps B4.1 to B4.4).
+Brought in line with the owner's newer designs in Stage 0 (steps B4.1 to B4.4, [stage0/REVIEW.md](stage0/REVIEW.md)): pause menu, confirmation, reset,
+notifications, Settings from the story, changing a button, large text with high contrast, history, Classic and KOMIC dialogue and choices, Ellrijord
+choices, protagonist, narration, character selection.
 
 ## To redesign
 

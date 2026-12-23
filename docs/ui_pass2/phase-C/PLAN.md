@@ -1,6 +1,7 @@
-# Phase C: the rest of the interface. Plan for approval
+# Phase C: the rest of the interface. Plan
 
-23 December 2026, second version. Branch `ui/pass2`, local. **Nothing in the game has changed for this plan.** Work starts after the owner's approval.
+23 December 2026. Branch `ui/pass2`, local. **The order of work is approved; Stage 0 is done and waits for the owner's review:** [stage0/REVIEW.md](stage0/REVIEW.md).
+No later stage has been started.
 
 The owner's designs come first: the supplied designs in [supplied/](supplied/), then the 32 boards, then my concepts where neither covers a screen.
 The comparison: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
@@ -76,13 +77,23 @@ Automated runs send controller events; a real controller in a person's hands sta
 
 ## 4. Decisions
 
-The recommendations apply if the plan is approved as it is.
+**The owner approved the order of work on 2026-12-23** and started Stage 0. Where each decision stands:
+
+| Answer | Decisions |
+|---|---|
+| **Decided** | 1 (Lora) and 2 (Classic, KOMIC and Ellrijord keep identities of their own; done in Stage 0 after the designs, which do show names and Classic's choices in capitals). 3: the Secrets Vault follows option 1, with accurate states. 4: the DLC library follows option 2, with accurate availability and no replacement artwork. Character selection follows option 4 |
+| **On hold** | 12: **collectible requirements stay as they are** until the actual totals and players' existing progress have been verified |
+| **Limited** | 11: no medal tiers are made up. The place for medals stays empty until the owner names them |
+| **Done in Stage 0, for review** | 5, 6 |
+| **Open for the owner's review, before the stage they belong to** | 7 and 13 to 15 (Stage 2), 8 to 10 and 19 (Stage 1), 16 (every stage), 17 and 18 (Stages 3 and 4), 20 (Stage 5) |
+
+The recommendations below are proposals until then. The concepts in [concepts/](concepts/) stay available for review before their stages.
 
 | | Question | Recommendation |
 |---|---|---|
 | | **New, from the supplied designs** | |
 | 1 | **Heading font:** the 16 new designs use another serif than the approved ones | Keep Lora everywhere |
-| 2 | **Classic and KOMIC** lose their decorative capitals in the designs. That changes the look for players who chose them | Follow the designs: Lora in Classic, Nunito in KOMIC, normal upper and lower case |
+| 2 | **Classic and KOMIC** lose their decorative capitals in the designs. That changes the look for players who chose them | Follow the designs: Lora in Classic, Nunito in KOMIC. Names in both, and Classic's choices, are in capitals there, everything else in normal case |
 | 3 | **Secrets Vault** lists the codes before they are redeemed | Show the name and reward of a code only once it has been redeemed, others as "Not discovered yet". Leave `VOIDMODE` out while it does nothing |
 | 4 | **DLC library** says "Not owned"; its art is a placeholder | Keep today's rules: "Play" for Summer Festival, "Coming soon" for the rest. Starlit Paws with its own picture, a plain kit frame for the others **until the owner sends art** |
 | 5 | **Confirming a new button:** the design puts the focus on "Confirm binding" | Highlight it as in the design, but start on Cancel. "Choose another" and the warnings stay |

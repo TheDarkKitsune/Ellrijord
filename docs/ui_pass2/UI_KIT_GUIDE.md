@@ -13,7 +13,8 @@ DLC pages and future features. Nothing in it is player-visible until a screen us
 | `game/ui_kit/eui_motion.rpy` | -26 | `eui_motion()` (honours reduced motion), `eui_lift`, transforms `eui_fade_in`, `eui_slide_in`, `eui_pop_in`, `eui_toast_motion`, `eui_backdrop_fade` |
 | `game/ui_kit/eui_styles.rpy` | offset -20, then 1 | `eui_*` styles: text roles, capsule buttons of every size, tabs, rows, choice, cards, toggles, sliders, frames |
 | `game/ui_kit/eui_widgets.rpy` | -15 | Screens to `use`: chrome, panels, controls, display pieces |
-| `game/ui_kit/eui_dialogue.rpy` | -15, then 1 | Dialogue and choices (B3): how tall a line needs its window, lines and choice lists that scroll, KOMIC's look and quick menu |
+| `game/ui_kit/eui_dialogue.rpy` | -15, then 1 | Dialogue and choices (B3): how tall a line needs its window, lines and choice lists that scroll, `eui_choice_look()` |
+| `game/ui_kit/eui_dark_styles.rpy` | -15 | Classic and KOMIC (Phase C): their windows, words, names and the round quick menu |
 | `game/ui_kit/eui_build.rpy` | 0 | Build rules: `game/ui_kit/dev/**` and the asset notes are left out of distributions |
 | `game/ui_kit/screens/eui_main_menu.rpy` | -15 | The main menu (B1); the old one is `main_menu_legacy` |
 | `game/ui_kit/screens/eui_overlays.rpy` | -15 | `confirm`, `notify` and the pause menu `showmenu` (B1); the old ones are `*_legacy` |
@@ -265,17 +266,24 @@ preview are in `eui_dialogue.rpy`.
   one, whichever way it is pressed. Up and down, or the wheel, move by a line. Auto-forward gives each page its reading time.
 - **Choices** come from `eui_choice_layout`: one width for all, heights from their words, and a list that scrolls when it is
   too tall. They stop above the question.
-- **KOMIC's look** is `eui_komic_window()`, `eui_komic_text()` and `eui_komic_choice()`. Change it there, and the story and
-  the preview both follow. Its glow never gets fainter than `EUI_KOMIC_FAINTEST`, which keeps text at 4.5:1 over white.
-- **Classic's window and focused choice** are darker copies in `game/gui/ellrijord/classic/`, made by the asset tool from the originals
-  in `gui/clean_ui`. To change them, change `classic_assets()` and rerun it.
-- **One quick menu.** `quick_menu` draws the one of the chosen style. Never add buttons to `screen say`.
+- **Each style draws its own window** around the same words: `eui_story_window`, `eui_classic_box` and `eui_komic_box` transclude
+  `eui_say_words`. The Settings preview uses the same screens, so change a style there and both follow. `eui_words_look()` is the
+  one place that decides font, size and colour of the words; `EuiSayLayout` measures with it.
+- **KOMIC's gradient** is at full strength behind every word. `EUI_KOMIC_STRENGTH` sets it for 40, 80 and 100 % window opacity.
+- **Names keep the characters' own colours.** `eui_speaker()` makes one lighter, or darker on paper, only as far as it needs to read
+  (4.6:1 on `EUI_NAME_BEHIND`). Characters without a colour, and the player, get the style's own.
+- **Capitals** (Classic's and KOMIC's names, Classic's choices) are made by `eui_caps()` when they are drawn. The script, the history and
+  what is read aloud keep the words as they are written.
+- **Choices** look as `eui_choice_look()` says, in every style. The last one ends at `EUI_CHOICE_BOTTOM`.
+- **One quick menu.** `quick_menu` draws the one of the chosen style: `eui_story_quick_menu` or `eui_round_quick_menu`. All have the same ten
+  buttons (`EUI_STORY_QUICK`). Never add buttons to `screen say`.
 - **A scrolling area needs a new key for each line or menu** (`for ... index id(...)`), or Ren'Py opens the next one where
   the last was left.
 
 ## The Ellrijord dialogue style
 
-`eui_story_style.rpy` has everything of this style: `eui_story_window` (paper, name plate, portrait ring), `eui_story_text`,
+`eui_story_style.rpy` has everything of this style: `eui_story_window` (paper, portrait ring, a cream name plate, lavender for the
+player's own name, a small divider when nobody speaks), `eui_story_text`,
 `eui_story_choice`, `eui_story_continue` and `eui_story_quick_menu`. The story and the Settings preview both use them, so change
 them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in the asset tool. The paper never gets fainter than
 `eui_story_alpha()` allows, which keeps the ink at 4.5:1 over black. New players start with it and Reset gives it: the default is in
@@ -284,7 +292,8 @@ them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in t
 ## History, name, credits, save and load
 
 - **History** (`eui_history.rpy`) only reads `_history_list`. Rows take focus only while the game reads aloud.
-- **Name** (`eui_profile.rpy`). `eui_name_problem()` decides what a name may be; `EUI_NAME_SHOWN` lists the letters every story font
+- **Name** (`eui_profile.rpy`). The scene and the chosen character move a little against the pointer (`EuiDepth`), and the characters
+  change places with `eui_name_swoop`; with Reduce motion they only fade. `EUI_NAME_ART` places the original art. `eui_name_problem()` decides what a name may be; `EUI_NAME_SHOWN` lists the letters every story font
   has. After changing a story font, run `test_ui_b3b.py --part name`, which checks that list. To move the focus from code,
   use `eui_name_focus()`: `renpy.set_focus()` alone leaves the engine thinking that the mouse is in use.
 - **Credits** (`eui_credits.rpy`) reads people from `CREDITS_ENTRIES` in `custom_credits_menu.rpy`. Details show once they are no longer the
