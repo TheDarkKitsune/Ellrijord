@@ -1,0 +1,1017 @@
+{
+ "data": {
+  "checks": [
+   {
+    "name": "gallery_unlocked_images = 7: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet()"
+   },
+   {
+    "name": "music_room_unlocked_keys = 7: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet()"
+   },
+   {
+    "name": "picture_frames_found = 7: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "error: TypeError(\"'int' object is not iterable\")"
+   },
+   {
+    "name": "plushies_found = 7: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "error: TypeError(\"'int' object is not iterable\")"
+   },
+   {
+    "name": "secret_codes_redeemed = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = 7: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet()"
+   },
+   {
+    "name": "gallery_unlocked_images = 'one long text': looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet({'o', 'n', 'l', ' ', 'g', 'e', 'x', 't'})"
+   },
+   {
+    "name": "music_room_unlocked_keys = 'one long text': looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet({'o', 'n', 'l', ' ', 'g', 'e', 'x', 't'})"
+   },
+   {
+    "name": "picture_frames_found = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "secret_codes_redeemed = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = 'one long text': looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet({'o', 'n', 'l', ' ', 'g', 'e', 'x', 't'})"
+   },
+   {
+    "name": "gallery_unlocked_images = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet({'an id'})"
+   },
+   {
+    "name": "music_room_unlocked_keys = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet({'an id'})"
+   },
+   {
+    "name": "picture_frames_found = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "secret_codes_redeemed = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet({'an id'})"
+   },
+   {
+    "name": "gallery_unlocked_images = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet()"
+   },
+   {
+    "name": "music_room_unlocked_keys = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet()"
+   },
+   {
+    "name": "picture_frames_found = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "error: TypeError(\"unhashable type: 'RevertableList'\")"
+   },
+   {
+    "name": "plushies_found = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "error: TypeError(\"unhashable type: 'RevertableList'\")"
+   },
+   {
+    "name": "secret_codes_redeemed = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": false,
+    "detail": "RevertableSet()"
+   },
+   {
+    "name": "gallery_unlocked_images = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'new.png'}), None)"
+   },
+   {
+    "name": "music_room_unlocked_keys = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'new_track'}), None)"
+   },
+   {
+    "name": "picture_frames_found = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'picture1'}), None)"
+   },
+   {
+    "name": "plushies_found = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'cat_plush_1'}), None)"
+   },
+   {
+    "name": "dlc_owned_ids = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'city_nights_pack'}), None)"
+   },
+   {
+    "name": "gallery_unlocked_images = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'o', 'n', 'l', ' ', 'g', 'new.png', 'e', 'x', 't'}), None)"
+   },
+   {
+    "name": "music_room_unlocked_keys = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'o', 'n', 'l', ' ', 'g', 'e', 'x', 'new_track', 't'}), None)"
+   },
+   {
+    "name": "picture_frames_found = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'o', 'n', 'l', 'picture1', ' ', 'g', 'e', 'x', 't'}), None)"
+   },
+   {
+    "name": "plushies_found = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'o', 'n', 'l', 'cat_plush_1', ' ', 'g', 'e', 'x', 't'}), None)"
+   },
+   {
+    "name": "dlc_owned_ids = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'o', 'n', 'l', ' ', 'g', 'e', 'x', 'city_nights_pack', 't'}), None)"
+   },
+   {
+    "name": "gallery_unlocked_images = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'an id', 'new.png'}), None)"
+   },
+   {
+    "name": "music_room_unlocked_keys = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'an id', 'new_track'}), None)"
+   },
+   {
+    "name": "picture_frames_found = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'picture1', 'an id'}), None)"
+   },
+   {
+    "name": "plushies_found = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'cat_plush_1', 'an id'}), None)"
+   },
+   {
+    "name": "dlc_owned_ids = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'an id', 'city_nights_pack'}), None)"
+   },
+   {
+    "name": "gallery_unlocked_images = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'new.png'}), None)"
+   },
+   {
+    "name": "music_room_unlocked_keys = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'new_track'}), None)"
+   },
+   {
+    "name": "picture_frames_found = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'picture1'}), None)"
+   },
+   {
+    "name": "plushies_found = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'cat_plush_1'}), None)"
+   },
+   {
+    "name": "dlc_owned_ids = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": false,
+    "detail": "(RevertableSet({'city_nights_pack'}), None)"
+   },
+   {
+    "name": "normal unlock data: looking writes nothing, unlocking adds one entry and nothing else",
+    "ok": false,
+    "detail": "(False, {'gallery_unlocked_images': ['set', 'gui/gallery/characters/aurora/one.png', 'new.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], 'music_room_unlocked_keys': ['set', 'academy_window', 'little_lights'], 'picture_frames_found': ['set', 'picture1'], 'plushies_found': ['set', 'cat_plush_1'], 'secret_unlocked': True, 'secret_codes_redeemed': ['set'], 'secret_cheats_unlocked': False, 'dlc_owned_ids': ['set', 'city_nights_pack'], 'first_plush_found': True})"
+   },
+   {
+    "name": "the screen gallery_menu opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen extra_image_gallery_grid opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen extra_dlc_menu opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen secret_codes opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 12.5
+ },
+ "file": {
+  "checks": [
+   {
+    "name": "a first start: the main menu, no message, no copy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a normal start: the unlocks are there, no message, no copy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "cut short: exactly one copy was kept, byte for byte",
+    "ok": false,
+    "detail": "[]"
+   },
+   {
+    "name": "cut short: the player is told, with the name of the copy, and the main menu opens after that",
+    "ok": false,
+    "detail": "{'told': None, 'unlocks': {'gallery_unlocked_images': ['set'], 'music_room_unlocked_keys': ['set', 'academy_window'], 'picture_frames_found': ['set'], 'plushies_found': ['set'], 'secret_unlocked': False, 'secret_codes_redeemed': ['set'], 'secret_cheats_unlocked': False, 'dlc_owned_ids': ['set'], 'first_plush_found': False}, 'developer': True, 'main menu': True}"
+   },
+   {
+    "name": "cut short: the next start is normal, and the copy is still there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "filled with zeros, as after a power cut: exactly one copy was kept, byte for byte",
+    "ok": false,
+    "detail": "[]"
+   },
+   {
+    "name": "filled with zeros, as after a power cut: the player is told, with the name of the copy, and the main menu opens after that",
+    "ok": false,
+    "detail": "{'told': None, 'unlocks': {'gallery_unlocked_images': ['set'], 'music_room_unlocked_keys': ['set', 'academy_window'], 'picture_frames_found': ['set'], 'plushies_found': ['set'], 'secret_unlocked': False, 'secret_codes_redeemed': ['set'], 'secret_cheats_unlocked': False, 'dlc_owned_ids': ['set'], 'first_plush_found': False}, 'developer': True, 'main menu': True}"
+   },
+   {
+    "name": "filled with zeros, as after a power cut: the next start is normal, and the copy is still there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "changed in the middle: exactly one copy was kept, byte for byte",
+    "ok": false,
+    "detail": "[]"
+   },
+   {
+    "name": "changed in the middle: the player is told, with the name of the copy, and the main menu opens after that",
+    "ok": false,
+    "detail": "{'told': None, 'unlocks': {'gallery_unlocked_images': ['set'], 'music_room_unlocked_keys': ['set', 'academy_window'], 'picture_frames_found': ['set'], 'plushies_found': ['set'], 'secret_unlocked': False, 'secret_codes_redeemed': ['set'], 'secret_cheats_unlocked': False, 'dlc_owned_ids': ['set'], 'first_plush_found': False}, 'developer': True, 'main menu': True}"
+   },
+   {
+    "name": "changed in the middle: the next start is normal, and the copy is still there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "damaged, but the engine's second copy is good: unlocks are there, the damaged one is kept, no message",
+    "ok": false,
+    "detail": "({'told': None, 'unlocks': {'gallery_unlocked_images': ['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], 'music_room_unlocked_keys': ['set', 'academy_window', 'little_lights'], 'picture_frames_found': ['set', 'picture1'], 'plushies_found': ['set', 'cat_plush_1'], 'secret_unlocked': True, 'secret_codes_redeemed': ['set'], 'secret_cheats_unlocked': False, 'dlc_owned_ids': ['set'], 'first_plush_found': False}, 'developer': True, 'main menu': True}, [])"
+   }
+  ],
+  "seconds": 46.6
+ },
+ "codes:developer": {
+  "checks": [
+   {
+    "name": "developer mode is on",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: asks first; nothing has changed yet",
+    "ok": false,
+    "detail": "(None, {'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], ['set']), 'picture_frames_found': (['set', 'picture1'], ['set']), 'plushies_found': (['set', 'cat_plush_1'], ['set']), 'secret_unlocked': (True, False)})"
+   },
+   {
+    "name": "FOGRESET, prompts on: Cancel changes nothing",
+    "ok": false,
+    "detail": "{'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], ['set']), 'picture_frames_found': (['set', 'picture1'], ['set']), 'plushies_found': (['set', 'cat_plush_1'], ['set']), 'secret_unlocked': (True, False)}"
+   },
+   {
+    "name": "FOGRESET, prompts on: Yes clears exactly what it names",
+    "ok": false,
+    "detail": "{'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png'], ['set'])}"
+   },
+   {
+    "name": "FOGRESET, prompts on: Undo brings all of it back and keeps what was found since",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset_undo' is not defined\")"
+   },
+   {
+    "name": "MUTEVAULT, prompts on: asks first; nothing has changed yet",
+    "ok": false,
+    "detail": "(None, {'music_room_unlocked_keys': (['set', 'academy_window', 'little_lights'], ['set'])})"
+   },
+   {
+    "name": "MUTEVAULT, prompts on: Cancel changes nothing",
+    "ok": false,
+    "detail": "{'music_room_unlocked_keys': (['set', 'academy_window', 'little_lights'], ['set'])}"
+   },
+   {
+    "name": "MUTEVAULT, prompts on: Yes clears exactly what it names",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts on: Undo brings all of it back and keeps what was found since",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset_undo' is not defined\")"
+   },
+   {
+    "name": "FOGRESET, prompts off: asks first; nothing has changed yet",
+    "ok": false,
+    "detail": "(None, {'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], ['set']), 'picture_frames_found': (['set', 'picture1'], ['set']), 'plushies_found': (['set', 'cat_plush_1'], ['set']), 'secret_unlocked': (True, False)})"
+   },
+   {
+    "name": "FOGRESET, prompts off: Cancel changes nothing",
+    "ok": false,
+    "detail": "{'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], ['set']), 'picture_frames_found': (['set', 'picture1'], ['set']), 'plushies_found': (['set', 'cat_plush_1'], ['set']), 'secret_unlocked': (True, False)}"
+   },
+   {
+    "name": "FOGRESET, prompts off: Yes clears exactly what it names",
+    "ok": false,
+    "detail": "{'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png'], ['set'])}"
+   },
+   {
+    "name": "FOGRESET, prompts off: Undo brings all of it back and keeps what was found since",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset_undo' is not defined\")"
+   },
+   {
+    "name": "MUTEVAULT, prompts off: asks first; nothing has changed yet",
+    "ok": false,
+    "detail": "(None, {'music_room_unlocked_keys': (['set', 'academy_window', 'little_lights'], ['set'])})"
+   },
+   {
+    "name": "MUTEVAULT, prompts off: Cancel changes nothing",
+    "ok": false,
+    "detail": "{'music_room_unlocked_keys': (['set', 'academy_window', 'little_lights'], ['set'])}"
+   },
+   {
+    "name": "MUTEVAULT, prompts off: Yes clears exactly what it names",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts off: Undo brings all of it back and keeps what was found since",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset_undo' is not defined\")"
+   },
+   {
+    "name": "two resets in a row, of both kinds: Undo still brings everything back",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset' is not defined\")"
+   },
+   {
+    "name": "a reset keeps a copy of data it can't read",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset' is not defined\")"
+   },
+   {
+    "name": "STARFALL, a new profile: both secret pictures are unlocked",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a new profile: the Secret Images card opens",
+    "ok": false,
+    "detail": "False"
+   },
+   {
+    "name": "STARFALL, a new profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: a second time does no harm",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a new profile: the screen says how many",
+    "ok": false,
+    "detail": "Music Discoveries Reset: all music tracks relocked."
+   },
+   {
+    "name": "STARFALL, a used profile: both secret pictures are unlocked",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a used profile: the Secret Images card opens",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: a second time does no harm",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a used profile: the screen says how many",
+    "ok": false,
+    "detail": "Music Discoveries Reset: all music tracks relocked."
+   },
+   {
+    "name": "MELODYKEY still unlocks the music",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (False) stays",
+    "ok": false,
+    "detail": "(True, 'Cheats Unlocked: Cheats flag enabled.')"
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (True) stays",
+    "ok": false,
+    "detail": "(True, 'Cheats Unlocked: Cheats flag enabled.')"
+   },
+   {
+    "name": "the screen lists the codes that work, for the developer",
+    "ok": false,
+    "detail": "Secrets Vault | Type a special code to unlock hidden content. |    <renpy.display.behavior.CaretBlink object at 0x000000000ee0a510>   {space=1} | Submit | Submit | Submit | Back | Back | Back | Enter a secret code to unlock special content. | Known Codes | STARFALL - unlock secret gallery images | MELODYKEY - unlock all music tracks | VOIDMODE - unlock cheats flag | FOGRESET - reset hidden image and plushie discoveries | MUTEVAULT - relock all discovered music tracks"
+   },
+   {
+    "name": "no Undo button while there is nothing to undo",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a reset for the screen test",
+    "ok": false,
+    "detail": "error: NameError(\"name 'unlock_reset' is not defined\")"
+   },
+   {
+    "name": "the Undo button is there after a reset",
+    "ok": false,
+    "detail": "Secrets Vault | Type a special code to unlock hidden content. |    <renpy.display.behavior.CaretBlink object at 0x000000000ee0a510>   {space=1} | Submit | Submit | Submit | Back | Back | Back | Enter a secret code to unlock special content. | Known Codes | STARFALL - unlock secret gallery images | MELODYKEY - unlock all music tracks | VOIDMODE - unlock cheats flag | FOGRESET - reset hidden image and plushie discoveries | MUTEVAULT - relock all discovered music tracks"
+   }
+  ],
+  "seconds": 15.7
+ },
+ "codes:release": {
+  "checks": [
+   {
+    "name": "developer mode is off",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: is not a code in a built game, and nothing changes",
+    "ok": false,
+    "detail": "('Collectibles Reset: hidden images and plushies relocked.', {'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], ['set']), 'picture_frames_found': (['set', 'picture1'], ['set']), 'plushies_found': (['set', 'cat_plush_1'], ['set']), 'secret_unlocked': (True, False)})"
+   },
+   {
+    "name": "MUTEVAULT, prompts on: is not a code in a built game, and nothing changes",
+    "ok": false,
+    "detail": "('Music Discoveries Reset: all music tracks relocked.', {'music_room_unlocked_keys': (['set', 'academy_window', 'little_lights'], ['set'])})"
+   },
+   {
+    "name": "FOGRESET, prompts off: is not a code in a built game, and nothing changes",
+    "ok": false,
+    "detail": "('Collectibles Reset: hidden images and plushies relocked.', {'gallery_unlocked_images': (['set', 'gui/gallery/characters/aurora/one.png', 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], ['set']), 'picture_frames_found': (['set', 'picture1'], ['set']), 'plushies_found': (['set', 'cat_plush_1'], ['set']), 'secret_unlocked': (True, False)})"
+   },
+   {
+    "name": "MUTEVAULT, prompts off: is not a code in a built game, and nothing changes",
+    "ok": false,
+    "detail": "('Music Discoveries Reset: all music tracks relocked.', {'music_room_unlocked_keys': (['set', 'academy_window', 'little_lights'], ['set'])})"
+   },
+   {
+    "name": "STARFALL, a new profile: both secret pictures are unlocked",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a new profile: the Secret Images card opens",
+    "ok": false,
+    "detail": "False"
+   },
+   {
+    "name": "STARFALL, a new profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: a second time does no harm",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a new profile: the screen says how many",
+    "ok": false,
+    "detail": "Music Discoveries Reset: all music tracks relocked."
+   },
+   {
+    "name": "STARFALL, a used profile: both secret pictures are unlocked",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a used profile: the Secret Images card opens",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: a second time does no harm",
+    "ok": false,
+    "detail": "error: AttributeError(\"'RevertableDict' object has no attribute 'lstrip'\")"
+   },
+   {
+    "name": "STARFALL, a used profile: the screen says how many",
+    "ok": false,
+    "detail": "Music Discoveries Reset: all music tracks relocked."
+   },
+   {
+    "name": "MELODYKEY still unlocks the music",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (False) stays",
+    "ok": false,
+    "detail": "(True, 'Cheats Unlocked: Cheats flag enabled.')"
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (True) stays",
+    "ok": false,
+    "detail": "(True, 'Cheats Unlocked: Cheats flag enabled.')"
+   },
+   {
+    "name": "the screen lists no code",
+    "ok": false,
+    "detail": "Secrets Vault | Type a special code to unlock hidden content. |    <renpy.display.behavior.CaretBlink object at 0x000000000eb4d3d0>   {space=1} | Submit | Submit | Submit | Back | Back | Back | Enter a secret code to unlock special content. | Known Codes | STARFALL - unlock secret gallery images | MELODYKEY - unlock all music tracks | VOIDMODE - unlock cheats flag | FOGRESET - reset hidden image and plushie discoveries | MUTEVAULT - relock all discovered music tracks"
+   },
+   {
+    "name": "no Undo button while there is nothing to undo",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 12.9
+ },
+ "dlc:developer": {
+  "checks": [
+   {
+    "name": "developer mode is on",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: Summer Festival can be played",
+    "ok": false,
+    "detail": "False"
+   },
+   {
+    "name": "a new player: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Not Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Not Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "a new player: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: Summer Festival can be played",
+    "ok": false,
+    "detail": "False"
+   },
+   {
+    "name": "somebody with entries from the panel: Starlit Paws can be played, as this is the developer and it was granted in the panel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Not Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with entries from the panel: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Not Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Starlit Paws can be played, as this is the developer and it was granted in the panel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with every entry: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and its first line is on the screen",
+    "ok": false,
+    "detail": "['None', '...']"
+   },
+   {
+    "name": "playing it stores no ownership",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 13.8
+ },
+ "dlc:release": {
+  "checks": [
+   {
+    "name": "developer mode is off",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: Summer Festival can be played",
+    "ok": false,
+    "detail": "False"
+   },
+   {
+    "name": "a new player: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Not Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Not Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "a new player: there is no developer button",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Not Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Not Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "a new player: and no panel, even when it is asked for",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "a new player: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: Summer Festival can be played",
+    "ok": false,
+    "detail": "False"
+   },
+   {
+    "name": "somebody with entries from the panel: Starlit Paws can't be started yet",
+    "ok": false,
+    "detail": "True"
+   },
+   {
+    "name": "somebody with entries from the panel: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Not Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with entries from the panel: there is no developer button",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Not Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with entries from the panel: and no panel, even when it is asked for",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Not Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: there is no developer button",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Not Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Not Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Not Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: and no panel, even when it is asked for",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Starlit Paws can't be started yet",
+    "ok": false,
+    "detail": "True"
+   },
+   {
+    "name": "somebody with every entry: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: the three free entries without a finished story say Coming soon",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with every entry: there is no developer button",
+    "ok": false,
+    "detail": "DLC Library | Dev | Categories | Free DLC | Paid DLC | Supporter DLC | Free DLC | Summer Festival DLC | Theme: romance-heavy. Adds 1 extra date per heroine, a fireworks confession variant, and yukata outfits. | Owned | ID: summer_festival_dlc | Starlit Paws | Wholesome, bittersweet Aria route focused on grief, healing, and remembrance. | Owned | ID: starlit_paws_dlc | Spring Festival Story | Festival-themed mini arc with extra dialogue and CG rewards. | Owned | ID: spring_festival_story | Halloween Event | Limited-time side story. One-night anomaly event, costumes, and light comedy. | Owned | ID: halloween_event | BACK | BACK | BACK"
+   },
+   {
+    "name": "somebody with every entry: and no panel, even when it is asked for",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and its first line is on the screen",
+    "ok": false,
+    "detail": "['None', '...']"
+   },
+   {
+    "name": "playing it stores no ownership",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 15.8
+ },
+ "bag": {
+  "checks": [
+   {
+    "name": "the inventory screen is known",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "32 slots, all usable and full: opened twice, not changed at all",
+    "ok": false,
+    "detail": "([32, 32], [28, 7], 32, 28)"
+   },
+   {
+    "name": "28 slots, 12 usable, 12 items: opened twice, not changed at all",
+    "ok": false,
+    "detail": "([28, 12], [28, 7], 12, 12)"
+   },
+   {
+    "name": "the normal bag, 5 items: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the normal bag, empty: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the normal bag, full: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "12 slots from damaged data: grows to the normal size and keeps every item",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "40 slots, 20 usable: opened twice, not changed at all",
+    "ok": false,
+    "detail": "([40, 20], [28, 7], 20, 20)"
+   },
+   {
+    "name": "an empty place between two items stays where it is",
+    "ok": false,
+    "detail": "[28, 7, [{'thing_00': 1}, {'thing_01': 2}, {'thing_03': 4}, {'thing_04': 5}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]]"
+   },
+   {
+    "name": "a bag made bigger by the story: all 32 items, all 32 slots, and 1 more of an item fits",
+    "ok": false,
+    "detail": "[28, 7]"
+   },
+   {
+    "name": "and it is the same after saving and loading",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 23.9
+ }
+}
