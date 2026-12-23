@@ -21,7 +21,7 @@ import shutil
 import tempfile
 
 from capture_ui_before import HARNESS as BASE
-from engine import Command, snapshot, tool
+from engine import Command, launch, snapshot, tool
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
 LOOKS = ('standard', 'max', 'contrast', 'both')
@@ -177,7 +177,12 @@ def capture(command, look, out, only=''):
         patch_start(project, '_eus_start')
         (project / 'game/zz_eub_capture.rpy').write_text(BASE, encoding='utf-8')
         (project / 'game/zz_eus_capture.rpy').write_text(HARNESS, encoding='utf-8')
-        completed = run_game(command, project, env, look, timeout=240)
+        # A script error would leave the game waiting on its error window; compiling first reports it in seconds.
+        compiled = launch(command, project, 'compile', env, 120)
+        if compiled.returncode or (project / 'errors.txt').exists():
+            failure_details(project, look)
+            raise SystemExit('The game does not compile.')
+        completed = run_game(command, project, env, look, timeout=100)
         results = project / 'results.json'
         if completed.returncode or not results.exists():
             failure_details(project, look)

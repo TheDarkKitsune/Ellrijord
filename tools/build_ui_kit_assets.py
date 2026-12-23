@@ -91,7 +91,10 @@ HC = dict(
 )
 
 BOARD = 4.0 / 3.0  # the boards use a 1440x810 grid; the game canvas is 1920x1080
-KOMIC_WINDOW = (620, 110)     # the glow's side and top/bottom parts, in game pixels (EUI_KOMIC_WINDOW in eui_dialogue.rpy)
+KOMIC_FADE = 150              # rows of the gradient above KOMIC's window (EUI_KOMIC_FADE in eui_dialogue.rpy)
+CLASSIC_CURVE = 100           # rows of Classic's window that don't stretch (EUI_CLASSIC_CURVE)
+NIGHT = (23, 17, 28)          # the dark of Classic's and KOMIC's windows, and the pink of their names (EUI_NAME_PINK)
+NAME_PINK = (247, 178, 208)
 TWO_X = 2.0        # everything below is drawn in PNG_2x pixels
 
 
@@ -437,6 +440,14 @@ def drawn_assets():
     out['cap_soft'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['soft'], C['rose_deep'], 4), 'the safe answer of a prompt')
     out['cap_soft_hover'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['pink2'], C['rose_deep'], 5), 'the same, hovered')
     out['cap_danger'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['paper'], C['rose'], 4), 'an answer or button that loses something')
+    # The row the player is at, and the new one of two values: Nine_Slice/choice in the same pale pink.
+    out['row_now'] = (box_shape((256, 160), (0, 0, 256, 160), 28, C['soft'], C['rose'], 4), 'Nine_Slice/choice filled pale pink with a rose edge')
+    # A soft light, white: drawn in any colour behind the chosen character and as the small lights of that screen.
+    y, x = np.mgrid[0:256, 0:256]
+    far = np.clip(1 - np.hypot(x - 127.5, y - 127.5) / 127.5, 0, 1) ** 1.8
+    glow = Image.new('RGBA', (256, 256), C['white'] + (0,))
+    glow.putalpha(Image.fromarray((far * 255).round().astype('uint8')))
+    out['glow'] = (glow, 'a round light that fades out')
     for name, mark in signs().items():
         out['sign_' + name] = (paint(Image.new('RGBA', mark.size, (255, 255, 255, 0)), mark, C['white']), 'sign, tinted at runtime')
 
@@ -522,6 +533,8 @@ def signs():
         d.polygon([s(*p) for p in ((48, 20), (68, 48), (48, 76), (28, 48))], fill=255)
     out['diamond'] = draw(diamond)
     out['minus'] = mask(size, (24, 43, 72, 53), 5)
+    out['ring'] = ImageChops.subtract(mask(size, (20, 20, 76, 76), 28), mask(size, (37, 37, 59, 59), 11))
+    out['paw'] = kit('Icons/paw').resize(size, Image.LANCZOS).getchannel('A')
 
     def warn(d, s):
         d.polygon([s(*p) for p in ((40, 24), (56, 24), (51.5, 58), (44.5, 58))], fill=255)
@@ -620,6 +633,9 @@ def high_contrast_assets():
     out['icon_hover'] = circle(*disc, tint, ink, 8)
     out['icon_disabled'] = circle(*disc, HC['off_fill'], HC['off_line'], 4)
     out['icon_focus_ring'] = focus_rings((116, 116), (12, 12, 104, 104), 46, (3, 5, 4))
+    # Classic's and KOMIC's round quick buttons.
+    for name, (img, _source, _note) in round_buttons('', HC['night'], 1.0, white, 5, HC['accent'], white, white, HC['gold']).items():
+        out[name] = img
     out['checkbox_unchecked'] = box_shape((50, 50), (0, 0, 50, 50), 6, white, ink, 5)
     out['checkbox_checked'] = over(box_shape((50, 50), (0, 0, 50, 50), 6, accent, ink, 5),
                                    polyline((50, 50), [(12, 26), (21, 35), (38, 15)], 6, white))
@@ -633,56 +649,40 @@ def high_contrast_assets():
 
 KOMIC = ROOT / 'game/gui/KOMIC'
 CLASSIC = ROOT / 'game' / 'gui' / 'clean_ui' / 'gui'
-KOMIC_CORAL, KOMIC_PINK = (186, 70, 76), (222, 150, 170)     # its choice and quick-button edges
+
 
 
 def komic_assets():
-    """KOMIC's own window glow, choice pill and quick buttons, made to fit any amount of text (UI Pass 2 B3)."""
+    """KOMIC (Phase C): an even gradient over the scene, dark pills for the choices and cream round buttons."""
     out = {}
+    # The window: transparent at the top, even below its first 150 rows; one column, stretched. 1x artwork.
+    fade = KOMIC_FADE
+    ramp = np.concatenate([(np.arange(fade) + 0.5) / fade, np.ones(10)]) * 255
+    art = np.zeros((len(ramp), 8, 4))
+    art[..., :3], art[..., 3] = NIGHT, ramp[:, None]
+    out['window'] = (Image.fromarray(art.round().astype('uint8'), 'RGBA'), 'drawn', 'the window: a gradient that is even behind the words; 1x')
 
-    # The window: textbox.png's glow cut at its darkest row and column, so it can stretch there. 1x artwork.
-    art = Image.open(KOMIC / 'textbox.png').convert('RGBA')
-    side, edge = KOMIC_WINDOW
-    cx, cy = art.width // 2, 110      # 110 is the darkest row
-    alpha = np.asarray(art.getchannel('A')).astype('float32')
-    # Smoothed first: the painted glow's grain would become streaks where it stretches.
-    spread = np.exp(-np.arange(-12, 13) ** 2 / 50.0)
-    spread /= spread.sum()
-    for axis in (0, 1):
-        pad = [(12, 12) if i == axis else (0, 0) for i in (0, 1)]
-        alpha = np.apply_along_axis(np.convolve, axis, np.pad(alpha, pad, mode='edge'), spread, 'valid').astype('float32')
-    fit = lambda a, w, h: np.asarray(Image.fromarray(a, 'F').resize((w, h), Image.LANCZOS))
-    rows = np.concatenate([fit(alpha[:cy + 1, :], art.width, edge), fit(alpha[cy:cy + 1, :], art.width, 2), fit(alpha[cy:, :], art.width, edge)])
-    full = np.concatenate([fit(rows[:, :cx + 1], side, rows.shape[0]), fit(rows[:, cx:cx + 1], 2, rows.shape[0]), fit(rows[:, cx:], side, rows.shape[0])], axis=1)
-    glow = Image.new('RGBA', (full.shape[1], full.shape[0]), (0, 0, 0, 0))
-    glow.putalpha(Image.fromarray(full.clip(0, 255).round().astype('uint8')))
-    out['window'] = (glow, 'KOMIC/textbox.png', 'the window glow, stretchable in the middle; 1x')
-
-    # Story choices: the pill at more than 75% black, with an edge that shows on dark scenes; coral and cream in focus.
-    size, r = (240, 176), 84
-    box = (0, 0) + size
-    white, cream = (255, 255, 255), C['paper']
-    out['choice'] = (over(with_alpha(box_shape(size, box, r, (10, 9, 14)), 0.88), with_alpha(ring(size, box, r, -4, 4, white), 0.6)),
-                     'KOMIC/Buttons/choice_idle.png', 'story choice')
-    out['choice_hover'] = (over(with_alpha(box_shape(size, box, r, (22, 16, 24)), 0.97), ring(size, box, r, -11, 11, KOMIC_CORAL),
-                                ring(size, box, r, -15, 4, cream)),
-                           'KOMIC/Buttons/choice_hover.png', 'story choice in focus')
-
-    # Quick buttons: the original line icons on their disc.
-    icons = quick_glyphs()
-    icons.pop('history')
-    n = 144
-    ink, mid, rad = (40, 34, 42), (n / 2, n / 2), 64
-    for name, g in icons.items():
-        for state in ('idle', 'hover') + (('selected',) if name in ('auto', 'skip') else ()):
-            if state == 'idle':
-                disc = over(with_alpha(circle((n, n), mid, rad, white), 0.86), with_alpha(ring((n, n), (8, 8, 136, 136), 64, -3, 3, ink), 0.5))
-            elif state == 'hover':
-                disc = circle((n, n), mid, 71, white, KOMIC_CORAL, 8)
-            else:
-                disc = circle((n, n), mid, 69, (248, 205, 215), ink, 6)
-            out['quick_{}_{}'.format(name, state)] = (paint(disc, g, ink), 'KOMIC/QuickMenuButtons', 'quick menu, ' + name.replace('_', ' ') + ', ' + state)
+    # Story choices, outset 8: a dark pill with a cream edge; two pink edges in focus.
+    size, box, r = (256, 192), (16, 16, 240, 176), 80
+    pink, cream = NAME_PINK, C['paper']
+    out['choice'] = (over(with_alpha(box_shape(size, box, r, NIGHT), 0.92), ring(size, box, r, -3, 3, cream)), 'drawn', 'story choice; outset 8')
+    out['choice_hover'] = (over(with_alpha(box_shape(size, box, r, NIGHT), 0.96), ring(size, box, r, -4, 4, pink), ring(size, box, r, 4, 4, pink)),
+                           'drawn', 'story choice in focus; outset 8')
+    out.update(round_buttons('KOMIC', C['paper'], 1.0, (214, 186, 178), 3, C['soft'], C['rose_deep'], C['rose_deep']))
     return out
+
+
+def round_buttons(what, fill, alpha, edge, width, focus_fill, focus_edge, on_fill, ring_colour=None):
+    """The three states of a round quick button: 50 px, outset 6, at 2x. Its sign is drawn over it in the game."""
+    n, box, r = 124, (12, 12, 112, 112), 50
+    gold = ring_colour or C['focus']
+    disc = lambda colour, a: with_alpha(box_shape((n, n), box, r, colour), a)
+    return {
+        'round_idle': (over(disc(fill, alpha), ring((n, n), box, r, -width, width, edge)), 'drawn', what + ' quick button; outset 6'),
+        'round_hover': (over(disc(focus_fill, 1.0), ring((n, n), box, r, -5, 5, focus_edge), ring((n, n), box, r, 4, 5, gold)), 'drawn',
+                        what + ' quick button in focus; outset 6'),
+        'round_on': (over(disc(on_fill, 1.0), ring((n, n), box, r, -width, width, edge)), 'drawn', what + ' quick button that is on; outset 6'),
+    }
 
 
 def quick_glyphs():
@@ -717,69 +717,91 @@ def quick_glyphs():
 
 
 def story_assets():
-    """The Ellrijord dialogue style (UI Pass 2 B3): the kit's paper with a night-plum nameplate, the "void" beside the
-    "light". Its box is the kit's own dialogue box; these are the pieces the kit has no picture for."""
+    """The Ellrijord dialogue style: the kit's stitched paper, in Phase C with cream and lavender name plates and
+    stitched choices. Its box is the kit's own dialogue box; these are the pieces the kit has no picture for."""
     out = {}
-    gold, plum, cocoa, paper = C['gold'], (33, 25, 47), C['cocoa'], C['paper']
-    cap = ((320, 100), (0, 0, 320, 100), 50)
-    out['nameplate'] = (over(box_shape(*cap, plum, gold, 4)), 'drawn', "speaker's name: plum with a gold edge")
+    gold, plum, paper = C['gold'], (33, 25, 47), C['paper']
+    # The names' plates are 59 px tall and get taller with large text.
+    cap = ((320, 118), (0, 0, 320, 118), 58)
+    out['nameplate'] = (box_shape(*cap, paper, C['control'], 3), 'drawn', "speaker's name: cream")
+    out['nameplate_player'] = (box_shape(*cap, (235, 220, 239), (150, 120, 170), 3), 'drawn', "the player's own name: lavender")
     out['ring'] = (ring((416, 416), (12, 12, 404, 404), 196, -6, 10, gold), 'drawn', "gold ring around the speaker's portrait")
     out['ring_high_contrast'] = (over(ring((416, 416), (12, 12, 404, 404), 196, 2, 6, HC['ink']), ring((416, 416), (12, 12, 404, 404), 196, -8, 10, C['white'])),
                                  'drawn', 'the same in high contrast')
-    # Choices: paper with an edge that shows on paper-white scenes, and a soft shadow; rose in focus.
-    size, box = (288, 208), (16, 12, 272, 188)
-    shade = mask(size, (16, 20, 272, 196), 44).filter(ImageFilter.GaussianBlur(7))
-    shadow = paint(Image.new('RGBA', size, (0, 0, 0, 0)), shade, plum, 0.38)
-    out['choice'] = (over(shadow, box_shape(size, box, 44, paper, (169, 128, 117), 4)), 'drawn', 'story choice; outset 8/6/8/10')
-    out['choice_hover'] = (over(shadow, box_shape(size, box, 44, C['pink2'], C['rose_deep'], 8)), 'drawn', 'story choice in focus')
-    out['choice_high_contrast'] = (over(box_shape(size, box, 44, C['white'], HC['ink'], 8)), 'drawn', 'story choice, high contrast')
-    out['choice_hover_high_contrast'] = (over(box_shape(size, (8, 4, 280, 196), 52, HC['gold']), box_shape(size, box, 44, HC['accent'], HC['ink'], 6)),
+
+    # Choices, outset 8/8/8/10: stitched paper with an edge that shows on paper-white scenes and a soft shadow.
+    # In focus: pale pink, a rose edge and the gold ring. The middle is 20 px, two stitches, and repeats.
+    size, box, r = (192, 196), (16, 16, 176, 176), 28
+    shade = mask(size, (16, 24, 176, 184), r).filter(ImageFilter.GaussianBlur(5))
+    shadow = paint(Image.new('RGBA', size, (0, 0, 0, 0)), shade, plum, 0.34)
+    stitches = Image.new('L', (size[0] * SS, size[1] * SS), 0)
+    d = ImageDraw.Draw(stitches)
+    thick, inset, turn = 2.4, 12, 20
+    x0, y0, x1, y1 = box[0] + inset, box[1] + inset, box[2] - inset, box[3] - inset
+    for k in range(4):
+        for a, b in ((x0 + turn + 8 + 20 * k, x0 + turn + 20 + 20 * k),):
+            if b <= x1 - turn:
+                for y in (y0, y1):
+                    d.rectangle([v * SS for v in (a, y - thick / 2, b, y + thick / 2)], fill=255)
+                for x in (x0, x1):
+                    d.rectangle([v * SS for v in (x - thick / 2, a, x + thick / 2, b)], fill=255)
+    for cx, cy, start in ((x0 + turn, y0 + turn, 180), (x1 - turn, y0 + turn, 270), (x1 - turn, y1 - turn, 0), (x0 + turn, y1 - turn, 90)):
+        for a in (8, 52):
+            d.arc([v * SS for v in (cx - turn - thick / 2, cy - turn - thick / 2, cx + turn + thick / 2, cy + turn + thick / 2)],
+                  start + a, start + a + 32, fill=255, width=round(thick * SS))
+    stitches = stitches.reduce(SS)
+    sewn = lambda im, colour: paint(im, stitches, colour)
+    out['choice'] = (sewn(over(shadow, box_shape(size, box, r, paper, C['control'], 3)), (228, 204, 194)), 'drawn', 'story choice; outset 8/8/8/10')
+    out['choice_hover'] = (sewn(over(shadow, box_shape(size, box, r, C['soft'], C['rose_deep'], 5), ring(size, box, r, 5, 5, C['focus'])), (232, 180, 198)),
+                           'drawn', 'story choice in focus')
+    out['choice_high_contrast'] = (box_shape(size, box, r, C['white'], HC['ink'], 7), 'drawn', 'story choice, high contrast')
+    out['choice_hover_high_contrast'] = (over(ring(size, box, r, 0, 10, HC['gold']), box_shape(size, box, r, HC['accent'], HC['ink'], 6)),
                                          'drawn', 'story choice in focus, high contrast')
-    # Quick menu: KOMIC's line icons, on their own, so every button of the row has its own sign.
+    # The quick menu: one long capsule, and KOMIC's line icons as white masks, so every button has its own sign.
+    size, box = (192, 150), (16, 16, 176, 126)
+    shade = mask(size, (16, 24, 176, 134), 55).filter(ImageFilter.GaussianBlur(5))
+    out['bar'] = (over(paint(Image.new('RGBA', size, (0, 0, 0, 0)), shade, plum, 0.34), box_shape(size, box, 55, paper, C['control'], 3)), 'drawn', 'the quick menu; outset 8/8/8/12')
+    out['bar_high_contrast'] = (box_shape(size, box, 55, C['white'], HC['ink'], 7), 'drawn', 'the quick menu, high contrast')
+    cap = ((320, 92), (0, 0, 320, 92), 46)
     out['quick_hover'] = (box_shape(*cap, C['pink2'], C['rose_deep'], 5), 'drawn', 'quick button in focus')
     out['quick_on'] = (box_shape(*cap, C['rose_deep']), 'drawn', 'quick button that is on')
     for name, g in quick_glyphs().items():
-        for state, ink in (('', cocoa), ('_on', C['white'])):
-            sign = paint(Image.new('RGBA', g.size, (0, 0, 0, 0)), g, ink).crop((30, 30, 114, 114) if not name.startswith('quick') else (24, 26, 120, 122))
-            out['icon_' + name + state] = (sign.resize((64, 64), Image.LANCZOS), 'KOMIC/QuickMenuButtons', 'quick menu sign, ' + name.replace('_', ' '))
+        sign = paint(Image.new('RGBA', g.size, (0, 0, 0, 0)), g, C['white']).crop((30, 30, 114, 114) if not name.startswith('quick') else (24, 26, 120, 122))
+        out['icon_' + name] = (sign.resize((64, 64), Image.LANCZOS), 'KOMIC/QuickMenuButtons', 'quick menu sign, ' + name.replace('_', ' ') + ', a white mask')
     return out
 
 
 def classic_assets():
-    """Classic's dialogue window and story choices, darker only where words can stand (UI Pass 2 B3, bug #60).
-
-    Shapes, white lines and gradients are the original's: each original strength is mapped onto a narrower, darker range
-    inside the words' area, and fades back to the original outside it. 1x artwork, the same size as the original."""
+    """Classic (Phase C): a dark window under a long curve, dark choices and outlined round buttons."""
     out = {}
-    smooth = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    cream, dark_rose = (250, 236, 228), (96, 48, 72)
 
-    def darken(path, tint, new_tint, words, low, new_low, new_high, reach):
-        """words: the first and last column text can use; reach: how far outside them the change fades out;
-        low: the original's strength at each end of the words, which becomes new_low."""
-        a = np.asarray(Image.open(path).convert('RGBA')).astype('float64')
-        rgb, alpha = a[..., 0], a[..., 3]
-        surface = 1 - np.clip((rgb - tint) / (255.0 - tint), 0, 1)       # 0 on the white line, 1 on the dark surface
-        high = alpha[surface > 0.99].max()
-        x = np.arange(a.shape[1])
-        inside = smooth(1 - np.maximum(words[0] - x, 0) / reach[0]) * smooth(1 - np.maximum(x - words[1], 0) / reach[1])
-        ends = np.where(x < a.shape[1] / 2, low[0], low[1])
-        target = new_low + (new_high - new_low) * np.clip((alpha - ends) / (high - ends), 0, 1)
-        lift = np.maximum(target - alpha, 0) * inside * surface * (alpha > 0)
-        grey = 255 - (255 - new_tint) * surface if tint != new_tint else rgb
-        rv = np.dstack([grey] * 3 + [alpha + lift]).clip(0, 255).round().astype('uint8')
-        return Image.fromarray(rv, 'RGBA')
+    def window(fill, alpha, width):
+        """The curve is part of a circle: 85 px lower at the screen's edges than in the middle. 1x artwork."""
+        w, h, drop = 1920, CLASSIC_CURVE + 10, 85.0
+        radius = (960.0 ** 2 + drop ** 2) / (2 * drop)
+        y, x = np.mgrid[0:h * 4, 0:w]
+        y, x = (y + 0.5) / 4, x + 0.5
+        depth = radius + 2 - np.hypot(x - 960, y - radius - 2)         # how far below the curve
+        shrink = lambda a: np.clip(a, 0, 1).reshape(h, 4, w).mean(axis=1)
+        inside, line = shrink(depth * 4), shrink(np.minimum(depth, width - depth) * 4)
+        a = inside * alpha * (1 - line) + line
+        rgb = (np.array(fill)[None, None] * (inside * alpha * (1 - line))[..., None] + np.array(cream)[None, None] * line[..., None]) / np.maximum(a, 1e-6)[..., None]
+        return Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).round().astype('uint8'), 'RGBA')
+    out['window'] = (window(NIGHT, 0.95, 3), 'drawn', 'the dialogue window: a curve with a cream line; 1x')
+    out['window_high_contrast'] = (window((4, 7, 14), 0.98, 4), 'drawn', 'the same in high contrast; 1x')
 
-    # The window: words stand between 402 and 1634 of 1920 (with and without a portrait).
-    art = CLASSIC / 'textbox.png'
-    scale = 1905 / 1920.0
-    out['window'] = (darken(art, 0, 0, (int(398 * scale), int(1640 * scale)), (116, 66), 156, 192, (340, 250)),
-                     'clean_ui/gui/textbox.png', 'the dialogue window, darker behind the words')
-    # The focused choice: words stand 92 of 1185 from its ends; its grey goes from 108 to 100.
-    out['choice_hover'] = (darken(CLASSIC / 'button' / 'choice_hover_background.png', 108, 100, (76, 834), (128, 128), 230, 243, (66, 66)),
-                           'clean_ui/gui/button/choice_hover_background.png', 'story choice in focus, darker behind the words')
-    # The others: the middle is dark enough as it is, so only the two ends change.
-    out['choice_idle'] = (darken(CLASSIC / 'button' / 'choice_idle_background.png', 0, 0, (76, 834), (128, 128), 150, 229, (66, 66)),
-                          'clean_ui/gui/button/choice_idle_background.png', 'story choice, darker behind the ends of long words')
+    # The portrait's frame: 226 px, a cream edge and a soft rose band inside it.
+    n, box = 452, (0, 0, 452, 452)
+    out['portrait_back'] = (circle((n, n), (n / 2, n / 2), 216, (24, 19, 28)), 'drawn', "behind the speaker's portrait")
+    out['portrait_ring'] = (over(ring((n, n), box, 226, -28, 22, (230, 204, 199)), ring((n, n), box, 226, -8, 8, cream)), 'drawn', "around the speaker's portrait")
+
+    # Story choices, outset 8: pink edge and gold ring in focus.
+    size, box, r = (256, 192), (16, 16, 240, 176), 24
+    out['choice'] = (over(with_alpha(box_shape(size, box, r, NIGHT), 0.92), ring(size, box, r, -4, 4, cream)), 'drawn', 'story choice; outset 8')
+    out['choice_hover'] = (over(with_alpha(box_shape(size, box, r, NIGHT), 0.96), ring(size, box, r, -5, 5, NAME_PINK), ring(size, box, r, 5, 4, C['focus'])),
+                           'drawn', 'story choice in focus; outset 8')
+    out.update(round_buttons('Classic', NIGHT, 0.72, cream, 3, dark_rose, NAME_PINK, NAME_PINK))
     return out
 
 

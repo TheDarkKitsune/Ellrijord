@@ -8,53 +8,39 @@
 ##
 ## Used by screens.rpy (say, choice, quick_menu, input) and the Settings preview (screens/eui_settings.rpy).
 
-# KOMIC's window, in canvas pixels. The preview draws the same one.
-define EUI_KOMIC_WINDOW = (620, 110)        # the glow's side and top/bottom parts (tools/build_ui_kit_assets.py)
-define EUI_KOMIC_HEIGHT = 302               # the least it is tall
-define EUI_KOMIC_PAD_TOP = 60
-define EUI_KOMIC_PAD_BOTTOM = 78            # the quick menu's row
-define EUI_KOMIC_WIDTH = 1040               # the words
-define EUI_KOMIC_GAP = 16                   # name to words
-define EUI_KOMIC_FAINTEST = 0.7            # the glow at 40% window opacity: 4.5:1 over white (tools/check_ui_contrast.py)
-define EUI_KOMIC_QUICK = ("back", "auto", "skip", "save", "load", "quick_save", "quick_load", "menu", "settings")
-define EUI_KOMIC_FONT = "DejaVuSans.ttf"
+define EUI_KOMIC_FONT = "DejaVuSans.ttf"    # has the arrows the text fonts lack
 define EUI_SAY_TALLEST = 900                # neither window grows taller than this ...
 define EUI_SAY_TALLEST_ASKING = 740         # ... or than this while choices need room above it
 define EUI_CHOICE_TOP = 40
-define EUI_CHOICE_BOTTOM = 996              # above the quick menu when there is no dialogue window
-define EUI_CHOICE_CENTRE = 405
+define EUI_CHOICE_BOTTOM = 905              # where the last choice ends when there is no dialogue window ...
+define EUI_CHOICE_LOWEST = 985              # ... or here, above the quick menu, when they need the room
 
 init -15 python:
     import time as _eui_time
 
-    # ------------------------------------------------------------------ KOMIC's look
+    # ------------------------------------------------------------------ the words
 
-    def eui_komic_alpha(opacity):
-        """The glow's strength for the Window opacity setting (0.4 to 1). At 80% (the default) and above it is the
-        setting itself; below, it fades more slowly, so words stay readable on a white scene at the lowest setting."""
-        return opacity if opacity >= 0.8 else EUI_KOMIC_FAINTEST + (max(0.4, opacity) - 0.4) / 0.4 * (0.8 - EUI_KOMIC_FAINTEST)
+    def eui_is_thought(who, what):
+        """The player's own thoughts are written in brackets."""
+        plain = renpy.filter_text_tags(str(what or ""), allow=[]).strip()
+        return eui_is_player(who) and plain.startswith("(") and plain.endswith(")")
 
-    def eui_komic_window():
-        """KOMIC's window background at any size."""
-        if eui_high_contrast():
-            return EUI_HC_WINDOW
-        side, edge = EUI_KOMIC_WINDOW
-        glow = Frame(EUI_ROOT + "komic/window.png", side, edge, side, edge)
-        opacity = float(pref_visual_value("pref_textbox_opacity", 0.80) or 0.0)
-        return Transform(glow, alpha=eui_komic_alpha(opacity))
+    def eui_words_look(who, what):
+        """How the chosen style draws the words of a line; the same for the real window and its Settings preview."""
+        if eui_story_style():
+            return dict(eui_story_text("words"), italic=eui_is_thought(who, what))
+        if pref_uses_komic_ui():
+            rv = eui_komic_text("words")
+        else:
+            rv = eui_classic_text("words")
+        rv.pop("xmaximum", None)
+        if not pref_uses_komic_ui() and not who and pref_dialogue_should_center(what):
+            rv.update(xpos=0.5, xanchor=0.5, text_align=0.5)
+        return rv
 
-    def eui_komic_text(kind):
-        """The look of KOMIC's "name" or "words"; the same for the real window and its Settings preview."""
-        hc = eui_high_contrast()
-        if kind == "name":
-            return dict(font=EUI_KOMIC_FONT, size=32, xalign=0.5, text_align=0.5, xmaximum=EUI_KOMIC_WIDTH, xsize=None,
-                        color=("#fffaf2" if hc else "#f5fbff"), outlines=[(2, "#000000f6" if hc else "#102f42d8", 0, 0)])
-        return dict(font=EUI_KOMIC_FONT, size=24, xmaximum=EUI_KOMIC_WIDTH, xsize=None, xpos=0.5, xanchor=0.5, ypos=0, adjust_spacing=False,
-                    color=pref_dialogue_text_color(), outlines=[(2, "#000000f2" if hc else "#15394fb0", 0, 0)])
-
-    def eui_komic_choice(focus=False):
-        """KOMIC's story choice: its dark pill, which grows with the words; coral and cream in focus."""
-        return Frame(eui_image("komic/choice_hover" if focus else "komic/choice"), 42, 42)
+    def eui_measures(look):
+        """The parts of a look that decide how much room the words take."""
+        return dict((k, v) for k, v in look.items() if k in ("font", "instance", "size", "line_spacing", "adjust_spacing", "italic", "outlines"))
 
     # ------------------------------------------------------------------ measuring
 
@@ -78,35 +64,27 @@ init -15 python:
 
         def __init__(self, who, what, asking=False):
             komic, story = pref_uses_komic_ui(), eui_story_style()
+            name_height = lambda look, width, caps=False: eui_text_height(eui_caps(who) if caps else str(who), width, style="say_label", **eui_measures(look))
+            words = eui_measures(eui_words_look(who, what))
             self.plate = 0          # the Ellrijord style's name plate, and below its paper
             if story:
-                portrait = pref_dialogue_speaker_portrait(who) is not None
-                _start, self.width, name_width = eui_story_widths(portrait)
-                words = eui_story_measures("words")
+                _start, self.width, name_width = eui_story_widths(pref_dialogue_speaker_portrait(who) is not None)
                 under = 1080 - EUI_STORY_BOTTOM
-                around, least = under + 2 * EUI_STORY_PAD_Y, under + EUI_STORY_LEAST
+                around, least = under + EUI_STORY_PAD_BOTTOM + (EUI_STORY_PAD_TOP if who else EUI_STORY_PAD_NARRATION), under + EUI_STORY_LEAST
                 if who:
-                    self.plate = max(EUI_STORY_PLATE_LEAST, 12 + eui_text_height(str(who), name_width, style="say_label", **eui_story_measures("name")))
+                    self.plate = max(EUI_STORY_PLATE_LEAST, 12 + name_height(eui_story_text("name"), name_width))
                     around += self.plate - EUI_STORY_PLATE_IN
                     least += self.plate - EUI_STORY_PLATE_IN
             elif komic:
-                name, words = eui_komic_text("name"), eui_komic_text("words")
-                for look in (name, words):
-                    for k in ("xmaximum", "xsize", "xalign", "xpos", "xanchor", "ypos", "color"):
-                        look.pop(k, None)
                 self.width, least = EUI_KOMIC_WIDTH, EUI_KOMIC_HEIGHT
                 around = EUI_KOMIC_PAD_TOP + EUI_KOMIC_PAD_BOTTOM
                 if who:
-                    around += eui_text_height(str(who), EUI_KOMIC_WIDTH, style="say_label", **name) + EUI_KOMIC_GAP
+                    around += name_height(eui_komic_text("name"), EUI_KOMIC_WIDTH, True) + EUI_KOMIC_GAP
             else:
-                words = dict(font=gui.text_font, size=gui.text_size, adjust_spacing=False)
-                name = dict(font=gui.name_text_font, size=gui.name_text_size, bold=True)
-                portrait = pref_dialogue_speaker_portrait(who) is not None
-                self.width, least = (1000 if portrait else gui.dialogue_width), 309
-                # style window's padding, then what screen say puts around the words.
-                around = 25 + 70 + ((30 if portrait else 18 + 20 - 8) if who else 18 + 10 + 20 - 8)
+                self.width, least = EUI_CLASSIC_WIDTH, EUI_CLASSIC_HEIGHT
+                around = EUI_CLASSIC_BOTTOM + EUI_CLASSIC_WORDS_TOP
                 if who:
-                    around += eui_text_height(str(who), 900 if portrait else 1300, style="say_label", **name)
+                    around = EUI_CLASSIC_BOTTOM + EUI_CLASSIC_NAME_TOP + EUI_CLASSIC_GAP + name_height(eui_classic_text("name", who), EUI_CLASSIC_WIDTH - 104, True)
             what = str(what or "")
             self.words = eui_text_height(what, self.width, style="say_dialogue", **words)
             one, two = [eui_text_height(t, self.width, style="say_dialogue", **words) for t in ("Hg", "Hg\nHg")]
@@ -118,17 +96,13 @@ init -15 python:
             self.paper = self.height - (1080 - EUI_STORY_BOTTOM) - max(0, self.plate - EUI_STORY_PLATE_IN)
             # A page is a whole number of lines, one fewer than show, so the last line read stays in sight.
             self.page = max(self.line, (self.view // self.line - 1) * self.line)
-            # Would the words run under the Auto-Forward and Skipping signs? In the Ellrijord style they would cover the paper's
-            # corner, so they always go above it. In KOMIC only once large text makes the signs wide.
-            self.under_signs = True if story else _preferences.font_size > 1.1 if komic else 1080 - self.height + around - 70 + self.view > 968
 
     def eui_sign_lift():
-        """How far up the Auto-Forward and Skipping signs go from their usual place: above KOMIC's larger buttons and
-        their names (or the Ellrijord style's row), and above the window when its words would run under them."""
+        """How far up the Auto-Forward and Skipping signs go from their usual place: above the dialogue window, or above the
+        quick menu when there is none."""
         say = renpy.get_screen("say")
         layout = getattr(say.scope.get("say_adj"), "eui_layout", None) if say is not None else None
-        usual = 66 if pref_uses_komic_ui() else 26 if eui_story_style() else 0
-        return -(layout.height + 6 - 60) if layout is not None and layout.under_signs else -usual
+        return -(layout.height + 6 - 60) if layout is not None else -66
 
     def eui_say_layout(who, what, adjustment):
         """The layout of the line screen say shows; its adjustment keeps it for auto-forward."""
@@ -216,22 +190,51 @@ init -15 python:
 
     # ------------------------------------------------------------------ story choices
 
-    def eui_choice_layout(items, text_size, least_width, most_width, pad, least_height, gap, **font):
+    def eui_choice_look():
+        """How the chosen dialogue style draws the story choices."""
+        hc = eui_high_contrast()
+
+        def art(name, sign=None, color=None, at=48):
+            layers = [name] + ([Transform(eui_sign(sign, 40 if sign == "diamond" else 34, color), xpos=at, xanchor=0.5, yalign=0.5)] if sign else [])
+            return eui_focus_layers(*layers)
+        plain = lambda image: EuiOutset(Frame(eui_image(image), 48, 48), 8)
+        if eui_story_style():
+            return dict(idle=art(eui_story_choice(), "diamond", EUI_HC_SOFT if hc else "#c9a9bb"), hover=art(eui_story_choice(True), "diamond", EUI_WHITE if hc else "#a33f62"),
+                        color=eui_color(EUI_TEXT), hover_color=(EUI_WHITE if hc else EUI_ROSE_DEEP), caps=False,
+                        font=dict(font=EUI_FONT_SANS, instance="bold"), size=32, least=836, most=1200, pad=84, height=96, gap=21)
+        komic = pref_uses_komic_ui()
+        sign, pink = "ring" if komic else "diamond", "#ffffff" if hc else EUI_NAME_PINK
+        # High contrast: dark choices with a cream edge; the focused one is rose with a thick gold edge.
+        idle = eui_hc_frame("game_choice") if hc else plain("komic/choice") if komic else EuiOutset(Frame(eui_image("classic/choice"), 24, 24), 8)
+        hover = eui_hc_frame("game_choice_hover") if hc else plain("komic/choice_hover") if komic else EuiOutset(Frame(eui_image("classic/choice_hover"), 24, 24), 8)
+        rv = dict(idle=art(idle), hover=art(hover, sign, pink), color="#fffaf4", hover_color="#ffffff", caps=not komic)
+        if komic:
+            rv.update(font=dict(font=EUI_FONT_SANS, instance="bold"), size=31, least=876, most=1200, pad=84, height=86, gap=21)
+        else:
+            rv.update(font=dict(font=EUI_FONT_SERIF, instance="bold"), size=34, least=1190, most=1190, pad=84, height=92, gap=23)
+        return rv
+
+    def eui_choice_words(caption, look):
+        caption = renpy.substitute(str(caption))
+        return eui_caps(caption) if look["caps"] else caption
+
+    def eui_choice_layout(captions, look):
         """Where the story choices go: (width, text width, top, tallest list, scrolls). All choices are as wide as the
-        longest needs, up to most_width; the list keeps its usual centre while it fits, and never covers the question."""
-        look = dict(style="choice_button_text", size=text_size, **font)
-        widest = max([least_width] + [int(Text(str(i.caption), substitute=False, **look).size(width=8000)[0]) + 2 * pad + 4 for i in items])
-        width = min(most_width, widest)
-        total = gap * (len(items) - 1)
-        for i in items:
-            total += max(least_height, eui_text_height(str(i.caption), width - 2 * pad, **look) + 24)
-        bottom = EUI_CHOICE_BOTTOM
+        longest needs, up to the style's limit; the list ends at the same height while it fits, and never covers the
+        question."""
+        pad = look["pad"]
+        font = dict(style="choice_button_text", size=look["size"], **look["font"])
+        widest = max([look["least"]] + [int(Text(c, substitute=False, **font).size(width=8000)[0]) + 2 * pad + 4 for c in captions])
+        width = min(look["most"], widest)
+        total = look["gap"] * (len(captions) - 1)
+        for c in captions:
+            total += max(look["height"], eui_text_height(c, width - 2 * pad, **font) + 24)
+        bottom = EUI_CHOICE_BOTTOM if total <= EUI_CHOICE_BOTTOM - EUI_CHOICE_TOP else EUI_CHOICE_LOWEST
         say = renpy.get_screen("say")
         if say is not None and say.scope.get("what"):
             bottom = min(bottom, 1080 - EuiSayLayout(say.scope.get("who"), say.scope.get("what"), asking=True).height - 20)
         room = bottom - EUI_CHOICE_TOP
-        top = max(EUI_CHOICE_TOP, min(EUI_CHOICE_CENTRE - total // 2, bottom - total))
-        return width, width - 2 * pad, top, room, total > room
+        return width, width - 2 * pad, max(EUI_CHOICE_TOP, bottom - total), room, total > room
 
 init 1 python:
     # Voice lines hold auto-forward back until they end (the engine's own callback); scrolling lines until they are read.
@@ -261,61 +264,10 @@ screen eui_say_scroll(layout, adjustment):
             xpos layout.width + 28
             ysize layout.view
 
-## Under them, instead of the usual arrow: there is more to read.
-screen eui_say_more_note():
-    hbox:
-        anchor (0.5, 0.5)
-        # Classic's dark band along the bottom would dim it further down.
-        pos (0.5, (1044 if pref_uses_komic_ui() else 1020))
-        spacing 10
-        text "▼" font EUI_KOMIC_FONT size 18 color "#ffffff" yalign 0.5 yoffset eui_label_nudge(18)
-        text L("say_more") style "eui_text" size 20 color "#ffffff" outlines [(2, "#000000d0", 0, 0)] yalign 0.5 yoffset eui_label_nudge(20)
-
-################################################################################
-## KOMIC's quick menu
-################################################################################
-
-## One button of KOMIC's quick menu: its own round icons, a real name, and that name shown while it has the focus.
-screen eui_komic_quick_button(icon, label, action, alternate=None, selected=False):
-    button:
-        style "empty"
-        xysize (48, 48)
-        action action
-        if alternate is not None:
-            alternate alternate
-        selected selected
-        hovered SetScreenVariable("clean_quick_tab", label)
-        unhovered SetScreenVariable("clean_quick_tab", None)
-        alt label
-        background Transform(eui_image("komic/quick_%s_%s" % (icon, "selected" if selected else "idle")), xysize=(48, 48))
-        hover_background Transform(eui_image("komic/quick_%s_hover" % icon), xysize=(48, 48))
-        insensitive_background Transform(eui_image("komic/quick_%s_idle" % icon), xysize=(48, 48), alpha=0.45)
-
-screen eui_komic_quick_menu(clean_quick_tab):
-    # The name goes over its own button; over the last ones it ends at the button's edge, to stay on the screen.
-    $ _names = [L("qm_" + n) for n in EUI_KOMIC_QUICK]
-    if clean_quick_tab in _names:
-        $ _at = _names.index(clean_quick_tab)
-        $ _middle = 1424 + _at * 52 + (14 if _at > 2 else 0) + (14 if _at > 6 else 0)
-        frame:
-            style "empty"
-            anchor ((1.0 if _at > 5 else 0.5), 1.0)
-            pos ((_middle + 28 if _at > 5 else _middle), 1010)
-            background eui_frame("round12", tint="#0a090edd")
-            padding (12, 4)
-            text clean_quick_tab style "eui_text" size 20 color "#ffffff" layout "nobreak"
-    hbox:
-        anchor (1.0, 1.0)
-        pos (1892, 1064)
-        spacing 4
-        use eui_komic_quick_button("back", L("qm_back"), Rollback())
-        use eui_komic_quick_button("auto", L("qm_auto"), Preference("auto-forward", "toggle"), selected=preferences.afm_enable)
-        use eui_komic_quick_button("skip", L("qm_skip"), Skip(), alternate=Skip(fast=True, confirm=True), selected=bool(renpy.is_skipping()))
-        null width 10
-        use eui_komic_quick_button("save", L("qm_save"), ShowMenu("save"))
-        use eui_komic_quick_button("load", L("qm_load"), ShowMenu("load"))
-        use eui_komic_quick_button("quick_save", L("qm_quick_save"), QuickSave())
-        use eui_komic_quick_button("quick_load", L("qm_quick_load"), QuickLoad())
-        null width 10
-        use eui_komic_quick_button("menu", L("qm_menu"), ShowMenu("showmenu"))
-        use eui_komic_quick_button("settings", L("qm_settings"), ShowMenu("preferences"))
+## The words of a line, in the window of any style (transcluded there).
+screen eui_say_words(who, what, layout, adjustment):
+    if layout.scrolls:
+        use eui_say_scroll(layout, adjustment):
+            text what id "what" xmaximum layout.width properties eui_words_look(who, what)
+    else:
+        text what id "what" xmaximum layout.width properties eui_words_look(who, what)

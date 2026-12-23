@@ -1020,6 +1020,13 @@
    "sha256": "d513ea3361e3ca8e1423430db40e5b4278059e34987e8645ccad28f55ea70122"
   },
   {
+   "path": "derived/glow.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "a round light that fades out",
+   "sha256": "c6a4585428ff5c99d63f3293a20f2a6e60729fb61db4c1f79e8857aedf3f527d"
+  },
+  {
    "path": "derived/icon_disabled.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
@@ -1074,6 +1081,13 @@
    "source": "styles.css / build.cjs",
    "note": "board main-menu strip: plum at 90 % with a gold hairline; outset 1",
    "sha256": "91643e55feaef4dc9e7f2577f1917bba60f8e9d85644c11046102b45dc015b93"
+  },
+  {
+   "path": "derived/row_now.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "Nine_Slice/choice filled pale pink with a rose edge",
+   "sha256": "272818941108b4877f4d2b6ffe6d1425712d1ddf0df6585cf41de8c24eed1561"
   },
   {
    "path": "derived/select_hover.png",
@@ -1139,11 +1153,25 @@
    "sha256": "826a74c919b8f76d9dcac4f51bb61789ec37011ec15067eb9a2c447e8729c488"
   },
   {
+   "path": "derived/sign_paw.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "acff15637f2de49d809be8f8796571e35086aac091ee35df398b9b3f14986725"
+  },
+  {
    "path": "derived/sign_play.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
    "note": "sign, tinted at runtime",
    "sha256": "4b3f5d0192be152b4e0c21efbb3c98082d7de1e3f0fa3cbfbbba0d73b4a081f4"
+  },
+  {
+   "path": "derived/sign_ring.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "402aa64f15f573826cac311ef71d03febefc97742f1bdd244c35489e89ad01e3"
   },
   {
    "path": "derived/sign_warn.png",
@@ -1524,6 +1552,27 @@
    "sha256": "db6d1073e8b6a4e6c0ceab78b5ecd401840d8015b37b42e97a2e28976dbc402b"
   },
   {
+   "path": "high_contrast/round_hover.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast round hover",
+   "sha256": "248710267f6b3e218da4ef208a0b26b2597fe3c2dac2890403aca7ef64319071"
+  },
+  {
+   "path": "high_contrast/round_idle.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast round idle",
+   "sha256": "6965ad758ac7d0eef5ca3c568db15bedfc31d04c5828908a982026b8ce16c922"
+  },
+  {
+   "path": "high_contrast/round_on.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast round on",
+   "sha256": "c59f5af6bdd3a46dce79b7d8720e9395f23248dab7e852dccf941c2c4d048810"
+  },
+  {
    "path": "high_contrast/row_hover.png",
    "kind": "drawn",
    "source": "high-contrast palette",
@@ -1764,352 +1813,184 @@
   {
    "path": "komic/choice.png",
    "kind": "komic",
-   "source": "KOMIC/Buttons/choice_idle.png",
-   "note": "story choice",
-   "sha256": "dbd40e882ec7f2ac2eee68b71315071554c2bd56a7283f6e5c56febebdd49f4a"
+   "source": "drawn",
+   "note": "story choice; outset 8",
+   "sha256": "93d98ec5dabaf7c7c0b0527e9f4d72bbfb523f8685e21b76fcf2ec9723407a8d"
   },
   {
    "path": "komic/choice_hover.png",
    "kind": "komic",
-   "source": "KOMIC/Buttons/choice_hover.png",
-   "note": "story choice in focus",
-   "sha256": "86d92e8cb002d7ef6494b131aab5c67a15faafa6cb557455017b0d4c945b7eca"
+   "source": "drawn",
+   "note": "story choice in focus; outset 8",
+   "sha256": "181ffb1d8d000a4bb01c2161986bae97d83906506fb03a7543ae63f6f4cc41f6"
   },
   {
-   "path": "komic/quick_auto_hover.png",
+   "path": "komic/round_hover.png",
    "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, auto, hover",
-   "sha256": "783a685286fe27ac59cf7f1a6c6d8db6177cda02ce3b0caf84484c1600cd5640"
+   "source": "drawn",
+   "note": "KOMIC quick button in focus; outset 6",
+   "sha256": "63ca6fc3b45239223c662e4170060600840ae5d0925c36865c347786cffda1d0"
   },
   {
-   "path": "komic/quick_auto_idle.png",
+   "path": "komic/round_idle.png",
    "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, auto, idle",
-   "sha256": "c294c1a6ec0553233ce5882584340fc52b54e6d2c898018efc9a1265ecd0dff0"
+   "source": "drawn",
+   "note": "KOMIC quick button; outset 6",
+   "sha256": "7b7f73ce7c66a7b40a4a27a1c62c5ce6b47326532bfb9db43baad1e09c6440db"
   },
   {
-   "path": "komic/quick_auto_selected.png",
+   "path": "komic/round_on.png",
    "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, auto, selected",
-   "sha256": "fc5c4f915d3381a43a4ea65dfe52e8c6bf7742081484136536dfc8614f160374"
-  },
-  {
-   "path": "komic/quick_back_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, back, hover",
-   "sha256": "65a8205c35259c847c2be3fd5a6bb86aff553d2702c9a2e9c947fb40862af506"
-  },
-  {
-   "path": "komic/quick_back_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, back, idle",
-   "sha256": "7a24581007e3200eb9dc0eb8656e9d31411b32ddcba35a85ef62c1f003a582e7"
-  },
-  {
-   "path": "komic/quick_load_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, load, hover",
-   "sha256": "38b5a1466c953b44ee2cfdf13f6c0f4c7b8ac3942bd9252d23f6438f317ce0dd"
-  },
-  {
-   "path": "komic/quick_load_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, load, idle",
-   "sha256": "42704c70b24aab5bad783ce5108d3f6055a13f56bc6b12e2930b3168d9a4a965"
-  },
-  {
-   "path": "komic/quick_menu_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, menu, hover",
-   "sha256": "c40bfda5b6ecc8bc2bd7caa72cec58b2c1edd942d4eeab8d84ebdc63ee7b64cb"
-  },
-  {
-   "path": "komic/quick_menu_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, menu, idle",
-   "sha256": "ddecb53028ce5eeffd7a735596d1fbbb0ddc497ed46f8663c12dfe6c5e7b4ce3"
-  },
-  {
-   "path": "komic/quick_quick_load_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, quick load, hover",
-   "sha256": "6424395de26e6732426849448f8d127f9aa0c65919d6e149cdca5d91f3f63599"
-  },
-  {
-   "path": "komic/quick_quick_load_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, quick load, idle",
-   "sha256": "9ec20c600260f85f973160b34f774c49d43429643b5ac7d01911966529c1eec9"
-  },
-  {
-   "path": "komic/quick_quick_save_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, quick save, hover",
-   "sha256": "9e760da981c102e58531f0e07fc441d8b8dfce4380fbd5b924e0fae6caf4a8f0"
-  },
-  {
-   "path": "komic/quick_quick_save_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, quick save, idle",
-   "sha256": "09aa6df5dc94bffa860eb2164f0b481983a4c698887dec93dc24dc070f52313d"
-  },
-  {
-   "path": "komic/quick_save_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, save, hover",
-   "sha256": "1cbbf771cdaab14f00ca4e40350cbd93689ed2d43c2e7a5704252381413ca9c3"
-  },
-  {
-   "path": "komic/quick_save_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, save, idle",
-   "sha256": "e16ad52003c33b679d76e11e2ffecd9e8f4ee577cc7c436415718108ad091294"
-  },
-  {
-   "path": "komic/quick_settings_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, settings, hover",
-   "sha256": "bc1f39729d12010392e57bc0be0093c0ef2812bd5dee91213deeec18dac6eb1e"
-  },
-  {
-   "path": "komic/quick_settings_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, settings, idle",
-   "sha256": "05dc9b1848a488e7320c5f264590a5d30479c6df18571617061215dc85fdcac4"
-  },
-  {
-   "path": "komic/quick_skip_hover.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, skip, hover",
-   "sha256": "2900e890476f3060627ac348a65f5c76527ea3691adba5d4fa3534069ae79183"
-  },
-  {
-   "path": "komic/quick_skip_idle.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, skip, idle",
-   "sha256": "5fb853d0a54b111d76432f124cdc9f69bb89a142758eef334996a0ae17a44f56"
-  },
-  {
-   "path": "komic/quick_skip_selected.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu, skip, selected",
-   "sha256": "4f3ab665ce150df9d29c0ea50eeb495a13b3571c74e600c506a0dfb484700ce6"
+   "source": "drawn",
+   "note": "KOMIC quick button that is on; outset 6",
+   "sha256": "4009bad9a49b865fe792318decd5d9da36dc331f86fe90f31dc2546e014903be"
   },
   {
    "path": "komic/window.png",
    "kind": "komic",
-   "source": "KOMIC/textbox.png",
-   "note": "the window glow, stretchable in the middle; 1x",
-   "sha256": "608cd92f4ae51acee918b8067330453d036ce87d783e9374093d2684ad384187"
+   "source": "drawn",
+   "note": "the window: a gradient that is even behind the words; 1x",
+   "sha256": "dc0675d7d8011ef76dad9b6f3a4d7ca411a902f6667c5cca100378962fb7b93e"
+  },
+  {
+   "path": "story/bar.png",
+   "kind": "drawn",
+   "source": "drawn",
+   "note": "the quick menu; outset 8/8/8/12",
+   "sha256": "ca8d9b267789d61261fc8537a38ebe75054909631b03992913c60d8e5191b6ff"
+  },
+  {
+   "path": "story/bar_high_contrast.png",
+   "kind": "drawn",
+   "source": "drawn",
+   "note": "the quick menu, high contrast",
+   "sha256": "7060cd7a0879d5e71aee79b31ac7fce640da7ec517cadd8832c2d077540dadee"
   },
   {
    "path": "story/choice.png",
    "kind": "drawn",
    "source": "drawn",
-   "note": "story choice; outset 8/6/8/10",
-   "sha256": "d3868eabe9c114ae67135f30c023e1fdbb8fb93b8f27c2ea55573444277c9ecd"
+   "note": "story choice; outset 8/8/8/10",
+   "sha256": "be9615ba55dee8dc79cd74e274ad37120268511872f6bd4314e0a8a514183438"
   },
   {
    "path": "story/choice_high_contrast.png",
    "kind": "drawn",
    "source": "drawn",
    "note": "story choice, high contrast",
-   "sha256": "6399d10b6c4a09110d53c05544354e81cc303358d2716a25162c91034b7023cf"
+   "sha256": "312cd5189fdada5a29a877cf6803c598093cab0d93ff469a4e3e896175cb8e0e"
   },
   {
    "path": "story/choice_hover.png",
    "kind": "drawn",
    "source": "drawn",
    "note": "story choice in focus",
-   "sha256": "d26c09ef7cc619bb27841ccbe5a8f95bf00880e5a5fa4b42fd0cdb6be0dd4a7b"
+   "sha256": "3034770cc1d2611ab53ddf494090b51d493f56a735305878ebd3979572843de3"
   },
   {
    "path": "story/choice_hover_high_contrast.png",
    "kind": "drawn",
    "source": "drawn",
    "note": "story choice in focus, high contrast",
-   "sha256": "83f6006430f17791b893a64ccf1dcdc9c7efcd4a5acd29ee1bbaf740c6959d3d"
+   "sha256": "52d283e69d30f9e5937eb537255296e821feae1e899083eac4c284ee70964811"
   },
   {
    "path": "story/icon_auto.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, auto",
-   "sha256": "75beedb9ef5dcdc1dd067c24f0e3e7dad34c06c82c355196ba35975973f6da23"
-  },
-  {
-   "path": "story/icon_auto_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, auto",
+   "note": "quick menu sign, auto, a white mask",
    "sha256": "6ca4f3f381aeb09e349385dc077bbce2d0993d3bf2f1f3eadfca8c022750f178"
   },
   {
    "path": "story/icon_back.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, back",
-   "sha256": "8aae307ca062d0cf032732aa7b753d5c30feb01417f894874dc7a99d53766d59"
-  },
-  {
-   "path": "story/icon_back_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, back",
+   "note": "quick menu sign, back, a white mask",
    "sha256": "f46a73e0e8f8b8f1f665675b8c4cf039ac5dcc13616e48efdb8fadf3478d0536"
   },
   {
    "path": "story/icon_history.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, history",
-   "sha256": "339817c1e8d16fc38732425319c504dc33a9b7488542b6731baeb48486fbceba"
-  },
-  {
-   "path": "story/icon_history_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, history",
+   "note": "quick menu sign, history, a white mask",
    "sha256": "04771345091029bfa1fe422eedcb0a39cc9ea5490d877ae50a90e4735bc126a9"
   },
   {
    "path": "story/icon_load.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, load",
-   "sha256": "6257bb58fb21f7a4cb33f539276db4f28599c757f58a73f59affff5cd783ac21"
-  },
-  {
-   "path": "story/icon_load_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, load",
+   "note": "quick menu sign, load, a white mask",
    "sha256": "8099a3db05ed112f6797ca6f480519e7f20cda8df2bea979bf279f8e13a1e489"
   },
   {
    "path": "story/icon_menu.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, menu",
-   "sha256": "24749cd37925cade7a02e2d6211fe604db9227055647fe67ce9e586f9f1db365"
-  },
-  {
-   "path": "story/icon_menu_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, menu",
+   "note": "quick menu sign, menu, a white mask",
    "sha256": "09d5a52d7dde05f6f6bf55b1f860ed99a5dff862367b1459df7445a8f76fe92f"
   },
   {
    "path": "story/icon_quick_load.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, quick load",
-   "sha256": "7910917688a0ded97b25960d3824ba7a2a28f43f49acba1ef6760ed1217491df"
-  },
-  {
-   "path": "story/icon_quick_load_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, quick load",
+   "note": "quick menu sign, quick load, a white mask",
    "sha256": "f7469e4acde982e53d41e9faf3e99d745ec237aade11f09ea95503a1b53cdbdd"
   },
   {
    "path": "story/icon_quick_save.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, quick save",
-   "sha256": "b8be32eae53797f1e17c2402ab720e35cfed7fd423e9d4cd822c231a97d8eeaf"
-  },
-  {
-   "path": "story/icon_quick_save_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, quick save",
+   "note": "quick menu sign, quick save, a white mask",
    "sha256": "17b059f9dc12f87451ad44e9df9718bb60eba64c831a35115fff7b9b1d0183c6"
   },
   {
    "path": "story/icon_save.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, save",
-   "sha256": "90cecf7f34d76403f8290e58997812a4f308ca392624cd758e67cdc6fcc516c2"
-  },
-  {
-   "path": "story/icon_save_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, save",
+   "note": "quick menu sign, save, a white mask",
    "sha256": "401edbe15ecf124bb86f3fd0e4dddb38354d89b6fa31b9d1fba3199e68958635"
   },
   {
    "path": "story/icon_settings.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, settings",
-   "sha256": "112d519f7e3d28346858744f4af2ebc858a07ee9fb2ef2b9d5404ed1db7dd46f"
-  },
-  {
-   "path": "story/icon_settings_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, settings",
+   "note": "quick menu sign, settings, a white mask",
    "sha256": "295d4475e378f8807e56bb9055ce1164af5a4f8aad3b14e7f3543be59f6f4e77"
   },
   {
    "path": "story/icon_skip.png",
    "kind": "komic",
    "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, skip",
-   "sha256": "8a1b6338a6892ac5d0894f9635f877cda8b0b3ee516e5dadcefc1df860c7bda4"
-  },
-  {
-   "path": "story/icon_skip_on.png",
-   "kind": "komic",
-   "source": "KOMIC/QuickMenuButtons",
-   "note": "quick menu sign, skip",
+   "note": "quick menu sign, skip, a white mask",
    "sha256": "19a9e601bac8bb999af8867fb8201489f14dd8a2f7b33c129ed37d05e483d657"
   },
   {
    "path": "story/nameplate.png",
    "kind": "drawn",
    "source": "drawn",
-   "note": "speaker's name: plum with a gold edge",
-   "sha256": "fda403f03dc1392b2ddb84ec6e9fe98274206c680a829afcaef087e3cf00f182"
+   "note": "speaker's name: cream",
+   "sha256": "24e9d7cffa5c5436dad919c88dba0cc72eeec63c09f4eb7d7060c6a03e2e88fc"
+  },
+  {
+   "path": "story/nameplate_player.png",
+   "kind": "drawn",
+   "source": "drawn",
+   "note": "the player's own name: lavender",
+   "sha256": "9f98a2b26c59050496600ce8a29f7b6713de5f6ca5e35fe06a12acb27aa60b0a"
   },
   {
    "path": "story/quick_hover.png",
    "kind": "drawn",
    "source": "drawn",
    "note": "quick button in focus",
-   "sha256": "d18a47ff391add65e59a3d9d13f3f3c54e1a148dbf38173c020c82675de791a2"
+   "sha256": "6990e183aa3f8267416e37a84285fe25c8a6030a5779cae3f93a531cc1b81fbb"
   },
   {
    "path": "story/quick_on.png",
    "kind": "drawn",
    "source": "drawn",
    "note": "quick button that is on",
-   "sha256": "adbc8e3e84c4a06986236159d3b985f8f6a06fa619ef07a6707c1abe3af7f46a"
+   "sha256": "10a0a47dfdcdb09040859c447fec9c0eb5e0f6170b137b3b8948925bde2f1c41"
   },
   {
    "path": "story/ring.png",
@@ -2126,25 +2007,67 @@
    "sha256": "c9dcb6ade19950d76c3a29765225922730398765563ee1f95a60f5cdca8a4e7c"
   },
   {
-   "path": "classic/choice_hover.png",
+   "path": "classic/choice.png",
    "kind": "classic",
-   "source": "clean_ui/gui/button/choice_hover_background.png",
-   "note": "story choice in focus, darker behind the words",
-   "sha256": "4bb9925ffa6bc1056085f85e311f3e09de1bf5fc22117f0b59f69bd1db018808"
+   "source": "drawn",
+   "note": "story choice; outset 8",
+   "sha256": "746e21060820646be24539a39fc91c3ad9e044a5434fdcfebe7213e193035912"
   },
   {
-   "path": "classic/choice_idle.png",
+   "path": "classic/choice_hover.png",
    "kind": "classic",
-   "source": "clean_ui/gui/button/choice_idle_background.png",
-   "note": "story choice, darker behind the ends of long words",
-   "sha256": "74c69dea924c982b3dc8ed44c77e8161c86248056b00b6e5a83e238b66751ace"
+   "source": "drawn",
+   "note": "story choice in focus; outset 8",
+   "sha256": "afce485ece94b822e906beff616b37637f5e76af6e5641bcea9746bff80a4b7d"
+  },
+  {
+   "path": "classic/portrait_back.png",
+   "kind": "classic",
+   "source": "drawn",
+   "note": "behind the speaker's portrait",
+   "sha256": "65ea73c9052fd18a9deacc6fd32300b0111b5c492393295e2ac6ec2a87aa6bd1"
+  },
+  {
+   "path": "classic/portrait_ring.png",
+   "kind": "classic",
+   "source": "drawn",
+   "note": "around the speaker's portrait",
+   "sha256": "f7020abb2fdc15fdc29587f59c7bcd59c93832ace3c17901c4437b37a34562dd"
+  },
+  {
+   "path": "classic/round_hover.png",
+   "kind": "classic",
+   "source": "drawn",
+   "note": "Classic quick button in focus; outset 6",
+   "sha256": "035b8b3bf685364b3fe92ade68c2e4c69153c96e6c39b59be0ddd4cf717dd529"
+  },
+  {
+   "path": "classic/round_idle.png",
+   "kind": "classic",
+   "source": "drawn",
+   "note": "Classic quick button; outset 6",
+   "sha256": "166ee2cb8454b3c9bf0734888d814727bee94df847b43c9afe479b6f0d073892"
+  },
+  {
+   "path": "classic/round_on.png",
+   "kind": "classic",
+   "source": "drawn",
+   "note": "Classic quick button that is on; outset 6",
+   "sha256": "9b4531200748be570da43611264fdd5266a420d9311529e8830dc236d27b2fe3"
   },
   {
    "path": "classic/window.png",
    "kind": "classic",
-   "source": "clean_ui/gui/textbox.png",
-   "note": "the dialogue window, darker behind the words",
-   "sha256": "cc20b6f203013355ff1c36b3228bb9df3210569f5b067cba0fba8d4dfcb9ef59"
+   "source": "drawn",
+   "note": "the dialogue window: a curve with a cream line; 1x",
+   "sha256": "952edd7964cb426e7466e0c0544c4f464aff9d1fd18a07bac4a01bd5d69d48a9"
+  },
+  {
+   "path": "classic/window_high_contrast.png",
+   "kind": "classic",
+   "source": "drawn",
+   "note": "the same in high contrast; 1x",
+   "sha256": "71b3c6eacebfd9c80a3573d2dbb25dda41ffd714b202eea2fea069d38c5f684e"
   },
   {
    "path": "derived/backdrop_crystal.jpg",

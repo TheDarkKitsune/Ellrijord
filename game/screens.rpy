@@ -100,169 +100,24 @@ screen say(who, what):
     default clean_quick_tab = None
     timer 0.24 action SetScreenVariable("can_dismiss_line", True)
     key "dismiss" action If(can_dismiss_line, Return(), NullAction())
-    $ _is_komic = pref_uses_komic_ui()
-    $ _is_story = eui_story_style()
-    $ _hc = pref_custom_high_contrast_enabled()
     # The window grows upwards with its words; words that would need more than the screen scroll (ui_kit/eui_dialogue.rpy).
     default say_adj = eui_say_adjustment()
     $ _layout = eui_say_layout(who, what, say_adj)
-    $ _dialogue_font = gui.text_font
-    $ _name_font = gui.name_text_font
-    $ _clean_name_left = pref_ui_asset("namebox_left", fallback="gui/clean_ui/gui/namebox_left.png")
-    $ _clean_name_right = pref_ui_asset("namebox_right", fallback="gui/clean_ui/gui/namebox_right.png")
-    $ _clean_side_width = 213
-    $ _clean_side_height = 216
-    $ _clean_ctc = pref_ui_asset("ctc", fallback="gui/clean_ui/gui/ctc.png")
-    $ _clean_quickmenu_bg = "gui/clean_ui/gui/quickmenu_ui.png"
-    $ _clean_name_color = "#fffaf2" if _hc else "#ff82d7"
-    $ _clean_name_outline = "#000000f6" if _hc else "#24101fb8"
-    $ _clean_text_outline = "#000000f2" if _hc else "#000000b0"
-    $ _center_single_word = pref_dialogue_should_center(what)
-    $ _speaker_portrait = (None if _is_komic else pref_dialogue_speaker_portrait_displayable(who, size=(_clean_side_width, _clean_side_height)))
-    $ _has_speaker_portrait = (_speaker_portrait is not None)
-    $ _clean_words = dict(font=_dialogue_font, size=gui.text_size, color=pref_dialogue_text_color(), adjust_spacing=False, outlines=[(2, _clean_text_outline, 0, 0)])
+    $ _more = eui_say_more(say_adj, _layout)
 
-    if _is_story:
-        # The Ellrijord style (ui_kit/eui_story_style.rpy).
+    # The chosen dialogue style: Ellrijord (ui_kit/eui_story_style.rpy), KOMIC or Classic (ui_kit/eui_dark_styles.rpy).
+    if eui_story_style():
         use eui_story_window(who, _layout, pref_dialogue_speaker_portrait_displayable(who, size=(192, 192))):
-            if _layout.scrolls:
-                use eui_say_scroll(_layout, say_adj):
-                    text what id "what" xmaximum _layout.width properties eui_story_text("words")
-            else:
-                text what id "what" xmaximum _layout.width properties eui_story_text("words")
-        use eui_story_continue(eui_say_more(say_adj, _layout))
-    elif _is_komic:
-        window:
-            id "window"
-            xalign 0.5
-            yalign 1.0
-            xsize 1920
-            yminimum EUI_KOMIC_HEIGHT
-            padding (0, EUI_KOMIC_PAD_TOP, 0, EUI_KOMIC_PAD_BOTTOM)
-            background eui_komic_window()
-
-            vbox:
-                xalign 0.5
-                # A line with a name starts at the top, so the name stays in its place; narration sits in the middle.
-                yalign (0.0 if who is not None else 0.5)
-                spacing EUI_KOMIC_GAP
-
-                if who is not None:
-                    text who id "who" properties eui_komic_text("name")
-
-                if _layout.scrolls:
-                    use eui_say_scroll(_layout, say_adj):
-                        text what id "what" properties eui_komic_text("words")
-                else:
-                    text what id "what" properties eui_komic_text("words")
-
-        if eui_say_more(say_adj, _layout):
-            use eui_say_more_note
-        else:
-            add Transform(pref_komic_ctc_displayable(), xalign=0.5, yanchor=1.0, ypos=1038, xsize=18, ysize=36)
+            use eui_say_words(who, what, _layout, say_adj)
+        use eui_story_continue(_more, who)
+    elif pref_uses_komic_ui():
+        use eui_komic_box(who, _layout):
+            use eui_say_words(who, what, _layout, say_adj)
+        use eui_dark_continue(_layout, _more)
     else:
-        frame:
-            id "window"
-            xalign 0.5
-            style "window"
-            # High contrast covers Classic too (UI Pass 2 B2.1): the same dark window and cream lines KOMIC gets.
-            if _hc:
-                background EUI_HC_WINDOW
-
-            if _has_speaker_portrait:
-                fixed:
-                    fit_first True
-                    xanchor 0.0
-                    xpos 0.33
-
-                    vbox:
-                        spacing 10
-
-                        null height 10
-
-                        if who is not None:
-                            hbox:
-                                spacing 10
-                                xanchor 0.0
-                                xpos 0.0
-
-                                add Transform(_clean_name_left) yalign 0.5
-
-                                text who id "who":
-                                    xmaximum 900
-                                    font _name_font
-                                    size gui.name_text_size
-                                    bold True
-                                    color _clean_name_color
-                                    outlines [ (2, _clean_name_outline, 0, 0) ]
-
-                                add Transform(_clean_name_right) yalign 0.5
-
-                        if _layout.scrolls:
-                            use eui_say_scroll(_layout, say_adj):
-                                text what id "what" xpos 0 xsize 1000 text_align 0.0 yanchor 0.0 ypos 0 properties _clean_words
-                        else:
-                            text what id "what" xpos 0 xsize 1000 text_align 0.0 yanchor 0.0 ypos 0 properties _clean_words
-
-                    if not renpy.variant("small"):
-                        fixed:
-                            fit_first True
-                            xanchor 1.0
-                            xpos -30
-                            ypos 20
-
-                            add _speaker_portrait
-
-            else:
-                vbox:
-                    spacing 20
-                    xalign 0.5
-                    ypos 18
-
-                    if who is not None:
-                        frame:
-                            style "namebox"
-
-                            hbox:
-                                spacing 15
-                                xanchor 0.0
-                                xpos 0.0
-
-                                add Transform(_clean_name_right, xzoom=-1) yalign 0.5
-
-                                text who id "who":
-                                    xmaximum 1300
-                                    font _name_font
-                                    size gui.name_text_size
-                                    bold True
-                                    color _clean_name_color
-                                    outlines [ (2, _clean_name_outline, 0, 0) ]
-
-                                add _clean_name_right yalign 0.5
-                    else:
-                        null height 10
-
-                    if _layout.scrolls:
-                        use eui_say_scroll(_layout, say_adj):
-                            text what id "what" xalign 0.0 ypos 0 text_align 0.0 properties _clean_words
-                    else:
-                        text what id "what":
-                            ypos -8
-                            xalign (0.5 if _center_single_word else 0.0)
-                            text_align (0.5 if _center_single_word else 0.0)
-                            properties _clean_words
-
-        if eui_say_more(say_adj, _layout):
-            use eui_say_more_note
-        else:
-            text "▼":
-                at clean_ctc_appear
-                xalign 0.5
-                yalign 0.955
-                font "DejaVuSans.ttf"
-                color "#ffffff"
-                size 24
-                outlines [ (1, "#00000088", 0, 0) ]
+        use eui_classic_box(who, _layout, pref_dialogue_speaker_portrait_displayable(who, size=(213, 216))):
+            use eui_say_words(who, what, _layout, say_adj)
+        use eui_dark_continue(_layout, _more)
 
     $ _bag_btn_idle = "gui/hud/Player_male_btn.png" if getattr(store, "mc_gender", "male") == "male" else "gui/hud/Player_female_btn.png"
     $ _bag_btn_hover = ("gui/hud/Player_male_btn_hover.png" if getattr(store, "mc_gender", "male") == "male" else "gui/hud/Player_female_btn_hover.png")
@@ -359,7 +214,7 @@ style komic_input_prompt:
 screen input(prompt):
     style_prefix "input"
     $ _is_komic = pref_uses_komic_ui()
-    $ _dialogue_font = "DejaVuSans.ttf" if _is_komic else gui.text_font
+    $ _dialogue_font = EUI_FONT_SANS if _is_komic else EUI_FONT_SERIF
     $ _hc = pref_custom_high_contrast_enabled()
     $ _window_width = pref_dialogue_window_width()
     $ _komic_canvas_width = 1920
@@ -437,93 +292,73 @@ style input:
 
 screen choice(items):
     style_prefix "choice"
-    $ _is_komic = pref_uses_komic_ui()
-    $ _hc = pref_custom_high_contrast_enabled()
-    $ _is_story = eui_story_style()
-    $ _choice_text_size = 29 if _is_komic else gui.choice_button_text_size
-    $ _choice_pad = 24 if _hc and not _is_komic else (46 if _is_komic else 92)
-    $ _choice_height = 84 if _is_komic else 80
-    $ _choice_gap = 20 if _is_komic else gui.choice_spacing
-    # The choices keep their usual place and centre, grow with their words, and scroll when they can't all fit
+    # The choices end at the same height, grow with their words, and scroll when they can't all fit
     # (ui_kit/eui_dialogue.rpy).
-    if _is_story:
-        $ _choice_text_size, _choice_pad, _choice_height, _choice_gap = 29, 56, 76, 18
-        $ _choice_font = dict(font=EUI_FONT_SANS, instance="bold")
-        $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(items, _choice_text_size, 720, 1160, _choice_pad, _choice_height, _choice_gap, **_choice_font)
-    else:
-        $ _choice_font = dict()
-        $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(items, _choice_text_size, (600 if _is_komic else 1185), (1100 if _is_komic else 1185), _choice_pad, _choice_height, _choice_gap)
-    # High contrast (Classic and KOMIC): dark choices with a cream edge; the focused one is rose with a thick gold edge.
-    if _is_story:
-        $ _choice_idle_bg = eui_story_choice()
-        $ _choice_hover_bg = eui_story_choice(True)
-    elif _hc:
-        $ _choice_idle_bg = eui_hc_frame("game_choice")
-        $ _choice_hover_bg = eui_hc_frame("game_choice_hover")
-    elif _is_komic:
-        $ _choice_idle_bg = eui_komic_choice()
-        $ _choice_hover_bg = eui_komic_choice(True)
-    else:
-        # The originals, a little darker behind the words (bug #60).
-        $ _choice_idle_bg = Frame("gui/ellrijord/classic/choice_idle.png", 35, 35)
-        $ _choice_hover_bg = Frame("gui/ellrijord/classic/choice_hover.png", 35, 35)
-    $ _choice_text_color = eui_color(EUI_TEXT) if _is_story else "#fffaf4" if _hc else ("#f8fcff" if _is_komic else "#f0f0f0")
-    $ _choice_hover_color = EUI_TEXT if _is_story and not _hc else "#ffffff"
+    $ _look = eui_choice_look()
+    $ _captions = [eui_choice_words(i.caption, _look) for i in items]
+    $ _choice_width, _choice_text_width, _choice_top, _choice_room, _choice_scrolls = eui_choice_layout(_captions, _look)
 
     if _choice_scrolls:
         fixed:
-            xysize (_choice_width + 60, _choice_room)
+            xysize (_choice_width + 76, _choice_room + 16)
             xalign 0.5
-            ypos EUI_CHOICE_TOP
+            ypos EUI_CHOICE_TOP - 8
             # Its own area for each menu, so a new list opens at its top.
             for _menu index id(_menu) in [items]:
                 viewport id "choice_view":
-                    xysize (_choice_width, _choice_room)
+                    xysize (_choice_width + 16, _choice_room + 16)
                     xalign 0.5
                     mousewheel "change"
-                    use eui_choice_list(_menu, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color, _choice_hover_color, _choice_font)
+                    # Room for the focus ring around the outer choices.
+                    frame:
+                        style "empty"
+                        padding (8, 8)
+                        use eui_choice_list(_menu, _captions, _choice_width, _choice_text_width, _look)
             vbar:
                 value YScrollValue("choice_view")
                 style "eui_vscrollbar"
                 xalign 1.0
-                ysize _choice_room
+                ysize _choice_room + 16
         add eui_choice_keys
     else:
         fixed:
             ypos _choice_top
             fit_first True
             xalign 0.5
-            use eui_choice_list(items, _choice_width, _choice_text_width, _choice_height, _choice_gap, _choice_idle_bg, _choice_hover_bg, _choice_text_size, _choice_text_color, _choice_hover_color, _choice_font)
+            use eui_choice_list(items, _captions, _choice_width, _choice_text_width, _look)
 
-screen eui_choice_list(items, width, text_width, height, gap, idle_bg, hover_bg, text_size, color, hover_color="#ffffff", font={}):
+screen eui_choice_list(items, captions, width, text_width, look):
     style_prefix "choice"
     vbox:
         ypos 0
         yanchor 0.0
-        spacing gap
-        for i in items:
-            textbutton i.caption:
+        spacing look["gap"]
+        for i, _caption in zip(items, captions):
+            textbutton _caption:
                 action i.action
+                # Read as it is written, not in capitals.
+                alt renpy.filter_text_tags(str(i.caption), allow=[])
                 xsize width
-                yminimum height
+                yminimum look["height"]
                 padding ((width - text_width) // 2, 12)
-                background idle_bg
-                hover_background hover_bg
-                insensitive_background idle_bg
-                selected_background hover_bg
-                selected_hover_background hover_bg
-                text_size text_size
+                background look["idle"]
+                hover_background look["hover"]
+                insensitive_background look["idle"]
+                selected_background look["hover"]
+                selected_hover_background look["hover"]
+                substitute False
+                text_size look["size"]
                 text_xalign 0.5
                 text_yalign 0.5
-                text_yoffset eui_label_nudge(text_size)
+                text_yoffset eui_label_nudge(look["size"])
                 text_text_align 0.5
                 text_xmaximum text_width
-                text_color color
-                text_hover_color hover_color
-                text_selected_color color
-                text_selected_hover_color hover_color
-                text_font font.get("font", gui.choice_button_text_font)
-                text_instance font.get("instance")
+                text_color look["color"]
+                text_hover_color look["hover_color"]
+                text_selected_color look["color"]
+                text_selected_hover_color look["hover_color"]
+                text_font look["font"]["font"]
+                text_instance look["font"]["instance"]
 
 style choice_vbox is vbox
 style choice_button is button
@@ -570,86 +405,10 @@ screen quick_menu():
     if _show_quick and renpy.is_skipping():
         use skip_indicator
 
-    if _show_quick and pref_uses_komic_ui():
-        use eui_komic_quick_menu(clean_quick_tab)
-
-    elif _show_quick and eui_story_style():
+    if _show_quick and eui_story_style():
         use eui_story_quick_menu(clean_quick_tab)
-
     elif _show_quick:
-        add Transform("gui/clean_ui/gui/quickmenu_ui.png", xalign=0.5, yalign=1.0)
-
-        vbox:
-            anchor (1.0, 1.0)
-            pos (0.99, 0.99)
-
-            if clean_quick_tab:
-                text clean_quick_tab:
-                    style "dialogue_quick_hint"
-                    xalign 1.0
-
-            hbox:
-                spacing 0
-                xalign 1.0
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/return_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_back")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_back"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action If(renpy.can_rollback(), Rollback(), NullAction())
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/skip_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_skip")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_skip"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action Skip()
-                    alternate Skip(fast=True, confirm=True)
-                    selected renpy.is_skipping()
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/auto_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_auto")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_auto"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action Preference("auto-forward", "toggle")
-                    selected preferences.afm_enable
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/save_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_save")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_save"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action ShowMenu("save")
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/qsave_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_quick_save")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_quick_save"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action QuickSave()
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/load_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_quick_load")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_quick_load"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action QuickLoad()
-
-                imagebutton auto "gui/clean_ui/gui/buttons_navigation/settings_%s.png":
-                    at clean_quick_menu_atl
-                    keyboard_focus_insets (4, 4, 4, 4)
-                    alt L("qm_settings")
-                    hovered SetScreenVariable("clean_quick_tab", L("qm_settings"))
-                    unhovered SetScreenVariable("clean_quick_tab", None)
-                    action ShowMenu("preferences")
+        use eui_round_quick_menu(clean_quick_tab, strip=(renpy.get_screen("say") is None))
 
 init python:
     config.overlay_screens.append("quick_menu")

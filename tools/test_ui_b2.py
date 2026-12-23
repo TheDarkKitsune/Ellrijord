@@ -699,7 +699,8 @@ label _eb2_part_flow:
         def _exits():
             buttons = eb2_walk()[0]
             outs = [b for b in buttons if b[0] in ('ShowMenu', 'Return')]
-            eb2_check('there is one way out, named for where it goes', [b[1] for b in outs] == [L('st_back_main_menu') if main_menu else L('st_back_game')], [b[:2] for b in outs])
+            # Phase C: the same button is at the top and at the bottom of the page, as in the owner's design.
+            eb2_check('there is one way out, named for where it goes', [b[1] for b in outs] == [L('st_back_main_menu') if main_menu else L('st_back_game')] * 2, [b[:2] for b in outs])
         eb2_capture('settings-exit-main-menu', 'display', check=_exits)
         store.main_menu = False
         eb2_capture('settings-exit-story', 'display', check=_exits)
@@ -1021,10 +1022,14 @@ label _eb2_part_remap:
             eb2_pad('pad_guide_press')
             yield 0.2
             eb2_take('settings-remap-captured-en_gb')
-            eb2_check('after a press, focus is on Use this button', eb2_focused_name().endswith(L('st_listen_use')) or L('st_listen_use') in eb2_focused_name(), eb2_focused_name())
+            # Phase C: the focus starts on Cancel, so the button pressed twice by accident isn't assigned.
+            eb2_check('after a press, focus is on Cancel', eb2_focused_name().endswith(L('confirm_cancel') + '.') or eb2_focused_name().endswith(L('confirm_cancel')), eb2_focused_name())
+            eb2_pad('pad_dpright_press')
+            yield 0.2
+            eb2_check('Right goes to Confirm binding', L('st_listen_use') in eb2_focused_name(), eb2_focused_name())
             eb2_pad('pad_a_press')
             yield 0.25
-            eb2_check('Use this button puts it in the slot', _keys('screenshot')[:1] == ['pad_guide_press'] and old[0] not in _keys('screenshot') and not _dialog(), (old, _keys('screenshot')))
+            eb2_check('Confirm binding puts it in the slot', _keys('screenshot')[:1] == ['pad_guide_press'] and old[0] not in _keys('screenshot') and not _dialog(), (old, _keys('screenshot')))
             eb2_check('a message confirms it', any(eui_remap_title('screenshot') in t for t in _said()), _said())
             eb2_take('settings-remap-done-en_gb')
             # 5. Slot order is kept, and an empty slot can be filled.
@@ -1096,9 +1101,12 @@ label _eb2_part_remap:
             yield 0.35
             eb2_pad('pad_guide_press')
             yield 0.2
+            # Phase C: the focus is on Cancel first.
+            eb2_pad('pad_dpright_press')
+            yield 0.2
             eb2_pad('pad_a_press'); eb2_pad('pad_a_press')
             yield 0.3
-            eb2_check('a double press on Use this button applies it once', _keys('screenshot').count('pad_guide_press') == 1 and not _dialog(), _keys('screenshot'))
+            eb2_check('a double press on Confirm binding applies it once', _keys('screenshot').count('pad_guide_press') == 1 and not _dialog(), _keys('screenshot'))
             eui_remap_restore_all(rm)
         eb2_steps('remap', _remap_steps(), 'controls', 'buttons', 'screenshot')
 
@@ -1232,7 +1240,7 @@ label _eb2_part_contrast:
     python:
         store.main_menu = False
         store.eb2_items = _items
-    scene expression "scenes/Hallway.png"
+    scene expression EUI_PREVIEW_SCENE
     python:
         for _hc in (False, True):
             pref_set_custom_high_contrast(_hc)
@@ -1481,7 +1489,7 @@ label _eb2_part_probe:
         store.main_menu = False
         store.eb2_probe_who = Character(L('st_preview_speaker'))
         _preferences.text_cps = 0
-    scene expression "scenes/Hallway.png"
+    scene expression EUI_PREVIEW_SCENE
     $ eui_set_window_style('classic')
     $ renpy.show_screen('eb2_wait', delay=0.8, shot='probe-say-classic', check=eb2_log_say)
     $ eb2_probe_who(L('st_window_preview_line'), interact=True)
@@ -1502,7 +1510,7 @@ label _eb2_part_probe:
         store.eb2_pairs = []
     $ store.eb2_todo = [('classic', True, 1.0, 1.0), ('komic', True, 1.0, 1.0), ('classic', False, 1.5, 1.5), ('komic', False, 1.5, 1.5), ('bright', False, 1.0, 1.0), ('fantasy', False, 1.0, 1.0), ('minimal', False, 1.0, 1.0),
                         ('ellrijord', False, 1.0, 1.0), ('ellrijord', True, 1.0, 1.0), ('ellrijord', False, 1.5, 1.5)]
-    scene expression "scenes/Hallway.png"
+    scene expression EUI_PREVIEW_SCENE
 label _eb2_pair:
     if eb2_todo:
         $ store.eb2_now = eb2_todo.pop(0)

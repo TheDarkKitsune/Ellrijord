@@ -140,6 +140,8 @@ init -28 python:
         "card_hover": ("derived/card_hover", (22, 22, 22, 22), None, False),
         "card_selected": ("derived/card_selected", (25, 25, 25, 25), (3, 3, 3, 3), False),
         "choice": ("Nine_Slice/choice", (20, 20, 20, 20), None, False),
+        "row_card": ("Nine_Slice/choice", (20, 20, 20, 20), None, False),
+        "row_now": ("derived/row_now", (20, 20, 20, 20), None, False),
         "stitched": ("derived/stitched", (24, 24, 24, 21), None, "integer"),
         "hint": ("derived/hint", (14, 16, 15, 14), None, "integer"),
         "shadow": ("Panels/plain", (74, 82, 74, 66), (48, 48, 48, 48), False),
@@ -217,6 +219,8 @@ init -28 python:
         "card_hover": ("card_hover", (22, 22, 22, 22), None),
         "card_selected": ("card_selected", (25, 25, 25, 25), (3, 3, 3, 3)),
         "choice": ("row_hover", (20, 20, 20, 20), None),
+        "row_card": ("row_idle", (20, 20, 20, 20), None),
+        "row_now": ("row_selected", (20, 20, 20, 20), None),
         "stitched": ("plain", (24, 24, 24, 24), None),
         "hint": ("card", (22, 22, 22, 22), None),
         "shadow": ("shadow", _shadow, (48, 48, 48, 48)),
@@ -320,17 +324,21 @@ init -28 python:
 
     def eui_sign(name, size=32, color=EUI_COCOA):
         """A sign that is not in the kit (derived/sign_<name>.png, a white mask) in a colour. `story/<name>` takes one of
-        the quick menu's signs instead, in its own colour. Phase C."""
+        the quick menu's signs instead. Phase C."""
         color = eui_color(color)
         key = (name, size, color)
         rv = _eui_sign_cache.get(key)
         if rv is None:
-            if name.startswith("story/"):
-                rv = Transform(eui_image(name), xysize=(size, size), fit="contain")
-            else:
-                rv = Transform(eui_image("derived/sign_" + name), xysize=(size, size), fit="contain", matrixcolor=TintMatrix(color))
+            image = eui_image(name if name.startswith("story/") else "derived/sign_" + name)
+            rv = Transform(image, xysize=(size, size), fit="contain", matrixcolor=TintMatrix(color))
             _eui_sign_cache[key] = rv
         return rv
+
+    def eui_any_icon(name, size=32, color=EUI_COCOA):
+        """A kit icon by its name, a quick menu sign ("story/...") or a drawn sign ("sign:...", in the kit's rose)."""
+        if name.startswith("sign:"):
+            return eui_sign(name[5:], size, "#dc88a3")
+        return eui_sign(name, size, color) if name.startswith("story/") else eui_icon(name, size)
 
     EUI_ICONS = (
         "bed", "blossom", "book", "bow", "broom", "bubbles", "bunny", "cake", "camera", "cards", "cat", "check",

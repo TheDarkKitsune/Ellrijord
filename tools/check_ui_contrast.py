@@ -74,24 +74,25 @@ SHOTS = [
     ('Description, normal', 'settings-display-en_gb', (513, 755, 1040, 783), TEXT),
     ('Page list, chosen, high contrast', 'settings-display-high-contrast', (135, 175, 300, 212), TEXT),
     ('Page list, other, high contrast', 'settings-display-high-contrast', (135, 268, 300, 305), TEXT),
-    ('Description, high contrast', 'settings-display-high-contrast', (513, 606, 1040, 634), TEXT),
+    ('Description, high contrast', 'settings-display-high-contrast', (513, 752, 1040, 780), TEXT),
     ('Filled button text, high contrast', 'settings-display-high-contrast', (1570, 942, 1780, 968), TEXT),
     ('Value, high contrast', 'settings-text-high-contrast', (1085, 330, 1153, 356), TEXT),
     ('Slider track, high contrast', 'settings-text-high-contrast', (900, 374, 1140, 390), EDGE),
     ('Reset button edge, high contrast', 'settings-display-high-contrast', (200, 946, 260, 962), EDGE),
     ('Reset button text, high contrast', 'settings-display-high-contrast', (155, 958, 350, 986), TEXT),
-    ('Prompt text, high contrast', 'confirm-reset-settings-high-contrast', (640, 495, 1280, 525), TEXT),
-    ('Remap warning, high contrast', 'settings-remap-conflict-high-contrast', (640, 510, 1280, 545), TEXT),
-    ('Classic dialogue, high contrast', 'probe-say-classic-high-contrast', (420, 915, 1500, 1000), TEXT),
-    ('KOMIC dialogue, high contrast', 'probe-say-komic-high-contrast', (440, 930, 1500, 1000), TEXT),
-    ('Classic choice, high contrast', 'choice-classic-high-contrast', (740, 270, 1180, 315), TEXT),
-    ('Classic choice in focus, high contrast', 'choice-classic-high-contrast', (620, 384, 1300, 428), TEXT),
-    ('KOMIC choice, high contrast', 'choice-komic-high-contrast', (770, 240, 1150, 300), TEXT),
-    ('KOMIC dialogue at 40% over white', 'say-komic-40-on-bright', (440, 930, 1400, 1000), TEXT),
-    ('KOMIC dialogue at 40% over black', 'say-komic-40-on-dark', (440, 930, 1400, 1000), TEXT),
-    ('Ellrijord dialogue at 40% over white', 'say-ellrijord-40-on-bright', (340, 805, 1400, 870), TEXT),
-    ('Ellrijord dialogue at 40% over black', 'say-ellrijord-40-on-dark', (340, 805, 1400, 870), TEXT),
-    ('Ellrijord dialogue, high contrast', 'probe-say-ellrijord-high-contrast', (340, 805, 1400, 870), TEXT),
+    ('Prompt text, high contrast', 'confirm-reset-settings-high-contrast', (520, 488, 1400, 516), TEXT),
+    ('Remap warning, high contrast', 'settings-remap-conflict-high-contrast', (700, 590, 1220, 618), TEXT),
+    ('Classic dialogue, high contrast', 'probe-say-classic-high-contrast', (540, 842, 1500, 880), TEXT),
+    ('KOMIC dialogue, high contrast', 'probe-say-komic-high-contrast', (440, 828, 1500, 870), TEXT),
+    ('Classic choice, high contrast', 'choice-classic-high-contrast', (760, 612, 1160, 648), TEXT),
+    ('Classic choice in focus, high contrast', 'choice-classic-high-contrast', (640, 726, 1280, 762), TEXT),
+    ('KOMIC choice, high contrast', 'choice-komic-high-contrast', (800, 630, 1120, 666), TEXT),
+    ('KOMIC choice in focus, high contrast', 'choice-komic-high-contrast', (740, 736, 1180, 772), TEXT),
+    ('KOMIC dialogue at 40% over white', 'say-komic-40-on-bright', (440, 828, 1400, 870), TEXT),
+    ('KOMIC dialogue at 40% over black', 'say-komic-40-on-dark', (440, 828, 1400, 870), TEXT),
+    ('Ellrijord dialogue at 40% over white', 'say-ellrijord-40-on-bright', (490, 806, 1400, 848), TEXT),
+    ('Ellrijord dialogue at 40% over black', 'say-ellrijord-40-on-dark', (490, 806, 1400, 848), TEXT),
+    ('Ellrijord dialogue, high contrast', 'probe-say-ellrijord-high-contrast', (490, 806, 1400, 848), TEXT),
 ]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
@@ -118,70 +119,60 @@ def measure(path, box):
     return fore, back, ratio(fore, back)
 
 
-def komic():
-    """[(theme, what, fore, back, ratio, limit)]: KOMIC's words where its glow is weakest behind them, over a pure white
-    scene. Narration can fill the whole area, so that is what is measured; a name stands in the middle of its top line."""
+def code(colour):
+    return '#%02x%02x%02x' % tuple(int(round(float(v))) for v in colour)
+
+
+def art(name):
     import numpy as np
     from PIL import Image
-    text = (ROOT / 'game/ui_kit/eui_dialogue.rpy').read_text(encoding='utf-8')
-    number = lambda name: float(re.search(r'define %s = ([0-9.]+)' % name, text).group(1))
-    side, edge = (int(v) for v in re.search(r'EUI_KOMIC_WINDOW = \((\d+), (\d+)\)', text).groups())
-    glow = np.asarray(Image.open(ROOT / 'game/gui/ellrijord/komic/window.png').getchannel('A')).astype(float) / 255
-    height, top, bottom, width = [int(number('EUI_KOMIC_' + n)) for n in ('HEIGHT', 'PAD_TOP', 'PAD_BOTTOM', 'WIDTH')]
-    row = lambda y: y if y < edge else (edge if y < height - edge else glow.shape[0] - (height - y))
-    col = lambda x: x if x < side else (side if x < 1920 - side else glow.shape[1] - (1920 - x))
-    rows, left = [], (1920 - width) // 2
-    for opacity in (0.4, 0.6, 0.8, 1.0):
-        faint = number('EUI_KOMIC_FAINTEST')
-        strength = opacity if opacity >= 0.8 else faint + (opacity - 0.4) / 0.4 * (0.8 - faint)
-        # Letters start a few pixels inside the area.
-        weakest = min(glow[row(y), col(x)] for y in range(top + 6, height - bottom - 6, 2) for x in range(left + 4, left + width - 4, 4)) * strength
-        grey = round(255 * (1 - weakest))
-        rows.append(('KOMIC', 'Dialogue at %d%% opacity, weakest spot, white scene' % (opacity * 100), '#f8fcff', '#%02x%02x%02x' % ((grey,) * 3),
-                     ratio((248, 252, 255), (grey,) * 3), TEXT))
-    for name, what in (('choice', 'Story choice, white scene'), ('choice_hover', 'Story choice in focus, white scene')):
-        art = Image.open(ROOT / ('game/gui/ellrijord/komic/%s.png' % name)).convert('RGBA')
-        r_, g_, b_, a_ = art.getpixel((art.width // 2, art.height // 2))
-        back = tuple(round(v * a_ / 255 + 255 * (1 - a_ / 255)) for v in (r_, g_, b_))
-        rows.append(('KOMIC', what, '#f8fcff', '#%02x%02x%02x' % back, ratio((248, 252, 255), back), TEXT))
-        if name == 'choice_hover':
-            rows.append(('KOMIC', 'Coral edge of the choice in focus', '#ba464c', '#%02x%02x%02x' % back, ratio((186, 70, 76), back), EDGE))
-            rows.append(('KOMIC', 'Cream edge of the choice in focus', '#fffaf4', '#%02x%02x%02x' % back, ratio((255, 250, 244), back), EDGE))
-    return rows
+    return np.asarray(Image.open(ROOT / ('game/gui/ellrijord/%s.png' % name)).convert('RGBA')).astype(float)
 
 
-def classic():
-    """The same for Classic: its words, names and focused choice where the art is weakest behind them, over pure white."""
-    import numpy as np
-    from PIL import Image
-    folder = ROOT / 'game/gui/ellrijord/classic'
-    window = np.asarray(Image.open(folder / 'window.png').convert('RGBA')).astype(float)[120:250]
-    focus = np.asarray(Image.open(folder / 'choice_hover.png').convert('RGBA')).astype(float)[14:56]
-    idle = np.asarray(Image.open(folder / 'choice_idle.png').convert('RGBA')).astype(float)[14:56]
+def seen(pixel, scene, strength=1.0):
+    """A pixel of the art over a plain scene."""
+    a = pixel[3] / 255 * strength
+    return tuple(int(round(v * a + s * (1 - a))) for v, s in zip(pixel[:3], (scene,) * 3 if isinstance(scene, (int, float)) else scene))
 
-    def over(art, x0, x1, scene, pick):
-        part = art[:, x0:x1]
-        seen = (part[..., 0] * part[..., 3] + scene * (255 - part[..., 3])) / 255
-        return (int(round(float(pick(seen)))),) * 3
-    code = lambda c: '#%02x%02x%02x' % c
+
+def dark_styles():
+    """[(theme, what, fore, back, ratio, limit)] for Classic and KOMIC (Phase C): the names, words, choices and quick
+    buttons over a pure white scene, the hard case for light words on a dark window."""
+    text = (ROOT / 'game/ui_kit/eui_dark_styles.rpy').read_text(encoding='utf-8')
+    value = lambda name: eval(re.search(r'define %s = (.+?)(?:\s+#[^"].*)?$' % name, text, re.M).group(1))
+    behind = dict(re.findall(r'"(classic|komic|ellrijord)": "(#[0-9a-f]{6})"', re.search(r'EUI_NAME_BEHIND = \{.*\}', text).group(0)))
     rows = []
-    at = lambda x: int(x * 1905 / 1920)
-    for what, fore, x0, x1 in (('Dialogue, weakest spot (x 402 to 1634), white scene', '#f6f1ee', 402, 1634),
-                               ("Speaker's name (x 640 to 1280), white scene", '#ff82d7', 640, 1280)):
-        back = over(window, at(x0), at(x1), 255, np.max)
-        rows.append(('Classic', what, fore, code(back), ratio(rgb(fore), back), TEXT))
-    # The band along the bottom of the screen lies over the last line and dims words and window alike (letters end at y 1002).
-    band = np.asarray(Image.open(ROOT / 'game/gui/clean_ui/gui/quickmenu_ui.png').convert('RGBA')).astype(float)
-    keep = 1 - band[1002 - (1080 - band.shape[0]), :, 3].max() / 255
-    fore, back = [tuple(int(round(v * keep)) for v in c) for c in (rgb('#f6f1ee'), over(window, at(402), at(1634), 255, np.max))]
-    rows.append(('Classic', 'Dialogue, last line under the bottom band, white scene', code(fore), code(back), ratio(fore, back), TEXT))
-    back = over(focus, 80, 830, 255, np.max)
-    rows.append(('Classic', 'Story choice in focus, weakest spot, white scene', '#ffffff', code(back), ratio((255,) * 3, back), TEXT))
-    back = over(idle, 80, 830, 255, np.max)
-    rows.append(('Classic', 'Story choice not in focus, weakest spot, white scene', '#f0f0f0', code(back), ratio(rgb('#f0f0f0'), back), TEXT))
-    for name, scene in (('white', 255), ('black', 0)):
-        a, b = over(focus, 440, 470, scene, np.mean), over(idle, 440, 470, scene, np.mean)
-        rows.append(('Classic', 'Choice in focus beside one that is not, middle, %s scene' % name, code(a), code(b), ratio(a, b), EDGE))
+
+    def row(theme, what, fore, back, limit=TEXT):
+        fore = rgb(fore) if isinstance(fore, str) else fore
+        rows.append((theme, what, code(fore), code(back), ratio(fore, back), limit))
+    # KOMIC: the gradient reaches its full strength before the name begins, so words and name have the same surface.
+    glow = art('komic/window')
+    fade, low = int(value('EUI_KOMIC_FADE')), value('EUI_KOMIC_STRENGTH')
+    if glow[fade + 1, 0, 3] < 254 or value('EUI_KOMIC_PAD_TOP') < 1:
+        raise SystemExit('KOMIC: the gradient is not even behind the words')
+    for name, strength in zip((40, 80, 100), low):
+        back = seen(glow[fade + 1, 0], 255, strength)
+        row('KOMIC', 'Dialogue at %d%% opacity, white scene' % name, '#f8fcff', back)
+        row('KOMIC', "Speaker's name at %d%% opacity, white scene" % name, '#ffd9e6', back)
+    # A character's own colour is made to read on this surface by eui_readable(); it must be the hardest one there is.
+    for style, hardest in (('komic', seen(glow[fade + 1, 0], 255, low[0])), ('classic', seen(art('classic/window')[-3, 960], 255))):
+        if luminance(rgb(behind[style])) + 0.002 < luminance(hardest):
+            raise SystemExit('EUI_NAME_BEHIND["%s"] should be %s' % (style, code(hardest)))
+    back = seen(art('classic/window')[-3, 960], 255)
+    row('Classic', 'Dialogue, white scene', '#f6f1ee', back)
+    row('Classic', "Speaker's name, white scene", value('EUI_NAME_PINK'), back)
+    for theme, folder in (('Classic', 'classic'), ('KOMIC', 'komic')):
+        for name, what in (('choice', 'Story choice'), ('choice_hover', 'Story choice in focus')):
+            a = art('%s/%s' % (folder, name))
+            h, w = a.shape[:2]
+            middle = seen(a[h // 2, w // 2], 255)
+            row(theme, what + ', white scene', '#fffaf4', middle)
+            row(theme, 'Edge of the ' + what.lower() + ', on its own surface', tuple(a[h // 2, 17, :3]), middle, EDGE)
+        for state, ink in (('idle', '#fffaf4' if folder == 'classic' else '#4a3631'), ('hover', '#fffaf4' if folder == 'classic' else '#4a3631'), ('on', '#33202c' if folder == 'classic' else '#ffffff')):
+            a = art('%s/round_%s' % (folder, state))
+            # Classic's buttons stand on its window or on its band; KOMIC's are solid.
+            row(theme, 'Quick button sign, ' + state, ink, seen(a[62, 62], seen(art('classic/window')[-3, 960], 255) if folder == 'classic' else 255), EDGE)
     return rows
 
 
@@ -200,7 +191,7 @@ def along_choices(shots):
         half = 500 if '-classic' in path.name else 300
         x0, x1 = 960 - half, 960 + half
         scene = np.array([0xfb, 0xf7, 0xee], float)
-        inside = (np.abs(a[:880, x0:x1] - scene).max(axis=2) > (40 if '-ellrijord' not in path.name else 2)).mean(axis=1) > 0.3
+        inside = (np.abs(a[:994, x0:x1] - scene).max(axis=2) > (40 if '-ellrijord' not in path.name else 2)).mean(axis=1) > 0.3
         bands, start = [], None
         for y, on in enumerate(list(inside) + [False]):
             if on and start is None:
@@ -243,33 +234,33 @@ def story():
         seen = part[:, :3] * alpha + scene * (1 - alpha)
         return min((tuple(int(round(v)) for v in c) for c in np.unique(seen.round(), axis=0)), key=lambda c: ratio(rgb(fore), c))
     paper = pixels(art / STORY_PAPER)
-    ink, night_text = known['EUI_COCOA'], known['EUI_ON_DARK']
+    ink = known['EUI_COCOA']
     for opacity in (0.4, 0.6, 0.8, 1.0):
         strength = eval(body, {'opacity': opacity})
         back = worst(paper, ink, 0, strength)
         rows.append(('Ellrijord', 'Dialogue at %d%% opacity, black scene' % (opacity * 100), ink, code(back), ratio(rgb(ink), back), TEXT))
-    plate = pixels(art / 'story/nameplate.png')
-    names = [('the usual colour', night_text)] + re.findall(r'^define (\w+) = Character\([^\n]*?color="(#[0-9a-f]{6})"', ''.join(
-        f.read_text(encoding='utf-8-sig') for f in (ROOT / 'game/scripts').rglob('*.rpy')), re.M)
-    for who, colour in names:
-        back = worst(plate, colour, 255)
-        rows.append(('Ellrijord', "Speaker's name, %s, white scene" % who, colour, code(back), ratio(rgb(colour), back), TEXT))
-    for name, what, fore in (('choice', 'Story choice', ink), ('choice_hover', 'Story choice in focus', ink), ('quick_hover', 'Quick menu, in focus', ink), ('quick_on', 'Quick menu, switched on', '#ffffff')):
+    # Names: the usual rose, the player's plum on lavender, and every character's own colour, made darker until it reads
+    # (eui_readable in eui_dark_styles.rpy gives at least 4.6:1).
+    rows.append(('Ellrijord', "Speaker's name, the usual colour", known['EUI_ROSE_DEEP'], code(worst(pixels(art / 'story/nameplate.png'), known['EUI_ROSE_DEEP'], 0)),
+                 ratio(rgb(known['EUI_ROSE_DEEP']), worst(pixels(art / 'story/nameplate.png'), known['EUI_ROSE_DEEP'], 0)), TEXT))
+    lavender = worst(pixels(art / 'story/nameplate_player.png'), '#55365f', 0)
+    rows.append(('Ellrijord', "The player's own name", '#55365f', code(lavender), ratio(rgb('#55365f'), lavender), TEXT))
+    for name, what, fore in (('choice', 'Story choice', ink), ('choice_hover', 'Story choice in focus', known['EUI_ROSE_DEEP']), ('quick_hover', 'Quick menu, in focus', ink), ('quick_on', 'Quick menu, switched on', '#ffffff')):
         for scene, value in (('white', 255), ('black', 0)):
             under = pixels(art / ('story/%s.png' % name))
             if name.startswith('quick'):
-                bar = worst(pixels(art / 'story/choice.png'), fore, value)
+                bar = worst(pixels(art / 'story/bar.png'), fore, value)
                 back = worst(under, fore, np.array(bar, float))
             else:
                 back = worst(under, fore, value)
             rows.append(('Ellrijord', '%s, %s scene' % (what, scene), fore, code(back), ratio(rgb(fore), back), TEXT))
     # What shows the focus is the edge: rose and twice as thick, where the others have a thin brown one.
     focus = Image.open(art / 'story/choice_hover.png').convert('RGBA')
-    edge, inside = focus.getpixel((focus.width // 2, 16))[:3], focus.getpixel((focus.width // 2, focus.height // 2))[:3]
+    edge, inside = focus.getpixel((focus.width // 2, 18))[:3], focus.getpixel((focus.width // 2, focus.height // 2))[:3]
     rows.append(('Ellrijord', 'Edge of the choice in focus, on its own surface', code(edge), code(inside), ratio(edge, inside), EDGE))
     rows.append(('Ellrijord', 'Edge of the choice in focus, beside the paper of the others', code(edge), known['EUI_PAPER'], ratio(edge, rgb(known['EUI_PAPER'])), EDGE))
     usual = Image.open(art / 'story/choice.png').convert('RGBA')
-    rows.append(('Ellrijord', 'Edge of a choice, on its paper', code(usual.getpixel((usual.width // 2, 13))[:3]), known['EUI_PAPER'], ratio(usual.getpixel((usual.width // 2, 13))[:3], rgb(known['EUI_PAPER'])), EDGE))
+    rows.append(('Ellrijord', 'Edge of a choice, on its paper', code(usual.getpixel((usual.width // 2, 17))[:3]), known['EUI_PAPER'], ratio(usual.getpixel((usual.width // 2, 17))[:3], rgb(known['EUI_PAPER'])), EDGE))
     return rows
 
 
@@ -287,7 +278,7 @@ def main():
         rows.append((theme, what, colour(fore), colour(back), value, limit))
         if value < limit:
             failed.append('%s, %s: %.2f' % (theme, what, value))
-    for row in komic() + classic() + story():
+    for row in dark_styles() + story():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))

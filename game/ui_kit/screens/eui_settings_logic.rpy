@@ -22,7 +22,7 @@ init -14 python:
         ("display", "sun", "st_tab_display"),
         ("audio", "music", "st_tab_audio"),
         ("text", "book", "st_tab_text"),
-        ("gameplay", "cards", "st_tab_gameplay"),
+        ("gameplay", "sign:controller", "st_tab_gameplay"),
         ("controls", "gear_rose", "st_tab_controls"),
         ("access", "heart", "st_tab_access"),
     ]
@@ -297,13 +297,9 @@ init -14 python:
                 _eui_say_cache.clear()
             # Characters give the line the say_dialogue style, over the screen's own style; the screen's
             # properties then apply on top (checked against the real window by tools/test_ui_b2.py).
-            if komic:
-                props = eui_komic_text("words")
-            elif story:
-                props = dict(eui_story_text("words"), xmaximum=eui_story_widths(False)[1])
-            else:
-                props = dict(font=gui.text_font, size=gui.text_size, xalign=0.0, ypos=-8, color=pref_dialogue_text_color(), adjust_spacing=False,
-                             outlines=[(2, "#000000f2" if hc else "#000000b0", 0, 0)])
+            speaker = L("st_preview_speaker")
+            props = eui_words_look(speaker, line)
+            props["xmaximum"] = EuiSayLayout(speaker, line).width
             props["style"] = "say_dialogue"
             rv = Text(line, slow=bool(cps),
                       slow_cps=(cps or None), **props)
@@ -605,7 +601,8 @@ init -14 python:
     def eui_remap_captured(keysym):
         now = eui_remap_now
         now.update(stage="check", keysym=keysym, effects=eui_remap_effects(now["action"], now["slot"], keysym, now["remapper"]))
-        renpy.set_focus("eui_remap_listen", "rl_use" if eui_remap_allowed() else "rl_again")
+        # The focus starts on the answer that changes nothing, so a button pressed twice by accident isn't assigned.
+        renpy.set_focus("eui_remap_listen", "rl_cancel" if eui_remap_allowed() else "rl_again")
         renpy.restart_interaction()
 
     def eui_remap_allowed():
@@ -685,14 +682,18 @@ init -14 python:
             return max(0.0, EUI_REMAP_WAIT - (time.time() - (self.began or time.time())))
 
         def render(self, width, height, st, at):
-            """The time left, as a line that gets shorter."""
-            rv = renpy.Render(width, 8)
-            if eui_remap_now["stage"] == "listen":
-                rv.blit(renpy.render(eui_line(EUI_LINE_STRONG), width, 8, st, at), (0, 0))
-                part = int(width * self.left() / EUI_REMAP_WAIT)
-                if part > 0:
-                    rv.blit(renpy.render(eui_line(EUI_ROSE), part, 8, st, at), (0, 0))
-                renpy.redraw(self, 0.1)
+            """The time left, as a line with a knob that moves back to its start."""
+            if eui_remap_now["stage"] != "listen":
+                return renpy.Render(1, 1)
+            width, knob, thick = int(width), 34, 12
+            rv = renpy.Render(width, knob)
+            line = lambda color, w: renpy.render(eui_frame("pill", scale=thick / 36.0, tint=eui_color(color)), w, thick, st, at)
+            rv.blit(line(EUI_LINE, width), (0, (knob - thick) // 2))
+            x = int((width - knob) * self.left() / EUI_REMAP_WAIT)
+            rv.blit(line(EUI_ROSE, x + knob // 2 + 6), (0, (knob - thick) // 2))
+            rv.blit(renpy.render(eui_circle(knob, eui_color(EUI_ROSE), ring=False), knob, knob, st, at), (x, 0))
+            rv.blit(renpy.render(eui_circle(knob - 6, EUI_PAPER, ring=False), knob, knob, st, at), (x + 3, 3))
+            renpy.redraw(self, 0.05)
             return rv
 
         def event(self, ev, x, y, st):
@@ -718,6 +719,23 @@ init -14 python:
             raise renpy.IgnoreEvent()
 
     eui_remap_capture = EuiRemapCapture()
+
+    def _eui_remap_seconds(st, at):
+        n = max(1, int(eui_remap_capture.left() + 0.999))
+        text = L("st_listen_left_one") if n == 1 else L("st_listen_left").format(n=n)
+        return Text(text, style="eui_muted_text", size=EUI_SIZE_LABEL), 0.2
+
+    eui_remap_seconds = DynamicDisplayable(_eui_remap_seconds)
+
+    def eui_remap_slot_keysym():
+        """The button the slot in the prompt has now, or None."""
+        now = eui_remap_now
+        keysyms = eui_action_keysyms(now["action"], now["remapper"], limit=None)
+        return keysyms[now["slot"]] if now["slot"] < len(keysyms) else None
+
+    def eui_remap_slot_name():
+        keysym = eui_remap_slot_keysym()
+        return eui_pad_glyph(keysym)[1] if keysym else L("st_ctl_empty")
 
     def eui_remap_clear(action, slot, remapper):
         if eui_remap_can_clear(action, slot, remapper):

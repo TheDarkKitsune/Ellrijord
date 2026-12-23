@@ -46,7 +46,7 @@ screen preferences():
     $ st_rail = eui_settings_rail()
 
     use eui_backdrop()
-    use eui_chrome(L("st_title"), "gear_white")
+    use eui_chrome(L("st_title"), "story/icon_settings", st_back_label, st_back)
 
     fixed:
         pos (65, 155)
@@ -231,64 +231,35 @@ transform eui_crop_zoom(x, w, h, z):
     crop (x, 1080 - h, w, h)
     zoom z
 
-screen eui_settings_say_preview(xsize, line, vx=340, vw=1240, vh=470):
+## What the previews stand on: a scene of the story with the speaker the line belongs to (Phase C).
+define EUI_PREVIEW_SCENE = "scenes/arms_crossed_after.png"
+
+screen eui_settings_say_preview(xsize, line, vx=0, vw=1920, vh=880):
     $ st_line = "".join(str(t) for t in line.text)
-    $ st_komic = pref_uses_komic_ui()
-    $ st_hc = pref_custom_high_contrast_enabled()
-    $ st_story = eui_story_style()
-    if st_story and vw < 1500:
-        # This window is wider than the part of the screen that shows the others; same height of preview.
-        $ vx, vw, vh = 200, 1520, int(vh * 1520 / vw)
     $ st_z = xsize / float(vw)
     $ st_name = L("st_preview_speaker")
+    $ st_layout = EuiSayLayout(st_name, st_line)
     fixed:
         xysize (xsize, int(vh * st_z))
         fixed:
             xysize (1920, 1080)
             at eui_crop_zoom(vx, vw, vh, st_z)
-            add "scenes/Hallway.png"
-            # Characters give the window the say_window style and the name the say_label style.
-            if st_story:
-                use eui_story_window(st_name, EuiSayLayout(st_name, st_line)):
+            add Transform(EUI_PREVIEW_SCENE, xysize=(1920, 1080), fit="cover", align=(0.5, 0.5))
+            # The story's own windows and quick menus.
+            if eui_story_style():
+                use eui_story_window(st_name, st_layout, pref_dialogue_speaker_portrait_displayable(st_name, size=(192, 192))):
                     add line
                 use eui_story_continue()
                 use eui_story_quick_menu(live=False)
-            elif st_komic:
-                window:
-                    style "say_window"
-                    xalign 0.5
-                    yalign 1.0
-                    xsize 1920
-                    yminimum EUI_KOMIC_HEIGHT
-                    padding (0, EUI_KOMIC_PAD_TOP, 0, EUI_KOMIC_PAD_BOTTOM)
-                    background eui_komic_window()
-                    vbox:
-                        xalign 0.5
-                        spacing EUI_KOMIC_GAP
-                        text st_name style "say_label" properties eui_komic_text("name")
-                        add line
             else:
-                frame:
-                    style "say_window"
-                    xalign 0.5
-                    if st_hc:
-                        background EUI_HC_WINDOW
-                    vbox:
-                        spacing 20
-                        xalign 0.5
-                        ypos 18
-                        frame:
-                            style "namebox"
-                            hbox:
-                                spacing 15
-                                add Transform(pref_ui_asset("namebox_right", fallback="gui/clean_ui/gui/namebox_right.png"), xzoom=-1) yalign 0.5
-                                text st_name style "say_label" font gui.name_text_font size gui.name_text_size bold True:
-                                    color ("#fffaf2" if st_hc else "#ff82d7")
-                                    outlines [(2, "#000000f6" if st_hc else "#24101fb8", 0, 0)]
-                                add pref_ui_asset("namebox_right", fallback="gui/clean_ui/gui/namebox_right.png") yalign 0.5
+                if pref_uses_komic_ui():
+                    use eui_komic_box(st_name, st_layout):
                         add line
-                # Classic's quick menu draws this band under the window (screen quick_menu).
-                add Transform("gui/clean_ui/gui/quickmenu_ui.png", xalign=0.5, yalign=1.0)
+                else:
+                    use eui_classic_box(st_name, st_layout, pref_dialogue_speaker_portrait_displayable(st_name, size=(213, 216))):
+                        add line
+                use eui_dark_continue(st_layout)
+                use eui_round_quick_menu(live=False)
         add eui_line(EUI_LINE_STRONG) xysize (xsize, 1)
         add eui_line(EUI_LINE_STRONG) xysize (xsize, 1) yalign 1.0
 
@@ -296,7 +267,6 @@ screen eui_settings_window_preview(xsize):
     vbox:
         spacing 10
         use eui_settings_say_preview(xsize, eui_say_preview_line(L("st_window_preview_line")))
-        text L("st_window_preview_caption").format(style=eui_window_style_name()) style "eui_muted_text" xsize xsize
 
 
 ############################################################################
@@ -451,12 +421,19 @@ screen eui_settings_text(replay):
             xsize EUI_ST_RIGHT
             spacing 18
             use eui_settings_group(L("st_group_preview")):
-                use eui_settings_say_preview(EUI_ST_RIGHT, eui_say_preview_line(L("st_preview_line"), replay), vx=380, vw=1160, vh=(720 if st_wide else 420))
+                use eui_settings_say_preview(EUI_ST_RIGHT, eui_say_preview_line(L("st_preview_line"), replay), vx=230, vw=1460, vh=(720 if st_wide else 480))
             if not st_wide:
                 use eui_slider_row(L("st_text_speed"), Preference("text speed"), eui_text_speed_text(), xsize=EUI_ST_RIGHT)
-            hbox:
-                use eui_button(L("st_replay"), SetScreenVariable("st_replay", replay + 1), icon="sparkle",
-                               xsize=min(EUI_ST_RIGHT, eui_pill_width(L("st_replay"), "md", 200) + 40))
+            use eui_button(L("st_replay"), SetScreenVariable("st_replay", replay + 1), kind="soft", size="menu", xsize=EUI_ST_RIGHT)
+            if eui_high_contrast():
+                frame:
+                    background eui_frame("row_now")
+                    xsize EUI_ST_RIGHT
+                    padding (22, 12)
+                    hbox:
+                        spacing 12
+                        add eui_sign("check", 30, EUI_ROSE_DEEP) yalign 0.5
+                        text L("st_high_contrast_on") style "eui_accent_text" xmaximum EUI_ST_RIGHT - 90 yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
 
 
 ############################################################################
@@ -836,52 +813,107 @@ screen eui_remap_listen():
     $ rl = eui_remap_now
     if rl.get("stage"):
         $ rl_large = eui_settings_large()
-        $ rl_w = 1120 if rl_large else 760
+        $ rl_w = 1240 if rl_large else 1018
+        $ rl_in = rl_w - 2 * 76
         $ rl_place = L("st_listen_target").format(action=eui_remap_title(rl["action"]), slot=eui_remap_slot_label(rl["slot"]))
         $ rl_check = rl["stage"] == "check"
+        $ rl_ok = rl_check and eui_remap_allowed()
         $ rl_lines = eui_remap_check_lines() if rl_check else []
         $ rl_name = eui_pad_glyph(rl["keysym"])[1] if rl_check else ""
-        $ rl_title = L("st_listen_got").format(button=rl_name) if rl_check else L("st_listen_title")
-        $ rl_say = eui_spoken(rl_title, rl_place, *([t for t, _w in rl_lines] if rl_check else [L("st_listen_hint")]))
-        $ rl_btn = max(280, max(eui_pill_width(L(k), "md", 0) for k in ("st_listen_use", "st_listen_again", "confirm_cancel")) + 20)
+        $ rl_title = L("st_listen_confirm") if rl_ok else L("st_listen_got").format(button=rl_name) if rl_check else L("st_listen_title")
+        $ rl_warns = rl_check and (not rl_ok or any(w for _t, w in rl_lines))
+        if rl_ok and not rl_lines:
+            $ rl_lines = [(L("st_listen_others"), False)]
+        $ rl_changes = eui_spoken(L("st_listen_current") + ": " + eui_remap_slot_name(), L("st_listen_new") + ": " + rl_name) if rl_ok else None
+        $ rl_say = eui_spoken(rl_title, rl_place, rl_changes, *([t for t, _w in rl_lines] if rl_check else [L("st_listen_hint")]))
+        $ rl_btn = min(rl_in, max([(rl_in - 74) // 2 if rl_check else 442] + [eui_pill_width(L(k), "menu", 0) for k in ("st_listen_use", "st_listen_again", "confirm_cancel")]))
+        $ rl_stack = 2 * rl_btn + 40 > rl_in
 
-        add EuiContrast(Solid("#21192fb3"), Solid("#120c1ce0")) at eui_backdrop_fade
+        add EuiContrast(Solid("#1c1428b8"), Solid("#120c1ce0")) at eui_backdrop_fade
         frame:
             background eui_frame("stitched_shadow")
             align (0.5, 0.5)
             xsize rl_w
-            padding (56, 44, 56, 48)
+            padding (76, (24 if rl_large else 42), 76, (28 if rl_large else 44))
             at eui_pop_in
             vbox:
                 xfill True
-                spacing 16
-                fixed:
-                    xysize (64, 64)
-                    xalign 0.5
-                    if rl_check and eui_pad_glyph(rl["keysym"])[0]:
-                        add Transform(eui_pad_glyph(rl["keysym"])[0], fit="contain", xysize=(64, 64))
-                    else:
-                        use eui_badge("gear", 64)
-                text rl_title style "eui_title_text" size EUI_SIZE_SUBHEADING xalign 0.5 text_align 0.5
-                text rl_place style "eui_row_text" xalign 0.5 text_align 0.5
+                if rl_warns:
+                    use eui_top_badge("!", size=(64 if rl_large else 80))
+                elif rl_check:
+                    use eui_top_badge("check", EUI_BADGE_MINT, EUI_GREEN_TEXT, size=(64 if rl_large else 80))
+                else:
+                    use eui_top_badge("controller", size=(64 if rl_large else 80))
+                null height (4 if rl_large else 12)
+                text rl_title style "eui_title_text" size eui_word_size(rl_title, "eui_title_text", eui_title_size(EUI_SIZE_TITLE), rl_in) xalign 0.5 text_align 0.5
+                null height max(2, 8 - eui_line_extra(EUI_SIZE_TITLE))
+                text rl_place style "eui_muted_text" size 24 xalign 0.5 text_align 0.5
                 if rl_check:
+                    if rl_ok:
+                        null height max(8, 26 - eui_line_extra(24))
+                        hbox:
+                            xalign 0.5
+                            spacing 34
+                            use eui_remap_box(L("st_listen_current"), eui_remap_slot_keysym(), False)
+                            add eui_sign("arrow", 40, EUI_ROSE_DEEP) yalign 0.5
+                            use eui_remap_box(L("st_listen_new"), rl["keysym"], True)
+                    null height 24
                     for _t, _warn in rl_lines:
-                        text _t style "eui_body_text" xalign 0.5 text_align 0.5:
+                        text _t style "eui_muted_text" size 24 xalign 0.5 text_align 0.5:
                             if _warn:
                                 color eui_color(EUI_ROSE_DEEP)
+                                instance "bold"
+                    # The prompt keeps hearing the controller here as well.
+                    add eui_remap_capture xsize 1
                 else:
-                    text L("st_listen_hint") style "eui_muted_text" xalign 0.5 text_align 0.5
-                add eui_remap_capture xsize (rl_w - 112) xalign 0.5
-                vbox:
+                    null height max(8, 34 - eui_line_extra(24))
+                    text L("st_listen_press") style "eui_muted_text" size EUI_SIZE_PROMPT xalign 0.5 text_align 0.5
+                    null height max(10, 34 - eui_line_extra(EUI_SIZE_PROMPT))
+                    vbox:
+                        xalign 0.5
+                        xsize (rl_in if rl_large else 800)
+                        spacing 8
+                        add eui_remap_capture
+                        side "l r":
+                            xfill True
+                            text L("st_listen_waiting") style "eui_accent_text"
+                            add eui_remap_seconds
+                null height max(8, 26 - eui_line_extra(24))
+                hbox:
+                    box_layout ("vertical" if rl_stack else "horizontal")
                     xalign 0.5
-                    spacing 12
-                    if rl_check and eui_remap_allowed():
-                        use eui_button(L("st_listen_use"), Function(eui_remap_commit), kind="primary", xsize=rl_btn, button_id="rl_use",
+                    spacing (16 if rl_stack else 74)
+                    use eui_button(L("confirm_cancel"), Function(eui_remap_close), kind=("normal" if rl_ok else "soft"), size="menu", xsize=rl_btn, button_id="rl_cancel", default_focus=True,
+                                   alt=eui_spoken(rl_say, L("confirm_cancel")))
+                    if rl_ok:
+                        use eui_button(L("st_listen_use"), Function(eui_remap_commit), kind="soft", size="menu", xsize=rl_btn, button_id="rl_use",
                                        alt=eui_spoken(rl_say, L("st_listen_use")))
-                    if rl_check:
-                        use eui_button(L("st_listen_again"), Function(eui_remap_again), xsize=rl_btn, button_id="rl_again")
-                    use eui_button(L("confirm_cancel"), Function(eui_remap_close), xsize=rl_btn, button_id="rl_cancel", default_focus=True,
-                                   alt=(L("confirm_cancel") if rl_check else eui_spoken(rl_say, L("confirm_cancel"))))
+                    elif rl_check:
+                        use eui_button(L("st_listen_again"), Function(eui_remap_again), size="menu", xsize=rl_btn, button_id="rl_again")
+                if rl_ok:
+                    null height 14
+                    vbox:
+                        xalign 0.5
+                        use eui_button(L("st_listen_again"), Function(eui_remap_again), kind="ghost", button_id="rl_again")
         key "game_menu" action Function(eui_remap_close)
         if rl_check:
             key pad_config.get_event("cancel") action Function(eui_remap_close)
+
+## The button a slot has now, or would have: its name with the controller's own sign.
+screen eui_remap_box(label, keysym, new):
+    $ rb_art, rb_name = eui_pad_glyph(keysym) if keysym else (None, L("st_ctl_empty"))
+    frame:
+        background eui_frame("row_now" if new else "row_card")
+        xminimum 257
+        yminimum 94
+        padding (24, 10, 24, 10)
+        vbox:
+            align (0.5, 0.5)
+            spacing 2 - eui_line_extra(EUI_SIZE_GROUP)
+            text eui_group_text(label) style "eui_group_text" color eui_color(EUI_ROSE_DEEP if new else EUI_TEXT_MUTED) xalign 0.5
+            hbox:
+                xalign 0.5
+                spacing 10
+                if rb_art:
+                    add Transform(rb_art, fit="contain", xysize=(34, 34)) yalign 0.5
+                text rb_name style "eui_row_text" size 27 yalign 0.5 yoffset eui_label_nudge(27)

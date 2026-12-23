@@ -189,13 +189,15 @@ screen eui_chrome(title, icon=None, back_label=None, back_action=None):
             pos (56, 47)
             xysize (60, 60)
             add eui_circle(60, eui_color(EUI_CHROME_BADGE), ring=False)
-            add (eui_sign(icon, 34) if icon.startswith("story/") else eui_icon(icon, 34)) align (0.5, 0.5)
+            add eui_any_icon(icon, 34, EUI_WHITE) align (0.5, 0.5)
     text title style "eui_chrome_title_text" size eui_title_size(EUI_SIZE_CHROME) pos (133, 44) yoffset eui_title_lift(EUI_SIZE_CHROME)
     if back_action is not None and back_label:
+        $ _eui_bw = eui_pill_width(back_label, "md", 272)
         fixed:
-            pos (1581, 49)
-            xysize (272, 53)
-            use eui_button(back_label, back_action, size="md", xsize=272)
+            pos (1853, 47)
+            xanchor 1.0
+            xysize (_eui_bw, 56)
+            use eui_button(back_label, back_action, size="md", xsize=_eui_bw)
     add eui_line(EUI_GOLD_LINE) pos (64, 131) xysize (1789, 1)
 
 screen eui_hairline(xsize=600, color=EUI_LINE):
@@ -389,7 +391,7 @@ screen eui_nav_rail(items, xsize=376, spacing=4, dark=False):
                     # Large text: a label that needs the icon's room takes it, before it is ever made smaller.
                     $ _eui_ic = bool(_eui_i[1]) and eui_text_size(_eui_i[0], "eui_nav_button_text")[0] <= xsize - 100
                     if _eui_ic:
-                        add eui_icon(_eui_i[1], 32) yalign 0.5
+                        add eui_any_icon(_eui_i[1], 32) yalign 0.5
                     text _eui_i[0] style ("eui_nav_dark_button_text" if dark else "eui_nav_button_text") size eui_fit_size(_eui_i[0], "eui_nav_button_text", EUI_SIZE_BODY, xsize - 52) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
 
 ## A labelled row with a value and/or a control on the right (transclude), and a hairline below.

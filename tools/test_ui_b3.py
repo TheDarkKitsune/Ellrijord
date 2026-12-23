@@ -342,7 +342,7 @@ init 999 python:
                 r = (eb3_rects(t, content, start) or [None])[0]
                 if r:
                     # Line spacing adds empty room under the last line; the letters end above it.
-                    r = (r[0], r[1], r[2], r[3] - 2 * eui_label_nudge(gui.choice_button_text_size if style == 'classic' else 29))
+                    r = (r[0], r[1], r[2], r[3] - 2 * eui_label_nudge(eui_choice_look()['size']))
                 if box and r and (r[1] < box[1] + 8 or r[1] + r[3] > box[1] + box[3] - 8 or r[0] < box[0] + 12 or r[0] + r[2] > box[0] + box[2] - 12):
                     problems.append('words at %s reach the edge of their choice at %s' % (r, box))
                 # The coloured shape must be as tall as the choice, not only the clickable area.
@@ -563,9 +563,10 @@ init 999 python:
             yield 0.05
         took = time.time() - began
         _preferences.afm_enable, _preferences.afm_time = False, 15
-        limit = [t for t in turns][-1][1]
+        # The time for a page depends on how many letters it holds, so on the style. The last page gets as long as the others.
+        gaps = [b[0] - a[0] for a, b in zip(turns, turns[1:])]
         eb2_check('%s: auto-forward turns the pages, then moves on' % style, eb3.advanced == start + 1 and len(turns) > 1 and
-                  took - turns[-1][0] > 0.6, (turns, round(took, 2)))
+                  min(gaps) > 0.4 and took - turns[-1][0] > 0.85 * min(gaps), (turns, round(took, 2)))
 
         # The Auto-Forward sign keeps clear of the words, whatever their length and size.
         _preferences.afm_time, _preferences.afm_enable = 40, True
@@ -668,8 +669,6 @@ init 999 python:
 
         # Save, load, menu and Settings open and come back to the same line; one quick menu each time.
         for key, screen in (('qm_save', 'save'), ('qm_load', 'load'), ('qm_menu', 'showmenu'), ('qm_settings', 'preferences')):
-            if style == 'classic' and key in ('qm_load', 'qm_menu'):
-                continue        # not in Classic's row; both are in the pause menu
             yield from eb3_use(key)
             yield 0.4
             opened = renpy.get_screen(screen) is not None

@@ -141,7 +141,8 @@ screen confirm(message, yes_action, no_action=None):
 
     # A longer prompt and larger text get a wider panel; answers that don't fit side by side go one above the other.
     $ cf_large = _preferences.font_size > 1.2
-    $ cf_w = 1240 if cf_large else 1090 if cf_note or len(cf_body or "") > 150 else 928
+    $ cf_long = len(cf_body or "") > 150
+    $ cf_w = (1500 if cf_long else 1240) if cf_large else 1090 if cf_note or cf_long else 928
     $ cf_pad = 62 if cf_w == 928 else 86
     $ cf_gap = 60 if cf_w == 928 else 82
     $ cf_answers = [cf_yes, cf_no] if no_action is not None else [L("confirm_ok")]

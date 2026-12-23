@@ -117,6 +117,7 @@ init -30 python:
     EUI_SIZE_LEAD = 30        # card titles (board 22-24)
     EUI_SIZE_DIALOGUE = 34    # story text in the kit dialogue box
     EUI_SIZE_NAME = 30        # speaker name in the nameplate
+    EUI_SIZE_STORY = 40       # the words of the Ellrijord dialogue style (Phase C)
     EUI_SIZE_PROMPT = 28      # what a prompt says
     EUI_SIZE_BODY = 24        # rows and paragraphs (board 17)
     EUI_SIZE_LABEL = 22       # control labels (board 15-16)
