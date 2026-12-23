@@ -106,12 +106,14 @@ Controller fixes need a physical controller to confirm; see `docs/ui_pass2/phase
 
 | # | Where | Issue | Sev. | Found | Planned | Status |
 |---|---|---|---|---|---|---|
-| 67 | `custom_secrets_codes.rpy` (STARFALL) | The code hands whole gallery entries to a function that expects a file name. Using it stops the game with an error instead of unlocking the secret pictures. Confirmed in a throwaway copy. The screen itself lists this code for players. | High | B3.2.1 | With #3 | open; needs approval |
+| 67 | `custom_secrets_codes.rpy` (STARFALL) | The code hands whole gallery entries to a function that expects a file name. Using it stops the game with an error instead of unlocking the secret pictures. Confirmed in a throwaway copy. The screen itself lists this code for players. **By the code, also:** the Secret Images card stays locked afterwards, because it has its own switch (`persistent.secret_unlocked`). | High | B3.2.1 | With #3 | open; needs approval |
 | 68 | `ui_kit/screens/eui_saves.rpy` | Ren'Py's own save action replaces a damaged save without asking. | Medium | B3.2.1 | B3.2.1 | **fixed in B3.2.1**: everything in a slot is asked about |
-| 69 | `ui_kit/screens/eui_credits.rpy` | Credits opened from Extras during a story said "Back to extras" but went to the story. Introduced in B3. | Low | B3.2.1 | B3.2.1 | **fixed in B3.2.1** |
+| 69 | `ui_kit/screens/eui_credits.rpy` | Credits opened from Extras during a story said "Back to extras" but went to the story. Introduced in B3. No button opens Extras during a story today, so players could not meet it. | Low | B3.2.1 | B3.2.1 | **fixed in B3.2.1** |
 | 70 | `ui_kit/screens/eui_saves.rpy` | With all 12 manual slots used, no further save could be made without overwriting one. | High | B3.2.1 | B3.2.1 | **fixed in B3.2.1**: one more page appears when every slot is used |
 | 71 | `custom_preferences.rpy` (`pref_confirm_prompts`) | A player who had turned confirmation prompts off was never asked before overwriting, deleting or loading, and no screen offers that setting any more. | Medium | B3.2.1 | B3.2.1 | **fixed in B3.2.1** for those three. Whether the setting should come back is a question for the owner |
 | 72 | `game/screens.rpy`, `ui_kit/screens/eui_overlays.rpy` | With confirmation prompts turned off, Ren'Py's safety question about a save from another computer was answered "yes" without the player seeing it. | Medium | B3.2.1 | B3.2.1 | **fixed in B3.2.1**: always asked. Its text is Ren'Py's own, in English |
+| 73 | `custom_dlc_menu.rpy`, `custom_extra_menu.rpy`, `custom_secrets_codes.rpy` (2), `music_room.rpy` | Unlock data that can't be read is replaced with an empty list, and that is stored. Found by reading the code; not seen in play. | Medium | plan after B3.2.1 | `serious-bugs/PLAN.md`, step 1 | open; needs approval |
+| 74 | `custom_dlc_menu.rpy` | Spring Festival Story and Halloween Event are listed as free DLC but have no story: once owned they say "Owned" and do nothing when chosen. | Medium | plan after B3.2.1 | `serious-bugs/PLAN.md`, step 2 | open; needs approval |
 
 ## Developer tools and release builds
 

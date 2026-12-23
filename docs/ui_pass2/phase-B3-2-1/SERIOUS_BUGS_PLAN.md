@@ -1,5 +1,7 @@
 # Plan for the four serious bugs: #2, #3, #4, #6
 
+> The detailed plan is now `../serious-bugs/PLAN.md`. This first version is kept as it was reviewed with B3.2.1.
+
 **Nothing here has been changed.** These need your approval, because they touch gameplay, content or players' progress. All
 four should be settled before a public release.
 

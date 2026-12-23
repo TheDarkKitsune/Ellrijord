@@ -1,6 +1,6 @@
 # UI Pass 2 — status
 
-**Updated:** 2026-12-22.
+**Updated:** 2026-12-23.
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
@@ -9,8 +9,9 @@
 **Phase B3, first part (KOMIC dialogue, choices and quick menu) is approved** (tag `ui-pass2-phase-B3-dialogue-2`).
 **Phase B3, second part (the Ellrijord dialogue style, history, player name, credits, save and load) is approved in principle**
 (tag `ui-pass2-phase-B3-part2`).
-**Phase B3.2.1 (refinement, data protection, save compatibility) is complete and waits for the owner's approval**
-(tag `ui-pass2-phase-B3.2.1`). The next phase has not started.
+**Phase B3.2.1 (refinement, data protection, save compatibility) is approved as a development milestone, not for public release**
+(tag `ui-pass2-phase-B3.2.1`). What stays open before a release: [ui_pass2/RELEASE_BLOCKERS.md](ui_pass2/RELEASE_BLOCKERS.md).
+**Now:** the serious bugs are planned in [ui_pass2/serious-bugs/PLAN.md](ui_pass2/serious-bugs/PLAN.md). No fix has started.
 **Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
@@ -468,9 +469,9 @@ player data, and what stops it now: `ui_pass2/phase-B3-2-1/DATA_PROTECTION.md`.
 
 ## Next exact tasks
 
-1. Wait for the owner's approval of B3.2.1 and the decisions in section 3 of its review.
-2. The serious bugs #2, #3, #4 and #6 (`ui_pass2/phase-B3-2-1/SERIOUS_BUGS_PLAN.md`) and the Water Lemon licence, after the owner's
-   decisions and before any public release.
+1. Wait for the owner's approval of `ui_pass2/serious-bugs/PLAN.md` and its decisions A to D. Then steps 0 to 4, in that order. Before the
+   first change: a new backup of the player data (a copy only, never restored automatically), and the real game closed.
+2. Step 5 (Starlit Paws) only after its content is agreed with the owner. The same goes for story text, places of collectibles and credits.
 3. The next phase, only when the owner asks for it.
 
 ## Commands
@@ -498,6 +499,8 @@ showcase:      run the game from the SDK, press Shift+U
 ```
 
 ## Open issues
+
+The complete list of release blockers and manual tests is [ui_pass2/RELEASE_BLOCKERS.md](ui_pass2/RELEASE_BLOCKERS.md).
 
 - **Water Lemon's licence** is a release blocker (`ui_pass2/phase-B3-2-1/FONT_LICENCES.md`).
 - **B2.1 and B3 need a person** for the controller, self-voicing, sound, screen and translation checks
