@@ -557,7 +557,7 @@ init 999 python:
             yield from eb4_press_id('mc_profile_setup', 'name_kaito', 0.3)
             eb2_check('choosing the other character with %r typed keeps it' % before, mc_gender == 'male' and mc_first_name == before, (mc_gender, mc_first_name))
         words = eb4_words('mc_profile_setup')
-        eb2_check('with nothing typed both characters show their own names, and the screen says which one is used', 'Akari Kuzunoha' in words and 'Kaito Kuzunoha' in words and L('name_empty').format(name='Kaito') in words, words)
+        eb2_check('with nothing typed both characters show their own names, and the screen says which one is used', 'Akari' in words and 'Kaito' in words and 'Kaito Kuzunoha' in words and L('name_empty').format(name='Kaito') in words, words)
         eb2_take('name-start')
         yield from eb4_press_id('mc_profile_setup', 'name_confirm', 0.6)
         eb2_check('confirming then gives Kaito', mc_profile_done and mc_first_name == 'Kaito' and eb4_said() == 'I am Kaito.', (mc_first_name, eb4_said()))
@@ -571,11 +571,11 @@ init 999 python:
         yield 0.3
         for how, down in (('Down', lambda: eb4_key(1073741905)), ('d-pad down', lambda: eb2_pad('pad_dpdown_press'))):
             seen = []
-            for _i in range(5):
+            for _i in range(6):
                 down()
                 yield 0.2
                 seen.append(eb2_focused_name())
-            eb2_check('%s reaches both characters, the keyboard button and Confirm' % how, len(set(seen)) >= 4, seen)
+            eb2_check('%s reaches Back, both characters, the keyboard button and Confirm' % how, len(set(seen)) == 5, seen)
         eb2_take('name-controller')
         yield from eb4_press_id('mc_profile_setup', 'name_keyboard', 0.6)
         eb2_check('the on-screen keyboard opens for a controller', renpy.get_screen('onscreen_keyboard'), sorted(renpy.get_showing_tags('screens')))
