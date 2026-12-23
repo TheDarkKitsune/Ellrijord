@@ -5,6 +5,7 @@
 
 data                 Unlock data that can't be read stays, also when something new is unlocked; screens and story go on.
 file                 A damaged file of unlocks and settings: a copy is kept before the engine writes over it, and the player is told.
+notice               The new messages in five languages, at normal and at the largest text.
 codes:developer      Reset codes ask first, clear what they say and can be undone. STARFALL works. (as the game runs from Ren'Py)
 codes:release        The same screen in a built game: no reset codes, no list of codes.
 dlc:developer        Who can play which bonus story, and what is stored. The developer panel.
@@ -26,7 +27,7 @@ from engine import Command, launch, snapshot, tool
 from test_ui_compat import HARNESS as COMPAT_HARNESS
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
-PARTS = ['data', 'file', 'codes:developer', 'codes:release', 'dlc:developer', 'dlc:release', 'bag']
+PARTS = ['data', 'file', 'notice', 'codes:developer', 'codes:release', 'dlc:developer', 'dlc:release', 'bag']
 
 HARNESS = COMPAT_HARNESS + r'''
 python early:
@@ -171,6 +172,42 @@ init 999 python:
         renpy.save_persistent()
         cx_write('said.json', said)
         yield lambda: renpy.quit()
+
+    # ---- notice
+    def sb_notice():
+        yield 0.5
+        EUI_CONFIRM_FILL['unlock_lost_file'] = dict(name='persistent-unreadable-2026-12-23-235959')
+        for lang in ('en_gb', 'de_de', 'fr_fr', 'es_es', 'pt_br'):
+            persistent.ui_lang = lang
+            for size, big in (('normal', 1.0), ('max', 1.5)):
+                renpy.run(Preference('font size', big))          # as Settings does
+                renpy.run(Preference('font line spacing', big))
+                yield 0.4
+                for key in ('unlock_lost_file', 'unlock_lost_file_no_copy', 'unlock_lost_entries'):
+                    renpy.show_screen('confirm', key, NullAction())
+                    renpy.restart_interaction()
+                    yield 0.7
+                    shown = renpy.get_screen('confirm')
+                    frames = []
+                    shown.visit_all(lambda d: frames.append(getattr(d, 'window_size', None)) if type(d).__name__ == 'Window' else None)
+                    tall = max(f[1] for f in frames if f)
+                    if key == 'unlock_lost_file':
+                        heights = globals().setdefault('sb_heights', {})
+                        heights[lang, size] = tall
+                        if size == 'max':
+                            cx_check(lang + ': the text really is larger', tall > heights[lang, 'normal'] * 1.1, heights)
+                    words = sb_texts('confirm')
+                    own = UI_TEXT[lang]
+                    what = '%s, %s, %s: ' % (key, lang, size)
+                    cx_check(what + 'fits on the screen', 100 < tall <= 1080 - 40, tall)
+                    cx_check(what + 'is in this language, with nothing left open', '{' not in words and own[EUI_CONFIRM_TEXT[key][0]] in words and (key != 'unlock_lost_file' or '235959' in words) and (lang == 'en_gb' or own[EUI_CONFIRM_TEXT[key][1]] != UI_TEXT['en_gb'][EUI_CONFIRM_TEXT[key][1]]), words)
+                    if key != 'unlock_lost_entries':
+                        cx_shot('%s-%s-%s' % (key, lang, size))
+                        yield 0.2
+                    renpy.hide_screen('confirm')
+                    yield 0.1
+        cx_write('results.json', cx.checks)
+        yield lambda: renpy.quit(save=False)
 
     # ---- codes
     def sb_codes():
@@ -451,7 +488,7 @@ label _sb_start:
         mc_first_name = 'Mirae'
         mc_profile_done = True
         _sb_part = open(cx_os.path.join(config.basedir, 'part.txt')).read()
-        cx.run = dict(data=sb_data, codes=sb_codes, dlc=sb_dlc, bag=sb_bag)[_sb_part]()
+        cx.run = dict(data=sb_data, notice=sb_notice, codes=sb_codes, dlc=sb_dlc, bag=sb_bag)[_sb_part]()
     "..."
     while True:
         "..."

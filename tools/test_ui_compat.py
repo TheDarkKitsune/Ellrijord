@@ -28,7 +28,8 @@ import time
 from engine import Command, launch, snapshot, tool
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
-TAGS = ['ui-pass2-baseline', 'ui-pass2-phase-B1', 'ui-pass2-phase-B2.1', 'ui-pass2-phase-B3-dialogue-2', 'ui-pass2-phase-B3-part2']
+TAGS = ['ui-pass2-baseline', 'ui-pass2-phase-B1', 'ui-pass2-phase-B2.1', 'ui-pass2-phase-B3-dialogue-2', 'ui-pass2-phase-B3-part2', 'ui-pass2-phase-B3.2.1']
+WITH_LISTS = TAGS[-2]       # the last version whose saves held the credits and gallery lists, and in which new players had Classic
 PARTS = ['saves:' + t for t in TAGS] + ['players', 'font']
 
 HARNESS = r'''
@@ -171,7 +172,9 @@ init 999 python:
         now = cx_player()
         changed = cx_differs(made['player'], now, ('(lines seen)',))
         cx_check('unlocks, achievements, collectibles, DLC and settings are as they were', not changed and now['(lines seen)'] >= made['player']['(lines seen)'], changed)
-        old_note = made['version_tag'] != 'ui-pass2-phase-B3-part2'      # the first version whose saves note day and name
+        old_note = made['version_tag'] not in ('ui-pass2-phase-B3-part2', 'ui-pass2-phase-B3.2.1')      # the versions whose saves note day and name
+        for what, name, want in (('DLC ownership', 'dlc_owned_ids', ['set', 'starlit_paws_dlc']), ('redeemed codes', 'secret_codes_redeemed', ['set', 'VOIDMODE']), ('the flag of a code that is no longer offered', 'secret_cheats_unlocked', True)):
+            cx_check(what + ': stored as it was', now[name] == made['player'][name] == want, (made['player'][name], now[name]))
         cx_check('every save is found', sorted(renpy.list_slots()) == sorted(made['states']), renpy.list_slots())
         for slot in made['states']:
             info = eui_save_info(slot)
@@ -189,6 +192,12 @@ init 999 python:
             changed = cx_differs(before, cx_story())
             cx_check(slot + ': loads at the same line with the same story, inventory and relationships', not changed, changed)
             cx_lists(slot)
+            renpy.show_screen('inventory_menu')
+            yield 0.5
+            renpy.hide_screen('inventory_menu')
+            yield 0.2
+            bag = cx_story()['(inventory)']
+            cx_check(slot + ': opening the inventory leaves the bag of 32 slots and everything in it as it was', bag == before['(inventory)'] and bag[-2:] == [32, 32] and inventory.slots[31] == {'something_31': 1}, (before['(inventory)'][-2:], bag[-2:]))
         cx_check('looking at the saves and loading them changed none of them', cx_files() == start, [k for k in start if cx_files().get(k) != start[k]])
         # And on: a line further, save, load, save again.
         yield lambda: renpy.load('1-7')
@@ -234,7 +243,8 @@ init 999 python:
         yield 0.6
         changed = cx_differs(cx_read('results.json')['resaved'], cx_story())
         cx_check('going back: the version before this one loads a save of this one, the same', not changed, changed)
-        cx_check('going back: it has its credits and gallery', len(credits_entries) == 20 and len(gallery_secret_images) == 2, (len(credits_entries), len(gallery_secret_images)))
+        lists = (credits_entries, gallery_secret_images) if cx_read('made.json')['version_tag'] == 'ui-pass2-phase-B3-part2' else (CREDITS_ENTRIES, GALLERY_SECRET_IMAGES)
+        cx_check('going back: it has its credits and gallery', [len(i) for i in lists] == [20, 2], [len(i) for i in lists])
         cx_write('back.json', cx.checks)
         yield lambda: renpy.quit()
 
@@ -306,6 +316,13 @@ label _cx_start:
             persistent.ell_fishing_best = 1234
             inventory.add_item('paper lantern', 3, notify=False)
             inventory.add_item('goldenfin', 101, notify=False)
+            # A bag made bigger, as a later chapter could do: the last slot is used too.
+            inventory.increase_slot_count(4)
+            inventory.unlock_slots(25)
+            for _n in range(3, 32):
+                inventory.slots[_n]['something_%02d' % _n] = 1
+            persistent.secret_codes_redeemed = {'VOIDMODE'}
+            persistent.secret_cheats_unlocked = True
             ell_active_quests = {'a quest'}
             ell_quest_progress = {'a quest': 2}
         elif _cx_part == 'style' and not mc_profile_done:
@@ -340,6 +357,9 @@ def put_version(game, tag):
     changed = [f for f in git('diff', '--name-only', '--no-renames', '-z', tag, '--', 'game').decode('utf-8').split('\0') if f]
     known = set(git('ls-tree', '-r', '--name-only', '-z', tag, '--', 'game').decode('utf-8').split('\0'))
     wanted = [f for f in known if f.endswith(('.rpy', '.rpym'))] + [f for f in changed if f in known and not f.endswith(('.rpy', '.rpym'))]
+    for p in game.rglob('*.rpy*c'):            # a script that this version doesn't have
+        if p.with_name(p.name[:-1]).name != 'zz_cx_test.rpy' and 'game/' + p.relative_to(game).as_posix()[:-1] not in known and p.suffix in ('.rpyc', '.rpymc'):
+            p.unlink()
     for start in range(0, len(wanted), 200):
         with tarfile.open(fileobj=io.BytesIO(git('archive', tag, '--', *wanted[start:start + 200]))) as tar:
             for member in tar.getmembers():
@@ -427,13 +447,17 @@ def main():
                 own = {p.name: holds_credits(p) for p in sorted((project / 'isolated-saves').glob('*.save'))}
                 put_today(project / 'game', args.game, extra=True)
                 compiled(project)
-                checks = [dict(name='every save of the older version has its own old credits list in it', ok=bool(own) and all(own.values()), detail=str(own))]
-                checks += run(project, 'load', 'results.json')['checks']
                 if tag == TAGS[-1]:
+                    checks = [dict(name='no save of that version has a credits list in it', ok=bool(own) and not any(own.values()), detail=str(own))]
+                else:
+                    checks = [dict(name='every save of the older version has its own old credits list in it', ok=bool(own) and all(own.values()), detail=str(own))]
+                checks += run(project, 'load', 'results.json')['checks']
+                if tag in (WITH_LISTS, TAGS[-1]):
                     put_version(project / 'game', tag)
                     patch_start(project, '_cx_start')
                     compiled(project)
                     checks += run(project, 'back', 'back.json')
+                if tag == WITH_LISTS:
                     put_today(project / 'game', args.game)
                     compiled(project)
                     sizes, held, lines = {}, {}, set()
@@ -463,7 +487,7 @@ def main():
                     dict(name="the project's own font files are untouched", ok=len(list((args.game / 'fonts/water_lemon').iterdir())) == 2, detail=''),
                 ]
             else:
-                old, late, now = fresh(temp, 'old', TAGS[0]), fresh(temp, 'late', TAGS[-1]), fresh(temp, 'now')
+                old, late, now = fresh(temp, 'old', TAGS[0]), fresh(temp, 'late', WITH_LISTS), fresh(temp, 'now')
                 clear = lambda p: [shutil.rmtree(p / d, ignore_errors=True) for d in ('isolated-saves', 'isolated-data', 'isolated-home', 'game/saves')]
 
                 def play(project, **plan):
@@ -478,7 +502,7 @@ def main():
                     ('a player with the older Light Glass style', old, dict(set={'pref_dialogue_window_style': 'bright'}), 'bright'),
                     ('a player with a style name from an even older version', old, dict(set={'pref_dialogue_window_style': 'dark_glass'}), 'komic'),
                     ('a player who never opened Settings', old, dict(), 'classic'),
-                    ('the same, from the version before this one', late, dict(), 'classic'),
+                    ('the same, from the first version with the Ellrijord style', late, dict(), 'classic'),
                     ('a player from before the choice existed', old, dict(forget=['pref_dialogue_window_style']), 'classic'),
                     ('a player whose settings file is lost but whose saves are there', old, dict(save=True, lose=True), 'classic'),
                 ]
