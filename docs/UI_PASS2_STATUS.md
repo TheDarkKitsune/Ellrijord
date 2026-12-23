@@ -14,7 +14,8 @@
 **The serious bugs #2, #3, #4, #67, #73 and #74 are fixed and approved as a development milestone, not for public release** (tag `ui-pass2-serious-bugs`):
 [ui_pass2/serious-bugs/RESULTS.md](ui_pass2/serious-bugs/RESULTS.md). The music room's developer panel (#12) is hidden from
 players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)); approved on 2026-12-23. Starlit Paws (#6) has its own list: [ui_pass2/STARLIT_PAWS.md](ui_pass2/STARLIT_PAWS.md).
-**Phase C (the rest of the interface) is planned and waits for the owner's approval:** [ui_pass2/phase-C/PLAN.md](ui_pass2/phase-C/PLAN.md). Nothing in the game
+**Phase C (the rest of the interface) is planned and waits for the owner's approval:** [ui_pass2/phase-C/PLAN.md](ui_pass2/phase-C/PLAN.md), after a
+[comparison with the owner's designs](ui_pass2/phase-C/DESIGN_COMPARISON.md), which come before any new concept. Nothing in the game
 has changed for it. The remaining release blockers are set aside until the interface is complete and stay open.
 **Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);

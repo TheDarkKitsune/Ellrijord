@@ -1,4 +1,4 @@
-"""Phase C concepts: the screens the 32 approved boards don't cover.
+"""Phase C concepts: the screens the supplied designs don't cover, or cover only in part (see ../DESIGN_COMPARISON.md).
 
 python -B docs/ui_pass2/phase-C/concepts/build_concepts.py [name ...]
 
@@ -60,7 +60,8 @@ h2{font:400 calc(36px*var(--k))/1.25 Lora}h3{font:400 calc(30px*var(--k))/1.25 L
 .p{background:linear-gradient(#f7a8bc,#e8829d);border-color:#c4567a}
 .contrast .p{background:#7a2446;color:#fff;border-color:#2a1a17}
 .off{opacity:.55;border-style:dashed}
-.focus{outline:4px solid #c4567a;outline-offset:4px}
+.focus{border-color:#a33f62;outline:3px solid #d9a648;outline-offset:3px}
+.calm{background:#f9dfe5;border-color:#a33f62}
 .contrast .focus{outline-color:#ffd76a}
 .key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:32px;padding:0 8px;border-radius:7px;background:#fff;border:2px solid #dfb9ae;border-bottom-width:5px;font-size:calc(18px*min(var(--k),1.25));font-weight:800;line-height:1.1;color:var(--ink)}
 .i{width:32px;height:32px;object-fit:contain;flex:none}.i40{width:40px;height:40px}.i64{width:64px;height:64px}
@@ -78,6 +79,23 @@ h2{font:400 calc(36px*var(--k))/1.25 Lora}h3{font:400 calc(30px*var(--k))/1.25 L
 
 
 # ------------------------------------------------------------------------------------------------ pieces
+
+def prompt(ic, title, *parts, width=960, fill='#f7d3dc'):
+    """The supplied prompt (quit-confirmation, remap-waiting): stitched paper, round badge, centred title."""
+    head = '<div style="display:flex;justify-content:center">{}</div>'.format(badge(ic, fill, 84))
+    return ('<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="stitched" style="width:{}px"><div style="padding:16px 26px">{}</div></div></div>'
+            .format(width, col(head, '<h2 class="big">{}</h2>'.format(title), *parts, extra='gap:18px;text-align:center')))
+
+
+def buttons(*parts):
+    return row(*parts, extra='justify-content:center;gap:28px;margin-top:10px')
+
+
+def toast(ic, label, title, right='', y=41, fill='#f6e5bc'):
+    """The supplied compact notification: 356 x 76 at (48, 41), larger only when the text is."""
+    return ('<div class="abs stitched" style="left:48px;top:{}px;min-width:356px;border-width:10px">{}</div>'
+            .format(y, row(badge(ic, fill, 40), col(p(label, 'g'), '<div style="font:400 calc(25px*var(--k))/1.15 Lora">{}</div>'.format(title), extra='gap:0', cls='grow'), p(right, 'g'), extra='gap:12px')))
+
 
 def icon(name, size=32):
     return '<img class="i" style="width:{0}px;height:{0}px" src="{1}">'.format(size, kit('Icons/' + name))
@@ -157,15 +175,6 @@ HOME = [('PC', 'cards'), ('Dresser', 'ribbon'), ('Bed / Rest', 'bed'), ('Look ar
 
 # ------------------------------------------------------------------------------------------------ boards
 
-def news_article():
-    text = 'The text of this entry comes from the game’s news list. Today every entry still holds a placeholder.'
-    return front('News', 'note', 'Back to news') + at(260, 170, 1400, (
-        '<div style="height:380px;border-radius:12px;background:url({}) center/cover"></div>'.format(url('gui/news/update_image.png'))
-        + col('<span><span class="tag pinkt">Main story</span></span>', '<h2 class="big">Main Story</h2>', p(text), p(text, 'm'), extra='margin-top:22px')
-        + '<div class="hr" style="margin:22px 0"></div>' + row(button('Previous', None), '<span class="grow"></span>', p('1 of 5', 'm s'), '<span class="grow"></span>', button('Next', None, 'focus'))
-    ), 'panel')
-
-
 def news_roadmap():
     chapters = [
         ('Chapter I', 'Where the Void First Whispers', ['3 Main Romance Routes', '1 Hidden Unlockable Route', '6–8 Hours of Story-Driven Content', 'School, City &amp; Forest Exploration', 'Branching Relationship Paths'], 'pinkt'),
@@ -191,29 +200,17 @@ def gallery_picture():
             + '<div class="abs" style="left:0;right:0;bottom:36px;display:flex;justify-content:center"><div class="panel row" style="gap:26px"><h3>Picture Frame 1</h3><span class="m">Secret pictures</span><span class="tag">1 of 2</span></div></div>')
 
 
-def secret_codes():
-    entry = col('<h2>Do you know a secret?</h2>', p('Type a code to unlock hidden content.', 'm'),
-                '<div style="border:2px solid var(--edge);border-radius:14px;background:#fff;padding:16px 22px;font-size:calc(30px*var(--k));letter-spacing:4px">ABC<span style="color:#c4567a">|</span></div>',
-                row(button('Unlock', 'star', 'p focus'), button('Clear')), '<div class="hr" style="margin:12px 0"></div>',
-                '<div class="tinted">{}</div>'.format(row(icon('heart', 40), p('The answer appears here: what the code unlocked, or that nothing changed.', 'grow'))), extra='gap:20px')
-    art = '<div style="height:100%;border-radius:12px;background:url({}) center/cover"></div>'.format(url('gui/extra/do_not_enter.png'))
-    return front('Secret codes', 'lock_rose' if (GAME / 'gui/ellrijord/Icons/lock_rose.png').exists() else 'lock', 'Back to extras') + at(64, 170, 1100, entry, 'panel', 560) + at(1196, 170, 660, art, 'panel', 560)
-
-
 def popup_quest():
-    toast = ('<div class="abs panel" style="left:28px;top:24px">' + row(badge('star', '#f6e5bc'), col(p('Achievement unlocked', 'g'), '<h3>Frame Hunter</h3>', p('Discover 25 hidden picture frames.', 's m'), extra='gap:2px')) + '</div>')
-    box = col(row(icon('journal', 40), p('New quest', 'g')), '<h2 class="big">Tsuki’s Lost Plushies</h2>', '<div class="hr"></div>',
-              p('Hidden plushies are scattered across different locations. Keep an eye out while exploring and collect them when you find them.'),
-              '<div style="text-align:center;margin-top:10px">{}</div>'.format(button('Continue', None, 'p focus')))
-    return bg(ROOM, dim=True) + '<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="stitched" style="width:980px">{}</div></div>'.format(box) + toast
+    return (bg(ROOM, dim=True)
+            + prompt('journal', 'Tsuki’s Lost Plushies', p('New quest', 'g'), p('Hidden plushies are scattered across different locations. Keep an eye out while exploring and collect them when you find them.', 'm'),
+                     buttons(button('Continue', None, 'p focus', extra='min-width:300px')))
+            + toast('star', 'Achievement unlocked', 'A Quiet Cast'))
 
 
 def popup_found():
     pic = url('secrets/Picture Frames/picture1.png').replace(' ', '%20')
-    box = row('<img style="height:640px;border-radius:12px;border:3px solid #dfb9ae" src="{}">'.format(pic),
-              col('<span><span class="tag gold">Secret found</span></span>', '<h2 class="big">You’ve discovered a secret.</h2>', p('It has been added to your gallery.', 'm'),
-                  '<div>{}</div>'.format(button('Continue', None, 'p focus')), cls='grow', extra='gap:26px'), extra='gap:44px')
-    return bg(ROOM, dim=True) + '<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="panel" style="width:1180px">{}</div></div>'.format(box)
+    return bg(ROOM, dim=True) + prompt('frame', 'You’ve discovered a secret', '<img style="height:470px;border-radius:12px;border:3px solid #dfb9ae;align-self:center" src="{}">'.format(pic), p('It has been added to your gallery.', 'm'),
+                                       buttons(button('Continue', None, 'p focus', extra='min-width:300px')), fill='#f6e5bc')
 
 
 def room_home():
@@ -241,21 +238,23 @@ def room_tutorial():
 
 def town_map():
     places = [('Home', 875, 850, 'Free', 'You are here', 1), ('School', 730, 520, '15 min', 'Closed · opens 07:30', 0), ('Town centre', 1330, 580, '15 min', 'Open until 21:00', 1),
-              ('Riverside park', 520, 390, '', 'Locked · check the bulletin on your PC', -1), ('Forest path', 700, 250, '15 min', 'Open until 23:00', 1), ('Forest Lake', 960, 250, '15 min', 'Open until 23:00', 1)]
+              ('Riverside park', 550, 390, '', 'Locked', -1), ('Forest path', 700, 250, '15 min', 'Open until 23:00', 1), ('Forest Lake', 960, 250, '15 min', 'Open until 23:00', 1)]
     pins = ''.join('<div class="abs" style="left:{}px;top:{}px;text-align:center;transform:translate(-50%,-50%)">{}</div>'.format(
-        120 + (x - 420) * 1.05, y, button(n, 'lock' if s < 0 else ('fox' if n == 'Home' else 'map'), 'focus' if n == 'Town centre' else 'off' if s < 1 else '')) for n, x, y, t, d, s in places)
-    items = ''.join('<div class="{}">{}</div>'.format('sel' if n == 'Town centre' else 'card', row(icon('lock' if s < 0 else 'map', 36), col(p(n), p(d, 'c m'), cls='grow', extra='gap:0'), p(t, 's')))
+        120 + (x - 420) * .98, y + 60, button(n, 'lock' if s < 0 else ('fox' if n == 'Home' else 'map'), 'focus' if n == 'Town centre' else 'off' if s < 1 else '')) for n, x, y, t, d, s in places)
+    items = ''.join('<div class="{}">{}</div>'.format('sel' if n == 'Town centre' else 'card', row(icon('lock' if s < 0 else 'map', 32), col(p(n), p(d, 'c m'), cls='grow', extra='gap:0'), p(t, 's')))
                     for n, x, y, t, d, s in places)
-    return (bg(TOWN, dim=True, blur=14) + at(48, 40, 1300, '<div style="height:920px;border-radius:12px;background:url({}) center/cover"></div>'.format(url(TOWN)), 'panel', 960) + pins
-            + at(1376, 40, 496, '<div style="display:flex;flex-direction:column;height:100%">' + col('<h2>Midgard</h2>', p('Day 2 · Morning · 07:00', 's m'), '<div class="hr"></div>', extra='gap:8px;margin-bottom:12px')
-                 + '<div class="col" style="gap:8px;flex:1;overflow:hidden">' + items + '</div>' + row(button('Travel', 'map', 'p'), button('Back', None, '', 'Esc'), extra='justify-content:center;padding-top:14px') + '</div>', 'panel', 960))
+    return (bg(TOWN, dim=True, blur=14)
+            + at(64, 40, 1200, row(icon('map', 54), '<h1>Town map</h1>')) + '<div class="abs" style="right:64px;top:48px">{}</div>'.format(button('Back', None, '', 'Esc'))
+            + '<div class="abs" style="left:64px;right:64px;top:130px;height:2px;background:var(--gold)"></div>'
+            + at(64, 156, 1210, '<div style="height:826px;border-radius:12px;background:url({}) center/cover"></div>'.format(url(TOWN)), 'panel', 866) + pins
+            + at(1294, 156, 562, '<div style="display:flex;flex-direction:column;height:100%">' + col('<span><span class="tag pinkt">Day 2 · Morning · 07:00</span></span>', '<h2>Town centre</h2>', p('Open until 21:00 · 15 minutes away', 's m'), '<div class="hr"></div>', p('Places', 'g'), extra='gap:8px;margin-bottom:10px')
+                 + '<div class="col" style="gap:6px;flex:1;overflow:hidden">' + items + '</div>' + row(button('Travel to Town centre', 'map', 'p'), extra='justify-content:center;padding-top:12px') + '</div>', 'panel', 866))
 
 
 def wait():
-    rows = ''.join('<div class="{}">{}</div>'.format(c, row(icon(ic, 40), p(t, 'grow'), p('until ' + u, 's m'))) for t, u, ic, c in
+    rows = ''.join('<div class="{}">{}</div>'.format(c, row(icon(ic, 40), p(t, 'grow'), p('until ' + u, 's m'), extra='text-align:left')) for t, u, ic, c in
                    [('15 minutes', '12:30', 'mug', 'sel'), ('One hour', '13:15', 'book', 'card'), ('The next part of the day', '13:00', 'sun', 'card')])
-    box = col(row(icon('moon', 44), '<h2 class="big">Take a moment</h2>'), p('It is 12:15. People may move while you wait.', 'm'), rows, '<div style="text-align:center">{}</div>'.format(button('Back', None, '', 'Esc')))
-    return bg(TOWN, dim=True) + '<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="panel" style="width:900px">{}</div></div>'.format(box)
+    return bg(TOWN, dim=True) + prompt('moon', 'Take a moment', p('It is 12:15. People may move while you wait.', 'm'), rows, buttons(button('Back', None, '', 'Esc', extra='min-width:260px')), fill='#ece4f6')
 
 
 def help_page():
@@ -263,9 +262,9 @@ def help_page():
             ('moon', 'Wait', 'W', 'Pass time. New conversations take 10 minutes.'), ('heart', 'People', '', 'They follow their own routines. Check your PC to see where they usually go.'),
             ('book', 'Classes', '', 'Attend classes from your classroom.'), ('bed', 'Sleep', '', 'You can sleep in your bedroom from 21:00.')]
     cells = ''.join('<div class="card">{}</div>'.format(row(icon(ic, 44), col(row('<b>{}</b>'.format(t), '<span class="key">{}</span>'.format(k) if k else ''), p(d, 's m'), cls='grow', extra='gap:4px'), extra='align-items:flex-start')) for ic, t, k, d in tips)
-    box = col(row(face('tsuki', 96), col('<h2>Mini Tsuki’s reminders</h2>', p('Save and load through the pause menu at any time.', 's m'), extra='gap:2px')),
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">{}</div>'.format(cells), row(button('Replay tutorial', 'fox'), button('Back', None, 'p focus', 'Esc'), extra='justify-content:center'))
-    return bg(ROOM, dim=True) + '<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="panel" style="width:1360px">{}</div></div>'.format(box)
+    box = col('<div>{}</div>'.format(face('tsuki', 96)), '<h2 class="big">Mini Tsuki’s reminders</h2>', p('Save and load through the pause menu at any time.', 's m'),
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left">{}</div>'.format(cells), buttons(button('Replay tutorial', 'fox'), button('Back', None, 'calm focus', 'Esc')), extra='text-align:center')
+    return bg(ROOM, dim=True) + '<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="stitched" style="width:1360px">{}</div></div>'.format(box)
 
 
 def day1_room():
@@ -292,15 +291,6 @@ def pc():
     return (bg('gui/pc/wallpapers/moonlight.png') + '<div class="abs col" style="left:36px;top:36px">{}</div>'.format(tiles)
             + window(330, 60, 900, 600, 'School Bulletin', 'note', '<h3>New term notices</h3>', False) + window(560, 130, 1180, 760, 'Daily Routines', 'sun', body)
             + '<div class="abs" style="left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid #dfb9ae;padding:12px 28px">{}</div>'.format(task))
-
-
-def games():
-    a = col('<img style="width:100%;height:300px;object-fit:contain" src="{}">'.format(url(DECK + 'back.png')), '<h2>Tsuki’s Memory Challenge</h2>', p('Find the matching pairs in Tsuki’s plushie deck.', 'm'), p('Personal best: 9 moves · 00:02', 's'), '<div>{}</div>'.format(button('Play', None, 'p focus')))
-    b = col('<div style="height:300px;border-radius:12px;background:url({}) center/cover"></div>'.format(url(LAKE + 'day.png')), '<h2>Forest Lake Fishing</h2>', p('Cast a line beneath the waterfall. Discover what swims below.', 'm'), p('Personal best: 550 · 2 of 8 species', 's'), '<div>{}</div>'.format(button('Play', None, 'p')))
-    return (bg('gui/pc/wallpapers/moonlight.png', tint=True, blur=12) + at(64, 40, 1200, row(icon('cards', 54), '<h1>Minigames</h1>'))
-            + '<div class="abs row" style="right:64px;top:48px">{}{}{}</div>'.format(button('Save'), button('Menu', 'gear'), button('Back'))
-            + '<div class="abs" style="left:64px;right:64px;top:130px;height:2px;background:var(--gold)"></div>'
-            + at(180, 180, 764, a, 'panel', 590) + at(976, 180, 764, b, 'panel', 590))
 
 
 def memory_setup():
@@ -355,16 +345,16 @@ def fishing_result():
 def fishing_journal():
     names = [('goldenfin', 'Goldenfin'), (None, 'Undiscovered'), (None, 'Undiscovered'), (None, 'Undiscovered'), (None, 'Undiscovered'), ('moonfin', 'Moonfin'), (None, 'Undiscovered'), (None, 'Undiscovered')]
     cells = ''.join('<div class="{}" style="text-align:center;padding:0">{}{}</div>'.format('sel' if n == 'Moonfin' else 'card', '<img style="width:150px;height:92px;object-fit:contain" src="{}">'.format(url('images/minigames/fishing/fish/{}.png'.format(f))) if f else '<div style="height:92px;padding-top:26px">{}</div>'.format(icon('lock', 40)), p(n, 's' if f else 's m')) for f, n in names)
-    left = '<h2>The Lakekeeper’s Journal</h2>' + p('2 of 8 species discovered', 'm s') + '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">{}</div>'.format(cells)
+    left = '<h2>Species of the lake</h2>' + p('2 of 8 species discovered', 'm s') + '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">{}</div>'.format(cells)
     right = col('<img style="width:100%;height:250px;object-fit:contain" src="{}">'.format(url('images/minigames/fishing/fish/moonfin.png')), row('<h2>Moonfin</h2>', '<span class="tag">Rare</span>'), p('Moonlight gathers along its crescent fins. Something deep below is listening.'), '<div class="hr"></div>',
                 p('Total caught: <b>1</b>'), p('Waters: <b>Forest Lake</b>'), p('Availability: <b>Night</b>'), p('First discovery: <b>Day 2</b>'))
-    spine = '<div class="abs" style="left:958px;top:110px;width:4px;height:780px;background:linear-gradient(90deg,#ecd3cb,#fbf4ec)"></div>'
-    return bg(LAKE + 'day.png', dim=True, blur=8) + at(120, 70, 840, left, 'panel', 860) + at(960, 70, 840, right, 'panel', 860) + spine + '<div class="abs" style="left:0;right:0;bottom:50px;text-align:center">{}</div>'.format(button('Close journal', None, 'p focus', 'Esc'))
+    spine = '<div class="abs" style="left:958px;top:190px;width:4px;height:780px;background:linear-gradient(90deg,#ecd3cb,#fbf4ec)"></div>'
+    return bg(LAKE + 'day.png', dim=True, blur=8) + at(120, 156, 840, left, 'panel', 846) + at(960, 156, 840, right, 'panel', 846) + spine + at(64, 40, 1200, row(icon('journal', 54), '<h1>The Lakekeeper’s Journal</h1>')) + '<div class="abs" style="right:64px;top:48px">{}</div>'.format(button('Close journal', None, 'p focus', 'Esc'))
 
 
 def controller_lost():
-    box = col(row(badge('heart', '#f7d3dc', 84), col('<h2>Controller disconnected</h2>', p('The game is waiting for you. Plug it in again, or carry on with the mouse and keyboard.', 'm'), cls='grow', extra='gap:6px'), extra='gap:26px'), '<div style="text-align:center;margin-top:12px">{}</div>'.format(button('Continue', None, 'p focus', 'Enter')))
-    return bg(ROOM, dim=True) + '<div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center"><div class="panel" style="width:1000px">{}</div></div>'.format(box)
+    return bg(ROOM, dim=True) + prompt('gear', 'Controller disconnected', p('The game is waiting for you. Plug it in again, or carry on with the mouse and keyboard.', 'm'),
+                                       buttons(button('Continue', None, 'calm focus', 'Enter', extra='min-width:300px')))
 
 
 def controller_keyboard():
@@ -376,17 +366,17 @@ def controller_keyboard():
 
 
 def controller_calibrate():
-    box = col(p('Button 1 of 21', 'g'), '<h2 class="big">Press the button at the bottom</h2>', p('On an Xbox controller this is A, on a PlayStation controller Cross.', 'm'), '<div class="bar"><i style="width:5%"></i></div>',
-              row(button('Back', None, 'off'), button('Skip', None, 'focus'), button('Cancel', None, '', 'Esc'), extra='justify-content:center;margin-top:16px'), extra='gap:22px;text-align:center')
-    return front('Set up your controller', 'gear_rose', 'Back to settings') + '<div class="abs" style="inset:60px 0 0;display:flex;align-items:center;justify-content:center"><div class="panel" style="width:1100px">{}</div></div>'.format(box)
+    return (front('Settings', 'gear_rose', 'Back to main menu') + '<div class="dim"></div>'
+            + prompt('gear', 'Press the button at the bottom', p('Set up your controller • Button 1 of 21', 's m'), p('On an Xbox controller this is A, on a PlayStation controller Cross.', 'm'), '<div class="bar"><i style="width:5%"></i></div>',
+                     buttons(button('Back', None, 'off'), button('Skip'), button('Cancel', None, 'calm focus', 'Esc')), width=1010))
 
 
 def press_any_key():
     return bg('gui/menu/Start.png') + '<div class="abs" style="left:0;right:0;bottom:90px;text-align:center;color:#fffaf4;font:400 calc(40px*var(--k))/1.3 Lora;text-shadow:0 2px 10px #000,0 0 4px #000">Press any button to continue</div>'
 
 
-BOARDS = dict(news_article=news_article, news_roadmap=news_roadmap, gallery_picture=gallery_picture, secret_codes=secret_codes, popup_quest=popup_quest, popup_found=popup_found,
-              room_home=room_home, room_friends=room_friends, room_tutorial=room_tutorial, town_map=town_map, wait=wait, help=help_page, day1_room=day1_room, pc=pc, games=games,
+BOARDS = dict(news_roadmap=news_roadmap, gallery_picture=gallery_picture, popup_quest=popup_quest, popup_found=popup_found,
+              room_home=room_home, room_friends=room_friends, room_tutorial=room_tutorial, town_map=town_map, wait=wait, help=help_page, day1_room=day1_room, pc=pc,
               memory_setup=memory_setup, memory_board=memory_board, fishing_setup=fishing_setup, fishing_play=fishing_play, fishing_result=fishing_result, fishing_journal=fishing_journal,
               controller_lost=controller_lost, controller_keyboard=controller_keyboard, controller_calibrate=controller_calibrate, press_any_key=press_any_key)
 EXTRA = ['room_friends@large', 'room_friends@contrast', 'town_map@large', 'popup_quest@large', 'memory_setup@large']
