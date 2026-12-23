@@ -57,7 +57,7 @@ python early:
 
     _unlock_watch_file()
 
-init -1500 python:
+init -999 python:
 
     def _unlock_lost():
         """None when nothing was lost (the engine keeps this file in two places), else the copy's name, or "" when none could be made."""
