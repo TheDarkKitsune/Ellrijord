@@ -26,6 +26,8 @@ default ft_ticks = 0
 default ft_before = None
 default ft_first_result = None
 default persistent.ft_loaded = False
+default ft_placed_at = 0
+default ft_waits = 0
 
 init 999 python:
     import json as ft_json
@@ -194,10 +196,14 @@ init 999 python:
                 m.hook_y=m.mouse_y=700
                 e=next(e for e in m.entities if e['id']=='void_leviathan')
                 e.update(x=760,y=700,base_y=700,speed=0)
+                s.ft_placed_at,s.ft_waits=m.elapsed,0
                 s.ft_stage=20
             elif ft_stage==20:
                 m=ft_lake().model
-                ft_check('live legendary collision uses Moonfin lure (hook={}, paused={}, y={}, elapsed={})'.format(m.hooked,m.paused,m.hook_y,m.elapsed),m.hooked=='void_leviathan')
+                if m.elapsed<=ft_placed_at and ft_waits<100:
+                    s.ft_waits+=1       # the lake hasn't been drawn since, so nothing has been worked out yet
+                    return
+                ft_check('live legendary collision uses Moonfin lure (hook={}, paused={}, y={}, placed={}, elapsed={})'.format(m.hooked,m.paused,m.hook_y,ft_placed_at,m.elapsed),m.hooked=='void_leviathan')
                 m.mouse_y=248
                 s.ft_stage=21
             elif ft_stage==21 and renpy.get_screen('ell_fishing_results'):
