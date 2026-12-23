@@ -774,8 +774,8 @@ screen eui_notice_card(message, kind="default", sign="sparkle", item=None, secon
                 xysize (38, 38)
                 yalign 0.5
                 add eui_circle(38, eui_color(nc_fill), ring=eui_high_contrast())
-                if sign == "sparkle":
-                    add eui_icon("sparkle", 26) align (0.5, 0.5)
+                if sign in EUI_ICONS:
+                    add eui_icon(sign, 26) align (0.5, 0.5)
                 else:
                     add eui_sign("warn" if sign == "!" else sign, 27, nc_color) align (0.5, 0.5)
             if item is not None:

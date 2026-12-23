@@ -116,6 +116,7 @@ screen eui_news_row(row_id, icon, title, line, chosen, unread, action, wide):
                 use eui_badge(icon)
             vbox:
                 yalign 0.5
+                yoffset eui_label_nudge(EUI_SIZE_CAPTION if line else EUI_SIZE_BODY)
                 spacing 2 - eui_line_extra(EUI_SIZE_BODY)
                 text title style "eui_row_button_text" substitute False
                 if line:

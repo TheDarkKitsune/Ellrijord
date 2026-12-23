@@ -466,7 +466,8 @@ transform secret_hover_shimmer:
 # -------------------------
 # Extra Menu Hub (unchanged)
 # -------------------------
-screen extra_menu():
+# Extras is in ui_kit/screens/eui_extras.rpy (Phase C). This is the old page; nothing opens it.
+screen extra_menu_legacy():
     tag menu
     default secrets_hovered = False
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
@@ -761,7 +762,9 @@ screen gallery_card(card_id, title, subtitle, image, action,
                 add Solid("#15102222") xpos pad ypos text_y xsize (320 - pad*2) ysize text_h
 
 
-screen gallery_menu():
+# The Gallery and the picture viewer are in ui_kit/screens/eui_gallery.rpy (Phase C). The six screens below are the old ones;
+# nothing opens them.
+screen gallery_menu_legacy():
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
     $ char_cfg_items = _gallery_items_from_list(GALLERY_CHARACTER_IMAGES)
     $ gameplay_cfg_items = _gallery_items_from_list(GALLERY_GAMEPLAY_IMAGES)
@@ -811,7 +814,7 @@ screen gallery_menu():
                 "Character Images",
                 "{} Images".format(char_count),
                 chars_preview,
-                ShowMenu("extra_character_gallery"),
+                ShowMenu("extra_character_gallery_legacy"),
                 is_empty=(char_count <= 0)
             )
             use gallery_card(
@@ -819,7 +822,7 @@ screen gallery_menu():
                 "Gameplay Images",
                 "{} Images".format(gameplay_count),
                 gameplay_preview,
-                ShowMenu("extra_image_gallery_grid", initial_tab="gameplay"),
+                ShowMenu("extra_image_gallery_grid_legacy", initial_tab="gameplay"),
                 is_empty=(gameplay_count <= 0)
             )
             use gallery_card(
@@ -827,7 +830,7 @@ screen gallery_menu():
                 "Secret Images",
                 "{} Images".format(secret_count),
                 secret_preview,
-                ShowMenu("extra_image_gallery_grid", initial_tab="secret"),
+                ShowMenu("extra_image_gallery_grid_legacy", initial_tab="secret"),
                 is_locked=secret_locked,
                 is_empty=(secret_count <= 0 and not secret_locked),
                 lock_text="Unlock in Story"
@@ -838,7 +841,7 @@ screen gallery_menu():
                 "Extra",
                 "{} Images".format(extra_count),
                 extra_preview,
-                ShowMenu("extra_image_gallery_grid", initial_tab="extra"),
+                ShowMenu("extra_image_gallery_grid_legacy", initial_tab="extra"),
                 is_empty=(extra_count <= 0)
             )
 
@@ -850,12 +853,12 @@ screen gallery_menu():
         use ui_png_button(L("pref_button_back"), ShowMenu("extra_menu"), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
 
 
-screen extra_image_gallery():
+screen extra_image_gallery_legacy():
     tag menu
-    use gallery_menu
+    use gallery_menu_legacy
 
 
-screen extra_character_gallery():
+screen extra_character_gallery_legacy():
     tag menu
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
     $ raw_items = _gallery_items_from_list(GALLERY_CHARACTER_IMAGES)
@@ -969,7 +972,7 @@ screen extra_character_gallery():
                 yalign 0.5
 
                 for item in page_items:
-                    button style "char_gallery_card" action If(item["unlocked"], Show("extra_gallery_lightbox", image_path=item["path"], image_list=selected_open_paths, image_index=(selected_open_paths.index(item["path"]) if item["path"] in selected_open_paths else 0)), NullAction()):
+                    button style "char_gallery_card" action If(item["unlocked"], Show("extra_gallery_lightbox_legacy", image_path=item["path"], image_list=selected_open_paths, image_index=(selected_open_paths.index(item["path"]) if item["path"] in selected_open_paths else 0)), NullAction()):
                         vbox:
                             spacing 8
                             fixed:
@@ -1013,10 +1016,10 @@ screen extra_character_gallery():
         xalign 0.5
         yalign 0.95
         spacing 16
-        use ui_png_button(L("pref_button_back"), ShowMenu("extra_image_gallery"), zoom=0.60, text_style="ui_btn_text_small", use_alt=mm_alt)
+        use ui_png_button(L("pref_button_back"), ShowMenu("extra_image_gallery_legacy"), zoom=0.60, text_style="ui_btn_text_small", use_alt=mm_alt)
 
 
-screen extra_image_gallery_grid(initial_tab="gameplay"):
+screen extra_image_gallery_grid_legacy(initial_tab="gameplay"):
     tag menu
     default ig_tab = initial_tab
     default ig_gameplay_page = 0
@@ -1143,7 +1146,7 @@ screen extra_image_gallery_grid(initial_tab="gameplay"):
                 yalign 0.5
 
                 for item_i, item in enumerate(page_items):
-                    button style "char_gallery_card" action If(item.get("unlocked", True), Show("extra_gallery_lightbox", image_path=item["path"], image_list=[x["path"] for x in active_items if x.get("unlocked", True)], image_index=([x["path"] for x in active_items if x.get("unlocked", True)].index(item["path"]) if item["path"] in [x["path"] for x in active_items if x.get("unlocked", True)] else 0)), NullAction()):
+                    button style "char_gallery_card" action If(item.get("unlocked", True), Show("extra_gallery_lightbox_legacy", image_path=item["path"], image_list=[x["path"] for x in active_items if x.get("unlocked", True)], image_index=([x["path"] for x in active_items if x.get("unlocked", True)].index(item["path"]) if item["path"] in [x["path"] for x in active_items if x.get("unlocked", True)] else 0)), NullAction()):
                         vbox:
                             spacing 8
                             fixed:
@@ -1201,10 +1204,10 @@ screen extra_image_gallery_grid(initial_tab="gameplay"):
         xalign 0.5
         yalign 0.95
         spacing 16
-        use ui_png_button(L("pref_button_back"), ShowMenu("extra_image_gallery"), zoom=0.60, text_style="ui_btn_text_small", use_alt=mm_alt)
+        use ui_png_button(L("pref_button_back"), ShowMenu("extra_image_gallery_legacy"), zoom=0.60, text_style="ui_btn_text_small", use_alt=mm_alt)
 
 
-screen extra_gallery_lightbox(image_path, image_list=None, image_index=0):
+screen extra_gallery_lightbox_legacy(image_path, image_list=None, image_index=0):
     modal True
     zorder 300
     default lb_index = image_index
@@ -1214,9 +1217,9 @@ screen extra_gallery_lightbox(image_path, image_list=None, image_index=0):
 
     add Solid("#000000cc")
 
-    key "dismiss" action Hide("extra_gallery_lightbox")
-    key "game_menu" action Hide("extra_gallery_lightbox")
-    key "rollback" action Hide("extra_gallery_lightbox")
+    key "dismiss" action Hide("extra_gallery_lightbox_legacy")
+    key "game_menu" action Hide("extra_gallery_lightbox_legacy")
+    key "rollback" action Hide("extra_gallery_lightbox_legacy")
     key "K_LEFT" action If(can_cycle, [SetScreenVariable("lb_index", (lb_index - 1) % lb_count), SetScreenVariable("lb_path", image_list[(lb_index - 1) % lb_count])], NullAction())
     key "K_RIGHT" action If(can_cycle, [SetScreenVariable("lb_index", (lb_index + 1) % lb_count), SetScreenVariable("lb_path", image_list[(lb_index + 1) % lb_count])], NullAction())
 
@@ -1224,7 +1227,7 @@ screen extra_gallery_lightbox(image_path, image_list=None, image_index=0):
         background None
         xfill True
         yfill True
-        action Hide("extra_gallery_lightbox")
+        action Hide("extra_gallery_lightbox_legacy")
 
     if lb_path and renpy.loadable(lb_path):
         add lb_path:
@@ -1274,7 +1277,7 @@ screen extra_gallery_lightbox(image_path, image_list=None, image_index=0):
         text_color "#ffffff"
         text_xalign 0.5
         text_yalign 0.5
-        action Hide("extra_gallery_lightbox")
+        action Hide("extra_gallery_lightbox_legacy")
 
 
 screen extra_music_gallery():

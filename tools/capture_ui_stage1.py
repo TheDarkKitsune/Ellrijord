@@ -40,6 +40,15 @@ init 1000 python:
         _eus_plain(name, screen, delay=delay, **kwargs)
         renpy.scene(layer='screens')
 
+    _eus_scope = eub_set_scope
+    def eub_set_scope(screen, scope):
+        # '_focus': the button that is focused after it was pressed, as it would be for a player.
+        scope = dict(scope)
+        focus = scope.pop('_focus', None)
+        _eus_scope(screen, scope)
+        if focus and renpy.get_widget(screen, focus):
+            renpy.set_focus(screen, focus)
+
     EUS_FRAME, EUS_PLUSH = 'secrets/picture frames/picture1.png', 'secrets/plushies/kittycat_plush.png'
     EUS_REAL = ('ell_fishing_first', 'ell_fishing_full', 'ell_fishing_legend', 'picture_frame_hunter_25')
     EUS_POSTS = [
@@ -109,7 +118,7 @@ label _eus_start:
             store.NEWS_POSTS = EUS_POSTS
             eub_capture('news-posts', 'news_updates')
             persistent.news_read = {'example_1', 'example_2', 'example_3'}
-            eub_capture('news-posts-read', 'news_updates', scope=dict(nw_id='example_3'))
+            eub_capture('news-posts-read', 'news_updates', scope=dict(nw_id='example_3', _focus='nw_row_example_3'))
             persistent.news_read = None
             store.NEWS_POSTS = []
             eub_capture('roadmap', 'roadmap_updates_detail')
@@ -120,7 +129,7 @@ label _eus_start:
         for eus_kind in ('none', 'some', 'all'):
             eus_player(eus_kind)
             if eus_new:
-                eub_capture('collections-' + eus_kind, 'extra_collections', scope=(dict(cl_id='picture_frames') if eus_kind == 'some' else None))
+                eub_capture('collections-' + eus_kind, 'extra_collections', scope=(dict(cl_id='picture_frames', _focus='cl_picture_frames') if eus_kind == 'some' else None))
             elif eus_kind != 'none':
                 eub_capture('collections-' + eus_kind, 'inventory_menu', scope=dict(inv_tab='collectibles'), delay=1.4)
             eub_capture('gallery-' + eus_kind, 'extra_image_gallery')
@@ -131,13 +140,13 @@ label _eus_start:
             eub_capture('vault-' + eus_kind, 'secret_codes')
         if eus_new:
             eub_capture('characters', 'extra_characters')
-            eub_capture('collections-later', 'extra_collections', scope=dict(cl_id='mystic_relics'))
+            eub_capture('collections-later', 'extra_collections', scope=dict(cl_id='mystic_relics', _focus='cl_mystic_relics'))
         else:
             eub_capture('characters', 'inventory_menu', scope=dict(inv_tab='characters'), delay=1.4)
         eub_capture('gallery-characters', 'extra_character_gallery')
         eub_capture('gallery-gameplay', 'extra_image_gallery_grid', initial_tab='gameplay')
         eub_capture('gallery-extra', 'extra_image_gallery_grid', initial_tab='extra')
-        eub_capture('gallery-picture', 'extra_gallery_lightbox', image_path='secrets/Picture Frames/picture1.png', image_list=['secrets/Picture Frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], image_index=0)
+        eub_capture('gallery-picture', 'extra_gallery_lightbox', image_path='secrets/Picture Frames/picture1.png', image_list=['secrets/Picture Frames/picture1.png', 'secrets/plushies/kittycat_plush.png'], image_index=0, **(dict(titles=['Picture Frame 1', 'Kittycat Plush'], category=L('gl_one_secret')) if eus_new else {}))
         eub_capture('music-story', 'music_room3', mr=music_room, scope=(dict(mu_kind='story') if eus_new else dict(category_filter='story')))
         renpy.music.play([s.path for s in music_room.get_tracklist() if 'rooftop' in s.path][:1], channel='music')
         eub_capture('music-playing', 'music_room3', mr=music_room, delay=2.2)

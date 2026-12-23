@@ -463,7 +463,8 @@ label achievement_examples():
 ## a.description = the description
 ## a.unlocked_image = the image of the achievement, now that it's unlocked
 ## a.timestamp = the time the achievement was unlocked at
-screen achievement_popup(a, tag, num):
+## The card players see is in ui_kit/screens/eui_achievements.rpy (Phase C). This is the old one; nothing shows it.
+screen achievement_popup_legacy(a, tag, num):
 
     zorder 190
 
@@ -490,7 +491,7 @@ screen achievement_popup(a, tag, num):
 
     ## Hide the screen after 5 seconds. You can change the time but shouldn't
     ## change the action.
-    timer 5.0 action [Hide("achievement_popup"),
+    timer 5.0 action [Hide("achievement_popup_legacy"),
             Show('finish_animating_achievement', num=num, _tag=tag+"1")]
 
 style achieve_popup_frame:
@@ -528,7 +529,9 @@ transform achievement_popout():
 ## The screen displaying a list of the achievements the player has earned.
 ## Feel free to update the styling for this however you like; this is just one
 ## way to display the various information.
-screen achievement_gallery():
+## The page players see is in ui_kit/screens/eui_achievements.rpy (Phase C). This one lists all 30 definitions, samples too, and
+## a click turns one on or off. Only a developer build has a button for it.
+screen achievement_gallery_legacy():
     tag menu
     $ earned = Achievement.num_earned()
     $ total = Achievement.num_total()
@@ -625,7 +628,7 @@ screen achievement_gallery():
         vbar value YScrollValue("achv_grid") style "achv_vscrollbar"
 
     textbutton _("Close"):
-        action Return()
+        action ShowMenu("achievement_gallery")
         style "achv_close_button"
         xpos 120
         yalign 0.97
