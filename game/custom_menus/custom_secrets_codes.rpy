@@ -13,12 +13,14 @@ init -2 python:
         "STARFALL": {
             "title": "Secret Images Unlocked",
             "desc": "Unlocks all images from the Secret gallery tab.",
+            "list": "unlock secret gallery images",
             "type": "secret_gallery",
             "repeatable": True,
         },
         "MELODYKEY": {
             "title": "Music Vault Unlocked",
             "desc": "Unlocks all music room tracks.",
+            "list": "unlock all music tracks",
             "type": "all_music",
             "repeatable": True,
         },
@@ -30,6 +32,7 @@ init -2 python:
         "FOGRESET": {
             "title": "Collectibles Reset",
             "desc": "Relocks hidden image and plushie discoveries so they can be found again.",
+            "list": "reset hidden image and plushie discoveries",
             "type": "reset",
             "done": "Collectibles Reset: hidden images and plushies relocked.",
             "repeatable": True,
@@ -37,22 +40,17 @@ init -2 python:
         "MUTEVAULT": {
             "title": "Music Discoveries Reset",
             "desc": "Relocks all discovered music tracks.",
+            "list": "relock all discovered music tracks",
             "type": "reset",
             "done": "Music Discoveries Reset: all music tracks relocked.",
             "repeatable": True,
         },
     }
 
-    def _unlock_gallery_paths(paths):
-        if not paths:
-            return 0
-
-        unlocked_count = 0
-        for p in paths:
-            if renpy.loadable(p):
-                unlock_gallery_image(p)
-                unlocked_count += 1
-        return unlocked_count
+    def secret_code_offered(code):
+        """VOIDMODE does nothing yet, so it isn't offered. Codes that reset something are for developers only."""
+        data = SECRET_CODE_DATA.get(code)
+        return bool(data) and data["type"] != "cheats" and (config.developer or data["type"] != "reset")
 
     def _unlock_all_music_tracks():
         unlock_music = getattr(renpy.store, "unlock_music_track", None)
@@ -86,7 +84,7 @@ init -2 python:
             return
 
         data = SECRET_CODE_DATA.get(code)
-        if not data:
+        if not secret_code_offered(code):
             renpy.store.secrets_feedback = "Invalid code."
             renpy.restart_interaction()
             return
@@ -100,8 +98,12 @@ init -2 python:
 
         unlock_type = data.get("type")
         if unlock_type == "secret_gallery":
-            paths = list(GALLERY_SECRET_IMAGES)
-            n = _unlock_gallery_paths(paths)
+            # The pictures, and the card that leads to them. The collectibles themselves can still be found in the story.
+            keys = [key for _path, key in unlock_secret_pictures()]
+            unlock_write("gallery_unlocked_images", unlock_set("gallery_unlocked_images") | set(keys))
+            persistent.secret_unlocked = True
+            renpy.save_persistent()
+            n = len(keys)
             renpy.store.secrets_feedback = "{}: {} image(s) unlocked.".format(data["title"], n)
         elif unlock_type == "all_music":
             n = _unlock_all_music_tracks()
@@ -191,39 +193,39 @@ screen secret_codes():
             padding (16, 12)
             text secrets_feedback style "news_body" xsize 1260
 
-        frame:
-            background Solid("#1f1a33b8")
-            xpos 50
-            ypos 500
-            xsize 1300
-            ysize 220
-            padding (16, 12)
-            vbox:
-                spacing 6
-                text "Known Codes" style "news_title"
+        # The codes are only listed for the developer: for players they are secret.
+        if config.developer:
+            frame:
+                background Solid("#1f1a33b8")
+                xpos 50
+                ypos 500
+                xsize 1300
+                ysize 220
+                padding (16, 12)
+                vbox:
+                    spacing 6
+                    text "Known Codes" style "news_title"
 
-                side "c r":
-                    spacing 8
-                    xfill True
-                    yfill True
-
-                    viewport:
-                        id "secret_codes_vp"
-                        draggable True
-                        mousewheel True
-                        scrollbars None
+                    side "c r":
+                        spacing 8
                         xfill True
                         yfill True
 
-                        vbox:
-                            spacing 6
-                            text "STARFALL - unlock secret gallery images" style "news_body"
-                            text "MELODYKEY - unlock all music tracks" style "news_body"
-                            text "VOIDMODE - unlock cheats flag" style "news_body"
-                            text "FOGRESET - reset hidden image and plushie discoveries" style "news_body"
-                            text "MUTEVAULT - relock all discovered music tracks" style "news_body"
+                        viewport:
+                            id "secret_codes_vp"
+                            draggable True
+                            mousewheel True
+                            scrollbars None
+                            xfill True
+                            yfill True
 
-                    use ui_vscrollbar_for("secret_codes_vp")
+                            vbox:
+                                spacing 6
+                                for code, data in SECRET_CODE_DATA.items():
+                                    if secret_code_offered(code):
+                                        text "{} - {}".format(code, data["list"]) style "news_body"
+
+                        use ui_vscrollbar_for("secret_codes_vp")
 
 
 style secret_code_input_text is input:
