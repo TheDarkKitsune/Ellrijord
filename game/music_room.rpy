@@ -273,39 +273,40 @@ transform zoom_button(z):
 default mr_layout_open = False
 
 ## A screen that's only for development; allows you to try out the different
-## layouts on each music room template. You can remove it and references to it
-## once you've picked a layout.
+## layouts on each music room template. It is never in a built game: players only
+## get music_room3 (Layout 1). The other layouts are kept for the redesign (C5).
 screen select_music_room_layout(mr, **properties):
-    frame:
-        style_prefix 'mr_layout'
-        properties properties
-        has vbox
-        xalign 0.5
-        spacing 6
-
-        text "LAYOUT SELECT":
-            style "mr_layout_title_text"
+    if config.developer:
+        frame:
+            style_prefix 'mr_layout'
+            properties properties
+            has vbox
             xalign 0.5
+            spacing 6
 
-        add Solid("#9e87dc") xalign 0.5 xsize 300 ysize 2
+            text "LAYOUT SELECT":
+                style "mr_layout_title_text"
+                xalign 0.5
 
-        null height 6
+            add Solid("#9e87dc") xalign 0.5 xsize 300 ysize 2
 
-        textbutton "Layout 1":
-            action ShowMenu("music_room3", mr=mr)
-            xminimum 300
-        textbutton "Layout 2":
-            action ShowMenu("music_room2", mr=mr)
-            xminimum 300
-        textbutton "Layout 3":
-            action ShowMenu("music_room", mr=mr)
-            xminimum 300
-        textbutton "Layout 4":
-            action ShowMenu("music_room4", mr=mr)
-            xminimum 300
-        textbutton "Layout 5":
-            action ShowMenu("music_room5", mr=mr)
-            xminimum 300
+            null height 6
+
+            textbutton "Layout 1":
+                action ShowMenu("music_room3", mr=mr)
+                xminimum 300
+            textbutton "Layout 2":
+                action ShowMenu("music_room2", mr=mr)
+                xminimum 300
+            textbutton "Layout 3":
+                action ShowMenu("music_room", mr=mr)
+                xminimum 300
+            textbutton "Layout 4":
+                action ShowMenu("music_room4", mr=mr)
+                xminimum 300
+            textbutton "Layout 5":
+                action ShowMenu("music_room5", mr=mr)
+                xminimum 300
 style mr_layout_frame:
     background "#1a1730"
     xpadding 12
@@ -909,9 +910,10 @@ screen music_room3(mr):
                 null height 10
                 add Solid("#9e87dc") xalign 0.5 xsize 300 ysize 2
                 null height 10
-                use select_music_room_layout(mr)
-                null height 10
-                add Solid("#9e87dc") xalign 0.5 xsize 300 ysize 2
+                if config.developer:
+                    use select_music_room_layout(mr)
+                    null height 10
+                    add Solid("#9e87dc") xalign 0.5 xsize 300 ysize 2
                 null yfill True
                 textbutton _("RETURN"):
                     style "music_room3_sidebar_return_button"

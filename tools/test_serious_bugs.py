@@ -1,4 +1,5 @@
 """The serious bugs of docs/ui_pass2/serious-bugs/PLAN.md: #2 (bag), #3 and #67 (secret codes), #4 and #74 (DLC), #73 (unlock data).
+And #12 (the music room's layout panel) of docs/ui_pass2/MUSIC_ROOM_PANEL.md.
 
     python -B tools/test_serious_bugs.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/serious/now           every part
     python -B tools/test_serious_bugs.py --sdk ... --output ... --part bag --part dlc:release                     only these
@@ -11,6 +12,8 @@ codes:release        The same screen in a built game: no reset codes, no list of
 dlc:developer        Who can play which bonus story, and what is stored. The developer panel.
 dlc:release          The same in a built game: finished free stories for everybody, no panel.
 bag                  Opening the inventory never takes away slots or items.
+music:developer      The music room from the main menu: the layout panel leads to all five layouts.
+music:release        No panel and no way to the other layouts; Return is on the screen at every text size and leads to Extras.
 
 ":release" simulates a built game (script_version.txt), where developer mode is off. All of it runs in throwaway copies.
 """
@@ -27,7 +30,7 @@ from engine import Command, launch, snapshot, tool
 from test_ui_compat import HARNESS as COMPAT_HARNESS
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
-PARTS = ['data', 'file', 'notice', 'codes:developer', 'codes:release', 'dlc:developer', 'dlc:release', 'bag']
+PARTS = ['data', 'file', 'notice', 'codes:developer', 'codes:release', 'dlc:developer', 'dlc:release', 'bag', 'music:developer', 'music:release']
 
 HARNESS = COMPAT_HARNESS + r'''
 python early:
@@ -478,8 +481,79 @@ init 999 python:
         cx_write('results.json', cx.checks)
         yield lambda: renpy.quit(save=False)
 
+    # ---- music
+    SB_LAYOUTS = ('music_room3', 'music_room2', 'music_room', 'music_room4', 'music_room5')      # Layout 1 to 5
+
+    def sb_music():
+        release = cx_read('plan.json')['release']
+        yield 1.0
+        sb_check('developer mode is ' + ('off' if release else 'on'), lambda: (bool(config.developer) != release, config.developer))
+        persistent.music_room_unlocked_keys = {'academy_window'}
+        before = cx_player()
+
+        def button(screen, words):
+            found = []
+            renpy.get_screen(screen).visit_all(lambda d: found.append(d) if getattr(d, 'action', None) is not None and ' '.join(' '.join(w) for w in cx_texts(d)).strip().lower() == words else None)
+            return found[0] if found else None
+
+        def usable(widget):
+            # Whole on the screen, reached by keyboard and controller, and what a click on its middle lands on.
+            at = [f for f in renpy.display.focus.focus_list if f.widget is widget and f.x is not None]
+            if not at:
+                return False, 'not on the screen'
+            f = at[0]
+            hit = renpy.display.render.focus_at_point(int(f.x + f.w / 2), int(f.y + f.h / 2))
+            return f.x >= 0 and f.y >= 0 and f.x + f.w <= config.screen_width and f.y + f.h <= config.screen_height and f.h >= 40 and hit is not None and hit.widget is widget, (f.x, f.y, f.w, f.h, hit and hit.widget is widget)
+
+        def opened():
+            # Extras, then its own music button.
+            renpy.run([a for n, a in sb_actions('extra_menu') if n == 'ShowMenu' and a.screen == 'music_room3'][0])
+
+        for name, size, spacing in (('normal', 1.0, 1.0), ('125 %', 1.25, 1.0), ('150 %', 1.5, 1.0), ('largest', 1.5, 1.5)):
+            if name != 'normal' and not release:
+                break
+            renpy.run(Preference('font size', size))
+            renpy.run(Preference('font line spacing', spacing))
+            yield lambda: renpy.run(ShowMenu('extra_menu'))
+            yield 0.2
+            yield opened
+            yield 0.3
+            what = 'text ' + name + ': '
+            words = sb_texts('music_room3')
+            ways = [a.screen for n, a in sb_actions('music_room3') if n == 'ShowMenu']
+            cx_shot('music-' + name.replace(' %', ''))
+            yield 0.2
+            if release:
+                sb_check(what + 'there is no layout panel', lambda: ('LAYOUT' not in words and 'Layout' not in words, words))
+                sb_check(what + 'the only way out is to Extras', lambda: (ways == ['extra_menu'], ways))
+            else:
+                sb_check(what + 'the layout panel is there, with all five layouts', lambda: ('LAYOUT SELECT' in words and all('Layout %d' % i in words for i in range(1, 6)) and set(SB_LAYOUTS) <= set(ways), ways))
+            back = button('music_room3', 'return')
+            sb_check(what + 'Return is whole on the screen and can be clicked and focused', lambda: usable(back))
+            sb_check(what + 'the three categories can be used', lambda: (all(usable(button('music_room3', w + ' *'))[0] for w in ('menu', 'story', 'dlc')), [usable(button('music_room3', w + ' *')) for w in ('menu', 'story', 'dlc')]))
+            yield lambda: renpy.run(back.action)
+            yield 0.2
+            sb_check(what + 'Return leads to Extras', lambda: (renpy.get_screen('extra_menu') and not renpy.get_screen('music_room3') and not renpy.get_screen('main_menu'), ''))
+        renpy.run(Preference('font size', 1.0))
+        renpy.run(Preference('font line spacing', 1.0))
+        for number, screen in enumerate(SB_LAYOUTS, 1):
+            if release:             # nothing leads here; even so, no panel
+                yield lambda: renpy.run(ShowMenu(screen, mr=music_room))
+                yield 0.2
+                sb_check('Layout %d, opened by the test: no panel' % number, lambda: (renpy.get_screen(screen) and 'LAYOUT SELECT' not in sb_texts(screen), ''))
+            else:
+                yield lambda: renpy.run(ShowMenu('music_room3', mr=music_room))
+                yield 0.2
+                yield lambda: renpy.run(button('music_room3', 'layout %d' % number).action)
+                yield 0.2
+                sb_check('Layout %d opens from the panel and has the panel too' % number, lambda: (renpy.get_screen(screen) and 'LAYOUT SELECT' in sb_texts(screen), ''))
+        changed = cx_differs(cx_player(), before, ())
+        cx_check('unlocks, achievements, collectibles, DLC and settings are as they were', not changed, changed)
+        cx_write('results.json', cx.checks)
+        yield lambda: renpy.quit(save=False)
+
     if cx_os.path.exists(cx_os.path.join(config.basedir, 'at-main-menu.txt')):
-        cx.run = sb_file()
+        cx.run = (sb_music if open(cx_os.path.join(config.basedir, 'part.txt')).read() == 'music' else sb_file)()
 
 label _sb_start:
     python:
@@ -595,7 +669,9 @@ def main():
             if done.returncode or (project / 'errors.txt').exists():
                 failure_details(project, 'serious')
                 raise SystemExit('does not compile')
-            checks = damaged_file(project) if kind == 'file' else run(project, kind, 'results.json')
+            if kind == 'music':
+                (project / 'at-main-menu.txt').write_text('')
+            checks = damaged_file(project) if kind == 'file' else run(project, kind, 'results.json', at_menu if kind == 'music' else env)
             for shot in (project / 'shots').glob('*.png'):
                 shutil.copy2(shot, out / 'screenshots' / (part.replace(':', '-') + '-' + shot.name))
         bad = [c for c in checks if not c['ok']]
