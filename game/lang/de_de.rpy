@@ -608,5 +608,6 @@ init -1 python:
         "unlock_lost_no_copy_body": "Die Datei ist beschädigt oder stammt von einem anderen Computer. Das Spiel wurde deshalb ohne sie gestartet. Deine Spielstände sind nicht betroffen. Es konnte keine Kopie angelegt werden, daher werden Freischaltungen und Einstellungen bis zum nächsten Start nicht gespeichert.",
         "unlock_part_title": "Einige Freischaltungen konnten nicht gelesen werden",
         "unlock_part_body": "Es wurde nichts gelöscht, aber sie fehlen vielleicht in der Galerie, im Musikzimmer oder im Inventar.",
+        "dlc_coming_soon": "Demnächst",
     })
 

@@ -608,5 +608,6 @@ init -1 python:
         "unlock_lost_no_copy_body": "El archivo está dañado o viene de otro ordenador, así que el juego ha empezado sin ellos. Tus partidas guardadas no se ven afectadas. No se pudo hacer una copia, así que los desbloqueos y los ajustes no se guardarán hasta que vuelvas a iniciar el juego.",
         "unlock_part_title": "No se pudieron leer algunos desbloqueos",
         "unlock_part_body": "No se ha borrado nada, pero puede que falten en la galería, la sala de música o el inventario.",
+        "dlc_coming_soon": "Próximamente",
     })
 

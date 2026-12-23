@@ -339,6 +339,8 @@ init 999 python:
             sb_check(who + ': what is stored is exactly as it was', lambda: (persistent.dlc_owned_ids == stored, persistent.dlc_owned_ids))
         # Summer Festival really starts, from a player who owns nothing.
         persistent.dlc_owned_ids = set()
+        yield lambda: renpy.run(ShowMenu('extra_dlc_menu'))
+        yield 0.5
         def start():
             action = dlc_item_action('summer_festival_dlc', dlc_is_owned('summer_festival_dlc'))
             renpy.run(action)
@@ -355,6 +357,29 @@ init 999 python:
                 yield 'next'
                 yield 0.4
         sb_check('and its first line is on the screen', lambda: (persistent.last_played_dlc == 'summer_festival_dlc' and cx_story()['(line)'] is not None and 'Summer Festival' in cx_story()['(line)'][1], cx_story()['(line)']))
+        # Every route to its end; at the end "play another route" goes back to the choice of heroine.
+        for route in range(3):
+            chosen, lines, end = [], [], None
+            for _i in range(120):
+                choice = renpy.get_screen('choice')
+                if choice:
+                    items = choice.scope['items']
+                    pick = route if len(items) == 3 and not chosen else 0
+                    chosen.append(items[pick].caption)
+                    if end:
+                        yield lambda: renpy.run(items[0].action)
+                        yield 0.8
+                        break
+                    yield lambda: renpy.run(items[pick].action)
+                    yield 0.3
+                    continue
+                line = cx_story()['(line)']
+                if line and line[1] and (not lines or lines[-1] != line[1]):
+                    lines.append(line[1])
+                    end = end or ('Route Completed' in line[1] and line[1])
+                yield 'next'
+                yield 0.12
+            sb_check('Summer Festival, route %d can be played to its end' % (route + 1), lambda: (end and chosen[0] in end and len(lines) > 5, (chosen, lines[-3:])))
         sb_check('playing it stores no ownership', lambda: (persistent.dlc_owned_ids == set(), persistent.dlc_owned_ids))
         cx_write('results.json', cx.checks)
         yield lambda: renpy.quit(save=False)

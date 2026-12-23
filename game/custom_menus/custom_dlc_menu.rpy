@@ -74,19 +74,30 @@ init -2 python:
         "summer_festival_dlc": ["academy_window_pack"],
     }
 
+    # The stories that exist. "finished": players can play it. A story without that says "Coming soon"; only a developer who
+    # granted it in the panel below can start it. Saves made inside it load as always.
     DLC_PLAY_CONFIG = {
         "summer_festival_dlc": {
             "prompt": "Play Summer Festival DLC now?",
             "router": "dlc_summer_festival_router",
+            "finished": True,
         },
         "starlit_paws_dlc": {
             "prompt": "Play Starlit Paws DLC now?",
             "router": "dlc_starlit_paws_router",
+            "finished": False,      # planned for the first public test of the game
         },
     }
 
+    def dlc_coming_soon(item):
+        """A free entry that players can't play yet."""
+        return item.get("type") == "free" and not DLC_PLAY_CONFIG.get(item.get("id"), {}).get("finished")
+
     def dlc_is_owned(dlc_id):
+        """Finished free stories belong to everybody. That is worked out here and never stored; only what the panel grants is."""
         key = str(dlc_id)
+        if any(item.get("id") == key and item.get("type") == "free" and not dlc_coming_soon(item) for item in DLC_ITEMS):
+            return True
         owned = unlock_set("dlc_owned_ids")
         if key in owned:
             return True
@@ -106,7 +117,7 @@ init -2 python:
 
     def dlc_item_action(item_id, item_owned):
         cfg = DLC_PLAY_CONFIG.get(str(item_id))
-        if not cfg:
+        if not cfg or not (cfg.get("finished") or (config.developer and item_owned)):
             return NullAction()
         if not item_owned:
             return Notify("You do not own this DLC.")
@@ -159,6 +170,13 @@ style dlc_status_owned is text:
     color "#adffcf"
     outlines [(1, "#1d4c32", 0, 0)]
 
+style dlc_status_soon is text:
+    font "fonts/cinzel/Cinzel-Bold.otf"
+    size 22
+    color "#ffe9b0"
+    outlines [(1, "#4d3a12", 0, 0)]
+    text_align 0.5
+
 style dlc_status_locked is text:
     font "fonts/cinzel/Cinzel-Bold.otf"
     size 22
@@ -201,14 +219,16 @@ screen extra_dlc_menu():
                 xalign 0.5
                 yalign 0.5
 
-        textbutton "Dev":
-            style "dlc_tab_button"
-            text_style "dlc_tab_button_text"
-            xpos (panel_w - 180)
-            ypos 38
-            xsize 120
-            ysize 56
-            action ToggleScreenVariable("show_dlc_dev")
+        # Never in a built game.
+        if config.developer:
+            textbutton "Dev":
+                style "dlc_tab_button"
+                text_style "dlc_tab_button_text"
+                xpos (panel_w - 180)
+                ypos 38
+                xsize 120
+                ysize 56
+                action ToggleScreenVariable("show_dlc_dev")
 
         frame:
             background Solid("#241d36dd")
@@ -297,7 +317,9 @@ screen extra_dlc_menu():
                                                 xalign 0.5
                                                 yalign 0.5
 
-                                                if item_owned:
+                                                if dlc_coming_soon(item):
+                                                    text L("dlc_coming_soon") style "dlc_status_soon" xalign 0.5
+                                                elif item_owned:
                                                     text "Owned" style "dlc_status_owned" xalign 0.5
                                                 else:
                                                     text "Not Owned" style "dlc_status_locked" xalign 0.5
@@ -306,7 +328,7 @@ screen extra_dlc_menu():
                         else:
                             text "No DLC entries found for this category." style "dlc_card_body"
 
-        if show_dlc_dev:
+        if show_dlc_dev and config.developer:
             frame:
                 background Solid("#120e1fd8")
                 xpos 420
@@ -336,19 +358,20 @@ screen extra_dlc_menu():
                         vbox:
                             spacing 8
                             for item in DLC_ITEMS:
+                                $ dev_granted = item["id"] in unlock_set("dlc_owned_ids")
                                 hbox:
                                     spacing 14
                                     xfill True
 
                                     text item.get("name", "DLC") style "dlc_card_body" xsize 700
 
-                                    text ("Owned" if dlc_is_owned(item.get("id", "")) else "Not Owned"):
-                                        style ("dlc_status_owned" if dlc_is_owned(item.get("id", "")) else "dlc_status_locked")
+                                    text ("Granted" if dev_granted else "For everybody" if dlc_is_owned(item["id"]) else "Not granted"):
+                                        style ("dlc_status_owned" if dev_granted or dlc_is_owned(item["id"]) else "dlc_status_locked")
                                         xsize 160
 
                                     use ui_png_button(
-                                        ("Revoke" if dlc_is_owned(item.get("id", "")) else "Grant"),
-                                        Function(dlc_set_owned, item.get("id", ""), (not dlc_is_owned(item.get("id", "")))),
+                                        ("Revoke" if dev_granted else "Grant"),
+                                        Function(dlc_set_owned, item["id"], not dev_granted),
                                         zoom=0.40,
                                         text_style="ui_btn_text_small",
                                         use_alt=mm_alt

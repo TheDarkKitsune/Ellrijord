@@ -608,5 +608,6 @@ init -1 python:
         "unlock_lost_no_copy_body": "O arquivo está danificado ou veio de outro computador, por isso o jogo começou sem eles. Seus jogos salvos não foram afetados. Não foi possível fazer uma cópia, por isso os desbloqueios e as configurações não serão salvos até você iniciar o jogo de novo.",
         "unlock_part_title": "Não foi possível ler alguns desbloqueios",
         "unlock_part_body": "Nada foi apagado, mas eles podem faltar na galeria, na sala de música ou no inventário.",
+        "dlc_coming_soon": "Em breve",
     })
 

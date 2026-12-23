@@ -608,5 +608,6 @@ init -1 python:
         "unlock_lost_no_copy_body": "Le fichier est endommagé ou vient d'un autre ordinateur : le jeu a donc démarré sans eux. Vos sauvegardes ne sont pas touchées. Aucune copie n'a pu être faite : les contenus débloqués et les paramètres ne seront pas enregistrés avant le prochain démarrage.",
         "unlock_part_title": "Certains contenus débloqués n'ont pas pu être lus",
         "unlock_part_body": "Rien n'a été effacé, mais ils peuvent manquer dans la galerie, la salle de musique ou l'inventaire.",
+        "dlc_coming_soon": "Bientôt disponible",
     })
 
