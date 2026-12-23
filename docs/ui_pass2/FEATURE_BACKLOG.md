@@ -61,7 +61,7 @@ These have no support in the engine or the game:
 
 | Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
 |---|---|---|---|
-| World Codex | No lore data anywhere | A lore data set and unlock rules | Left out; the panel is used for Secret codes and Credits (D-C2) |
+| **World Codex** (future development, kept by the owner on 2026-12-23) | No lore data anywhere | The owner's texts, a lore data set and unlock rules | Not shown. The Secrets Vault has its place in Extras; the board `extras` keeps the design |
 | Collections, Characters, Minigames pages in Extras | They exist only in-game (journal, two minigames) | Read-only views over the same persistent data; a safe minigame replay launcher | D-C2 |
 | Achievement tiers (bronze to platinum medals) | No tier data | A small `tier` map per achievement (D-C3) | D-C3 |
 | Cooking with Hana; classroom quizzes | Not in the game | New minigames | Left out |

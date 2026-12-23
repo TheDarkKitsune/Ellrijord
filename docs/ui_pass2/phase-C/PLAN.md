@@ -1,7 +1,7 @@
 # Phase C: the rest of the interface. Plan
 
-23 December 2026. Branch `ui/pass2`, local. **The order of work is approved; Stage 0 is done and waits for the owner's review:** [stage0/REVIEW.md](stage0/REVIEW.md).
-No later stage has been started.
+23 December 2026. Branch `ui/pass2`, local. **Stage 0 is approved as a development milestone** ([stage0/REVIEW.md](stage0/REVIEW.md),
+tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved to be built** together with decisions 3, 8, 9, 10, 16 and 19. No later stage has been started.
 
 The owner's designs come first: the supplied designs in [supplied/](supplied/), then the 32 boards, then my concepts where neither covers a screen.
 The comparison: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
@@ -94,24 +94,24 @@ The recommendations below are proposals until then. The concepts in [concepts/](
 | | **New, from the supplied designs** | |
 | 1 | **Heading font:** the 16 new designs use another serif than the approved ones | Keep Lora everywhere |
 | 2 | **Classic and KOMIC** lose their decorative capitals in the designs. That changes the look for players who chose them | Follow the designs: Lora in Classic, Nunito in KOMIC. Names in both, and Classic's choices, are in capitals there, everything else in normal case |
-| 3 | **Secrets Vault** lists the codes before they are redeemed | Show the name and reward of a code only once it has been redeemed, others as "Not discovered yet". Leave `VOIDMODE` out while it does nothing |
+| 3 | **Secrets Vault** lists the codes before they are redeemed | Show the name and reward of a code only once it has been redeemed, others as "Not discovered yet". Leave `VOIDMODE` out while it does nothing **Approved** (option 1) |
 | 4 | **DLC library** says "Not owned"; its art is a placeholder | Keep today's rules: "Play" for Summer Festival, "Coming soon" for the rest. Starlit Paws with its own picture, a plain kit frame for the others **until the owner sends art** |
 | 5 | **Confirming a new button:** the design puts the focus on "Confirm binding" | Highlight it as in the design, but start on Cancel. "Choose another" and the warnings stay |
 | 6 | **Quit** from the main menu, where nothing can be lost | The design in the story; in the main menu the same prompt without that sentence, over today's picture |
 | 7 | **Map page of the Player Hub:** the plan of the house shows rooms nobody can visit | House plan at home with only the real rooms marked, town map elsewhere. For information only, no travel |
 | | **From the first plan** | |
-| 8 | **News texts** are still placeholders, and News announces a "Version 1.0 release" | Players see "No news yet" and the roadmap until the owner sends real texts. Optional date and category, shown only when filled in; an unread mark saved in one new value |
-| 9 | **Extras:** World codex and Minigames are on the board but have no content there | Leave the codex out until the owner has texts; the Secrets Vault takes its place. Collections and Characters as read-only pages. No Minigames there, because the games belong to a story in progress |
-| 10 | **25 of 30 achievements** are samples or placeholders, and Platinum needs all of them | Players see only the 5 real ones; all definitions and IDs stay. Platinum can't be earned until the owner decides what it needs |
+| 8 | **News texts** are still placeholders, and News announces a "Version 1.0 release" | Players see "No news yet" and the roadmap until the owner sends real texts. Optional date and category, shown only when filled in; an unread mark saved in one new value **Approved** |
+| 9 | **Extras:** World codex and Minigames are on the board but have no content there | Leave the codex out until the owner has texts; the Secrets Vault takes its place. Collections and Characters as read-only pages. No Minigames there, because the games belong to a story in progress **Approved.** The World codex goes to the [backlog](../FEATURE_BACKLOG.md) |
+| 10 | **25 of 30 achievements** are samples or placeholders, and Platinum needs all of them | Players see only the 5 real ones; all definitions and IDs stay. Platinum can't be earned until the owner decides what it needs **Approved.** Platinum is not shown as something to earn until its requirements are decided |
 | 11 | **Medals** on the board | Build them once **the owner names bronze, silver or gold for each real achievement**. Until then the overall progress stands there |
 | 12 | **Collectible totals:** every design and the hub say 15 per set; two quests and one achievement say 25 | 15. That changes the goal of the two quests and the achievement, so **it needs the owner's yes before C8**. The three sets without content say "Coming later" |
 | 13 | **Characters:** fixed hearts that mean nothing; the "Koikatsu" picture | Hide the hearts, as the boards do. Use the game's own portraits |
 | 14 | **Quest pins and steps** on the boards | Leave out; the game has no such data. Mini Tsuki's tip appears only during the tutorial |
 | 15 | **"Player journal" or "Player Hub"?** The boards say the first; the game's texts and the older designs the second | Keep "Player Hub"; the PC and the lake already have a "Journal" each |
-| 16 | **English-only screens** | Translate buttons, labels and instructions with each step; new texts join the open translation review (M4). Story, quests, places, fish and character texts stay as they are |
+| 16 | **English-only screens** | Translate buttons, labels and instructions with each step; new texts join the open translation review (M4). Story, quests, places, fish and character texts stay as they are **Approved.** Story dialogue is not changed |
 | 17 | **Fishing without a mouse** | Up and down on keyboard and controller move the hook; the rules and scores don't change |
 | 18 | **PC:** cream windows instead of dark purple | As in the concept. Wallpapers, windows, dragging and saved choices stay |
-| 19 | **Music room layouts** | Players get the board's design. All five old layouts stay in developer builds; decide on them at the Stage 1 review |
+| 19 | **Music room layouts** | Players get the board's design. All five old layouts stay in developer builds; decide on them at the Stage 1 review **Approved** |
 | 20 | **Old screens nobody can open** | Keep them until C15, then propose a list for removal |
 
 ## 5. Set aside until the interface is complete

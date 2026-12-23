@@ -1,6 +1,7 @@
 # Stage 0: the finished screens follow your designs
 
-23 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved. **Work has stopped here for your review.**
+23 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved. **Approved by the owner as a development milestone on 2026-12-23**
+(tag `ui-pass2-phase-C-stage0`), not for public release.
 
 All 17 screens and states with a design are done: the 16 supplied ones and character selection (option 4).
 
