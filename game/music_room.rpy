@@ -292,8 +292,11 @@ screen select_music_room_layout(mr, **properties):
 
             null height 6
 
-            textbutton "Layout 1":
+            textbutton "New design":
                 action ShowMenu("music_room3", mr=mr)
+                xminimum 300
+            textbutton "Layout 1":
+                action ShowMenu("music_room3_legacy", mr=mr)
                 xminimum 300
             textbutton "Layout 2":
                 action ShowMenu("music_room2", mr=mr)
@@ -822,7 +825,9 @@ style music_room2_text:
 ################################################################################
 ## SCREENS - VERSION 3
 ################################################################################
-screen music_room3(mr):
+## The page players see is music_room3 in ui_kit/screens/eui_music.rpy (Phase C). This is the first of the five old layouts, which
+## only a developer build has buttons for.
+screen music_room3_legacy(mr):
 
     tag menu
 

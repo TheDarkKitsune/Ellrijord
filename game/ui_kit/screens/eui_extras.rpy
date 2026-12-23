@@ -232,7 +232,7 @@ screen extra_collections():
                                     use eui_badge(EUI_COLLECTION_ICONS[_c["id"]][0], 64, EUI_COLLECTION_ICONS[_c["id"]][1])
                                 vbox:
                                     yalign 0.5
-                                    yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+                                    yoffset (eui_label_nudge(EUI_SIZE_CAPTION) if _c["later"] else 0)
                                     spacing 6 - eui_line_extra(EUI_SIZE_BODY)
                                     text _c["name"] style "eui_card_button_text" size eui_fit_size(_c["name"], "eui_card_button_text", EUI_SIZE_BODY, 390)
                                     if _c["later"]:
