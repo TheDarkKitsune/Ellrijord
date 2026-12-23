@@ -52,6 +52,13 @@ PAIRS = [
     ('Normal', 'Page list on plum', 'EUI_ON_DARK', 'EUI_PLUM', TEXT),
     ('Normal', 'Edge of buttons, fields, tracks and switches', 'EUI_CONTROL_LINE', 'EUI_PAPER', EDGE),
     ('Normal', 'Focus ring', 'EUI_ROSE', 'EUI_PAPER', EDGE),
+    # Phase C, Stage 1
+    ('Normal', 'Status: unlocked, available', '#2c6a4c', '#dcefe5', TEXT),
+    ('Normal', 'Status: coming soon, locked', 'EUI_COCOA', 'EUI_PAPER_2', TEXT),
+    ('Normal', 'Status: a track that is playing', 'EUI_COCOA', 'EUI_PINK_2', TEXT),
+    ('Normal', 'Status: coming later, and "1 of 2"', 'EUI_PLUM_2', 'EUI_LAVENDER_2', TEXT),
+    ('Normal', 'Descriptions on a chosen row', 'EUI_MUTED', 'EUI_PAPER_2', TEXT),
+    ('Normal', "A story's name on the band of its picture, over white", '#fffaf4', '#5a5360', TEXT),
     ('High contrast', 'Text and descriptions on the panel', 'EUI_HC_INK', 'EUI_PAPER', TEXT),
     ('High contrast', 'Group labels and values', 'EUI_HC_ACCENT', 'EUI_PAPER', TEXT),
     ('High contrast', 'Text on a chosen or hovered row', 'EUI_HC_INK', 'EUI_HC_TINT', TEXT),

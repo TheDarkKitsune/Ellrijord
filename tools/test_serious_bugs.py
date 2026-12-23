@@ -12,7 +12,7 @@ codes:release        The same screen in a built game: no reset codes, no list of
 dlc:developer        Who can play which bonus story, and what is stored. The developer panel.
 dlc:release          The same in a built game: finished free stories for everybody, no panel.
 bag                  Opening the inventory never takes away slots or items.
-music:developer      The music room from the main menu: the layout panel leads to all five layouts.
+music:developer      The music room from the main menu: a button to the old layouts, and their panel leads to all five.
 music:release        No panel and no way to the other layouts; Return is on the screen at every text size and leads to Extras.
 
 ":release" simulates a built game (script_version.txt), where developer mode is off. All of it runs in throwaway copies.
@@ -141,7 +141,7 @@ init 999 python:
             after = sb_unlocks()
             return same and persistent.unlock_data_kept is None and set(persistent.gallery_unlocked_images) == {SB_FRAME, SB_PLUSH, SB_OTHER, 'new.png'} and all(after[k] == v for k, v in before.items() if k != 'gallery_unlocked_images'), (same, after)
         sb_check('normal unlock data: looking writes nothing, unlocking adds one entry and nothing else', normal)
-        for screen in ('gallery_menu', 'extra_image_gallery_grid', 'extra_dlc_menu', 'secret_codes'):
+        for screen in ('extra_menu', 'extra_image_gallery', 'extra_image_gallery_grid', 'extra_character_gallery', 'extra_collections', 'extra_dlc_menu', 'secret_codes'):
             def shows():
                 return renpy.get_screen(screen) is not None, 'not shown'
             sb_player()
@@ -228,7 +228,7 @@ init 999 python:
                 sb_code(code)
                 yield 0.5
                 if release:
-                    sb_check(what + 'is not a code in a built game, and nothing changes', lambda: (not renpy.get_screen('confirm') and sb_unlocks() == before and secrets_feedback == 'Invalid code.', (secrets_feedback, cx_differs(before, sb_unlocks()))))
+                    sb_check(what + 'is not a code in a built game, and nothing changes', lambda: (not renpy.get_screen('confirm') and sb_unlocks() == before and secrets_feedback == L('sv_wrong'), (secrets_feedback, cx_differs(before, sb_unlocks()))))
                     continue
                 sb_check(what + 'asks first; nothing has changed yet', lambda: (renpy.get_screen('confirm') is not None and sb_unlocks() == before, (sb_texts('confirm'), cx_differs(before, sb_unlocks()))))
                 if prompts and renpy.get_screen('confirm'):
@@ -286,9 +286,10 @@ init 999 python:
             sb_check('STARFALL, %s: the Secret Images card opens' % who, lambda: (persistent.secret_unlocked is True, persistent.secret_unlocked))
             def rest():
                 now = sb_unlocks()
-                leave = ('gallery_unlocked_images', 'secret_unlocked')
+                leave = ('gallery_unlocked_images', 'secret_unlocked', 'secret_codes_redeemed')
                 return not cx_differs(before, now, leave) and cx_story() == story and cx_plain(persistent.achievement_sets) == frames and set(before['gallery_unlocked_images'][1:]) <= set(persistent.gallery_unlocked_images), (cx_differs(before, now, leave), cx_differs(story, cx_story()))
             sb_check('STARFALL, %s: collectibles, quests, achievements and everything else are as they were' % who, rest)
+            sb_check('STARFALL, %s: it is written down as redeemed, and nothing else is' % who, lambda: (persistent.secret_codes_redeemed == {'STARFALL'}, persistent.secret_codes_redeemed))
             sb_check('STARFALL, %s: a second time does no harm' % who, star)
             def message():
                 return '2' in secrets_feedback, secrets_feedback
@@ -303,7 +304,7 @@ init 999 python:
                 sb_player()
                 persistent.secret_cheats_unlocked = flag
                 sb_code('VOIDMODE')
-                return persistent.secret_cheats_unlocked is flag and secrets_feedback == 'Invalid code.', (persistent.secret_cheats_unlocked, secrets_feedback)
+                return persistent.secret_cheats_unlocked is flag and secrets_feedback == L('sv_wrong') and not persistent.secret_codes_redeemed, (persistent.secret_cheats_unlocked, secrets_feedback)
             sb_check('VOIDMODE is not offered; a stored flag (%s) stays' % flag, void)
         # The screen
         sb_player()
@@ -315,10 +316,10 @@ init 999 python:
         cx_shot('secrets')
         yield 0.3
         if release:
-            sb_check('the screen lists no code', lambda: (not any(c in words for c in SECRET_CODE_DATA) and 'Known' not in words, words))
+            sb_check('the screen names no code; the two that work are not discovered yet', lambda: (not any(c in words for c in SECRET_CODE_DATA) and words.count(L('sv_unknown')) == 2 and 'Developer' not in words, words))
         else:
             sb_check('the screen lists the codes that work, for the developer', lambda: (all(c in words for c in ('STARFALL', 'MELODYKEY', 'FOGRESET', 'MUTEVAULT')) and 'VOIDMODE' not in words, words))
-        sb_check('no Undo button while there is nothing to undo', lambda: ('Undo' not in words, words))
+        sb_check('no Undo button while there is nothing to undo', lambda: ('undo' not in words.lower(), words))
         if not release:
             def reset_now():
                 unlock_reset('FOGRESET')
@@ -329,7 +330,7 @@ init 999 python:
             cx_shot('secrets-undo')
             yield 0.3
             words = sb_texts('secret_codes')
-            sb_check('the Undo button is there after a reset', lambda: ('Undo' in words, words))
+            sb_check('the Undo button is there after a reset', lambda: ('undo' in words.lower(), words))
         renpy.hide_screen('secret_codes')
         cx_write('results.json', cx.checks)
         yield lambda: renpy.quit(save=False)
@@ -354,7 +355,7 @@ init 999 python:
             renpy.show_screen('extra_dlc_menu')
             yield 0.5
             words = sb_texts('extra_dlc_menu')
-            sb_check(who + ': the three free entries without a finished story say Coming soon', lambda: (words.count(L('dlc_coming_soon')) == 3 and words.count('Owned') == 1 and 'Not Owned' not in words, words))
+            sb_check(who + ': the three free entries without a finished story say Coming soon', lambda: (words.count(L('dlc_coming_soon')) == 3 and words.count(L('dl_available')) == 2 and 'Not Owned' not in words, words))
             if who == people[0][0]:
                 cx_shot('dlc')
                 yield 0.3
@@ -364,7 +365,7 @@ init 999 python:
             else:
                 action = None
             if release:
-                sb_check(who + ': there is no developer button', lambda: (action is None and '| Dev |' not in words, words))
+                sb_check(who + ': there is no developer button', lambda: (action is None and 'Developer' not in words, words))
                 renpy.hide_screen('extra_dlc_menu')
                 renpy.show_screen('extra_dlc_menu')
                 yield 0.3
@@ -482,7 +483,7 @@ init 999 python:
         yield lambda: renpy.quit(save=False)
 
     # ---- music
-    SB_LAYOUTS = ('music_room3', 'music_room2', 'music_room', 'music_room4', 'music_room5')      # Layout 1 to 5
+    SB_LAYOUTS = ('music_room3_legacy', 'music_room2', 'music_room', 'music_room4', 'music_room5')      # Layout 1 to 5
 
     def sb_music():
         release = cx_read('plan.json')['release']
@@ -524,13 +525,13 @@ init 999 python:
             cx_shot('music-' + name.replace(' %', ''))
             yield 0.2
             if release:
-                sb_check(what + 'there is no layout panel', lambda: ('LAYOUT' not in words and 'Layout' not in words, words))
+                sb_check(what + 'there is no layout panel', lambda: ('layout' not in words.lower() and 'Developer' not in words, words))
                 sb_check(what + 'the only way out is to Extras', lambda: (ways == ['extra_menu'], ways))
             else:
-                sb_check(what + 'the layout panel is there, with all five layouts', lambda: ('LAYOUT SELECT' in words and all('Layout %d' % i in words for i in range(1, 6)) and set(SB_LAYOUTS) <= set(ways), ways))
-            back = button('music_room3', 'return')
+                sb_check(what + 'a developer has a button to the five old layouts', lambda: ('five old layouts' in words and set(ways) == {'extra_menu', 'music_room3_legacy'}, ways))
+            back = renpy.get_widget('music_room3', 'mu_back')
             sb_check(what + 'Return is whole on the screen and can be clicked and focused', lambda: usable(back))
-            sb_check(what + 'the three categories can be used', lambda: (all(usable(button('music_room3', w + ' *'))[0] for w in ('menu', 'story', 'dlc')), [usable(button('music_room3', w + ' *')) for w in ('menu', 'story', 'dlc')]))
+            sb_check(what + 'the three categories can be used', lambda: (all(usable(renpy.get_widget('music_room3', 'mu_kind%d' % n))[0] for n in range(3)), [usable(renpy.get_widget('music_room3', 'mu_kind%d' % n)) for n in range(3)]))
             yield lambda: renpy.run(back.action)
             yield 0.2
             sb_check(what + 'Return leads to Extras', lambda: (renpy.get_screen('extra_menu') and not renpy.get_screen('music_room3') and not renpy.get_screen('main_menu'), ''))
@@ -542,9 +543,9 @@ init 999 python:
                 yield 0.2
                 sb_check('Layout %d, opened by the test: no panel' % number, lambda: (renpy.get_screen(screen) and 'LAYOUT SELECT' not in sb_texts(screen), ''))
             else:
-                yield lambda: renpy.run(ShowMenu('music_room3', mr=music_room))
+                yield lambda: renpy.run(ShowMenu('music_room3_legacy', mr=music_room))
                 yield 0.2
-                yield lambda: renpy.run(button('music_room3', 'layout %d' % number).action)
+                yield lambda: renpy.run(button('music_room3_legacy', 'layout %d' % number).action)
                 yield 0.2
                 sb_check('Layout %d opens from the panel and has the panel too' % number, lambda: (renpy.get_screen(screen) and 'LAYOUT SELECT' in sb_texts(screen), ''))
         changed = cx_differs(cx_player(), before, ())
