@@ -186,6 +186,8 @@ is never copied or split.
 
 ## 4. Phases
 
+> From 23 December 2026, phases C, D and E follow [phase-C/PLAN.md](phase-C/PLAN.md), which adds the screens this plan left out.
+
 ### Phase A — Foundations (no player-visible change)
 - A1. Resolve D1–D3 and create the branch.
 - A2. Import the curated PNG_2x subset, write PROVENANCE.md, and add the fonts and their

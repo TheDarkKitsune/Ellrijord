@@ -6,6 +6,9 @@ been resolved by itself. An approval of a phase closes none of them. When one cl
 The fixes of the serious bugs (tag `ui-pass2-serious-bugs`) were approved as a development milestone on 23 December 2026. That closed R2 to R5 and nothing
 else: the manual tests and the reviews of the translations stay open.
 
+The music room's panel (R7) was approved the same day. The owner also decided to finish the interface first (Phase C,
+[plan](phase-C/PLAN.md)): R1, R6, R8, M1 to M5 and the storage for a full bag are **set aside until then and stay open**.
+
 ## Blockers
 
 | | What | Waits for | State |
@@ -18,6 +21,7 @@ else: the manual tests and the reviews of the translations stay open.
 | R6 | **#6**: Starlit Paws is unfinished on purpose and says "Coming soon". It launches with the first public test | [its own list](STARLIT_PAWS.md) | OPEN for the first public test; tracked in its own list (owner, 2026-12-23) |
 | R7 | **#12**: a developer panel, "LAYOUT SELECT", showed in the music room ([details](MUSIC_ROOM_PANEL.md)) | nothing | **CLOSED** 2026-12-23, approved by the owner and verified; fixed in `76de749` |
 | R8 | **Contributor roles** under "More contributors" (MAMA, PAPA, END, STINGER and others) | owner: confirmation. Nothing is renamed before | OPEN |
+| R9 | **#77**: Tsuki's picture in the character details shows the "Koikatsu" logo. Found while planning Phase C | step C8 for the logo; owner: whether pictures made with that program may be published | OPEN |
 
 ## Manual tests
 

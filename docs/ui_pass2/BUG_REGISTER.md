@@ -115,6 +115,13 @@ Controller fixes need a physical controller to confirm; see `docs/ui_pass2/phase
 | 73 | `custom_dlc_menu.rpy`, `custom_extra_menu.rpy`, `custom_secrets_codes.rpy` (2), `music_room.rpy` | Unlock data that can't be read is replaced with an empty list, and that is stored. Found by reading the code; not seen in play. | Medium | plan after B3.2.1 | `serious-bugs/PLAN.md`, step 1 | **fixed** in `4a4b88f`, together with a damaged file of unlocks, which the engine wrote over |
 | 74 | `custom_dlc_menu.rpy` | Spring Festival Story and Halloween Event are listed as free DLC but have no story: once owned they say "Owned" and do nothing when chosen. | Medium | plan after B3.2.1 | `serious-bugs/PLAN.md`, step 2 | **fixed** in `7fc7a3c`: they say "Coming soon" |
 | 75 | `music_room.rpy`, `music_room3` | **Large text doesn't fit in the music room.** At 150 %: "CATEGORY" is cut off by the edge of the sidebar, the two lines in the sidebar stick out to the right, and the time covers the start of the progress bar. With 150 % line spacing as well: the artist in the player bar is cut off, the cover and the title stick out of the bar over the track list, and the category names sit too high in their buttons. | Medium | #12, 2026-12-23 | C5 | open |
+| 76 | `scripts/exploration.rpy` | Seven of the twelve places have no background picture (school gates, corridor, classroom, courtyard, library, town centre, riverside park); the town map is shown instead. | Medium | Phase C plan | Owner content | open |
+| 77 | `custom_inventory_menu.rpy` (character details) | Tsuki's picture shows the "Koikatsu" logo. Release blocker R9. | High | Phase C plan | C8 | open |
+| 78 | `custom_inventory_menu.rpy` (Characters) | The portraits in the list of characters are empty. | Medium | Phase C plan | C8 | open |
+| 79 | All screens in [phase-C/SCREENS.md](phase-C/SCREENS.md) | The high-contrast setting changes nothing on the screens that are not redesigned yet. | Medium | Phase C plan | C1 to C14 | open |
+| 80 | The same screens | Large text overlaps or leaves its box; the list says where. | Medium | Phase C plan | C1 to C14 | open |
+| 81 | `minigames/fishing_displayable.rpy` | The hook follows only the mouse; it can't be played with keyboard or controller. | Medium | Phase C plan | C13 | open |
+| 82 | Free roam, PC, minigames, Player Hub, music room, popups | The interface is only in English, whatever language is chosen. | Medium | Phase C plan | C5 to C13 | open |
 
 ## Developer tools and release builds
 
