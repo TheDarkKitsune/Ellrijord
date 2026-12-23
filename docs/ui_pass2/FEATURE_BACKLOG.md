@@ -114,3 +114,11 @@ These have no support in the engine or the game:
 | Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
 |---|---|---|---|
 | History screen | History is recorded (`config.history_length = 250`), but the screen says "History is disabled" | A styled History screen (D-B2) | D-B2 |
+
+## Inventory
+
+**Items that don't fit in the bag go to storage** (decision D, approved on 2026-12-23 for a separate implementation; not started).
+
+- Today, what the story gives to a full bag is lost, and the game says so. So far that can only happen with the uniform on Day 1. The fishing game
+  already keeps what doesn't fit and hands it over later.
+- Building it needs a storage that is saved with the game, a way to take items out, a message to the player, and old saves that still load.

@@ -1,6 +1,7 @@
 # Serious bugs: results of steps 0 to 4
 
-Local on `ui/pass2`; nothing pushed or merged. The plan is [PLAN.md](PLAN.md). Waiting for your review.
+Local on `ui/pass2`; nothing pushed or merged. The plan is [PLAN.md](PLAN.md). **Approved by the owner on 23 December 2026 as a development milestone**, not for public release.
+The checks for a person and the reviews of the translations stay open.
 
 ## What changed
 

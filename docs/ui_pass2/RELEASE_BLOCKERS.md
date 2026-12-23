@@ -3,17 +3,20 @@
 B3.2.1 is approved as a development milestone (tag `ui-pass2-phase-B3.2.1`), **not for public release**. Each entry stays open until it has
 been resolved by itself. An approval of a phase closes none of them. When one closes, write down the date, who decided or tested it, and the commit.
 
+The fixes of the serious bugs (tag `ui-pass2-serious-bugs`) were approved as a development milestone on 23 December 2026. That closed R2 to R5 and nothing
+else: the manual tests and the reviews of the translations stay open.
+
 ## Blockers
 
 | | What | Waits for | State |
 |---|---|---|---|
 | R1 | **Water Lemon**: no confirmed right to ship the font ([FONT_LICENCES](phase-B3-2-1/FONT_LICENCES.md)) | owner: permission, replacement or removal | OPEN |
-| R2 | **#3, #73**: codes erased unlocks without asking; unreadable data was overwritten | your review | FIXED in `4a4b88f`, `96313e7`; closes with your review |
-| R3 | **#4, #74**: the developer panel for DLC was open to players | your review | FIXED in `7fc7a3c`; closes with your review |
-| R4 | **#67**: `STARFALL` crashed the game | your review | FIXED in `96313e7`; closes with your review |
-| R5 | **#2**: a bigger bag lost items | your review | FIXED in `380d373`; closes with your review |
+| R2 | **#3, #73**: codes erased unlocks without asking; unreadable data was overwritten | nothing | **CLOSED** 2026-12-23, approved by the owner; fixed in `4a4b88f`, `96313e7`, `013079e` |
+| R3 | **#4, #74**: the developer panel for DLC was open to players | nothing | **CLOSED** 2026-12-23, approved by the owner; fixed in `7fc7a3c` |
+| R4 | **#67**: `STARFALL` crashed the game | nothing | **CLOSED** 2026-12-23, approved by the owner; fixed in `96313e7` |
+| R5 | **#2**: a bigger bag lost items | nothing | **CLOSED** 2026-12-23, approved by the owner; fixed in `380d373` |
 | R6 | **#6**: Starlit Paws is unfinished on purpose and says "Coming soon". It launches with the first public test | [its own list](STARLIT_PAWS.md) | OPEN for the first public test; tracked in its own list (owner, 2026-12-23) |
-| R7 | **#12**: a developer panel, "LAYOUT SELECT", shows in the music room | its planned phase (C5), or earlier if you want | OPEN |
+| R7 | **#12**: a developer panel, "LAYOUT SELECT", shows in the music room | approval of the fix in [MUSIC_ROOM_PANEL](MUSIC_ROOM_PANEL.md) | OPEN; investigated 2026-12-23 |
 | R8 | **Contributor roles** under "More contributors" (MAMA, PAPA, END, STINGER and others) | owner: confirmation. Nothing is renamed before | OPEN |
 
 ## Manual tests
@@ -30,7 +33,7 @@ None of these has been done by a person yet. Automated runs don't replace them.
 
 ## Approved for later
 
-- Items that don't fit in the bag go to storage (decision D). Not started; it touches how the story gives items.
+- Items that don't fit in the bag go to storage (decision D), as a separate piece of work. Not started; see [the backlog](FEATURE_BACKLOG.md#inventory).
 
 ## Decision that blocks nothing
 
