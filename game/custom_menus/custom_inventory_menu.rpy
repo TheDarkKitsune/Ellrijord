@@ -1155,7 +1155,7 @@ screen inventory_menu():
     if "ell_sync_collectible_quests" in globals():
         on "show" action Function(ell_sync_collectible_quests)
     if "inventory" in globals():
-        on "show" action Function(inventory.ensure_shape, 28, 7, False)
+        on "show" action Function(inventory.ensure_size, 28, 7)
 
     $ bag_idle = "gui/hud/Player_male_btn.png" if getattr(store, "mc_gender", "male") == "male" else "gui/hud/Player_female_btn.png"
     $ summary_rows = ell_inventory_summary_rows()

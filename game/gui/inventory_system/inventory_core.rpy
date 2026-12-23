@@ -179,23 +179,14 @@ init -1 python:
             self.unlocked_slots = min(self.unlocked_slots, self.slot_count)
             self.slots = [{} for _ in range(self.slot_count)]
 
-        def ensure_shape(self, slot_count=None, unlocked_slots=None, clear_items=False):
-            target_slots = int(slot_count) if slot_count is not None else self.slot_count
-            target_unlocked = int(unlocked_slots) if unlocked_slots is not None else self.unlocked_slots
-
-            current_items = []
-            if not clear_items:
-                for slot in self.slots:
-                    if slot:
-                        current_items.append(dict(slot))
-
-            self.slot_count = target_slots
-            self.unlocked_slots = min(target_unlocked, self.slot_count)
-            self.slots = [{} for _ in range(self.slot_count)]
-
-            if not clear_items:
-                for idx, slot in enumerate(current_items[:self.slot_count]):
-                    self.slots[idx] = slot
+        def ensure_size(self, slot_count, unlocked_slots):
+            """Makes a bag that is too small as big as this. Never takes away a slot or an item, never locks a slot and never
+            moves an item (bug #2: opening the inventory used to do all of that to a bag made bigger by the story)."""
+            size = max(int(slot_count), self.slot_count, len(self.slots))
+            if size > len(self.slots):
+                self.slots.extend([{} for _ in range(size - len(self.slots))])
+            self.slot_count = size
+            self.unlocked_slots = max(self.unlocked_slots, int(unlocked_slots))
 
 default inventory = Inventory(slot_count=28, unlocked_slots=7)
 
