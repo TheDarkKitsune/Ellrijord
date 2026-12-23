@@ -29,7 +29,7 @@ logic, saved data or content is proposed at that phase and made only with the ow
 | 9 | Gallery | Empty categories are filled with 12 fake "unlocked" tiles that show the main-menu art. | Medium | audit | C3. Replace them with an honest empty state. | open |
 | 10 | `options.rpy:70-71` | `config.thumbnail_width` and `config.thumbnail_height` are defined twice (also in `gui.rpy:236-237`). Two lint warnings. | Low | audit, A-lint | E | open |
 | 11 | `lang/de_de`, `fr_fr`, `pt_br` | Six values contain a literal `\n` that shows on screen as "\n": `news_summary`, the five news bodies and `extra_image_gallery_body`. es_es is correct. | Medium | audit, A-text | C1 (News) and C3 | open |
-| 12 | Music room | **Developer tool exposed to players.** The "LAYOUT SELECT" panel (Layout 1–5) appears in the shipping screen. | Medium | audit, A-shots | C5. Limit it to `config.developer`. | open; investigated in `MUSIC_ROOM_PANEL.md`: at the largest text it also hides Return |
+| 12 | Music room | **Developer tool exposed to players.** The "LAYOUT SELECT" panel (Layout 1–5) appears in the shipping screen. | Medium | audit, A-shots | C5. Limit it to `config.developer`. | **fixed** in `76de749`: only in developer builds; see `MUSIC_ROOM_PANEL.md` |
 | 13 | `custom_preferences.rpy:1404-1518` | Reset to defaults sets `text_cps` and `afm_time` to `None`, so a crash on the next slow text is likely (untested). There is no confirmation. | High | audit | B2 | **fixed in B2**: reset now runs the engine's own reset (text speed 0, auto-forward 15) and asks first, with the warning prompt. Checked by `test_ui_b2.py`. |
 | 14 | `custom_preferences.rpy:1387` | Mute All writes the `"sound"` mixer instead of `"sfx"`, so sound effects and ambience are not muted. | Medium | audit | B2 | **fixed in B2**: Mute all mutes every mixer, sound effects and ambience included, and the old helper does the same. |
 | 15 | Audio and Access tabs | The self-voicing ducking value is inverted and appears twice. Reset sets it to 0.0, which is full silence. | Medium | audit | B2 | **fixed in B2**: one slider, on Accessibility, worded as "other audio while reading" so 100 % means unchanged. Reset gives the engine default, 50 %. |
@@ -114,6 +114,7 @@ Controller fixes need a physical controller to confirm; see `docs/ui_pass2/phase
 | 72 | `game/screens.rpy`, `ui_kit/screens/eui_overlays.rpy` | With confirmation prompts turned off, Ren'Py's safety question about a save from another computer was answered "yes" without the player seeing it. | Medium | B3.2.1 | B3.2.1 | **fixed in B3.2.1**: always asked. Its text is Ren'Py's own, in English |
 | 73 | `custom_dlc_menu.rpy`, `custom_extra_menu.rpy`, `custom_secrets_codes.rpy` (2), `music_room.rpy` | Unlock data that can't be read is replaced with an empty list, and that is stored. Found by reading the code; not seen in play. | Medium | plan after B3.2.1 | `serious-bugs/PLAN.md`, step 1 | **fixed** in `4a4b88f`, together with a damaged file of unlocks, which the engine wrote over |
 | 74 | `custom_dlc_menu.rpy` | Spring Festival Story and Halloween Event are listed as free DLC but have no story: once owned they say "Owned" and do nothing when chosen. | Medium | plan after B3.2.1 | `serious-bugs/PLAN.md`, step 2 | **fixed** in `7fc7a3c`: they say "Coming soon" |
+| 75 | `music_room.rpy`, `music_room3` | **Large text doesn't fit in the music room.** At 150 %: "CATEGORY" is cut off by the edge of the sidebar, the two lines in the sidebar stick out to the right, and the time covers the start of the progress bar. With 150 % line spacing as well: the artist in the player bar is cut off, the cover and the title stick out of the bar over the track list, and the category names sit too high in their buttons. | Medium | #12, 2026-12-23 | C5 | open |
 
 ## Developer tools and release builds
 
@@ -126,8 +127,7 @@ Requirement 9 is that developer-only tools are inaccessible to players in releas
   - The build rules also leave the whole `game/ui_kit/dev/` folder out of distributions.
   - `tools/test_ui_pass2.py` checks all three: it simulates a release and lints the game without the
     folder.
-- **Already in the game.** #12 (music-room layout selector) is visible to players today. It is scheduled for C5.
-  #4 (DLC Dev panel) was too, until `7fc7a3c`.
+- **Developer tools that players could see:** #4 (DLC Dev panel) until `7fc7a3c`, #12 (music-room layout selector) until `76de749`.
 - **Checked and fine.** There is no `config.console` or forced `config.developer` anywhere in the game, so
   the Ren'Py console and developer menu stay off in built games.
 

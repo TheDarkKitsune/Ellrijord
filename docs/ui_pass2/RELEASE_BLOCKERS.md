@@ -16,7 +16,7 @@ else: the manual tests and the reviews of the translations stay open.
 | R4 | **#67**: `STARFALL` crashed the game | nothing | **CLOSED** 2026-12-23, approved by the owner; fixed in `96313e7` |
 | R5 | **#2**: a bigger bag lost items | nothing | **CLOSED** 2026-12-23, approved by the owner; fixed in `380d373` |
 | R6 | **#6**: Starlit Paws is unfinished on purpose and says "Coming soon". It launches with the first public test | [its own list](STARLIT_PAWS.md) | OPEN for the first public test; tracked in its own list (owner, 2026-12-23) |
-| R7 | **#12**: a developer panel, "LAYOUT SELECT", shows in the music room | approval of the fix in [MUSIC_ROOM_PANEL](MUSIC_ROOM_PANEL.md) | OPEN; investigated 2026-12-23 |
+| R7 | **#12**: a developer panel, "LAYOUT SELECT", showed in the music room ([details](MUSIC_ROOM_PANEL.md)) | nothing | **CLOSED** 2026-12-23, approved by the owner and verified; fixed in `76de749` |
 | R8 | **Contributor roles** under "More contributors" (MAMA, PAPA, END, STINGER and others) | owner: confirmation. Nothing is renamed before | OPEN |
 
 ## Manual tests

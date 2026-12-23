@@ -12,7 +12,8 @@
 **Phase B3.2.1 (refinement, data protection, save compatibility) is approved as a development milestone, not for public release**
 (tag `ui-pass2-phase-B3.2.1`). What stays open before a release: [ui_pass2/RELEASE_BLOCKERS.md](ui_pass2/RELEASE_BLOCKERS.md).
 **The serious bugs #2, #3, #4, #67, #73 and #74 are fixed and approved as a development milestone, not for public release** (tag `ui-pass2-serious-bugs`):
-[ui_pass2/serious-bugs/RESULTS.md](ui_pass2/serious-bugs/RESULTS.md). Starlit Paws (#6) has its own list: [ui_pass2/STARLIT_PAWS.md](ui_pass2/STARLIT_PAWS.md).
+[ui_pass2/serious-bugs/RESULTS.md](ui_pass2/serious-bugs/RESULTS.md). The music room's developer panel (#12) is hidden from
+players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)). Starlit Paws (#6) has its own list: [ui_pass2/STARLIT_PAWS.md](ui_pass2/STARLIT_PAWS.md).
 **Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
@@ -471,7 +472,7 @@ player data, and what stops it now: `ui_pass2/phase-B3-2-1/DATA_PROTECTION.md`.
 
 ## Next exact tasks
 
-1. The music room's developer panel (#12): investigated in `ui_pass2/MUSIC_ROOM_PANEL.md`. The fix waits for the owner's approval.
+1. Wait for the owner's choice of what comes next. Open before a release: `ui_pass2/RELEASE_BLOCKERS.md`.
 2. Later, when asked: items that don't fit in the bag go to storage (decision D). Starlit Paws only after its content is agreed with the owner;
    the same goes for story text, places of collectibles and credits.
 3. The next phase, only when the owner asks for it.
@@ -513,4 +514,4 @@ The complete list of release blockers and manual tests is [ui_pass2/RELEASE_BLOC
 - **Translations** need a native speaker's review.
 - **#23**, a portrait side effect of the name fix, is registered for D and needs approval.
 - **Pre-existing bugs** are tracked in [ui_pass2/BUG_REGISTER.md](ui_pass2/BUG_REGISTER.md).
-- **One developer tool is still visible to players:** #12, the music-room layout select (scheduled for C5).
+- **No known developer tool is visible to players any more:** #12, the music-room layout select, was the last (`76de749`).

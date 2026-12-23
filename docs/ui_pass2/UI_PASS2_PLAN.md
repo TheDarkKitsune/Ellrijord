@@ -263,7 +263,9 @@ baseline, status doc.
   - It shows the real 24 tracks, their unlocks and categories.
   - Duration appears where the engine can report it.
   - It keeps the existing channel behaviour.
-  - The dev layout selector is limited to `config.developer`.
+  - The dev layout selector is limited to `config.developer`. **Done early** in `76de749` (#12). All five layouts stay in
+    developer builds, to be considered here; what happens to the others is decided then.
+  - Everything fits at 150 % text with 150 % line spacing (#75).
 - **C6. Bonus stories.**
   - Only the two real stories launch: Summer Festival and Starlit Paws. Each launches
     only when the existing ownership check passes.

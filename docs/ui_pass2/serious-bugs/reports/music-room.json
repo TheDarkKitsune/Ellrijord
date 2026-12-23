@@ -1,0 +1,406 @@
+{
+ "before the fix": {
+  "music:developer": {
+   "checks": [
+    {
+     "name": "developer mode is on",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the layout panel is there, with all five layouts",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 1 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 2 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 3 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 4 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 5 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "seconds": 26.7
+  },
+  "music:release": {
+   "checks": [
+    {
+     "name": "developer mode is off",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: there is no layout panel",
+     "ok": false,
+     "detail": "CATEGORY | MENU | * | STORY | * | DLC | * | LAYOUT SELECT | Layout 1 | Layout 2 | Layout 3 | Layout 4 | Layout 5 | RETURN | TRACK LIST | 1 | Locked Track | Hint: Discover this track during story/events. | 2 | Locked Track | Hint: Discover this track during story/events. | academy window | Ellrijord OST | 4 | Locked Track | Hint: Main Menu (Dark mode). | 5 | Locked Track | Hint: Main Menu (Twilight mode). | academy window | Ellrijord OST | 00:03 | 02:59"
+    },
+    {
+     "name": "text normal: the only way out is to Extras",
+     "ok": false,
+     "detail": "['music_room3', 'music_room2', 'music_room', 'music_room4', 'music_room5', 'extra_menu']"
+    },
+    {
+     "name": "text normal: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: there is no layout panel",
+     "ok": false,
+     "detail": "CATEGORY | MENU | * | STORY | * | DLC | * | LAYOUT SELECT | Layout 1 | Layout 2 | Layout 3 | Layout 4 | Layout 5 | RETURN | TRACK LIST | 1 | Locked Track | Hint: Discover this track during story/events. | 2 | Locked Track | Hint: Discover this track during story/events. | academy window | Ellrijord OST | 4 | Locked Track | Hint: Main Menu (Dark mode). | 5 | Locked Track | Hint: Main Menu (Twilight mode). | academy window | Ellrijord OST | 00:08 | 02:59"
+    },
+    {
+     "name": "text 125 %: the only way out is to Extras",
+     "ok": false,
+     "detail": "['music_room3', 'music_room2', 'music_room', 'music_room4', 'music_room5', 'extra_menu']"
+    },
+    {
+     "name": "text 125 %: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: there is no layout panel",
+     "ok": false,
+     "detail": "CATEGORY | MENU | * | STORY | * | DLC | * | LAYOUT SELECT | Layout 1 | Layout 2 | Layout 3 | Layout 4 | Layout 5 | RETURN | TRACK LIST | 1 | Locked Track | Hint: Discover this track during story/events. | 2 | Locked Track | Hint: Discover this track during story/events. | academy window | Ellrijord OST | 4 | Locked Track | Hint: Main Menu (Dark mode). | 5 | Locked Track | Hint: Main Menu (Twilight mode). | academy window | Ellrijord OST | 00:12 | 02:59"
+    },
+    {
+     "name": "text 150 %: the only way out is to Extras",
+     "ok": false,
+     "detail": "['music_room3', 'music_room2', 'music_room', 'music_room4', 'music_room5', 'extra_menu']"
+    },
+    {
+     "name": "text 150 %: Return is whole on the screen and can be clicked and focused",
+     "ok": false,
+     "detail": "(16.0, 1070.0, 318.0, 10.0, True)"
+    },
+    {
+     "name": "text 150 %: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: there is no layout panel",
+     "ok": false,
+     "detail": "CATEGORY | MENU | * | STORY | * | DLC | * | LAYOUT SELECT | Layout 1 | Layout 2 | Layout 3 | Layout 4 | Layout 5 | RETURN | TRACK LIST | 1 | Locked Track | Hint: Discover this track during story/events. | 2 | Locked Track | Hint: Discover this track during story/events. | academy window | Ellrijord OST | 4 | Locked Track | Hint: Main Menu (Dark mode). | 5 | Locked Track | Hint: Main Menu (Twilight mode). | academy window | Ellrijord OST | 00:16 | 02:59"
+    },
+    {
+     "name": "text largest: the only way out is to Extras",
+     "ok": false,
+     "detail": "['music_room3', 'music_room2', 'music_room', 'music_room4', 'music_room5', 'extra_menu']"
+    },
+    {
+     "name": "text largest: Return is whole on the screen and can be clicked and focused",
+     "ok": false,
+     "detail": "not on the screen"
+    },
+    {
+     "name": "text largest: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 1, opened by the test: no panel",
+     "ok": false,
+     "detail": ""
+    },
+    {
+     "name": "Layout 2, opened by the test: no panel",
+     "ok": false,
+     "detail": ""
+    },
+    {
+     "name": "Layout 3, opened by the test: no panel",
+     "ok": false,
+     "detail": ""
+    },
+    {
+     "name": "Layout 4, opened by the test: no panel",
+     "ok": false,
+     "detail": ""
+    },
+    {
+     "name": "Layout 5, opened by the test: no panel",
+     "ok": false,
+     "detail": ""
+    },
+    {
+     "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "seconds": 58.6
+  }
+ },
+ "after the fix": {
+  "music:developer": {
+   "checks": [
+    {
+     "name": "developer mode is on",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the layout panel is there, with all five layouts",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 1 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 2 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 3 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 4 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 5 opens from the panel and has the panel too",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "seconds": 122.2
+  },
+  "music:release": {
+   "checks": [
+    {
+     "name": "developer mode is off",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: there is no layout panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the only way out is to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text normal: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: there is no layout panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: the only way out is to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 125 %: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: there is no layout panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: the only way out is to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text 150 %: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: there is no layout panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: the only way out is to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: Return is whole on the screen and can be clicked and focused",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: the three categories can be used",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "text largest: Return leads to Extras",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 1, opened by the test: no panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 2, opened by the test: no panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 3, opened by the test: no panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 4, opened by the test: no panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Layout 5, opened by the test: no panel",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "seconds": 82.6
+  }
+ }
+}
