@@ -175,7 +175,7 @@ screen music_room3(mr):
                                     fixed:
                                         fit_first True
                                         yalign 0.5
-                                        use eui_tag(L("mu_now") if mu_on else L("mu_paused"), EUI_PINK_2, EUI_ROSE_DEEP)
+                                        use eui_tag(L("mu_now") if mu_on else L("mu_paused"), EUI_PINK_2, EUI_COCOA)
                                 else:
                                     null width 1
             if config.developer:

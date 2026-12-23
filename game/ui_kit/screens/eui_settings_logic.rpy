@@ -325,7 +325,7 @@ init -14 python:
     EUI_KEY_NAMES = {
         "RETURN": "st_kn_enter", "SPACE": "st_kn_space", "ESCAPE": "st_kn_esc", "TAB": "st_kn_tab",
         "PAGEUP": "st_kn_pageup", "PAGEDOWN": "st_kn_pagedown", "LCTRL": "st_kn_ctrl", "RCTRL": "st_kn_ctrl",
-        "PAUSE": "st_kn_pause", "PERIOD": ".",
+        "PAUSE": "st_kn_pause", "PERIOD": ".", "LEFT": "st_kn_left", "RIGHT": "st_kn_right",
     }
     # Keypad copies and media or device keys most keyboards don't have; the main key is listed instead.
     EUI_KEY_SKIP = set(["KP_ENTER", "KP_PAGEUP", "KP_PAGEDOWN", "SELECT", "AC_BACK", "MENU"])

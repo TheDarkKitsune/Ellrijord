@@ -81,7 +81,7 @@ screen eui_extras_small(page, icon, title, line, fill, large):
             vbox:
                 spacing 12
                 use eui_badge(icon, 56, fill)
-                text L(title) style "eui_lead_text" size eui_word_size(L(title), "eui_lead_text", eui_title_size(EUI_SIZE_LEAD) if large else EUI_SIZE_LEAD, 284)
+                text L(title) style "eui_lead_text" size eui_fit_size(L(title), "eui_lead_text", eui_title_size(EUI_SIZE_LEAD) if large else EUI_SIZE_LEAD, 284)
                 if not large:
                     text L(line) style "eui_muted_text" xmaximum 284
             text L("ex_open") style "eui_accent_text" yalign 1.0

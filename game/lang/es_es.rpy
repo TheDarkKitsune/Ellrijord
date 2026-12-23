@@ -483,6 +483,8 @@ init -1 python:
         "st_key_settings_choose": "Elegir, o tomar y soltar un deslizador",
         "st_key_settings_back": "Salir de Ajustes",
         "st_kn_arrows": "Flechas",
+        "st_kn_left": "Izquierda",
+        "st_kn_right": "Derecha",
         "st_ctl_slots_note": "Hasta tres botones pueden hacer lo mismo.",
         "st_ctl_need_one": "Esta acción siempre necesita un botón, así que el último no se puede quitar.",
         "st_remap_done": "{button} ahora está asignado a: {action}.",

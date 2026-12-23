@@ -483,6 +483,8 @@ init -1 python:
         "st_key_settings_choose": "Auswählen oder Regler greifen und loslassen",
         "st_key_settings_back": "Einstellungen verlassen",
         "st_kn_arrows": "Pfeiltasten",
+        "st_kn_left": "Links",
+        "st_kn_right": "Rechts",
         "st_ctl_slots_note": "Bis zu drei Tasten können dasselbe tun.",
         "st_ctl_need_one": "Diese Aktion braucht immer eine Taste, daher lässt sich die letzte nicht leeren.",
         "st_remap_done": "{button} ist jetzt belegt mit: {action}.",

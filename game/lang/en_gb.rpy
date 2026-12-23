@@ -483,6 +483,8 @@ init -1 python:
         "st_key_settings_choose": "Choose, or start and stop moving a slider",
         "st_key_settings_back": "Leave Settings",
         "st_kn_arrows": "Arrow keys",
+        "st_kn_left": "Left",
+        "st_kn_right": "Right",
         "st_ctl_slots_note": "Up to three buttons can do the same thing.",
         "st_ctl_need_one": "This action always needs a button, so its last one can’t be cleared.",
         "st_remap_done": "{button} is now set for: {action}.",
