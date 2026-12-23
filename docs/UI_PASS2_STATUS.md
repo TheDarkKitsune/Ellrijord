@@ -11,7 +11,8 @@
 (tag `ui-pass2-phase-B3-part2`).
 **Phase B3.2.1 (refinement, data protection, save compatibility) is approved as a development milestone, not for public release**
 (tag `ui-pass2-phase-B3.2.1`). What stays open before a release: [ui_pass2/RELEASE_BLOCKERS.md](ui_pass2/RELEASE_BLOCKERS.md).
-**Now:** the serious bugs are planned in [ui_pass2/serious-bugs/PLAN.md](ui_pass2/serious-bugs/PLAN.md). No fix has started.
+**The serious bugs #2, #3, #4, #67, #73 and #74 are fixed and wait for the owner's review** (tag `ui-pass2-serious-bugs`):
+[ui_pass2/serious-bugs/RESULTS.md](ui_pass2/serious-bugs/RESULTS.md). Starlit Paws (#6) has its own list: [ui_pass2/STARLIT_PAWS.md](ui_pass2/STARLIT_PAWS.md).
 **Player-visible changes so far (B1 to B3):** the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
@@ -33,6 +34,7 @@ the strings of those screens are localised in all five languages. Existing saves
 | `ui/pass2` B3 commits, tags `ui-pass2-phase-B3-dialogue` and `-2` | Mute game audio; KOMIC art; dialogue that fits; readable choices; one quick menu; tests and evidence. See `git log ui-pass2-phase-B2.1..ui-pass2-phase-B3-dialogue-2`. |
 | `ui/pass2` B3 second-part commits, tag `ui-pass2-phase-B3-part2` | Classic's long choices; the Ellrijord dialogue style; history, name, credits, save and load; tests and evidence. See `git log ui-pass2-phase-B3-dialogue-2..ui-pass2-phase-B3-part2`. |
 | `ui/pass2` B3.2.1 commits, tag `ui-pass2-phase-B3.2.1` | Tests that can't reach real player data; bugs #7b and #8; Ellrijord for new players; save and load, history, name and credits refined; font licences; plan for the serious bugs. See `git log ui-pass2-phase-B3-part2..ui-pass2-phase-B3.2.1`. |
+| `ui/pass2`, tag `ui-pass2-serious-bugs` | Unlock data protected, finished free DLC for everybody, secret codes, the bag. See `git log ui-pass2-phase-B3.2.1..ui-pass2-serious-bugs`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
@@ -469,9 +471,9 @@ player data, and what stops it now: `ui_pass2/phase-B3-2-1/DATA_PROTECTION.md`.
 
 ## Next exact tasks
 
-1. Wait for the owner's approval of `ui_pass2/serious-bugs/PLAN.md` and its decisions A to D. Then steps 0 to 4, in that order. Before the
-   first change: a new backup of the player data (a copy only, never restored automatically), and the real game closed.
-2. Step 5 (Starlit Paws) only after its content is agreed with the owner. The same goes for story text, places of collectibles and credits.
+1. Wait for the owner's review of `ui_pass2/serious-bugs/RESULTS.md`.
+2. Later, when asked: items that don't fit in the bag go to storage (decision D). Starlit Paws only after its content is agreed with the owner;
+   the same goes for story text, places of collectibles and credits.
 3. The next phase, only when the owner asks for it.
 
 ## Commands
@@ -481,6 +483,7 @@ SDK=C:/Users/Galax/Desktop/renpy-8.5.1-sdk   (this is actually 8.5.3)
 NEVER start renpy.py on this folder from a script, not even for lint or compile: it reads and writes the real player data.
 lint:          part of the phase A tests below, on a throwaway copy
 isolation:     python -B tools/test_isolation.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b321/isolation
+serious bugs:  python -B tools/test_serious_bugs.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/serious/now [--part NAME ...]
 old saves:     python -B tools/test_ui_compat.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b321/compat [--part NAME ...]
 assets:        python -B tools/build_ui_kit_assets.py [--check]
 phase A tests: python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
@@ -510,6 +513,4 @@ The complete list of release blockers and manual tests is [ui_pass2/RELEASE_BLOC
 - **Translations** need a native speaker's review.
 - **#23**, a portrait side effect of the name fix, is registered for D and needs approval.
 - **Pre-existing bugs** are tracked in [ui_pass2/BUG_REGISTER.md](ui_pass2/BUG_REGISTER.md).
-- **Two developer tools are already visible to players:** #4, the DLC Dev panel (scheduled for C6, after
-  D-C4), and #12, the music-room layout select (scheduled for C5). Hiding #4 early would lock players out
-  of both bonus stories.
+- **One developer tool is still visible to players:** #12, the music-room layout select (scheduled for C5).

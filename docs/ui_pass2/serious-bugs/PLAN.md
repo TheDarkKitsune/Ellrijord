@@ -1,7 +1,10 @@
 # Plan: fixing the serious bugs
 
-**Status:** a plan, waiting for approval. No game file has been changed for it. It builds on, and where they differ replaces,
-`../phase-B3-2-1/SERIOUS_BUGS_PLAN.md`.
+**Status:** steps 0 to 4 and the recommendations for A to D were approved on 23 December 2026, and are done: [RESULTS.md](RESULTS.md). Below is the plan
+as approved, with two changes by the owner:
+
+- **Starlit Paws** is not opened in step 2. It says "Coming soon", nothing in it is touched, and step 5 is now [its own list](../STARLIT_PAWS.md).
+- **Unreadable unlock data** must be preserved, never overwritten or silently reset. That widened step 1 to a damaged file as a whole.
 
 ## Order of work
 

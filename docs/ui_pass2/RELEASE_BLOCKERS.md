@@ -8,11 +8,11 @@ been resolved by itself. An approval of a phase closes none of them. When one cl
 | | What | Waits for | State |
 |---|---|---|---|
 | R1 | **Water Lemon**: no confirmed right to ship the font ([FONT_LICENCES](phase-B3-2-1/FONT_LICENCES.md)) | owner: permission, replacement or removal | OPEN |
-| R2 | **#3, #73**: codes erase unlocks without asking; unreadable data is overwritten ([plan](serious-bugs/PLAN.md), step 1) | approval | OPEN |
-| R3 | **#4, #74**: the developer panel for DLC is open to players (step 2) | approval | OPEN |
-| R4 | **#67**: `STARFALL` crashes the game (step 3) | approval | OPEN |
-| R5 | **#2**: a bigger bag loses items (step 4). Can't happen in today's story | approval | OPEN |
-| R6 | **#6**: Starlit Paws has no backgrounds, two missing sounds and an epilogue nobody can reach (step 5) | owner: content | OPEN |
+| R2 | **#3, #73**: codes erased unlocks without asking; unreadable data was overwritten | your review | FIXED in `4a4b88f`, `96313e7`; closes with your review |
+| R3 | **#4, #74**: the developer panel for DLC was open to players | your review | FIXED in `7fc7a3c`; closes with your review |
+| R4 | **#67**: `STARFALL` crashed the game | your review | FIXED in `96313e7`; closes with your review |
+| R5 | **#2**: a bigger bag lost items | your review | FIXED in `380d373`; closes with your review |
+| R6 | **#6**: Starlit Paws is unfinished on purpose and says "Coming soon". It launches with the first public test | [its own list](STARLIT_PAWS.md) | OPEN for the first public test; tracked in its own list (owner, 2026-12-23) |
 | R7 | **#12**: a developer panel, "LAYOUT SELECT", shows in the music room | its planned phase (C5), or earlier if you want | OPEN |
 | R8 | **Contributor roles** under "More contributors" (MAMA, PAPA, END, STINGER and others) | owner: confirmation. Nothing is renamed before | OPEN |
 
@@ -26,6 +26,11 @@ None of these has been done by a person yet. Automated runs don't replace them.
 | M2 | [Dialogue and choices](phase-B3/HUMAN_TESTS.md) | 16 of 16 |
 | M3 | [History, name, credits, saves](phase-B3-2-1/HUMAN_TESTS.md) (replaces the list in `phase-B3-2`) | 15 of 15 |
 | M4 | [New texts](phase-B3-2-1/TRANSLATIONS_TO_REVIEW.md), by a native speaker: German, French, Spanish, Brazilian Portuguese | 4 of 4 |
+| M5 | [Serious bugs](serious-bugs/HUMAN_TESTS.md), with six more texts in four languages | 4 of 4 |
+
+## Approved for later
+
+- Items that don't fit in the bag go to storage (decision D). Not started; it touches how the story gives items.
 
 ## Decision that blocks nothing
 

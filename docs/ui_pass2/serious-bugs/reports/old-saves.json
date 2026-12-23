@@ -1,0 +1,1641 @@
+{
+ "saves:ui-pass2-baseline": {
+  "checks": [
+   {
+    "name": "every save of the older version has its own old credits list in it",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': True, '1-11-LT1.save': True, '1-26-LT1.save': True, '1-7-LT1.save': True, 'auto-1-LT1.save': True, 'quick-1-LT1.save': True}"
+   },
+   {
+    "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "DLC ownership: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redeemed codes: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the flag of a code that is no longer offered: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "every save is found",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "looking at the saves and loading them changed none of them",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the story goes on from an older save",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a save made from there loads again, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and unlocks, achievements, collectibles, DLC and settings are still as they were",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 160.6
+ },
+ "saves:ui-pass2-phase-B1": {
+  "checks": [
+   {
+    "name": "every save of the older version has its own old credits list in it",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': True, '1-11-LT1.save': True, '1-26-LT1.save': True, '1-7-LT1.save': True, 'auto-1-LT1.save': True, 'quick-1-LT1.save': True}"
+   },
+   {
+    "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "DLC ownership: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redeemed codes: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the flag of a code that is no longer offered: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "every save is found",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "looking at the saves and loading them changed none of them",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the story goes on from an older save",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a save made from there loads again, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and unlocks, achievements, collectibles, DLC and settings are still as they were",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 154.5
+ },
+ "saves:ui-pass2-phase-B2.1": {
+  "checks": [
+   {
+    "name": "every save of the older version has its own old credits list in it",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': True, '1-11-LT1.save': True, '1-26-LT1.save': True, '1-7-LT1.save': True, 'auto-1-LT1.save': True, 'quick-1-LT1.save': True}"
+   },
+   {
+    "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "DLC ownership: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redeemed codes: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the flag of a code that is no longer offered: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "every save is found",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "looking at the saves and loading them changed none of them",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the story goes on from an older save",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a save made from there loads again, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and unlocks, achievements, collectibles, DLC and settings are still as they were",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 139.3
+ },
+ "saves:ui-pass2-phase-B3-dialogue-2": {
+  "checks": [
+   {
+    "name": "every save of the older version has its own old credits list in it",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': True, '1-11-LT1.save': True, '1-26-LT1.save': True, '1-7-LT1.save': True, 'auto-1-LT1.save': True, 'quick-1-LT1.save': True}"
+   },
+   {
+    "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "DLC ownership: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redeemed codes: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the flag of a code that is no longer offered: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "every save is found",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: what it never held is \"not recorded\"",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "looking at the saves and loading them changed none of them",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the story goes on from an older save",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a save made from there loads again, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and unlocks, achievements, collectibles, DLC and settings are still as they were",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 131.8
+ },
+ "saves:ui-pass2-phase-B3-part2": {
+  "checks": [
+   {
+    "name": "every save of the older version has its own old credits list in it",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': True, '1-11-LT1.save': True, '1-26-LT1.save': True, '1-7-LT1.save': True, 'auto-1-LT1.save': True, 'quick-1-LT1.save': True}"
+   },
+   {
+    "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "DLC ownership: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redeemed codes: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the flag of a code that is no longer offered: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "every save is found",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "looking at the saves and loading them changed none of them",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the story goes on from an older save",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a save made from there loads again, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and unlocks, achievements, collectibles, DLC and settings are still as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "going back: the version before this one loads a save of this one, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "going back: it has its credits and gallery",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new game's save no longer has the credits list in it",
+    "ok": true,
+    "detail": "({'without': False, 'with': True}, {\"['???', 'Nope.']\"})"
+   }
+  ],
+  "seconds": 720.6,
+  "save size in bytes, same moment": {
+   "without": 11130,
+   "with": 11819
+  }
+ },
+ "saves:ui-pass2-phase-B3.2.1": {
+  "checks": [
+   {
+    "name": "no save of that version has a credits list in it",
+    "ok": true,
+    "detail": "{'1-1-LT1.save': False, '1-11-LT1.save': False, '1-26-LT1.save': False, '1-7-LT1.save': False, 'auto-1-LT1.save': False, 'quick-1-LT1.save': False}"
+   },
+   {
+    "name": "unlocks, achievements, collectibles, DLC and settings are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "DLC ownership: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redeemed codes: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the flag of a code that is no longer offered: stored as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "every save is found",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: picture, date and play time are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: its day and name are shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-7: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "auto-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-11: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "quick-1: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: loads at the same line with the same story, inventory and relationships",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "1-26: opening the inventory leaves the bag of 32 slots and everything in it as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "looking at the saves and loading them changed none of them",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the story goes on from an older save",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a save made from there loads again, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new contributor is in the credits, and nobody is missing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after saving again: the new secret picture is in the gallery, what was unlocked still is, and nothing else is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and unlocks, achievements, collectibles, DLC and settings are still as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "going back: the version before this one loads a save of this one, the same",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "going back: it has its credits and gallery",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 58.4
+ },
+ "players": {
+  "checks": [
+   {
+    "name": "a new player has ellrijord, at the first start and the next",
+    "ok": true,
+    "detail": "('ellrijord', 'ellrijord')"
+   },
+   {
+    "name": "a new player: Reset to defaults gives Ellrijord, and it stays",
+    "ok": true,
+    "detail": "('ellrijord', 'ellrijord')"
+   },
+   {
+    "name": "a new player: Reset touches settings only",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "a player with Classic, chosen has classic, at the first start and the next",
+    "ok": true,
+    "detail": "('classic', 'classic')"
+   },
+   {
+    "name": "a player with Classic, chosen: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player with KOMIC has komic, at the first start and the next",
+    "ok": true,
+    "detail": "('komic', 'komic')"
+   },
+   {
+    "name": "a player with KOMIC: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player with KOMIC: Reset to defaults gives Ellrijord, and it stays",
+    "ok": true,
+    "detail": "('ellrijord', 'ellrijord')"
+   },
+   {
+    "name": "a player with KOMIC: Reset touches settings only",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "a player with Ellrijord has ellrijord, at the first start and the next",
+    "ok": true,
+    "detail": "('ellrijord', 'ellrijord')"
+   },
+   {
+    "name": "a player with Ellrijord: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player with the older Light Glass style has bright, at the first start and the next",
+    "ok": true,
+    "detail": "('bright', 'bright')"
+   },
+   {
+    "name": "a player with the older Light Glass style: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player with a style name from an even older version has komic, at the first start and the next",
+    "ok": true,
+    "detail": "('komic', 'komic')"
+   },
+   {
+    "name": "a player with a style name from an even older version: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player who never opened Settings has classic, at the first start and the next",
+    "ok": true,
+    "detail": "('classic', 'classic')"
+   },
+   {
+    "name": "a player who never opened Settings: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "the same, from the first version with the Ellrijord style has classic, at the first start and the next",
+    "ok": true,
+    "detail": "('classic', 'classic')"
+   },
+   {
+    "name": "the same, from the first version with the Ellrijord style: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player from before the choice existed has classic, at the first start and the next",
+    "ok": true,
+    "detail": "('classic', 'classic')"
+   },
+   {
+    "name": "a player from before the choice existed: nothing else that was stored changed",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "name": "a player whose settings file is lost but whose saves are there has classic, at the first start and the next",
+    "ok": true,
+    "detail": "('classic', 'classic')"
+   }
+  ],
+  "seconds": 109.4
+ },
+ "font": {
+  "checks": [
+   {
+    "name": "with the font there: offered, chosen and credited",
+    "ok": true,
+    "detail": "{'stored': 'water_lemon', 'offered': ['Game default', 'DejaVu Sans', 'OpenDyslexic', 'Cinzel', 'Water Lemon'], 'chosen': ['Water Lemon'], 'label': 'Water Lemon', 'line': ['???', 'Wake up already!'], 'credited': True, 'credits': 65}"
+   },
+   {
+    "name": "without it: a player who had chosen it sees the normal font chosen; it is neither offered nor credited",
+    "ok": true,
+    "detail": "{'stored': 'water_lemon', 'offered': ['Game default', 'DejaVu Sans', 'OpenDyslexic', 'Cinzel'], 'chosen': ['Game default'], 'label': 'Game default', 'line': ['???', 'Wake up already!'], 'credited': False, 'credits': 63}"
+   },
+   {
+    "name": "without it: the story is shown and goes on",
+    "ok": true,
+    "detail": "['???', 'Wake up already!']"
+   },
+   {
+    "name": "the project's own font files are untouched",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 14.2
+ }
+}

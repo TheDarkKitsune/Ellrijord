@@ -1,0 +1,1392 @@
+{
+ "data": {
+  "checks": [
+   {
+    "name": "gallery_unlocked_images = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "secret_codes_redeemed = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = 7: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "secret_codes_redeemed = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = 'one long text': looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "secret_codes_redeemed = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = {'an id': 3}: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "secret_codes_redeemed = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = ['a', ['b']]: looking at it works and leaves it as it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = 7: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = 'one long text': something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = {'an id': 3}: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gallery_unlocked_images = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "music_room_unlocked_keys = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "picture_frames_found = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "plushies_found = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "dlc_owned_ids = ['a', ['b']]: something new is unlocked, and what was there is kept beside it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "normal unlock data: looking writes nothing, unlocking adds one entry and nothing else",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen gallery_menu opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen extra_image_gallery_grid opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen extra_dlc_menu opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen secret_codes opens with unreadable data",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 11.6
+ },
+ "file": {
+  "checks": [
+   {
+    "name": "a first start: the main menu, no message, no copy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a normal start: the unlocks are there, no message, no copy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "cut short: exactly one copy was kept, byte for byte",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "cut short: the player is told, with the name of the copy, and the main menu opens after that",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "cut short: the next start is normal, and the copy is still there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "filled with zeros, as after a power cut: exactly one copy was kept, byte for byte",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "filled with zeros, as after a power cut: the player is told, with the name of the copy, and the main menu opens after that",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "filled with zeros, as after a power cut: the next start is normal, and the copy is still there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "changed in the middle: exactly one copy was kept, byte for byte",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "changed in the middle: the player is told, with the name of the copy, and the main menu opens after that",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "changed in the middle: the next start is normal, and the copy is still there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "damaged, but the engine's second copy is good: unlocks are there, the damaged one is kept, no message",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "no copy can be made: the player is told, and the only file is not written over",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "one unreadable entry: the player is told once",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and it is still there, as it was",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 74.2
+ },
+ "notice": {
+  "checks": [
+   {
+    "name": "unlock_lost_file, en_gb, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, en_gb, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, en_gb, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, en_gb, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, en_gb, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, en_gb, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "en_gb: the text really is larger",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, en_gb, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, en_gb, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, en_gb, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, en_gb, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, en_gb, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, en_gb, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, de_de, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, de_de, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, de_de, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, de_de, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, de_de, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, de_de, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "de_de: the text really is larger",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, de_de, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, de_de, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, de_de, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, de_de, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, de_de, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, de_de, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, fr_fr, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, fr_fr, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, fr_fr, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, fr_fr, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, fr_fr, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, fr_fr, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "fr_fr: the text really is larger",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, fr_fr, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, fr_fr, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, fr_fr, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, fr_fr, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, fr_fr, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, fr_fr, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, es_es, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, es_es, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, es_es, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, es_es, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, es_es, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, es_es, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "es_es: the text really is larger",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, es_es, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, es_es, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, es_es, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, es_es, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, es_es, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, es_es, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, pt_br, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, pt_br, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, pt_br, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, pt_br, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, pt_br, normal: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, pt_br, normal: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "pt_br: the text really is larger",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, pt_br, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file, pt_br, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, pt_br, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_file_no_copy, pt_br, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, pt_br, max: fits on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unlock_lost_entries, pt_br, max: is in this language, with nothing left open",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 46.3
+ },
+ "codes:developer": {
+  "checks": [
+   {
+    "name": "developer mode is on",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: asks first; nothing has changed yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: Cancel changes nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: Yes clears exactly what it names",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: Undo brings all of it back and keeps what was found since",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts on: asks first; nothing has changed yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts on: Cancel changes nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts on: Yes clears exactly what it names",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts on: Undo brings all of it back and keeps what was found since",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts off: asks first; nothing has changed yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts off: Cancel changes nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts off: Yes clears exactly what it names",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts off: Undo brings all of it back and keeps what was found since",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts off: asks first; nothing has changed yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts off: Cancel changes nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts off: Yes clears exactly what it names",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts off: Undo brings all of it back and keeps what was found since",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "two resets in a row, of both kinds: Undo still brings everything back",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a reset keeps a copy of data it can't read",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: both secret pictures are unlocked",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: the Secret Images card opens",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: a second time does no harm",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: the screen says how many",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: both secret pictures are unlocked",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: the Secret Images card opens",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: a second time does no harm",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: the screen says how many",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MELODYKEY still unlocks the music",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (False) stays",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (True) stays",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen lists the codes that work, for the developer",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "no Undo button while there is nothing to undo",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a reset for the screen test",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the Undo button is there after a reset",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 19.6
+ },
+ "codes:release": {
+  "checks": [
+   {
+    "name": "developer mode is off",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts on: is not a code in a built game, and nothing changes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts on: is not a code in a built game, and nothing changes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "FOGRESET, prompts off: is not a code in a built game, and nothing changes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MUTEVAULT, prompts off: is not a code in a built game, and nothing changes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: both secret pictures are unlocked",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: the Secret Images card opens",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: a second time does no harm",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a new profile: the screen says how many",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: both secret pictures are unlocked",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: the Secret Images card opens",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: collectibles, quests, achievements and everything else are as they were",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: a second time does no harm",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STARFALL, a used profile: the screen says how many",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MELODYKEY still unlocks the music",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (False) stays",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "VOIDMODE is not offered; a stored flag (True) stays",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the screen lists no code",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "no Undo button while there is nothing to undo",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 12.3
+ },
+ "dlc:developer": {
+  "checks": [
+   {
+    "name": "developer mode is on",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: Starlit Paws can be played, as this is the developer and it was granted in the panel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Starlit Paws can be played, as this is the developer and it was granted in the panel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: the developer button is there",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and its first line is on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival, route 1 can be played to its end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival, route 2 can be played to its end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival, route 3 can be played to its end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "playing it stores no ownership",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 48.8
+ },
+ "dlc:release": {
+  "checks": [
+   {
+    "name": "developer mode is off",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: there is no developer button",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: and no panel, even when it is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new player: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: there is no developer button",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: and no panel, even when it is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with entries from the panel: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: there is no developer button",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: and no panel, even when it is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with the old name of Summer Festival: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Summer Festival can be played",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: Starlit Paws can't be started yet",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: nothing else can be started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: paid and supporter entries are owned only where that is stored",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: the three free entries without a finished story say Coming soon",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: there is no developer button",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: and no panel, even when it is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "somebody with every entry: what is stored is exactly as it was",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival is asked for",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and its first line is on the screen",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival, route 1 can be played to its end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival, route 2 can be played to its end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Summer Festival, route 3 can be played to its end",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "playing it stores no ownership",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 51.1
+ },
+ "bag": {
+  "checks": [
+   {
+    "name": "the inventory screen is known",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "32 slots, all usable and full: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "28 slots, 12 usable, 12 items: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the normal bag, 5 items: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the normal bag, empty: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the normal bag, full: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "12 slots from damaged data: grows to the normal size and keeps every item",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "40 slots, 20 usable: opened twice, not changed at all",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "an empty place between two items stays where it is",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a bag made bigger by the story: all 32 items, all 32 slots, and 1 more of an item fits",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "and it is the same after saving and loading",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "seconds": 23.3
+ }
+}
