@@ -2,7 +2,8 @@
 
 23 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved. **Waiting for the owner's review.** Stage 2 has not been started.
 
-All nine pages of News and Extras, the picture view and the achievement popup follow your designs.
+All ten pages of News and Extras, the picture view and the achievement popup are redesigned. They follow your designs; the roadmap, the picture view and
+the popup had none and follow my concepts.
 
 ![The designs beside the game](overview.jpg)
 
