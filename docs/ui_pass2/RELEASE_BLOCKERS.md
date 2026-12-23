@@ -32,7 +32,7 @@ None of these has been done by a person yet. Automated runs don't replace them.
 | M1 | [Settings](phase-B2.1/HUMAN_TESTS.md) | 32 of 32 |
 | M2 | [Dialogue and choices](phase-B3/HUMAN_TESTS.md) | 16 of 16 |
 | M3 | [History, name, credits, saves](phase-B3-2-1/HUMAN_TESTS.md) (replaces the list in `phase-B3-2`) | 15 of 15 |
-| M4 | [New texts](phase-B3-2-1/TRANSLATIONS_TO_REVIEW.md) and [27 more from Phase C, Stage 0](phase-C/stage0/TRANSLATIONS_TO_REVIEW.md), by a native speaker: German, French, Spanish, Brazilian Portuguese | 4 of 4 |
+| M4 | [New texts](phase-B3-2-1/TRANSLATIONS_TO_REVIEW.md) [27 more from Phase C, Stage 0](phase-C/stage0/TRANSLATIONS_TO_REVIEW.md) and [135 from Stage 1](phase-C/stage1/TRANSLATIONS_TO_REVIEW.md), by a native speaker: German, French, Spanish, Brazilian Portuguese | 4 of 4 |
 | M5 | [Serious bugs](serious-bugs/HUMAN_TESTS.md), with six more texts in four languages | 4 of 4 |
 
 ## Approved for later

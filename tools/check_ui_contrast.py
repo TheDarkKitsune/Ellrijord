@@ -101,6 +101,19 @@ SHOTS = [
     ('Ellrijord dialogue at 40% over black', 'say-ellrijord-40-on-dark', (490, 806, 1400, 848), TEXT),
     ('Ellrijord dialogue, high contrast', 'probe-say-ellrijord-high-contrast', (490, 806, 1400, 848), TEXT),
 ]
+# Phase C, Stage 1: measured in the pictures of capture_ui_stage1.py, in the normal look and in high contrast.
+SHOTS_STAGE1 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
+    ('News: the title on the picture', 'news-posts', (110, 488, 360, 530)),
+    ('Roadmap: words on the background', 'roadmap', (300, 150, 1700, 215)),
+    ('Extras: Gallery on its picture', 'extras', (120, 540, 290, 590)),
+    ('Extras: the line under a name', 'extras', (1245, 250, 1520, 275)),
+    ('Collections: not found yet', 'collections-some', (930, 415, 1080, 450)),
+    ('Achievements: locked', 'achievements-some', (1700, 420, 1830, 455)),
+    ('Music room: the artist', 'music-playing', (330, 590, 530, 625)),
+    ('DLC library: the name on its picture', 'dlc-starlit', (120, 650, 400, 690)),
+    ('DLC library: a name in the list', 'dlc-starlit', (1505, 508, 1590, 530)),
+    ('DLC library: available', 'dlc-free', (1505, 356, 1600, 376)),
+    ('Secrets Vault: the line of a code', 'vault-some', (880, 440, 1200, 470)))]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
 
@@ -275,6 +288,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots', type=Path)
     parser.add_argument('--choices', type=Path, help='screenshots of test_ui_b3.py, to measure long choices over a bright scene')
+    parser.add_argument('--stage1', type=Path, help='the pictures of capture_ui_stage1.py')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -289,9 +303,9 @@ def main():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
-    if args.shots:
-        for what, name, box, limit in SHOTS:
-            fore, back, value = measure(args.shots / (name + '.png'), box)
+    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1)):
+        for what, name, box, limit in wanted if folder else ():
+            fore, back, value = measure(folder / (name + '.png'), box)
             seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))
             if value < limit and what not in REPORT_ONLY:
                 failed.append('%s (%s): %.2f' % (what, name, value))

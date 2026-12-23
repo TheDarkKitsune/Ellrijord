@@ -236,6 +236,7 @@ python -B tools/capture_ui_before.py --sdk ../renpy-8.5.1-sdk --output output/ui
 python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
 python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1 [--part NAME ...]
 python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3 [--part NAME ...]
+python -B tools/test_ui_c1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c1 [--part NAME ...]
 python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots
 python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
@@ -251,6 +252,7 @@ open. Never start `renpy.py` on the project from a script. `test_ui_pass2.py` ch
 
 `test_ui_b2.py` does the same for Settings, in short parts that can be run alone (`--list` names them).
 `test_ui_b3.py` plays the story's dialogue, choices and quick menu in both styles; `--game` runs it against an older checkout.
+`test_ui_c1.py` uses every page of News and Extras as a player does, in five languages. `capture_ui_stage1.py` and `make_stage1_review.py` make its pictures.
 `capture_ui_before.py` records every current screen in both routes, as the baseline for side-by-side
 comparison. `test_ui_b1.py` checks the B1 screens' behaviour and captures them (see the B1 section of
 `docs/UI_PASS2_STATUS.md`). `make_before_after.py` builds the side-by-side review sheets.
@@ -305,6 +307,22 @@ them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in t
 - **Lists that never change during play** are `define`d in capitals, never `default`. A `default` list is stored in every save, and an old
   save then brings the old list back (bug #8).
 - The old screens are still there with `_legacy` in their names. Nothing opens them.
+
+## News and Extras
+
+One file per page in `game/ui_kit/screens/`, all on the shared parts of `eui_page.rpy`. The old screens have `_legacy` in their names.
+
+- **Shared parts** (`eui_page.rpy`): `eui_page()` is the backdrop, the title, the way back, Esc and the controller's back button. `eui_list()` is a list that
+  scrolls, `eui_details()` text that scrolls only when it has to, `eui_filters()` a row of pills, `eui_picture_card()` a picture with round corners.
+  Give every page an `EuiScrollKeys` with the ids of its lists; it must be `define`d and stand last in the screen.
+- **News** (`eui_news.rpy`): write posts into `NEWS_POSTS`; the file says how. `persistent.news_read` holds the ids of the posts that were read.
+- **Gallery** (`eui_gallery.rpy`) shows only what `game/Gallery/gallery_*.rpy` lists. `extra_gallery_lightbox` is the picture view for the whole game.
+- **Achievements** (`eui_achievements.rpy`): players see `EUI_ACHIEVEMENTS`. `EUI_ACHIEVEMENTS_LATER` (Platinum) is shown as coming later and isn't counted, until
+  its id is moved to the first list. The other 25 definitions are samples; only a developer build lists them.
+- **Music room** (`eui_music.rpy`): tracks register themselves from `game/audio`. The five old layouts are behind a button in developer builds.
+- **DLC library** (`eui_dlc.rpy`): an entry can be played once `DLC_PLAY_CONFIG` says `"finished": True`. Pictures go into `EUI_DLC_ART`.
+- **Secrets Vault** (`eui_vault.rpy`): a code needs a line in `SECRET_CODE_DATA` and, for its sign and reward, in `EUI_VAULT_CODES`.
+- A list that is `define`d counts as a constant inside a screen. If code may replace it (as tests do with `NEWS_POSTS`), read it through a function.
 
 ## Known limits
 

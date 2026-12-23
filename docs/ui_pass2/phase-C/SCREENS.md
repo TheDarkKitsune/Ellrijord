@@ -14,9 +14,10 @@ Brought in line with the owner's newer designs in Stage 0 (steps B4.1 to B4.4, [
 notifications, Settings from the story, changing a button, large text with high contrast, history, Classic and KOMIC dialogue and choices, Ellrijord
 choices, protagonist, narration, character selection.
 
-## To redesign
+Redesigned in Stage 1 (steps C1 to C7, [stage1/REVIEW.md](stage1/REVIEW.md)): News, roadmap, Extras, Gallery, picture view, achievements and their
+popup, music room, DLC library, Secrets Vault. New there: Collections and Characters. How they were before:
 
-| Step | Screen | Design | In the code | Opened from | Large text today |
+| Step | Screen | Design | In the code | Opened from | Large text before |
 |---|---|---|---|---|---|
 | C1 | News | yes | `news_updates` | main menu | tiles move out of line |
 | C1 | News article | yes | `news_updates_detail` | News | fits; placeholder text |
@@ -31,6 +32,11 @@ choices, protagonist, narration, character selection.
 | C5 | Music room | yes | `music_room3` | Extras | cut off, covered (#75) |
 | C6 | DLC library | yes | `extra_dlc_menu` | Extras | entries overlap |
 | C7 | Secrets Vault | yes | `secret_codes` | Extras | instructions run under the field |
+
+## To redesign
+
+| Step | Screen | Design | In the code | Opened from | Large text today |
+|---|---|---|---|---|---|
 | C8 | Player Hub: Quests | yes | `inventory_menu` | room, dialogue portrait, pause menu | filters overlap the first quest |
 | C8 | Player Hub: Achievements | yes | `inventory_menu` | Player Hub | entries overlap |
 | C8 | Player Hub: Inventory | yes | `inventory_menu` | Player Hub | names overlap |

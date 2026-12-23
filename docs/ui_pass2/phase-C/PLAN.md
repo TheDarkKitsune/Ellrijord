@@ -1,7 +1,7 @@
 # Phase C: the rest of the interface. Plan
 
 23 December 2026. Branch `ui/pass2`, local. **Stage 0 is approved as a development milestone** ([stage0/REVIEW.md](stage0/REVIEW.md),
-tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved to be built** together with decisions 3, 8, 9, 10, 16 and 19. No later stage has been started.
+tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is built and waits for the owner's review** ([stage1/REVIEW.md](stage1/REVIEW.md)), with decisions 3, 8, 9, 10, 16 and 19 as approved. No later stage has been started.
 
 The owner's designs come first: the supplied designs in [supplied/](supplied/), then the 32 boards, then my concepts where neither covers a screen.
 The comparison: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
@@ -84,8 +84,9 @@ Automated runs send controller events; a real controller in a person's hands sta
 | **Decided** | 1 (Lora) and 2 (Classic, KOMIC and Ellrijord keep identities of their own; done in Stage 0 after the designs, which do show names and Classic's choices in capitals). 3: the Secrets Vault follows option 1, with accurate states. 4: the DLC library follows option 2, with accurate availability and no replacement artwork. Character selection follows option 4 |
 | **On hold** | 12: **collectible requirements stay as they are** until the actual totals and players' existing progress have been verified |
 | **Limited** | 11: no medal tiers are made up. The place for medals stays empty until the owner names them |
-| **Done in Stage 0, for review** | 5, 6 |
-| **Open for the owner's review, before the stage they belong to** | 7 and 13 to 15 (Stage 2), 8 to 10 and 19 (Stage 1), 16 (every stage), 17 and 18 (Stages 3 and 4), 20 (Stage 5) |
+| **Done in Stage 0, approved** | 5, 6 |
+| **Approved on 2026-12-23, done in Stage 1** | 3, 4, 8, 9, 10, 19; 16 for the pages of Stage 1 (it applies to every stage) |
+| **Open for the owner's review, before the stage they belong to** | 7 and 13 to 15 (Stage 2), 17 and 18 (Stages 3 and 4), 20 (Stage 5) |
 
 The recommendations below are proposals until then. The concepts in [concepts/](concepts/) stay available for review before their stages.
 

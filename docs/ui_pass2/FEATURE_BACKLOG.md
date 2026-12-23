@@ -15,7 +15,7 @@ feature exists.
 | Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
 |---|---|---|---|
 | A real Continue (load the newest save) | Continue opens the Load screen | Pick the newest manual, quick or auto save (D-B1) | Decided at B1 |
-| News unread marker | No read state | `persistent.news_read` (D-C1) | Hidden until D-C1 |
+| News unread marker on the main menu | News itself shows what is unread since Phase C, C1 (`persistent.news_read`) | A small mark on the menu's News button | Not built: there are no posts yet |
 
 ## Settings
 
@@ -54,7 +54,7 @@ These have no support in the engine or the game:
 | Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
 |---|---|---|---|
 | Categories, dates, authors | `NEWS_ITEMS` has a title, body and art only | Optional fields on `NEWS_ITEMS` (D-C1) | Decided at C1 |
-| Unread, pinned, mark all read | None | `persistent.news_read` (D-C1) | Decided at C1 |
+| Pinned posts | None | A field in a post | Not built. Unread marks and "mark all as read" were built in C1 |
 | Real article text | Placeholder body text in all languages | Owner writes the news | Owner content |
 
 ## Extras
