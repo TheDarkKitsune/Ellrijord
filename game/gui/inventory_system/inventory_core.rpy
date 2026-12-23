@@ -59,7 +59,8 @@ init -1 python:
                     quantity -= add_quantity
                     if quantity <= 0:
                         if notify:
-                            pm_notify(inventory_text("inv_added", "Added {item} x{count}.", item=item_label, count=original_quantity), sound_type="success")
+                            pm_notify(inventory_text("inv_added", "Added {item} x{count}.", item=item_label, count=original_quantity), sound_type="success",
+                                      item=("toast_added", item_label, original_quantity))
                         return original_quantity
 
             for slot in range(self.unlocked_slots):
@@ -70,7 +71,8 @@ init -1 python:
                 quantity -= add_quantity
                 if quantity <= 0:
                     if notify:
-                        pm_notify(inventory_text("inv_added", "Added {item} x{count}.", item=item_label, count=original_quantity), sound_type="success")
+                        pm_notify(inventory_text("inv_added", "Added {item} x{count}.", item=item_label, count=original_quantity), sound_type="success",
+                                  item=("toast_added", item_label, original_quantity))
                     return original_quantity
 
             added_total = original_quantity - quantity
@@ -116,7 +118,8 @@ init -1 python:
                 pm_notify(inventory_text("inv_removed_partial", "Removed {item} x{count}. {missing} more weren't there.",
                                          item=self._display_name(item), count=removed_total, missing=quantity), sound_type="error")
             else:
-                pm_notify(inventory_text("inv_removed", "Removed {item} x{count}.", item=self._display_name(item), count=removed_total), sound_type="remove")
+                pm_notify(inventory_text("inv_removed", "Removed {item} x{count}.", item=self._display_name(item), count=removed_total), sound_type="remove",
+                          item=("toast_removed", self._display_name(item), removed_total))
             return removed_total
 
         def sort_inventory(self):

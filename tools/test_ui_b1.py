@@ -193,6 +193,11 @@ init 999 python:
     def eb1_check_inventory_toast(kind, want):
         eb1_check_toast(kind)
         texts = eb1_toast_texts()
+        if isinstance(want, tuple):
+            # Phase C: what happened, the item and how many stand on the card on their own; self-voicing reads the sentence.
+            eb1_check('inventory card says what happened: ' + ' '.join(want[1:]), all(w in texts for w in want[1:]), texts)
+            eb1_check('and the whole sentence is there for self-voicing', renpy.get_screen('notify').scope.get('message') == want[0], want[0])
+            return
         eb1_check('inventory toast says what happened: ' + want, want in texts, texts)
 
     def eb1_check_plain_toast():
@@ -222,7 +227,7 @@ init 999 python:
         eb1_check('confirm: the safe answer has the default focus', [b[2] for b in buttons] == [False, True], buttons)
 
     def eb1_check_confirm_danger():
-        # Destructive prompts: the danger capsule first, the primary Cancel second with the default focus.
+        # Destructive prompts: the rose outline first, the filled Cancel second with the default focus.
         shown = renpy.get_screen('confirm')
         styles = []
         def visit(d):
@@ -231,7 +236,7 @@ init 999 python:
         shown.visit_all(visit)
         buttons = eb1_buttons('confirm')
         eb1_check('confirm: Delete is marked as destructive and Cancel keeps the focus',
-                  [b[2] for b in buttons] == [False, True] and 'danger' in str(styles[0]) and 'primary' in str(styles[1]),
+                  [b[2] for b in buttons] == [False, True] and 'danger' in str(styles[0]) and 'soft' in str(styles[1]),
                   (styles, buttons))
 
     def eb1_press_escape():
@@ -277,10 +282,10 @@ label _eb1_start:
         # removals can be complete, partial or impossible. (The game's own inventory is not touched.)
         _inv = Inventory(slot_count=2, unlocked_slots=1, max_items_per_slot=2)
         for _shot, _kind, _op, _count, _want in (
-                ('toast-pm-success', 'success', 'add', 1, "Added Notebook x1."),
+                ('toast-pm-success', 'success', 'add', 1, ("Added Notebook x1.", 'Item added', 'Notebook', u'\u00d71')),
                 ('toast-pm-error', 'error', 'add', 2, "Added Notebook x1. 1 more didn't fit."),
                 ('toast-inv-no-room', 'error', 'add', 1, "No room in the inventory for Notebook."),
-                ('toast-pm-remove', 'remove', 'remove', 1, "Removed Notebook x1."),
+                ('toast-pm-remove', 'remove', 'remove', 1, ("Removed Notebook x1.", 'Item removed', 'Notebook', u'\u00d71')),
                 ('toast-inv-remove-partial', 'error', 'remove', 3, "Removed Notebook x1. 2 more weren't there.")):
             if _op == 'add':
                 _inv.add_item('notebook', _count)

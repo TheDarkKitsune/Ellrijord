@@ -7,6 +7,7 @@ Inputs (read only):
   * Ellrijord_UI_Redesign_Pass2_Claude_Kit/ui_src/Ellrijord_UI_Kit/PNG_2x  (the original components)
   * game/gui/menu/mainmenu_bg*.png                                          (the game's own menu art)
   * game/gui/KOMIC/*                                                        (the KOMIC style's own art)
+  * docs/ui_pass2/phase-C/supplied/character-selection-background.png       (the observatory, supplied by the owner)
 
 Outputs:
   * game/gui/ellrijord/<Folder>/<name>.png  unmodified copies of the curated kit PNG_2x files
@@ -41,6 +42,7 @@ KIT = ROOT / 'Ellrijord_UI_Redesign_Pass2_Claude_Kit' / 'ui_src' / 'Ellrijord_UI
 SRC = KIT / 'PNG_2x'
 MENU_ART = ROOT / 'game' / 'gui' / 'menu'
 OUT = ROOT / 'game' / 'gui' / 'ellrijord'
+OBSERVATORY = ROOT / 'docs' / 'ui_pass2' / 'phase-C' / 'supplied' / 'character-selection-background.png'
 SS = 8  # supersampling factor for drawn assets
 
 # Kit files copied unchanged (PNG_2x; the game draws them with oversample=2).
@@ -77,6 +79,8 @@ C = dict(
     control=(169, 128, 117),
     # B3: the edge of the story nameplate and portrait ring
     gold=(232, 194, 122),
+    # Phase C: the gold of the focus ring, and the pale pink of the safe answer in a prompt (the owner's designs)
+    focus=(212, 168, 80), soft=(250, 224, 232),
 )
 
 # High contrast (B2.1): dark edges on light surfaces; dark rose for "chosen"; gold for the outer focus ring,
@@ -133,6 +137,12 @@ def ring(size, box, radius, offset, width, rgb):
     inner = mask(size, (x0 - offset, y0 - offset, x1 + offset, y1 + offset), radius + offset)
     canvas = Image.new('RGBA', size, (0, 0, 0, 0))
     return paint(canvas, ImageChops.subtract(outer, inner), rgb)
+
+
+def focus_ring(size, box, radius):
+    """Keyboard and controller focus, as in the owner's designs (Phase C): the control's edge turns rose and a gold ring
+    stands just outside it. The rose edge is the part that reads on paper, the gold one the part that reads on plum."""
+    return over(ring(size, box, radius, 3, 6, C['focus']), ring(size, box, radius, -4, 4, C['rose_deep']))
 
 
 def circle(size, centre, r, fill, border=None, width=0.0):
@@ -335,10 +345,10 @@ def drawn_assets():
 
     # Choice-style rows reuse Dialogue/choice_hover; focus rings for rounded boxes (CSS :focus-visible).
     fr = (128 + 24, 96 + 24)  # 64x48 box (1x) + 6 px outline on every side
-    out['focus_round'] = (ring(fr, (12, 12, 140, 108), 32, 6, 6, C['rose']),
-                          '3px rose outline, 3px offset, around a 16px-radius box; outset 6')
-    out['focus_capsule'] = (ring((512, 132), (16, 16, 496, 116), 50, 6, 6, C['rose']),
-                            'ring of Buttons/focus without the capsule, for primary/selected capsules; outset 8')
+    out['focus_round'] = (focus_ring(fr, (12, 12, 140, 108), 32),
+                          'rose edge and gold ring around a 16px-radius box; outset 6')
+    out['focus_capsule'] = (focus_ring((512, 132), (16, 16, 496, 116), 50),
+                            'rose edge and gold ring of a capsule; outset 8')
 
     # Slider (board dial(): track #f5e1dc stroke #dfb9ae h8; fill #dc88a3; knob r9 #e99db2 stroke #c4567a).
     thick = 8 * BOARD * TWO_X          # 21.3
@@ -358,9 +368,9 @@ def drawn_assets():
     out['slider_knob_hover'] = (circle(k, centre, knob_r, C['pink2'], C['rose'], 4.0),
                                 'knob hover: lighter fill, 2px rose border (kit hover convention)')
     out['slider_knob_focus'] = (over(circle(k, centre, knob_r, C['dial_knob'], C['rose'], stroke),
-                                     ring(k, (centre[0] - knob_r, centre[1] - knob_r, centre[0] + knob_r,
-                                              centre[1] + knob_r), knob_r, 6, 6, C['rose'])),
-                                'knob with the 3px rose focus outline')
+                                     focus_ring(k, (centre[0] - knob_r, centre[1] - knob_r, centre[0] + knob_r,
+                                                    centre[1] + knob_r), knob_r)),
+                                'knob with the rose edge and gold ring of the focus')
     out['slider_knob_disabled'] = (with_alpha(out['slider_knob'][0], 0.5), 'knob at opacity .5')
     for name in ('slider_track', 'slider_fill', 'slider_track_disabled', 'slider_fill_disabled'):
         img, note = out[name]
@@ -382,21 +392,21 @@ def drawn_assets():
         hover = over(box_shape(size, box, th / 2, fill, C['rose'], 4.0), circle(size, (kx, ky), kr, C['paper']))
         out['toggle_' + state] = (base, 'board toggle() ' + state)
         out['toggle_{}_hover'.format(state)] = (hover, 'toggle ' + state + ' with 2px rose border on hover')
-        out['toggle_{}_focus'.format(state)] = (over(base, ring(size, box, th / 2, 6, 6, C['rose'])),
-                                                'toggle ' + state + ' with the 3px rose focus outline')
+        out['toggle_{}_focus'.format(state)] = (over(base, focus_ring(size, box, th / 2)),
+                                                'toggle ' + state + ' with the rose edge and gold ring of the focus')
         out['toggle_{}_disabled'.format(state)] = (with_alpha(base, 0.5), 'toggle ' + state + ' at opacity .5')
 
     # Round icon button (Buttons/icon_normal) hover and focus, as for capsules.
     out['icon_hover'] = (circle((92, 92), (46, 46), 46, C['white'], C['rose'], 4),
                          'Buttons/icon_normal with the capsule hover surface (white, rose border)')
     out['icon_disabled'] = (with_alpha(kit('Buttons/icon_normal'), 0.5), 'Buttons/icon_normal at opacity .5')
-    out['icon_focus_ring'] = (ring((116, 116), (12, 12, 104, 104), 46, 6, 6, C['rose']),
-                              '3px rose outline, 3px offset, around the round icon button; outset 6')
+    out['icon_focus_ring'] = (focus_ring((116, 116), (12, 12, 104, 104), 46),
+                              'rose edge and gold ring around the round icon button; outset 6')
     # Checkbox (Menus/checkbox_*, 25 px, radius 3): rose hover border and the focus-visible ring.
     out['checkbox_hover_ring'] = (ring((50, 50), (0, 0, 50, 50), 6, 0, 4, C['rose']),
                                   '2px rose border drawn over Menus/checkbox_* on hover')
-    out['checkbox_focus_ring'] = (ring((74, 74), (12, 12, 62, 62), 6, 6, 6, C['rose']),
-                                  '3px rose outline, 3px offset, around the 25px checkbox; outset 6')
+    out['checkbox_focus_ring'] = (focus_ring((74, 74), (12, 12, 62, 62), 6),
+                                  'rose edge and gold ring around the 25px checkbox; outset 6')
     # Select field hover: the kit select with its border in rose (as capsule hover).
     out['select_hover'] = (over(kit('Menus/select'), ring((440, 84), (4, 4, 436, 80), 16, 0, 4, C['rose'])),
                            'Menus/select with a rose border on hover')
@@ -422,6 +432,14 @@ def drawn_assets():
     out['cap_outline_hover'] = (box_shape((320, 100), (0, 0, 320, 100), 50, (64, 48, 78), C['paper'], 4),
                                 'the same capsule hovered: plum-2 surface')
 
+    # Phase C: the two answers of a prompt. The safe one is filled pale pink even without the focus; one that loses
+    # something is an outline in rose.
+    out['cap_soft'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['soft'], C['rose_deep'], 4), 'the safe answer of a prompt')
+    out['cap_soft_hover'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['pink2'], C['rose_deep'], 5), 'the same, hovered')
+    out['cap_danger'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['paper'], C['rose'], 4), 'an answer or button that loses something')
+    for name, mark in signs().items():
+        out['sign_' + name] = (paint(Image.new('RGBA', mark.size, (255, 255, 255, 0)), mark, C['white']), 'sign, tinted at runtime')
+
     # Masks (white; tinted or used with AlphaMask at runtime).
     out['mask_pill'] = (box_shape((160, 72), (0, 0, 160, 72), 36, C['white']), 'white pill, 36 px tall at 1x')
     out['mask_round12'] = (box_shape((96, 96), (0, 0, 96, 96), 24, C['white']), 'white 12px-radius rectangle')
@@ -446,6 +464,71 @@ def drawn_assets():
     fade = Image.new('RGBA', (4, 256), (255, 255, 255, 0))
     fade.putalpha(Image.linear_gradient('L').resize((4, 256)))
     out['vfade'] = (fade, 'white vertical fade, tinted at runtime (board #fade)')
+    return out
+
+
+def signs():
+    """Phase C: the signs on badges and menu buttons that the kit has no icon for, as 96 px masks (48 px at 1x)."""
+    n, size = 96, (96, 96)
+    out = {}
+
+    def draw(paint_it):
+        m = Image.new('L', (n * SS, n * SS), 0)
+        paint_it(ImageDraw.Draw(m), lambda *v: tuple(round(x * SS) for x in v))
+        return m.reduce(SS)
+
+    def line(d, s, pts, w):
+        d.line([s(*p) for p in pts], fill=255, width=round(w * SS), joint='curve')
+        for x, y in pts:
+            d.ellipse(s(x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=255)
+
+    bars = ImageChops.lighter(mask(size, (28, 22, 42, 74), 4), mask(size, (54, 22, 68, 74), 4))
+    out['pause'] = bars
+
+    def play(d, s):
+        pts = [(34, 26), (34, 70), (70, 48)]
+        d.polygon([s(*p) for p in pts], fill=255)
+        line(d, s, pts + pts[:1], 7)
+    out['play'] = draw(play)
+
+    def controller(d, s):
+        d.rounded_rectangle(s(12, 28, 84, 70), radius=20 * SS, fill=255)
+        for box in ((24, 45, 46, 52), (31.5, 37.5, 38.5, 59.5)):
+            d.rounded_rectangle(s(*box), radius=2 * SS, fill=0)
+        for x, y in ((60, 54), (70, 43)):
+            d.ellipse(s(x - 5, y - 5, x + 5, y + 5), fill=0)
+    out['controller'] = draw(controller)
+
+    def home(d, s):
+        line(d, s, [(16, 48), (48, 20), (80, 48)], 8)
+        line(d, s, [(26, 46), (26, 76), (70, 76), (70, 46)], 8)
+        line(d, s, [(48, 74), (48, 58)], 9)
+    out['home'] = draw(home)
+
+    def bag(d, s):
+        d.arc(s(32, 12, 64, 48), 180, 360, fill=255, width=7 * SS)
+        d.rounded_rectangle(s(18, 32, 78, 80), radius=12 * SS, fill=255)
+        d.rounded_rectangle(s(25, 39, 71, 73), radius=6 * SS, fill=0)
+        d.rectangle(s(24, 50, 72, 57), fill=255)
+        d.rounded_rectangle(s(42, 47, 54, 65), radius=3 * SS, fill=255)
+    out['bag'] = draw(bag)
+
+    def arrow(d, s):
+        line(d, s, [(16, 48), (78, 48)], 7)
+        line(d, s, [(58, 28), (78, 48), (58, 68)], 7)
+    out['arrow'] = draw(arrow)
+
+    def diamond(d, s):
+        d.polygon([s(*p) for p in ((48, 20), (68, 48), (48, 76), (28, 48))], fill=255)
+    out['diamond'] = draw(diamond)
+    out['minus'] = mask(size, (24, 43, 72, 53), 5)
+
+    def warn(d, s):
+        d.polygon([s(*p) for p in ((40, 24), (56, 24), (51.5, 58), (44.5, 58))], fill=255)
+        d.ellipse(s(40, 16, 56, 32), fill=255)
+        d.ellipse(s(42, 66, 54, 78), fill=255)
+    out['warn'] = draw(warn)
+    out['check'] = polyline(size, [(24, 50), (41, 67), (74, 30)], 10, C['white']).getchannel('A')
     return out
 
 
@@ -480,6 +563,7 @@ def high_contrast_assets():
     cap = ((320, 100), (0, 0, 320, 100), 50)
     out['cap_normal'] = box_shape(*cap, white, ink, 5)
     out['cap_hover'] = box_shape(*cap, tint, ink, 8)
+    out['cap_danger'] = box_shape(*cap, white, accent, 7)
     out['cap_disabled'] = box_shape(*cap, HC['off_fill'], HC['off_line'], 4)
     out['cap_primary'] = box_shape(*cap, accent, ink, 5)
     out['cap_primary_hover'] = over(box_shape(*cap, HC['accent_dark'], ink, 5), ring(cap[0], cap[1], 50, -10, 5, white))
@@ -711,6 +795,12 @@ def backdrops():
         x, y = (im.width - 1920) // 2, (im.height - 1080) // 2
         im = im.crop((x, y, x + 1920, y + 1080)).filter(ImageFilter.GaussianBlur(blur))
         out['backdrop_' + mode] = (im, 'gui/{}.png, cover 1920x1080, Gaussian blur {:.1f}'.format(art, blur))
+    # Phase C: the observatory of the owner's designs, behind Settings, History, saves and the choice of character.
+    im = Image.open(OBSERVATORY).convert('RGB')
+    scale = max(1920 / im.width, 1080 / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    x, y = (im.width - 1920) // 2, (im.height - 1080) // 2
+    out['backdrop_observatory'] = (im.crop((x, y, x + 1920, y + 1080)), 'docs/ui_pass2/phase-C/supplied/character-selection-background.png (supplied by the owner), cover 1920x1080')
     return out
 
 

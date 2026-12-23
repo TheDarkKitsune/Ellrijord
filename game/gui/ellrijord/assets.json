@@ -915,6 +915,13 @@
    "sha256": "119ce7d10cc2764a2f6241083b0752ecf469cffebed96f99d55689a1b13626a2"
   },
   {
+   "path": "derived/cap_danger.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "an answer or button that loses something",
+   "sha256": "a91fe2b7077e5925f33f6a93565152f19197f23c649bd8f9b6817b0f3012e256"
+  },
+  {
    "path": "derived/cap_outline.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
@@ -927,6 +934,20 @@
    "source": "styles.css / build.cjs",
    "note": "the same capsule hovered: plum-2 surface",
    "sha256": "115cb74e79ed5fd22639c775baf7c22528660ed32a1d2168ad4ce89f999a4dc4"
+  },
+  {
+   "path": "derived/cap_soft.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the safe answer of a prompt",
+   "sha256": "f093eeb71bc55155b4ee56acaef3b7f56f12d85fa223b743decc147bacdaa055"
+  },
+  {
+   "path": "derived/cap_soft_hover.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the same, hovered",
+   "sha256": "d18a47ff391add65e59a3d9d13f3f3c54e1a148dbf38173c020c82675de791a2"
   },
   {
    "path": "derived/card_hover.png",
@@ -946,8 +967,8 @@
    "path": "derived/checkbox_focus_ring.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "3px rose outline, 3px offset, around the 25px checkbox; outset 6",
-   "sha256": "1cf89a83826cf2620533b012e3b62c0ff4980ad60f08183118a03b9f44ad674e"
+   "note": "rose edge and gold ring around the 25px checkbox; outset 6",
+   "sha256": "9804a1693b1930f7f6728303f2c8b8350a560c8bf5f966c3052325c38e122c04"
   },
   {
    "path": "derived/checkbox_hover_ring.png",
@@ -988,15 +1009,15 @@
    "path": "derived/focus_capsule.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "ring of Buttons/focus without the capsule, for primary/selected capsules; outset 8",
-   "sha256": "dad50d2cebeb0fd1ea17dd08336fb8ec14191755d6f268dee231a9fd1573ce82"
+   "note": "rose edge and gold ring of a capsule; outset 8",
+   "sha256": "954fb3ddb69f8791644e3c7d95b317298d85438dc2a11badceb8821f6bb99545"
   },
   {
    "path": "derived/focus_round.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "3px rose outline, 3px offset, around a 16px-radius box; outset 6",
-   "sha256": "1bbf59d964485ffa838daa5f41c81b6290b2f348a1e0c0c901b323957d377a61"
+   "note": "rose edge and gold ring around a 16px-radius box; outset 6",
+   "sha256": "d513ea3361e3ca8e1423430db40e5b4278059e34987e8645ccad28f55ea70122"
   },
   {
    "path": "derived/icon_disabled.png",
@@ -1009,8 +1030,8 @@
    "path": "derived/icon_focus_ring.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "3px rose outline, 3px offset, around the round icon button; outset 6",
-   "sha256": "9959bd2d47f3b5e931bf41d082ca3af3935422f8fb8f3316a9ed05915ed38dbe"
+   "note": "rose edge and gold ring around the round icon button; outset 6",
+   "sha256": "82443af1ad09adbebf62b4d565db5b50661a9eb39447ad48feb01bf510310009"
   },
   {
    "path": "derived/icon_hover.png",
@@ -1062,6 +1083,76 @@
    "sha256": "4bf657551d65568077ab4afb47e1c00529d9df5acd1c5eea247447c031c05ec0"
   },
   {
+   "path": "derived/sign_arrow.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "dfc18c4bd7d831566b5fdd0311b94e56b55bb69125c9127840426066b9710adc"
+  },
+  {
+   "path": "derived/sign_bag.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "464e5a9385a2348963fc485799e5afec8c1794af7f2a56f8087fe1b9c2b6daa8"
+  },
+  {
+   "path": "derived/sign_check.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "8c2410232c9f4708d963ff84ff9ba285afa3e309abf21780bdc92452aef9b71e"
+  },
+  {
+   "path": "derived/sign_controller.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "3b97561d4585f49bab90030c9a54beb4e6e92e74bf67ad1d81a14d210778bf44"
+  },
+  {
+   "path": "derived/sign_diamond.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "c55336732b209daf2c83e26d4989562563e19f2eac6ef54c2d1ba0efade0025b"
+  },
+  {
+   "path": "derived/sign_home.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "e2110ce9efd1d579208b8506c297cecbf72f930f25caba0c43d26c8db83f5d7c"
+  },
+  {
+   "path": "derived/sign_minus.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "3122f55c597db8ba9e24c63f71b37861d25298670f7625dfe2975448753ee932"
+  },
+  {
+   "path": "derived/sign_pause.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "826a74c919b8f76d9dcac4f51bb61789ec37011ec15067eb9a2c447e8729c488"
+  },
+  {
+   "path": "derived/sign_play.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "4b3f5d0192be152b4e0c21efbb3c98082d7de1e3f0fa3cbfbbba0d73b4a081f4"
+  },
+  {
+   "path": "derived/sign_warn.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "sign, tinted at runtime",
+   "sha256": "e87d755bf20c2b7f277201fcb236cbbae788c7b96fdc78f939adad3a2a1d9e3c"
+  },
+  {
    "path": "derived/slider_fill.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
@@ -1093,8 +1184,8 @@
    "path": "derived/slider_knob_focus.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "knob with the 3px rose focus outline",
-   "sha256": "a9339ff1bffb0fa49ca956f0d8bc98c73f12a81be3d18be13a6f4d02e52b5f7c"
+   "note": "knob with the rose edge and gold ring of the focus",
+   "sha256": "da285d51abc5c2cec811a7ce9c5cda7e7de304a24ecee46a319cded022716a0b"
   },
   {
    "path": "derived/slider_knob_hover.png",
@@ -1135,8 +1226,8 @@
    "path": "derived/toggle_off_focus.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "toggle off with the 3px rose focus outline",
-   "sha256": "2090c770930528d6b7c9d48a3154ed04f1474e8113e809d9224315ea5f807f51"
+   "note": "toggle off with the rose edge and gold ring of the focus",
+   "sha256": "4c92433a88471cccc07df8fa17c91a34a93973c6c972b35e7071d2f05849df55"
   },
   {
    "path": "derived/toggle_off_hover.png",
@@ -1163,8 +1254,8 @@
    "path": "derived/toggle_on_focus.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
-   "note": "toggle on with the 3px rose focus outline",
-   "sha256": "5d2f36ec6d65f752cce82abdddd35621dc27ffeb366c41cfdf570fb826ce1ef1"
+   "note": "toggle on with the rose edge and gold ring of the focus",
+   "sha256": "46393340e8e20ac483e0e2c8e90e584a9a17a2e9e046c81f7c39ddf7fd4d3443"
   },
   {
    "path": "derived/toggle_on_hover.png",
@@ -1228,6 +1319,13 @@
    "source": "styles.css / build.cjs",
    "note": "track at CSS disabled opacity .5 (vertical)",
    "sha256": "b454ecb0d618151d9d37ecbf38bcd5207dcc2f5db130097c858ac2884e89e5d6"
+  },
+  {
+   "path": "high_contrast/cap_danger.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast cap danger",
+   "sha256": "9c089e50138e6744b48b841f1e1413bda0feee7870ccbd331f4dd4cf6afd086f"
   },
   {
    "path": "high_contrast/cap_disabled.png",
@@ -2068,6 +2166,13 @@
    "source": "game/gui",
    "note": "gui/menu/mainmenu_bg.png, cover 1920x1080, Gaussian blur 13.3",
    "sha256": "6f0d33894e8ecb46d3c300273d21cb6768a0bc3a75d9626b064d19ec571337fe"
+  },
+  {
+   "path": "derived/backdrop_observatory.jpg",
+   "kind": "blur",
+   "source": "game/gui",
+   "note": "docs/ui_pass2/phase-C/supplied/character-selection-background.png (supplied by the owner), cover 1920x1080",
+   "sha256": "2519b93c223400c2eefa7c25c724305672297a909e54e7aec7200b8188742ad6"
   },
   {
    "path": "derived/backdrop_twilight.jpg",

@@ -36,6 +36,11 @@ init -30 python:
     EUI_ON_DARK = "#fffaf4"         # text on plum
     EUI_ON_DARK_MUTED = "#f8e9e0"
     EUI_BACKDROP_TINT = "#21192fbf" # plum at 75 % over the blurred menu art
+    EUI_OBSERVATORY_TINT = "#1e152bd2" # the same over the observatory, which is a dark picture already (Phase C)
+    EUI_CHROME_BADGE = "#633b50"    # the round badge behind a screen title's icon
+    EUI_BADGE_ROSE = "#fae0e8"      # badges on prompts and menus: rose, and mint for "done"
+    EUI_BADGE_MINT = "#dcefe5"
+    EUI_GREEN_TEXT = "#2c6a4c"      # text beside the mint badge
     EUI_SCENE_DIM = "#2a1f3280"     # in-game journal over the live scene
 
     # Text colours on paper. Disabled text follows the kit CSS (opacity .5).
@@ -61,7 +66,7 @@ init -30 python:
     EUI_HC_COLORS = {
         EUI_COCOA: EUI_HC_INK, EUI_MUTED: EUI_HC_INK, EUI_ROSE_DEEP: EUI_HC_ACCENT, EUI_ROSE: EUI_HC_ACCENT,
         EUI_LINE: EUI_HC_SOFT, EUI_LINE_STRONG: EUI_HC_SOFT, EUI_ON_DARK_MUTED: EUI_WHITE,
-        EUI_GOLD_LINE: EUI_HC_GOLD, EUI_MINT: "#1f7a4d",
+        EUI_GOLD_LINE: EUI_HC_GOLD, EUI_MINT: "#1f7a4d", EUI_GREEN_TEXT: "#14492f", EUI_CHROME_BADGE: "#54142e",
     }
 
     # Speakers (Style_Guide/Typography_and_Usage.md).
@@ -112,6 +117,7 @@ init -30 python:
     EUI_SIZE_LEAD = 30        # card titles (board 22-24)
     EUI_SIZE_DIALOGUE = 34    # story text in the kit dialogue box
     EUI_SIZE_NAME = 30        # speaker name in the nameplate
+    EUI_SIZE_PROMPT = 28      # what a prompt says
     EUI_SIZE_BODY = 24        # rows and paragraphs (board 17)
     EUI_SIZE_LABEL = 22       # control labels (board 15-16)
     EUI_SIZE_SMALL = 21       # secondary text (board 14)
@@ -139,6 +145,10 @@ init -30 python:
         "md": (50, 21, 28, 26),
         "lg": (64, 22, 32, 32),
         "xl": (75, 24, 36, 38),
+        # Prompts and the pause menu (Phase C, the owner's designs).
+        "menu": (60, 25, 32, 24),
+        "prompt": (70, 27, 32, 34),
+        "hero": (77, 31, 32, 34),
     }
 
     # ------------------------------------------------------------------ motion (seconds)

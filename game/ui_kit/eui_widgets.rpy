@@ -39,6 +39,10 @@ init -15 python:
         ratio = EUI_LINE_RATIO.get(prefs.font_transform, EUI_LINE_RATIO_DEFAULT)
         return int(round(size * prefs.font_size * ratio * (spacing - 1.0) / 2.0))
 
+    def eui_plain(text):
+        """A name or other words from the game's data, for a text: brackets and braces are shown, not read."""
+        return str(text or "").replace("[", "[[").replace("{", "{{")
+
     def eui_line_extra(size):
         """The extra room the "line spacing" preference leaves below the last line of a text of this size.
         Subtract it from the spacing after a text, so gaps stay even at any line spacing (0 by default)."""
@@ -112,25 +116,40 @@ init -15 python:
             text = text.rstrip("0").rstrip(".")
         return text.replace(".", ",") if get_ui_lang() in EUI_DECIMAL_COMMA else text
 
-    def eui_button_room(kind, size, xsize, icon=None):
-        """The width a button of a fixed xsize leaves for its label."""
-        return xsize - 28 - ((EUI_BUTTON_SIZES[size][2] + 10) if icon else 0)
+    # A button with a sign at its left end: where the sign starts, and the room it takes with its gap.
+    EUI_MARK_X = 20
 
-    def eui_button_wraps(label, kind, size, xsize, icon=None):
+    def eui_mark_room(size):
+        return EUI_MARK_X + EUI_BUTTON_SIZES[size][2] + 10
+
+    def eui_button_room(kind, size, xsize, icon=None, mark=None):
+        """The width a button of a fixed xsize leaves for its label."""
+        return xsize - 28 - ((EUI_BUTTON_SIZES[size][2] + 10) if icon else 0) - ((eui_mark_room(size) - 14) if mark else 0)
+
+    def eui_button_wraps(label, kind, size, xsize, icon=None, mark=None):
         """True when a fixed-width button's label needs more than one line at the player's text size."""
-        return bool(xsize) and eui_text_size(label, eui_button_style(kind, size) + "_text")[0] > eui_button_room(kind, size, xsize, icon)
+        return bool(xsize) and eui_text_size(label, eui_button_style(kind, size) + "_text")[0] > eui_button_room(kind, size, xsize, icon, mark)
+
+    def eui_mark_shift(label, kind, size, xsize):
+        """How far the label of a button with a sign at its left end moves right: only as far as it needs to clear it."""
+        need = min(eui_text_size(label, eui_button_style(kind, size) + "_text")[0], eui_button_room(kind, size, xsize, None, True))
+        return max(0, int(round(eui_mark_room(size) - (xsize - need) / 2.0)))
+
+    def eui_mark_art(mark, size):
+        """The sign, as the foreground of its button."""
+        return Fixed(Transform(mark, xpos=EUI_MARK_X, yalign=0.5), xfill=True, yfill=True)
 
     def eui_word_size(label, style_name, size, width):
         """`size`, or smaller only when the longest single word of a wrapping label is wider than `width`."""
         return min([size] + [eui_fit_size(word, style_name, size, width) for word in label.split()])
 
-    def eui_button_text_size(label, kind, size, xsize, icon=None):
+    def eui_button_text_size(label, kind, size, xsize, icon=None, mark=None):
         """The label size for a button: the design size. A label too long for a fixed width wraps onto more lines;
         it is only made smaller when a single word doesn't fit."""
         base = EUI_BUTTON_SIZES[size][1]
-        if not eui_button_wraps(label, kind, size, xsize, icon):
+        if not eui_button_wraps(label, kind, size, xsize, icon, mark):
             return base
-        return eui_word_size(label, eui_button_style(kind, size) + "_text", base, eui_button_room(kind, size, xsize, icon))
+        return eui_word_size(label, eui_button_style(kind, size) + "_text", base, eui_button_room(kind, size, xsize, icon, mark))
 
     def eui_is_on(action, selected=None):
         """Whether a switch is on: `selected` when given, else what its action says."""
@@ -157,22 +176,26 @@ init -15 python:
 ## Screen chrome
 ############################################################################
 
-## The blurred menu art under a plum tint (light, dark or twilight follows the main menu mode).
-screen eui_backdrop(mode=None, tint=EUI_BACKDROP_TINT):
+## The observatory of the owner's designs under a plum tint (Phase C). mode "light", "dark" or "twilight" shows the
+## blurred menu art instead.
+screen eui_backdrop(mode="observatory", tint=None):
     add eui_backdrop_image(mode)
-    if tint:
-        add EuiContrast(Solid(tint), Solid(EUI_HC_BACKDROP))
+    add EuiContrast(Solid(tint or (EUI_OBSERVATORY_TINT if mode == "observatory" else EUI_BACKDROP_TINT)), Solid(EUI_HC_BACKDROP))
 
 ## Screen title row: icon, Lora title in cream, the top-right return button and the gold hairline.
 screen eui_chrome(title, icon=None, back_label=None, back_action=None):
     if icon:
-        add eui_icon(icon, 55) pos (63, 47)
+        fixed:
+            pos (56, 47)
+            xysize (60, 60)
+            add eui_circle(60, eui_color(EUI_CHROME_BADGE), ring=False)
+            add (eui_sign(icon, 34) if icon.startswith("story/") else eui_icon(icon, 34)) align (0.5, 0.5)
     text title style "eui_chrome_title_text" size eui_title_size(EUI_SIZE_CHROME) pos (133, 44) yoffset eui_title_lift(EUI_SIZE_CHROME)
     if back_action is not None and back_label:
         fixed:
-            pos (1600, 51)
-            xysize (253, 51)
-            use eui_button(back_label, back_action, size="md", xsize=253)
+            pos (1581, 49)
+            xysize (272, 53)
+            use eui_button(back_label, back_action, size="md", xsize=272)
     add eui_line(EUI_GOLD_LINE) pos (64, 131) xysize (1789, 1)
 
 screen eui_hairline(xsize=600, color=EUI_LINE):
@@ -276,12 +299,13 @@ screen eui_empty_state(icon, title, message=None, xsize=640):
 ## Controls
 ############################################################################
 
-## Capsule button. kind: normal | primary | ghost; size: xs | sm | md | lg | xl.
+## Capsule button. kind: normal | primary | ghost | outline | soft | danger; size: xs | sm | md | lg | xl | menu | prompt | hero.
+## icon stands beside the label; mark (a displayable, with a fixed xsize) stands at the left end, the label stays centred.
 ## default_focus=True gives the button keyboard and controller focus when the screen opens.
 screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_variant=None,
-                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False, button_id=None):
+                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False, button_id=None, mark=None):
     $ _eui_st = eui_button_style(kind, size)
-    $ _eui_wrap = eui_button_wraps(label, kind, size, xsize, icon)
+    $ _eui_wrap = eui_button_wraps(label, kind, size, xsize, icon, mark)
     $ _eui_isz = EUI_BUTTON_SIZES[size][2]
     button:
         id button_id
@@ -294,16 +318,21 @@ screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_
         # The label is the accessible name unless the caller gives one (self-voicing reads it).
         alt (alt if alt is not None else label)
         default_focus default_focus
+        if mark is not None:
+            foreground eui_mark_art(mark, size)
         at eui_lift
         hbox:
             spacing 10
             align (0.5, 0.5)
+            if mark is not None:
+                xoffset eui_mark_shift(label, kind, size, xsize)
             if icon:
                 add eui_icon(icon, _eui_isz, icon_variant) yalign 0.5
-            text label style (_eui_st + "_text") size eui_button_text_size(label, kind, size, xsize, icon) yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1]):
+            text label style (_eui_st + "_text") size eui_button_text_size(label, kind, size, xsize, icon, mark) yalign 0.5 yoffset eui_label_nudge(EUI_BUTTON_SIZES[size][1]):
                 if _eui_wrap:
                     layout "tex"
-                    xmaximum eui_button_room(kind, size, xsize, icon)
+                    xmaximum eui_button_room(kind, size, xsize, icon, mark)
+                    text_align 0.5
 
 ## Round icon button (46 px; the tooltip doubles as the accessible name).
 screen eui_icon_button(icon, action=None, tooltip=None, selected=None, sensitive=None, icon_variant=None):
@@ -660,6 +689,22 @@ screen eui_badge(icon, size=56, fill=EUI_LAVENDER_2):
         add eui_circle(size, fill)
         add eui_icon(icon, int(size * 0.64)) align (0.5, 0.5)
 
+## The badge at the top of a prompt or a menu (Phase C): a round field with a sign, a letter or a kit icon.
+## Part of the picture: it doesn't grow with the player's text settings, and self-voicing reads the title instead.
+screen eui_top_badge(sign, fill=EUI_BADGE_ROSE, color=EUI_ROSE_DEEP, size=80):
+    fixed:
+        xysize (size, size)
+        xalign 0.5
+        add eui_circle(size, eui_color(fill), ring=eui_high_contrast())
+        if len(sign) == 1:
+            add Transform(Text(sign, style="eui_title_text", size=int(round(size * 0.54 / _preferences.font_size)), bold=True, color=eui_color(color), alt=""), subpixel=True):
+                xalign 0.5
+                ypos size // 2
+                yanchor 0.48
+                yoffset int(eui_label_nudge(size * 0.54 / _preferences.font_size))
+        else:
+            add eui_sign(sign, int(size * 0.62), color) align (0.5, 0.5)
+
 screen eui_stat_card(value, label, icon=None, xsize=260):
     frame:
         style "eui_stat_frame"
@@ -706,6 +751,43 @@ screen eui_objective(label, done=False, locked=False):
             if done:
                 add eui_icon("check", 22) align (0.5, 0.55)
         text label style ("eui_muted_text" if locked else "eui_row_text") yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_BODY)
+
+## Notification card (Phase C, after the owner's design): a small stitched card with a round sign, and a line that
+## runs out with the time it stays. item: (language key, name, how many) shows the three apart; otherwise the message.
+## kind: default | done | warn.
+screen eui_notice_card(message, kind="default", sign="sparkle", item=None, seconds=3.25):
+    $ nc_fill, nc_color = {"done": (EUI_BADGE_MINT, EUI_GREEN_TEXT), "warn": (EUI_BADGE_ROSE, EUI_ROSE_DEEP)}.get(kind, (EUI_LAVENDER_2, EUI_PLUM_2))
+    frame:
+        background eui_frame("stitched_shadow")
+        xminimum 356
+        yminimum 76
+        padding (14, 5, 20, 11)
+        # The time it stays: runs out, or stands still when Reduce motion is on.
+        foreground EuiTimeLine(seconds, eui_color(EUI_ROSE), eui_color(EUI_LINE))
+        alt message
+        hbox:
+            spacing 12
+            yalign 0.5
+            fixed:
+                xysize (38, 38)
+                yalign 0.5
+                add eui_circle(38, eui_color(nc_fill), ring=eui_high_contrast())
+                if sign == "sparkle":
+                    add eui_icon("sparkle", 26) align (0.5, 0.5)
+                else:
+                    add eui_sign("warn" if sign == "!" else sign, 27, nc_color) align (0.5, 0.5)
+            if item is not None:
+                vbox:
+                    yalign 0.5
+                    text L(item[0]) style "eui_caption_text" instance "extrabold" color eui_color(nc_color) alt ""
+                    null height -6 - eui_line_extra(EUI_SIZE_CAPTION)
+                    hbox:
+                        spacing 24
+                        text eui_plain(item[1]) style "eui_serif_text" size 24 xminimum 214 alt ""
+                        if item[2] is not None:
+                            text "\u00d7%s" % item[2] style "eui_accent_text" size 24 instance "extrabold" alt ""
+            else:
+                text message style "eui_label_text" xmaximum 760 yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL) alt ""
 
 ## Toast (Notifications/*). kind: default | collect | memory | task | warn.
 screen eui_toast(message, kind="default", icon=None):

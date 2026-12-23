@@ -528,7 +528,7 @@ label day1_dresser:
                                 added += 1
                         if "pm_notify" in globals():
                             if added == 3:
-                                pm_notify(inventory_text("inv_uniform_added", "Added School Uniform."), sound_type="success")
+                                pm_notify(inventory_text("inv_uniform_added", "Added School Uniform."), sound_type="success", item=("toast_added", "School Uniform", None))
                             elif added:
                                 pm_notify(inventory_text("inv_uniform_partial", "Added {count} of 3 school uniform pieces. The rest didn't fit.", count=added), sound_type="error")
                             else:

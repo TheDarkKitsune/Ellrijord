@@ -108,6 +108,7 @@ init -14 python:
     EUI_CONFIRM_TEXT[EUI_PROMPT_RESET_SETTINGS] = ("st_reset_title", "st_reset_body", "st_reset_yes", "confirm_cancel")
     EUI_CONFIRM_TEXT[EUI_PROMPT_RESET_BUTTONS] = ("st_reset_buttons_title", "st_reset_buttons_body", "st_reset_buttons_yes", "confirm_cancel")
     EUI_CONFIRM_TEXT[EUI_PROMPT_RESET_PAD_SETUP] = ("st_reset_setup_title", "st_reset_setup_body", "st_reset_setup_yes", "confirm_cancel")
+    EUI_CONFIRM_NOTE[EUI_PROMPT_RESET_SETTINGS] = "st_reset_keep"
     EUI_CONFIRM_DANGER.update([EUI_PROMPT_RESET_SETTINGS, EUI_PROMPT_RESET_BUTTONS, EUI_PROMPT_RESET_PAD_SETUP])
     # Asked over the Settings page itself, dimmed, rather than over the exit art.
     EUI_CONFIRM_IN_PLACE.update([EUI_PROMPT_RESET_SETTINGS, EUI_PROMPT_RESET_BUTTONS, EUI_PROMPT_RESET_PAD_SETUP])

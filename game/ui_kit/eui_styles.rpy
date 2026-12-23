@@ -419,7 +419,7 @@ init 1 python:
             st.selected_insensitive_background = skin["selected_insensitive"]
 
     def _eui_define_capsules():
-        for kind in ("normal", "primary", "ghost", "danger", "outline"):
+        for kind in ("normal", "primary", "ghost", "danger", "outline", "soft"):
             for size, (height, text_size, icon_size, padding) in EUI_BUTTON_SIZES.items():
                 name = "eui_button" + ("" if kind == "normal" else "_" + kind) + "_" + size
                 st = Style(style.eui_button)
@@ -427,11 +427,11 @@ init 1 python:
                 st.yminimum = height
                 st.xpadding = padding
                 st.xminimum = height
-                _eui_set_skin(st, eui_capsule_skin("normal" if kind == "danger" else kind, height), name)
+                _eui_set_skin(st, eui_capsule_skin(kind, height), name)
                 setattr(style, name, st)
                 text = Style(style.eui_button_text)
                 text.size = text_size
-                if kind == "danger":
+                if kind in ("danger", "soft"):
                     text.color = EUI_ROSE_DEEP
                     text.hover_color = EUI_ROSE_DEEP
                 elif kind == "outline":
@@ -571,6 +571,7 @@ init 1 python:
     for _size in [""] + ["_" + s for s in EUI_BUTTON_SIZES]:
         EUI_CONTRAST_RULES += [
             ("eui_button_primary%s_text" % _size, (("color", EUI_TEXT, EUI_WHITE), ("insensitive_color", _disabled, _off))),
+            ("eui_button_soft%s_text" % _size, (("color", EUI_ROSE_DEEP, EUI_WHITE), ("hover_color", EUI_ROSE_DEEP, EUI_WHITE))),
             ("eui_button_danger%s_text" % _size, (("color", EUI_ROSE_DEEP, EUI_HC_ACCENT), ("insensitive_color", _disabled, _off))),
         ]
     del _off, _disabled, _size

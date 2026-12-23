@@ -46,7 +46,7 @@ screen preferences():
     $ st_rail = eui_settings_rail()
 
     use eui_backdrop()
-    use eui_chrome(L("st_title"), "gear_rose")
+    use eui_chrome(L("st_title"), "gear_white")
 
     fixed:
         pos (65, 155)

@@ -165,6 +165,9 @@ init -28 python:
         "cap_primary_hover": ("Buttons/primary_hover", (25, 24, 25, 24), None, False),
         "cap_primary_disabled": ("Buttons/primary_disabled", (25, 24, 25, 24), None, False),
         "cap_ring": ("derived/focus_capsule", (33, 33, 33, 33), (8, 8, 8, 8), False),
+        "cap_soft": ("derived/cap_soft", (25, 24, 25, 24), None, False),
+        "cap_soft_hover": ("derived/cap_soft_hover", (25, 24, 25, 24), None, False),
+        "cap_danger": ("derived/cap_danger", (25, 24, 25, 24), None, False),
         "cap_listening": ("Menus/binding_listening", (25, 24, 25, 24), None, False),
         # the same with the control edge (B2.1), and the secondary capsule for the plum backdrop
         "ctl_normal": ("derived/ctl_normal", (25, 24, 25, 24), None, False),
@@ -230,6 +233,9 @@ init -28 python:
         "cap_pressed": ("cap_hover", _cap, None),
         "cap_disabled": ("cap_disabled", _cap, None),
         "cap_primary": ("cap_primary", _cap, None),
+        "cap_soft": ("cap_primary", _cap, None),
+        "cap_soft_hover": ("cap_primary_hover", _cap, None),
+        "cap_danger": ("cap_danger", _cap, None),
         "cap_primary_hover": ("cap_primary_hover", _cap, None),
         "cap_primary_disabled": ("cap_disabled", _cap, None),
         "cap_outline": ("cap_outline", _cap, None),
@@ -310,6 +316,22 @@ init -28 python:
                                                   alpha=1.0 if alpha is None else alpha)
         return rv
 
+    _eui_sign_cache = {}
+
+    def eui_sign(name, size=32, color=EUI_COCOA):
+        """A sign that is not in the kit (derived/sign_<name>.png, a white mask) in a colour. `story/<name>` takes one of
+        the quick menu's signs instead, in its own colour. Phase C."""
+        color = eui_color(color)
+        key = (name, size, color)
+        rv = _eui_sign_cache.get(key)
+        if rv is None:
+            if name.startswith("story/"):
+                rv = Transform(eui_image(name), xysize=(size, size), fit="contain")
+            else:
+                rv = Transform(eui_image("derived/sign_" + name), xysize=(size, size), fit="contain", matrixcolor=TintMatrix(color))
+            _eui_sign_cache[key] = rv
+        return rv
+
     EUI_ICONS = (
         "bed", "blossom", "book", "bow", "broom", "bubbles", "bunny", "cake", "camera", "cards", "cat", "check",
         "close", "cushion", "flower", "fox", "frame", "frog", "gear", "heart", "journal", "leaf", "lock", "map",
@@ -343,7 +365,7 @@ init -28 python:
         CSS draws three different things, so this picks between them while the control is focused:
         mouse hover shows `hover`, a held mouse button shows `pressed` (the kit reuses the hover surface, one
         pixel lower), and keyboard/controller focus shows `focus` (the idle surface with the 3 px rose ring,
-        like CSS :focus-visible).
+        like CSS :focus-visible; since Phase C a rose edge with a gold ring).
         """
 
         def __init__(self, hover, pressed=None, focus=None, press_offset=0, **properties):
@@ -390,7 +412,9 @@ init -28 python:
         kind "primary": the pink gradient capsule (main action, and the selected pill in a group).
         kind "ghost": no surface until hovered (kit CSS .btn.ghost).
         kind "outline": a cream outline for secondary actions on the plum backdrop.
-        Keyboard and controller focus keep the idle surface and add the 3 px rose ring.
+        kind "soft": pale pink with a rose edge, the safe answer of a prompt (Phase C).
+        kind "danger": paper with a rose edge, an action that loses something.
+        Keyboard and controller focus keep the idle surface and add the rose edge and gold ring.
         """
         s = height / 50.0
 
@@ -407,6 +431,10 @@ init -28 python:
         elif kind == "outline":
             base = dict(idle=f("cap_outline"), hover=f("cap_outline_hover"), pressed=f("cap_outline_hover"),
                         disabled=Transform(f("cap_outline"), alpha=0.5))
+        elif kind == "soft":
+            base = dict(normal, idle=f("cap_soft"), hover=f("cap_soft_hover"), pressed=f("cap_soft_hover"))
+        elif kind == "danger":
+            base = dict(normal, idle=f("cap_danger"))
         else:
             base = normal
         ring = f("cap_ring")
@@ -495,10 +523,36 @@ init -28 python:
         def visit(self):
             return [self.track, self.fill]
 
+    class EuiTimeLine(renpy.Displayable):
+        """The foreground of a notification: a thin line along its lower edge that runs out in `seconds`, the time it stays.
+        Reduce motion: it stays full."""
+
+        def __init__(self, seconds, color, track, thickness=3, side=14, low=9, **properties):
+            super(EuiTimeLine, self).__init__(**properties)
+            self.seconds, self.color, self.track, self.thickness = float(seconds), color, track, thickness
+            self.side, self.low = side, low
+
+        def __eq__(self, other):
+            return type(self) is type(other) and (self.seconds, self.color, self.track) == (other.seconds, other.color, other.track)
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(width, height)
+            t, place = self.thickness, (self.side, int(height) - self.low)
+            width = int(width) - 2 * self.side
+            rv.blit(renpy.render(Solid(self.track), width, t, st, at), place)
+            left = 1.0 if eui_reduced_motion() else max(0.0, 1.0 - st / self.seconds)
+            if left > 0:
+                rv.blit(renpy.render(Solid(self.color), max(1, int(round(width * left))), t, st, at), place)
+                if not eui_reduced_motion():
+                    renpy.redraw(self, 0.03)
+            return rv
+
     # ------------------------------------------------------------------ backdrops
 
     def eui_backdrop_image(mode=None):
-        """The pre-blurred main-menu art for the current (or given) light/dark/twilight mode."""
+        """The pre-blurred main-menu art for the current (or given) light/dark/twilight mode, or the observatory."""
+        if mode == "observatory":
+            return EUI_ROOT + "derived/backdrop_observatory.jpg"
         if mode is None:
             mode = getattr(persistent, "mm_mode", "light") or "light"
         if mode not in ("light", "dark", "twilight"):
