@@ -47,6 +47,17 @@ init -2 python:
         },
     }
 
+    # What the screen says about the last code, until the player leaves it: kind "done", "wrong" or "note". Not saved.
+    eui_vault_note = {"text": None, "kind": None}
+
+    def secret_code_say(text, kind):
+        renpy.store.secrets_feedback = text
+        eui_vault_note.update(text=text, kind=kind)
+        renpy.restart_interaction()
+
+    def secret_code_quiet():
+        eui_vault_note.update(text=None, kind=None)
+
     def secret_code_offered(code):
         """VOIDMODE does nothing yet, so it isn't offered. Codes that reset something are for developers only."""
         data = SECRET_CODE_DATA.get(code)
@@ -68,32 +79,27 @@ init -2 python:
     def secret_code_reset(code):
         """The player said yes to a reset code."""
         unlock_reset(code)
-        renpy.store.secrets_feedback = SECRET_CODE_DATA[code]["done"]
-        renpy.restart_interaction()
+        secret_code_say(SECRET_CODE_DATA[code]["done"], "done")
 
     def secret_code_undo():
         unlock_reset_undo()
-        renpy.store.secrets_feedback = "What was locked is unlocked again."
-        renpy.restart_interaction()
+        secret_code_say("What was locked is unlocked again.", "done")
 
     def redeem_secret_code(code_text):
         code = (code_text or "").strip().upper()
         if not code:
-            renpy.store.secrets_feedback = "Please enter a code."
-            renpy.restart_interaction()
+            secret_code_say(L("sv_empty"), "note")
             return
 
         data = SECRET_CODE_DATA.get(code)
         if not secret_code_offered(code):
-            renpy.store.secrets_feedback = "Invalid code."
-            renpy.restart_interaction()
+            secret_code_say(L("sv_wrong"), "wrong")
             return
 
         redeemed = unlock_set("secret_codes_redeemed")
         repeatable = bool(data.get("repeatable", False))
         if (not repeatable) and code in redeemed:
-            renpy.store.secrets_feedback = data["title"] + " (already redeemed)."
-            renpy.restart_interaction()
+            secret_code_say(data["title"] + " (already redeemed).", "note")
             return
 
         unlock_type = data.get("type")
@@ -103,28 +109,28 @@ init -2 python:
             unlock_write("gallery_unlocked_images", unlock_set("gallery_unlocked_images") | set(keys))
             persistent.secret_unlocked = True
             renpy.save_persistent()
-            n = len(keys)
-            renpy.store.secrets_feedback = "{}: {} image(s) unlocked.".format(data["title"], n)
+            secret_code_say(L("sv_star_done").format(count=len(keys)), "done")
         elif unlock_type == "all_music":
-            n = _unlock_all_music_tracks()
-            renpy.store.secrets_feedback = "{}: {} track(s) unlocked.".format(data["title"], n)
+            _unlock_all_music_tracks()
+            secret_code_say(L("sv_music_done"), "done")
         elif unlock_type == "cheats":
             persistent.secret_cheats_unlocked = True
             renpy.save_persistent()
-            renpy.store.secrets_feedback = "{}: Cheats flag enabled.".format(data["title"])
+            secret_code_say("{}: Cheats flag enabled.".format(data["title"]), "done")
         elif unlock_type == "reset":
             # Always asked, also when prompts are turned off (unlock_data.rpy).
             renpy.run(Confirm(code, yes=Function(secret_code_reset, code)))
             return
         else:
-            renpy.store.secrets_feedback = "Code accepted."
+            secret_code_say("Code accepted.", "done")
 
-        if not repeatable:
-            unlock_add("secret_codes_redeemed", code)
+        # The screen shows a code by its name from now on. Before Phase C only codes that work once were written down.
+        unlock_add("secret_codes_redeemed", code)
         renpy.restart_interaction()
 
 
-screen secret_codes():
+## The page players see is in ui_kit/screens/eui_vault.rpy (Phase C). This is the old one; nothing opens it.
+screen secret_codes_legacy():
     tag menu
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
     default secret_code_input = ""

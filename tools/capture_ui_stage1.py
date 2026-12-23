@@ -155,7 +155,7 @@ label _eus_start:
         renpy.music.stop(fadeout=0)
         eub_capture('dlc-free', 'extra_dlc_menu')
         if eus_new:
-            eub_capture('dlc-starlit', 'extra_dlc_menu', scope=dict(dl_id='starlit_paws_dlc'))
+            eub_capture('dlc-starlit', 'extra_dlc_menu', scope=dict(dl_id='starlit_paws_dlc', _focus='dl_starlit_paws_dlc'))
         for eus_tab in ('paid', 'supporter'):
             eub_capture('dlc-' + eus_tab, 'extra_dlc_menu', scope=(dict(dl_tab=eus_tab) if eus_new else dict(dlc_tab=eus_tab)))
         eus_player('none')

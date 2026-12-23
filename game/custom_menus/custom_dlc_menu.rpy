@@ -78,12 +78,10 @@ init -2 python:
     # granted it in the panel below can start it. Saves made inside it load as always.
     DLC_PLAY_CONFIG = {
         "summer_festival_dlc": {
-            "prompt": "Play Summer Festival DLC now?",
             "router": "dlc_summer_festival_router",
             "finished": True,
         },
         "starlit_paws_dlc": {
-            "prompt": "Play Starlit Paws DLC now?",
             "router": "dlc_starlit_paws_router",
             "finished": False,      # planned for the first public test of the game
         },
@@ -122,7 +120,7 @@ init -2 python:
         if not item_owned:
             return Notify("You do not own this DLC.")
         return Confirm(
-            cfg.get("prompt", "Play this DLC now?"),
+            L("dl_ask").format(name=next((i["name"] for i in DLC_ITEMS if i["id"] == str(item_id)), "DLC")),
             yes=[Hide("extra_dlc_menu"), Start(cfg.get("router", "start"))],
             no=NullAction(),
         )
@@ -184,7 +182,8 @@ style dlc_status_locked is text:
     outlines [(1, "#5a202d", 0, 0)]
 
 
-screen extra_dlc_menu():
+## The page players see is in ui_kit/screens/eui_dlc.rpy (Phase C). This is the old one; nothing opens it.
+screen extra_dlc_menu_legacy():
     tag menu
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
     default dlc_tab = "free"
