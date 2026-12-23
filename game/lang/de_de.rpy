@@ -603,5 +603,10 @@ init -1 python:
         "place_park": "Park am Fluss",
         "place_forest": "Waldweg",
         "place_forest_lake": "Waldsee",
+        "unlock_lost_title": "Freischaltungen und Einstellungen konnten nicht gelesen werden",
+        "unlock_lost_body": "Die Datei ist beschädigt oder stammt von einem anderen Computer. Das Spiel wurde deshalb ohne sie gestartet. Deine Spielstände sind nicht betroffen. Eine Kopie liegt im Ordner mit deinen Spielständen: {name}",
+        "unlock_lost_no_copy_body": "Die Datei ist beschädigt oder stammt von einem anderen Computer. Das Spiel wurde deshalb ohne sie gestartet. Deine Spielstände sind nicht betroffen. Es konnte keine Kopie angelegt werden, daher werden Freischaltungen und Einstellungen bis zum nächsten Start nicht gespeichert.",
+        "unlock_part_title": "Einige Freischaltungen konnten nicht gelesen werden",
+        "unlock_part_body": "Es wurde nichts gelöscht, aber sie fehlen vielleicht in der Galerie, im Musikzimmer oder im Inventar.",
     })
 

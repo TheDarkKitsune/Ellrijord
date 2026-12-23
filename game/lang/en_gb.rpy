@@ -603,5 +603,10 @@ init -1 python:
         "place_park": "Riverside park",
         "place_forest": "Forest path",
         "place_forest_lake": "Forest Lake",
+        "unlock_lost_title": "Your unlocks and settings couldn't be read",
+        "unlock_lost_body": "The file is damaged or comes from another computer, so the game started without them. Your saves are not affected. A copy was kept in the folder with your saves: {name}",
+        "unlock_lost_no_copy_body": "The file is damaged or comes from another computer, so the game started without them. Your saves are not affected. No copy could be made, so unlocks and settings won't be saved until you start the game again.",
+        "unlock_part_title": "Some unlocks couldn't be read",
+        "unlock_part_body": "Nothing was erased, but they may be missing from the gallery, the music room or the inventory.",
     })
 

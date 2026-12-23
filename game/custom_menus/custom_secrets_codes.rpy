@@ -30,54 +30,28 @@ init -2 python:
         "FOGRESET": {
             "title": "Collectibles Reset",
             "desc": "Relocks hidden image and plushie discoveries so they can be found again.",
-            "type": "reset_gallery",
+            "type": "reset",
+            "done": "Collectibles Reset: hidden images and plushies relocked.",
             "repeatable": True,
         },
         "MUTEVAULT": {
             "title": "Music Discoveries Reset",
             "desc": "Relocks all discovered music tracks.",
-            "type": "reset_music",
+            "type": "reset",
+            "done": "Music Discoveries Reset: all music tracks relocked.",
             "repeatable": True,
         },
     }
-
-    def _secret_redeemed_set():
-        raw = getattr(persistent, "secret_codes_redeemed", None)
-        if raw is None:
-            s = set()
-        else:
-            try:
-                s = set(raw)
-            except Exception:
-                s = set()
-        persistent.secret_codes_redeemed = s
-        return s
 
     def _unlock_gallery_paths(paths):
         if not paths:
             return 0
 
         unlocked_count = 0
-        unlock_fn = getattr(renpy.store, "unlock_gallery_image", None)
-        if callable(unlock_fn):
-            for p in paths:
-                if renpy.loadable(p):
-                    unlock_fn(p)
-                    unlocked_count += 1
-            return unlocked_count
-
-        # Fallback path if helper is unavailable.
-        raw = getattr(persistent, "gallery_unlocked_images", None)
-        try:
-            s = set(raw) if raw is not None else set()
-        except Exception:
-            s = set()
         for p in paths:
             if renpy.loadable(p):
-                s.add(p.lower())
+                unlock_gallery_image(p)
                 unlocked_count += 1
-        persistent.gallery_unlocked_images = s
-        renpy.save_persistent()
         return unlocked_count
 
     def _unlock_all_music_tracks():
@@ -93,25 +67,16 @@ init -2 python:
             count += 1
         return count
 
-    def _reset_all_gallery_unlocks():
-        reset_gallery = getattr(renpy.store, "reset_gallery_unlocks", None)
-        if callable(reset_gallery):
-            reset_gallery()
-        else:
-            persistent.gallery_unlocked_images = set()
-        persistent.picture_frames_found = set()
-        persistent.plushies_found = set()
-        persistent.secret_unlocked = False
-        renpy.save_persistent()
+    def secret_code_reset(code):
+        """The player said yes to a reset code."""
+        unlock_reset(code)
+        renpy.store.secrets_feedback = SECRET_CODE_DATA[code]["done"]
+        renpy.restart_interaction()
 
-    def _reset_all_music_unlocks():
-        reset_music = getattr(renpy.store, "reset_music_track_unlocks", None)
-        if callable(reset_music):
-            reset_music()
-            return
-
-        persistent.music_room_unlocked_keys = set()
-        renpy.save_persistent()
+    def secret_code_undo():
+        unlock_reset_undo()
+        renpy.store.secrets_feedback = "What was locked is unlocked again."
+        renpy.restart_interaction()
 
     def redeem_secret_code(code_text):
         code = (code_text or "").strip().upper()
@@ -126,7 +91,7 @@ init -2 python:
             renpy.restart_interaction()
             return
 
-        redeemed = _secret_redeemed_set()
+        redeemed = unlock_set("secret_codes_redeemed")
         repeatable = bool(data.get("repeatable", False))
         if (not repeatable) and code in redeemed:
             renpy.store.secrets_feedback = data["title"] + " (already redeemed)."
@@ -145,19 +110,15 @@ init -2 python:
             persistent.secret_cheats_unlocked = True
             renpy.save_persistent()
             renpy.store.secrets_feedback = "{}: Cheats flag enabled.".format(data["title"])
-        elif unlock_type == "reset_gallery":
-            _reset_all_gallery_unlocks()
-            renpy.store.secrets_feedback = "{}: hidden images and plushies relocked.".format(data["title"])
-        elif unlock_type == "reset_music":
-            _reset_all_music_unlocks()
-            renpy.store.secrets_feedback = "{}: all music tracks relocked.".format(data["title"])
+        elif unlock_type == "reset":
+            # Always asked, also when prompts are turned off (unlock_data.rpy).
+            renpy.run(Confirm(code, yes=Function(secret_code_reset, code)))
+            return
         else:
             renpy.store.secrets_feedback = "Code accepted."
 
         if not repeatable:
-            redeemed.add(code)
-            persistent.secret_codes_redeemed = redeemed
-            renpy.save_persistent()
+            unlock_add("secret_codes_redeemed", code)
         renpy.restart_interaction()
 
 
@@ -218,6 +179,8 @@ screen secret_codes():
             spacing 16
             use ui_png_button("Submit", [Function(redeem_secret_code, secret_code_input), SetScreenVariable("secret_code_input", "")], zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
             use ui_png_button("Back", ShowMenu("extra_menu"), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
+            if persistent.unlock_reset_backup:
+                use ui_png_button("Undo last reset", Function(secret_code_undo), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
 
         frame:
             background Solid("#1f1a33cc")

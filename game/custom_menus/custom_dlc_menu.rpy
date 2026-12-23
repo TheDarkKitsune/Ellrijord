@@ -85,21 +85,9 @@ init -2 python:
         },
     }
 
-    def _dlc_owned_set():
-        raw = getattr(persistent, "dlc_owned_ids", None)
-        if raw is None:
-            s = set()
-        else:
-            try:
-                s = set(raw)
-            except Exception:
-                s = set()
-        persistent.dlc_owned_ids = s
-        return s
-
     def dlc_is_owned(dlc_id):
         key = str(dlc_id)
-        owned = _dlc_owned_set()
+        owned = unlock_set("dlc_owned_ids")
         if key in owned:
             return True
         for alias in DLC_OWNERSHIP_ALIASES.get(key, []):
@@ -108,14 +96,13 @@ init -2 python:
         return False
 
     def dlc_set_owned(dlc_id, owned=True):
-        s = _dlc_owned_set()
+        s = unlock_set("dlc_owned_ids")
         key = str(dlc_id)
         if owned:
             s.add(key)
         else:
             s.discard(key)
-        persistent.dlc_owned_ids = s
-        renpy.save_persistent()
+        unlock_write("dlc_owned_ids", s)
 
     def dlc_item_action(item_id, item_owned):
         cfg = DLC_PLAY_CONFIG.get(str(item_id))

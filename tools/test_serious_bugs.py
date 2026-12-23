@@ -29,6 +29,15 @@ from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 PARTS = ['data', 'file', 'codes:developer', 'codes:release', 'dlc:developer', 'dlc:release', 'bag']
 
 HARNESS = COMPAT_HARNESS + r'''
+python early:
+    # A full disk, for one of the "file" tests.
+    import os as sb_os
+    if sb_os.path.exists(sb_os.path.join(config.basedir, 'disk-full.txt')):
+        import shutil as sb_shutil
+        def sb_full(*_args, **_more):
+            raise OSError('No space left on device')
+        sb_shutil.copy2 = sb_full
+
 init 999 python:
     def sb_check(name, test):
         """test: a function that returns (ok, detail). An error is a failed check, so that one bug doesn't hide the others."""
@@ -151,11 +160,14 @@ init 999 python:
         if shown:
             cx_shot('file-notice-' + plan['name'])
             yield 0.3
-            renpy.run(shown.scope['yes_action'])
+            yield lambda: renpy.run(shown.scope['yes_action'])
             yield 1.0
         said['main menu'] = renpy.get_screen('main_menu') is not None
         if plan.get('unlock'):
             sb_player()
+        if plan.get('odd'):
+            persistent.plushies_found = 7
+        said['plushies'] = persistent.plushies_found if persistent.plushies_found == 7 else None
         renpy.save_persistent()
         cx_write('said.json', said)
         yield lambda: renpy.quit()
@@ -489,6 +501,21 @@ def main():
         (project / 'game/saves/persistent').write_bytes(good)
         said = start('second')
         check('damaged, but the engine\'s second copy is good: unlocks are there, the damaged one is kept, no message', said['unlocks']['plushies_found'] == ['set', 'cat_plush_1'] and not said['told'] and len(copies()) == 1, (said, copies()))
+        for p in copies():
+            p.unlink()
+        # No copy can be made.
+        shutil.rmtree(project / 'game/saves', ignore_errors=True)
+        (saves / 'persistent').write_bytes(ways[0][1])
+        (project / 'disk-full.txt').write_text('')
+        said = start('disk-full', unlock=True)
+        (project / 'disk-full.txt').unlink()
+        check('no copy can be made: the player is told, and the only file is not written over', said['told'] and 'No copy could be made' in said['told'] and said['main menu'] and (saves / 'persistent').read_bytes() == ways[0][1] and not copies(), (said, (saves / 'persistent').stat().st_size))
+        # One entry that can't be read, in a good file.
+        (saves / 'persistent').write_bytes(good)
+        start('odd', odd=True)
+        said, later = start('entry'), start('entry-later')
+        check('one unreadable entry: the player is told once', said['told'] and 'Nothing was erased' in said['told'] and said['main menu'] and not later['told'] and later['main menu'], (said['told'], later['told']))
+        check('and it is still there, as it was', said['plushies'] == later['plushies'] == 7, (said['plushies'], later['plushies']))
         return checks
 
     for part in args.part or PARTS:

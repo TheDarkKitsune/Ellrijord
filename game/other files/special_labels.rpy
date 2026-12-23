@@ -86,4 +86,9 @@ label after_load():
 ##
 label before_main_menu():
     $ pad_config.clear_managed_focus("main_menu")
+    if unlock_notice():
+        # Unlocks that couldn't be read are kept, and never lost in silence (components/unlock_data.rpy).
+        scene expression im.Scale(get_main_menu_bg_path(), config.screen_width, config.screen_height)
+        call screen confirm(unlock_notice(), Return(True))
+        $ unlock_notice_done()
     return

@@ -603,5 +603,10 @@ init -1 python:
         "place_park": "Parc au bord de l'eau",
         "place_forest": "Sentier forestier",
         "place_forest_lake": "Lac de la forêt",
+        "unlock_lost_title": "Impossible de lire les contenus débloqués et les paramètres",
+        "unlock_lost_body": "Le fichier est endommagé ou vient d'un autre ordinateur : le jeu a donc démarré sans eux. Vos sauvegardes ne sont pas touchées. Une copie a été gardée dans le dossier de vos sauvegardes : {name}",
+        "unlock_lost_no_copy_body": "Le fichier est endommagé ou vient d'un autre ordinateur : le jeu a donc démarré sans eux. Vos sauvegardes ne sont pas touchées. Aucune copie n'a pu être faite : les contenus débloqués et les paramètres ne seront pas enregistrés avant le prochain démarrage.",
+        "unlock_part_title": "Certains contenus débloqués n'ont pas pu être lus",
+        "unlock_part_body": "Rien n'a été effacé, mais ils peuvent manquer dans la galerie, la salle de musique ou l'inventaire.",
     })
 

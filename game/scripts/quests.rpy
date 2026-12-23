@@ -89,8 +89,8 @@ init -5 python:
         return ell_set_quest_progress(quest_id, current + amount)
 
     def ell_sync_collectible_quests():
-        plushies_found = len(set(getattr(renpy.store.persistent, "plushies_found", set())))
-        picture_frames_found = len(set(getattr(renpy.store.persistent, "picture_frames_found", set())))
+        plushies_found = len(unlock_set("plushies_found"))
+        picture_frames_found = len(unlock_set("picture_frames_found"))
 
         if "tsuki_lost_plushies" in set(getattr(renpy.store, "ell_active_quests", set())) or "tsuki_lost_plushies" in set(getattr(renpy.store, "ell_completed_quests", set())):
             ell_set_quest_progress("tsuki_lost_plushies", plushies_found)

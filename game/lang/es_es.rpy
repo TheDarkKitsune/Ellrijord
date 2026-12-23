@@ -603,5 +603,10 @@ init -1 python:
         "place_park": "Parque junto al río",
         "place_forest": "Sendero del bosque",
         "place_forest_lake": "Lago del bosque",
+        "unlock_lost_title": "No se pudieron leer los desbloqueos ni los ajustes",
+        "unlock_lost_body": "El archivo está dañado o viene de otro ordenador, así que el juego ha empezado sin ellos. Tus partidas guardadas no se ven afectadas. Se ha guardado una copia en la carpeta de tus partidas: {name}",
+        "unlock_lost_no_copy_body": "El archivo está dañado o viene de otro ordenador, así que el juego ha empezado sin ellos. Tus partidas guardadas no se ven afectadas. No se pudo hacer una copia, así que los desbloqueos y los ajustes no se guardarán hasta que vuelvas a iniciar el juego.",
+        "unlock_part_title": "No se pudieron leer algunos desbloqueos",
+        "unlock_part_body": "No se ha borrado nada, pero puede que falten en la galería, la sala de música o el inventario.",
     })
 

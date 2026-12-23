@@ -603,5 +603,10 @@ init -1 python:
         "place_park": "Parque à beira-rio",
         "place_forest": "Trilha da floresta",
         "place_forest_lake": "Lago da floresta",
+        "unlock_lost_title": "Não foi possível ler os desbloqueios e as configurações",
+        "unlock_lost_body": "O arquivo está danificado ou veio de outro computador, por isso o jogo começou sem eles. Seus jogos salvos não foram afetados. Uma cópia foi guardada na pasta dos seus jogos salvos: {name}",
+        "unlock_lost_no_copy_body": "O arquivo está danificado ou veio de outro computador, por isso o jogo começou sem eles. Seus jogos salvos não foram afetados. Não foi possível fazer uma cópia, por isso os desbloqueios e as configurações não serão salvos até você iniciar o jogo de novo.",
+        "unlock_part_title": "Não foi possível ler alguns desbloqueios",
+        "unlock_part_body": "Nada foi apagado, mas eles podem faltar na galeria, na sala de música ou no inventário.",
     })
 

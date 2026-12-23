@@ -78,34 +78,13 @@ init -2 python:
     def _gallery_unlock_key(path):
         return path.lower()
 
-    def _gallery_unlock_set():
-        raw = getattr(persistent, "gallery_unlocked_images", None)
-        if raw is None:
-            s = set()
-        else:
-            try:
-                s = set(raw)
-            except Exception:
-                s = set()
-        persistent.gallery_unlocked_images = s
-        return s
-
     def gallery_image_unlocked(path):
         if CHARACTER_GALLERY_DEV_UNLOCK_ALL:
             return True
-        return _gallery_unlock_key(path) in _gallery_unlock_set()
+        return _gallery_unlock_key(path) in unlock_set("gallery_unlocked_images")
 
     def unlock_gallery_image(path):
-        s = _gallery_unlock_set()
-        k = _gallery_unlock_key(path)
-        if k not in s:
-            s.add(k)
-            persistent.gallery_unlocked_images = s
-            renpy.save_persistent()
-
-    def reset_gallery_unlocks():
-        persistent.gallery_unlocked_images = set()
-        renpy.save_persistent()
+        unlock_add("gallery_unlocked_images", _gallery_unlock_key(path))
 
     def _character_name_for_path(path):
         # Preferred: folder-per-character, e.g. gui/gallery/characters/Aurora/img01.png

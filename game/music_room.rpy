@@ -7,22 +7,6 @@ init python:
     if not hasattr(persistent, "music_room_unlocked_keys") or persistent.music_room_unlocked_keys is None:
         persistent.music_room_unlocked_keys = set()
 
-    def _get_music_unlocked_set():
-        """
-        Return a safe set for unlocked music keys, normalizing old/bad data.
-        """
-        raw = getattr(persistent, "music_room_unlocked_keys", None)
-        if raw is None:
-            unlocked = set()
-        else:
-            try:
-                unlocked = set(raw)
-            except Exception:
-                unlocked = set()
-        if raw is None or raw is not unlocked:
-            persistent.music_room_unlocked_keys = unlocked
-        return unlocked
-
     def music_track_key(path_or_name):
         """
         Normalize a track path or name into a stable unlock key.
@@ -96,8 +80,7 @@ init python:
         """
         Returns True if a music track key is unlocked in persistent data.
         """
-        unlocked = _get_music_unlocked_set()
-        return key in unlocked
+        return key in unlock_set("music_room_unlocked_keys")
 
     def unlock_music_track(path_or_name):
         """
@@ -105,19 +88,8 @@ init python:
         Example: unlock_music_track("audio/Magical_Hallways.mp3")
                  unlock_music_track("Magical_Hallways")
         """
-        key = music_track_key(path_or_name)
-        unlocked = _get_music_unlocked_set()
-        if key not in unlocked:
-            unlocked.add(key)
-            persistent.music_room_unlocked_keys = unlocked
-            renpy.save_persistent()
+        unlock_add("music_room_unlocked_keys", music_track_key(path_or_name))
 
-    def reset_music_track_unlocks():
-        """
-        Relock all music tracks.
-        """
-        persistent.music_room_unlocked_keys = set()
-        renpy.save_persistent()
     #################### STEP 1: Set up the music room.
     ## You can make multiple music rooms consisting of different sets of tracks,
     ## if you so desire, or use one music room for all your music. You only need

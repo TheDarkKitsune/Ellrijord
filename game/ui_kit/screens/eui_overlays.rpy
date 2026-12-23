@@ -36,6 +36,9 @@ init -15 python:
     # Prompts that are asked even when the player turned prompts off: what they lose can't be brought back.
     EUI_CONFIRM_ALWAYS = set()
 
+    # What a prompt's text names: {message: {word in the text: value}}.
+    EUI_CONFIRM_FILL = {}
+
     def eui_confirm_danger(message):
         return message in EUI_CONFIRM_DANGER
 
@@ -45,7 +48,7 @@ init -15 python:
         if keys is None:
             return (message or "", None, L("confirm_yes"), L("confirm_no"))
         title, body, yes, no = keys
-        body = L(body) if body else None
+        body = L(body).format(**EUI_CONFIRM_FILL.get(message, {})) if body else None
         if body and message in EUI_CONFIRM_IN_PLACE and _eui_sv.about and (renpy.get_screen("save") or renpy.get_screen("load")):
             # Asked from the save or load screen: say which save.
             body = _eui_sv.about + "\n" + body

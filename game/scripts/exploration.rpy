@@ -95,7 +95,7 @@ init -4 python:
         paths = ELL_WORLD_LOCATIONS[location]["backgrounds"]
         if location == "forest_lake":
             paths = ("images/minigames/fishing/backgrounds/{}.png".format(ell_fishing_period()),)
-        if location == "bedroom" and "cat_plush_1" in set(getattr(persistent, "plushies_found", set())):
+        if location == "bedroom" and "cat_plush_1" in unlock_set("plushies_found"):
             paths = ("gui/maps/collectibles_gone.png",) + paths
         if ell_world_minutes >= 1260:
             paths = ("scenes/{}_night.png".format(location),) + paths

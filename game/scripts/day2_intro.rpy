@@ -200,10 +200,10 @@ label ell_world_chat(npc):
 
 
 label ell_world_collect(collectible):
-    if collectible == "picture1" and "picture1" not in set(getattr(persistent, "picture_frames_found", set())):
+    if collectible == "picture1" and "picture1" not in unlock_set("picture_frames_found"):
         $ day1_unlock_picture_frame("picture1", "secrets/Picture Frames/picture1.png")
         call screen day1_secret_discovered_popup("secrets/Picture Frames/picture1.png", "You've discovered a secret.")
-    elif collectible == "cat_plush_1" and "cat_plush_1" not in set(getattr(persistent, "plushies_found", set())):
+    elif collectible == "cat_plush_1" and "cat_plush_1" not in unlock_set("plushies_found"):
         narrator "A small cat plush is tucked away beside the wardrobe. Tsuki was right."
         $ day1_unlock_plushie("cat_plush_1", "secrets/plushies/kittycat_plush.png")
         call screen day1_game_ui_popup(title="PLUSHIE FOUND", subtitle="Tsuki's Cat Plush", body="One more of Tsuki's lost plushies is safely accounted for.")

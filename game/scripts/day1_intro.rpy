@@ -61,17 +61,9 @@ init -10 python:
             s.ell_teacher = C("Teacher", color="#c7b7d9")
 
     def day1_unlock_picture_frame(frame_id, gallery_image_path):
-        found = getattr(persistent, "picture_frames_found", set())
-        try:
-            found = set(found)
-        except Exception:
-            found = set()
-
-        if frame_id in found:
+        if not unlock_add("picture_frames_found", frame_id):
             return False
 
-        found.add(frame_id)
-        persistent.picture_frames_found = found
         persistent.secret_unlocked = True
 
         if "ell_accept_quest" in globals():
@@ -92,23 +84,15 @@ init -10 python:
         return True
 
     def day1_unlock_plushie(plushie_id, gallery_image_path=None):
-        found = getattr(persistent, "plushies_found", set())
-        try:
-            found = set(found)
-        except Exception:
-            found = set()
-
-        if plushie_id in found:
+        if not unlock_add("plushies_found", plushie_id):
             return False
 
-        found.add(plushie_id)
-        persistent.plushies_found = found
         persistent.secret_unlocked = True
 
         if "ell_sync_collectible_quests" in globals():
             ell_sync_collectible_quests()
 
-        if len(found) == 1:
+        if len(unlock_set("plushies_found")) == 1:
             persistent.first_plush_found = True
 
         if gallery_image_path and "unlock_gallery_image" in globals():
@@ -254,11 +238,11 @@ screen bedroom_day1_screen():
     $ _is_komic = pref_uses_komic_ui()
     $ _bedroom_map = (
         "gui/maps/collectibles_gone.png"
-        if (bedroom_clothes_taken and "cat_plush_1" in set(getattr(persistent, "plushies_found", set())) and renpy.loadable("gui/maps/collectibles_gone.png"))
+        if (bedroom_clothes_taken and "cat_plush_1" in unlock_set("plushies_found") and renpy.loadable("gui/maps/collectibles_gone.png"))
         else ("gui/maps/bedroom2.png" if bedroom_clothes_taken else "gui/maps/bedroom1.png")
     )
     $ _has_bedroom_map = renpy.loadable(_bedroom_map)
-    $ _cat_plush_found = "cat_plush_1" in set(getattr(persistent, "plushies_found", set()))
+    $ _cat_plush_found = "cat_plush_1" in unlock_set("plushies_found")
     $ _room_button_width = 600 if _is_komic else 760
     $ _room_button_height = 64 if _is_komic else 48
     $ _room_button_text_size = 24 if _is_komic else 33
@@ -669,7 +653,7 @@ label day1_desk:
 
 label day1_secret_picture1:
     $ _picture1_path = "secrets/Picture Frames/picture1.png"
-    $ _already_found = "picture1" in set(getattr(persistent, "picture_frames_found", set()))
+    $ _already_found = "picture1" in unlock_set("picture_frames_found")
 
     if renpy.loadable("gui/maps/bedroom2.png") and bedroom_clothes_taken:
         scene expression "gui/maps/bedroom2.png"
@@ -688,7 +672,7 @@ label day1_secret_picture1:
 
 
 label day1_secret_plushie1:
-    $ _plushie_found = "cat_plush_1" in set(getattr(persistent, "plushies_found", set()))
+    $ _plushie_found = "cat_plush_1" in unlock_set("plushies_found")
     $ _plushie_path = "secrets/plushies/kittycat_plush.png"
 
     if _plushie_found:

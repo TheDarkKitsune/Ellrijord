@@ -54,8 +54,8 @@
         return list(items)
 
     def ell_inventory_summary_rows():
-        plushies_found = len(set(getattr(renpy.store.persistent, "plushies_found", set())))
-        frames_found = len(set(getattr(renpy.store.persistent, "picture_frames_found", set())))
+        plushies_found = len(unlock_set("plushies_found"))
+        frames_found = len(unlock_set("picture_frames_found"))
         active_quests = len(set(getattr(renpy.store, "ell_active_quests", set())))
         completed_quests = len(set(getattr(renpy.store, "ell_completed_quests", set())))
 
@@ -242,10 +242,10 @@
         return out
 
     def ell_inventory_collectible_items():
-        plushies_found = set(getattr(renpy.store.persistent, "plushies_found", None) or [])
-        picture_frames_found = set(getattr(renpy.store.persistent, "picture_frames_found", None) or [])
-        paw_prints_found = set(getattr(renpy.store.persistent, "foxfire_paw_prints_found", None) or [])
-        dream_fragments_found = set(getattr(renpy.store.persistent, "dream_fragments_found", None) or [])
+        plushies_found = unlock_set("plushies_found")
+        picture_frames_found = unlock_set("picture_frames_found")
+        paw_prints_found = unlock_set("foxfire_paw_prints_found")
+        dream_fragments_found = unlock_set("dream_fragments_found")
 
         return [
             {
@@ -355,9 +355,9 @@
 
     def ell_collectible_preview_slots(collectible_id, slot_count=7):
         if collectible_id == "plushies":
-            found_ids = sorted(set(getattr(renpy.store.persistent, "plushies_found", set())))
+            found_ids = sorted(unlock_set("plushies_found"))
         else:
-            found_ids = sorted(set(getattr(renpy.store.persistent, "picture_frames_found", set())))
+            found_ids = sorted(unlock_set("picture_frames_found"))
 
         previews = []
 

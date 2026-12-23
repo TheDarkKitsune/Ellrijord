@@ -98,7 +98,7 @@ screen ell_world_room():
                 sensitive ell_world_tutorial_action_allowed(action_name, target)
                 tooltip tip
         if not ell_world_tutorial_active:
-            if "picture1" not in set(getattr(persistent, "picture_frames_found", set())):
+            if "picture1" not in unlock_set("picture_frames_found"):
                 button:
                     id "world_collect_picture1"
                     xpos 1570
@@ -108,7 +108,7 @@ screen ell_world_room():
                     hover_background "#ffe69c44"
                     action Return(("collect", "picture1"))
                     tooltip "Look at the small frame"
-            if "cat_plush_1" not in set(getattr(persistent, "plushies_found", set())):
+            if "cat_plush_1" not in unlock_set("plushies_found"):
                 button:
                     id "world_collect_cat"
                     xpos 860
