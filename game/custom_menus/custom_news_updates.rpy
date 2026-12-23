@@ -127,7 +127,8 @@ style news_cloud_text is text:
     yalign 0.5
 
 
-screen news_updates():
+# The News page is in ui_kit/screens/eui_news.rpy (Phase C). These are the old ones; nothing opens them.
+screen news_updates_legacy():
     tag menu
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
     default news_selected = NEWS_ITEMS[0]["id"]
@@ -235,7 +236,7 @@ screen news_tile(item, news_selected, tile_index=0):
         spacing 8
         use ui_news_tile_button(
             "",
-            [SetScreenVariable("news_selected", item["id"]), If(item["id"] == "roadmap", Show("roadmap_updates_detail"), Show("news_updates_detail", news_id=item["id"]))],
+            [SetScreenVariable("news_selected", item["id"]), If(item["id"] == "roadmap", Show("roadmap_updates_detail_legacy"), Show("news_updates_detail_legacy", news_id=item["id"]))],
             image=item.get("image"),
             width=NEWS_TILE_W,
             height=NEWS_TILE_H,
@@ -262,7 +263,7 @@ screen news_tile(item, news_selected, tile_index=0):
         text _news_item_text(item, "title") style "news_tile_text" xalign 0.5
 
 
-screen news_updates_detail(news_id):
+screen news_updates_detail_legacy(news_id):
     modal True
     zorder 200
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
@@ -287,5 +288,5 @@ screen news_updates_detail(news_id):
 
             hbox:
                 xalign 1.0
-                use ui_png_button(L("news_close"), Hide("news_updates_detail"), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
+                use ui_png_button(L("news_close"), Hide("news_updates_detail_legacy"), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
 

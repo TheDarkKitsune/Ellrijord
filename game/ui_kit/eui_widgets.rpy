@@ -183,7 +183,7 @@ screen eui_backdrop(mode="observatory", tint=None):
     add EuiContrast(Solid(tint or (EUI_OBSERVATORY_TINT if mode == "observatory" else EUI_BACKDROP_TINT)), Solid(EUI_HC_BACKDROP))
 
 ## Screen title row: icon, Lora title in cream, the top-right return button and the gold hairline.
-screen eui_chrome(title, icon=None, back_label=None, back_action=None):
+screen eui_chrome(title, icon=None, back_label=None, back_action=None, back_id=None):
     if icon:
         fixed:
             pos (56, 47)
@@ -197,7 +197,7 @@ screen eui_chrome(title, icon=None, back_label=None, back_action=None):
             pos (1853, 47)
             xanchor 1.0
             xysize (_eui_bw, 56)
-            use eui_button(back_label, back_action, size="md", xsize=_eui_bw)
+            use eui_button(back_label, back_action, size="md", xsize=_eui_bw, button_id=back_id)
     add eui_line(EUI_GOLD_LINE) pos (64, 131) xysize (1789, 1)
 
 screen eui_hairline(xsize=600, color=EUI_LINE):

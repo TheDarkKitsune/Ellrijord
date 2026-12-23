@@ -200,7 +200,8 @@ screen roadmap_phase_card(phase):
                     use roadmap_phase_items(phase_chunks[0])
 
 
-screen roadmap_updates_detail():
+# The roadmap page is in ui_kit/screens/eui_news.rpy (Phase C); it takes its words from ROADMAP_PHASES above. This is the old one.
+screen roadmap_updates_detail_legacy():
     modal True
     zorder 210
     $ mm_alt = bool(getattr(persistent, "mm_alt", False))
@@ -228,7 +229,7 @@ screen roadmap_updates_detail():
         fixed:
             xpos 1370
             ypos 24
-            use ui_png_button(L("news_close"), Hide("roadmap_updates_detail"), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
+            use ui_png_button(L("news_close"), Hide("roadmap_updates_detail_legacy"), zoom=0.55, text_style="ui_btn_text_small", use_alt=mm_alt)
 
         hbox:
             xalign 0.5
