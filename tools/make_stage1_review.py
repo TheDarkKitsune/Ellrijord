@@ -53,8 +53,8 @@ def font(name, size, weight=None):
     return rv
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(SHEETS=SHEETS, OUT=OUT, stage='Stage 1', doc=__doc__):
+    parser = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--before', type=Path, required=True)
     parser.add_argument('--after', type=Path, required=True)
     args = parser.parse_args()
@@ -102,7 +102,7 @@ def main():
     cols, w, h = 2, 474, 474 * 9 // 16
     sheet = Image.new('RGB', (cols * (2 * w + 6) + 3 * pad, 60 + -(-len(tiles) // cols) * (h + 42) + pad), PLUM)
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 10), 'Stage 1: the design on the left, the game on the right', font=font(lora, 32), fill=CREAM)
+    d.text((pad, 10), stage + ': the design on the left, the game on the right', font=font(lora, 32), fill=CREAM)
     for i, (heading, a, b) in enumerate(tiles):
         x, y = pad + i % cols * (2 * w + 6 + pad), 60 + i // cols * (h + 42)
         d.text((x, y + 8), heading, font=small, fill=PINK)

@@ -114,6 +114,22 @@ SHOTS_STAGE1 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'c
     ('DLC library: a name in the list', 'dlc-starlit', (1505, 508, 1590, 530)),
     ('DLC library: available', 'dlc-free', (1505, 356, 1600, 376)),
     ('Secrets Vault: the line of a code', 'vault-some', (880, 440, 1200, 470)))]
+# Phase C, Stage 2: the same for the pictures of capture_ui_stage2.py.
+SHOTS_STAGE2 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
+    ('Player Hub: the day over the scene', 'overview', (1105, 55, 1275, 92)),
+    ('Player Hub: the place on its picture', 'overview', (225, 700, 330, 740)),
+    ('Player Hub: a tab that isn\'t open', 'overview', (1425, 185, 1580, 216)),
+    ('Player Hub: the open tab', 'overview', (188, 185, 292, 216)),
+    ('Quests: what kind it is', 'quests-active', (276, 474, 384, 503)),
+    ('Quests: how far it is', 'quests-active', (776, 535, 842, 561)),
+    ('Inventory: an empty place', 'inventory-some', (460, 670, 560, 710)),
+    ('Collectibles: not found yet', 'collectibles-some', (1160, 490, 1280, 530)),
+    ('Characters: affinity', 'characters', (1306, 520, 1454, 546)),
+    ('Characters: the pink tag', 'characters', (1015, 520, 1165, 546)),
+    ('Characters: Year 1', 'characters', (1203, 520, 1270, 546)),
+    ('Map: a room on the plan', 'map-home', (480, 505, 580, 535)),
+    ('Map: where you are', 'map-home', (1015, 348, 1175, 378)),
+    ('Map: a place that is locked', 'map-school', (1390, 585, 1540, 612)))]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
 
@@ -289,6 +305,7 @@ def main():
     parser.add_argument('--shots', type=Path)
     parser.add_argument('--choices', type=Path, help='screenshots of test_ui_b3.py, to measure long choices over a bright scene')
     parser.add_argument('--stage1', type=Path, help='the pictures of capture_ui_stage1.py')
+    parser.add_argument('--stage2', type=Path, help='the pictures of capture_ui_stage2.py')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -303,7 +320,7 @@ def main():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
-    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1)):
+    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2)):
         for what, name, box, limit in wanted if folder else ():
             fore, back, value = measure(folder / (name + '.png'), box)
             seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))

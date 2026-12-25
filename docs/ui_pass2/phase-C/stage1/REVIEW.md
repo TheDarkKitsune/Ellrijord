@@ -1,6 +1,6 @@
 # Stage 1: News and Extras
 
-23 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved. **Waiting for the owner's review.** Stage 2 has not been started.
+23 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved. **Approved as a development milestone on 2026-12-25** (tag `ui-pass2-phase-C-stage1`).
 
 All ten pages of News and Extras, the picture view and the achievement popup are redesigned. They follow your designs; the roadmap, the picture view and
 the popup had none and follow my concepts.
@@ -64,8 +64,9 @@ that comes later, Starlit Paws chosen.
 
 ## Good to know
 
-- **Earlier codes.** The game never noted that `STARFALL` or `MELODYKEY` had been redeemed. Players who used them keep everything they unlocked, but the
-  vault shows the code as not discovered until it is entered once more.
+- **Earlier codes** (corrected on 2026-12-25). `STARFALL` and `MELODYKEY` were not noted as redeemed between 22 February 2026 (`df4472b`) and this stage; before and
+  since, they are. Who used one only in that time keeps everything it unlocked, but the vault shows it as not discovered until it is entered once more. In the
+  owner's own data both are noted.
 - **Requirements unchanged.** Collections counts to 15, Frame Hunter asks for 25 frames, as before. This is decision 12, on hold until Stage 2.
 - **Your words stay English:** the roadmap, DLC names and descriptions, achievement names and descriptions, character texts.
 - **Half a second without Esc.** While one menu fades into the next, Esc and the controller's back button do nothing. It was so before; recorded as #83.

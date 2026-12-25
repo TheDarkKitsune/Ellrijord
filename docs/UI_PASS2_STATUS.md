@@ -1,6 +1,6 @@
 # UI Pass 2 — status
 
-**Updated:** 2026-12-23.
+**Updated:** 2026-12-25.
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
@@ -17,9 +17,11 @@ players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)
 **Phase C (the rest of the interface): the order of work is approved** (2026-12-23): [ui_pass2/phase-C/PLAN.md](ui_pass2/phase-C/PLAN.md), after a
 [comparison with the owner's designs](ui_pass2/phase-C/DESIGN_COMPARISON.md), which come before any new concept.
 **Stage 0 (the finished screens follow the owner's designs) is approved as a development milestone** (2026-12-23, tag `ui-pass2-phase-C-stage0`):
-[ui_pass2/phase-C/stage0/REVIEW.md](ui_pass2/phase-C/stage0/REVIEW.md). **Stage 1 (News and Extras) is built and waits for the
-owner's review**: [ui_pass2/phase-C/stage1/REVIEW.md](ui_pass2/phase-C/stage1/REVIEW.md). No later stage has been started. The remaining release blockers are set aside until the interface is complete and stay open.
-**Player-visible changes so far (B1 to B3, and Phase C Stages 0 and 1):** News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
+[ui_pass2/phase-C/stage0/REVIEW.md](ui_pass2/phase-C/stage0/REVIEW.md). **Stage 1 (News and Extras) is approved as
+a development milestone** (2026-12-25, tag `ui-pass2-phase-C-stage1`): [ui_pass2/phase-C/stage1/REVIEW.md](ui_pass2/phase-C/stage1/REVIEW.md).
+**Stage 2 (the Player Hub) is built and waits for the owner's review**: [ui_pass2/phase-C/stage2/REVIEW.md](ui_pass2/phase-C/stage2/REVIEW.md). The collectible totals
+wait for the owner's choice: [ui_pass2/phase-C/stage2/COLLECTIBLES.md](ui_pass2/phase-C/stage2/COLLECTIBLES.md). No later stage has been started. The remaining release blockers are set aside until the interface is complete and stay open.
+**Player-visible changes so far (B1 to B3, and Phase C Stages 0 to 2):** the Player Hub, News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
 (day, time, place, name) for the slot cards. No unlock or story logic was changed. Stage 1 adds one
@@ -43,7 +45,8 @@ persistent key, `news_read` (which posts were read), and now notes `STARFALL` an
 | `ui/pass2` B3.2.1 commits, tag `ui-pass2-phase-B3.2.1` | Tests that can't reach real player data; bugs #7b and #8; Ellrijord for new players; save and load, history, name and credits refined; font licences; plan for the serious bugs. See `git log ui-pass2-phase-B3-part2..ui-pass2-phase-B3.2.1`. |
 | `ui/pass2`, tag `ui-pass2-serious-bugs` | Unlock data protected, finished free DLC for everybody, secret codes, the bag. See `git log ui-pass2-phase-B3.2.1..ui-pass2-serious-bugs`. |
 | `ui/pass2`, tag `ui-pass2-phase-C-stage0` | The finished screens follow the owner's designs. See `git log ui-pass2-serious-bugs..ui-pass2-phase-C-stage0`. |
-| `ui/pass2` Phase C Stage 1 commits (no tag yet) | News, Extras, Collections, Characters, Gallery, Achievements, Music room, DLC library, Secrets Vault. See `git log ui-pass2-phase-C-stage0..ui/pass2`. |
+| `ui/pass2`, tag `ui-pass2-phase-C-stage1` | News, Extras, Collections, Characters, Gallery, Achievements, Music room, DLC library, Secrets Vault. See `git log ui-pass2-phase-C-stage0..ui-pass2-phase-C-stage1`. |
+| `ui/pass2` Phase C Stage 2 commits (no tag yet) | The Player Hub. See `git log ui-pass2-phase-C-stage1..ui/pass2`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be

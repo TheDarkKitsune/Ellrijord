@@ -37,12 +37,13 @@ popup, music room, DLC library, Secrets Vault. New there: Collections and Charac
 
 | Step | Screen | Design | In the code | Opened from | Large text today |
 |---|---|---|---|---|---|
-| C8 | Player Hub: Quests | yes | `inventory_menu` | room, dialogue portrait, pause menu | filters overlap the first quest |
-| C8 | Player Hub: Achievements | yes | `inventory_menu` | Player Hub | entries overlap |
-| C8 | Player Hub: Inventory | yes | `inventory_menu` | Player Hub | names overlap |
-| C8 | Player Hub: Collectibles | yes | `inventory_menu` | Player Hub | overlaps |
-| C8 | Player Hub: Characters | yes | `inventory_menu` | Player Hub | overlaps; portraits are empty |
-| C8 | Character details | part | `inventory_character_detail` | Characters | leaves the panel; another game's logo |
+| C8 | Player Hub: Overview (new) | yes | `inventory_menu` | room, dialogue portrait, pause menu | **done in Stage 2** |
+| C8 | Player Hub: Quests | yes | `inventory_menu(tab="quests")` | Player Hub | **done in Stage 2** |
+| C8 | Player Hub: Inventory | yes | `inventory_menu(tab="inventory")` | Player Hub | **done in Stage 2** |
+| C8 | Player Hub: Collectibles | yes | `inventory_menu(tab="collectibles")` | Player Hub | **done in Stage 2**; totals on hold (decision 12) |
+| C8 | Player Hub: Characters, with the details of each | yes | `inventory_menu(tab="characters")` | Player Hub | **done in Stage 2** |
+| C8 | Player Hub: Achievements | yes | `inventory_menu(tab="achievements")` | Player Hub | **done in Stage 2** |
+| C8 | Player Hub: Map (new) | yes | `inventory_menu(tab="map")` | Player Hub | **done in Stage 2** |
 | C9 | Room, with people and actions | none | `ell_world_room` | Day 2 | place name leaves its box |
 | C9 | Tutorial | none | `ell_world_tutorial`, `ell_world_outline` | Day 2 | covers the actions |
 | C9 | Town map | part | `ell_world_map` | room | travel times are covered |

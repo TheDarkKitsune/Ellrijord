@@ -324,6 +324,19 @@ One file per page in `game/ui_kit/screens/`, all on the shared parts of `eui_pag
 - **Secrets Vault** (`eui_vault.rpy`): a code needs a line in `SECRET_CODE_DATA` and, for its sign and reward, in `EUI_VAULT_CODES`.
 - A list that is `define`d counts as a constant inside a screen. If code may replace it (as tests do with `NEWS_POSTS`), read it through a function.
 
+## Player Hub
+
+`inventory_menu(tab="overview")` in `game/ui_kit/screens/eui_hub.rpy`. The name is old, because free roam, the pause menu and the portrait button open it by that name.
+
+- **One screen, seven pages.** `EUI_HUB_TABS` lists them. A page is a left and a right half (`eui_hub_<page>_left`, `_right`) that the frame puts into the journal.
+- **Shared with Extras:** `eui_collection_button`, `eui_collection_view`, `eui_character_button`, `eui_character_title`, `eui_character_traits`, `eui_achievement_row` and
+  `eui_achievement_details`. Change them once and both places change.
+- **Data** comes from the game: `eui_hub_now()` (day, time, place, DLC), `eui_hub_quests()`, `eui_hub_items()`, `eui_hub_places()`, `eui_collections()`, `ell_inventory_character_items()`.
+  Nothing is stored by looking.
+- **Collectible totals** have one source for the pages, the `total_count` in `ell_inventory_collectible_items()`. Quests and the achievement have their own numbers (decision 12).
+- **A new room in the house:** its area on the plan goes into `EUI_HUB_HOUSE`. **A new place in town:** its spot goes into `EUI_HUB_TOWN`.
+- **Hearts** are not shown. The numbers are still in `ell_inventory_character_items()`.
+
 ## Known limits
 
 - **One background object per style.** Ren'Py has one hover state, and a style's background object is
