@@ -484,52 +484,63 @@ init 1000 python:
         renpy.get_screen(screen).visit_all(visit)
         return bad
 
-    def ec1_fit(lang):
+    def ec1_views():
+        ec1_player('none')
+        store.NEWS_POSTS = []
+        yield 'news-empty', 'news_updates', {}, {}
+        store.NEWS_POSTS = EC1_POSTS
+        yield 'news', 'news_updates', {}, {}
+        yield 'roadmap', 'roadmap_updates_detail', {}, {}
+        yield 'extras', 'extra_menu', {}, {}
+        yield 'gallery-none', 'extra_image_gallery', {}, {}
+        yield 'gallery-empty', 'extra_image_gallery', {}, dict(gl_kind='gameplay', gl_key=None)
+        yield 'collections-none', 'extra_collections', {}, {}
+        yield 'achievements-none', 'achievement_gallery', {}, {}
+        yield 'music-none', 'music_room3', dict(mr=music_room), {}
+        eui_vault_note.update(text=None, kind=None)
+        yield 'vault-none', 'secret_codes', {}, {}
+        redeem_secret_code('NOSUCHCODE')
+        yield 'vault-wrong', 'secret_codes', {}, {}
+        redeem_secret_code('STARFALL')
+        yield 'vault-right', 'secret_codes', {}, {}
+        redeem_secret_code('MELODYKEY')
+        yield 'vault-both', 'secret_codes', {}, {}
+        ec1_player('all')
+        yield 'gallery', 'extra_image_gallery', {}, {}
+        yield 'collections', 'extra_collections', {}, dict(cl_id='picture_frames')
+        yield 'collections-later', 'extra_collections', {}, dict(cl_id='mystic_relics')
+        yield 'characters', 'extra_characters', {}, {}
+        yield 'achievements', 'achievement_gallery', {}, {}
+        yield 'achievements-platinum', 'achievement_gallery', {}, dict(ac_id='platinum_achievement')
+        yield 'achievements-locked', 'achievement_gallery', {}, dict(ac_show='locked')
+        yield 'music', 'music_room3', dict(mr=music_room), dict(mu_kind='story')
+        for tab in ('free', 'paid', 'supporter'):
+            yield 'dlc-' + tab, 'extra_dlc_menu', {}, dict(dl_tab=tab)
+        yield 'dlc-starlit', 'extra_dlc_menu', {}, dict(dl_id='starlit_paws_dlc')
+
+    def ec1_viewer(look, bad):
+        yield ec1_open('extra_image_gallery', 0.4)
+        yield from eb4_press_id('extra_image_gallery', 'gl_open', 0.5)
+        eb2_take('viewer' + look)
+        yield 0.1
+        bad.extend(b for b in eb4_fits('extra_gallery_lightbox', 'viewer') if '(0, 0, 1920, 1080)' not in b)
+        yield eb4_key(EB4_ESC, 0.3)
+
+    def ec1_fit(lang, views=None, close_up=None, prefixes=('nw_', 'ex_', 'coll_', 'ch_', 'gl_', 'ach_', 'mu_', 'dl_', 'sv_'), least=100):
+        """views: a generator of (name, screen, arguments, scope), which can also change what the player has. close_up: more checks after them."""
+        views, close_up = views or ec1_views, close_up or ec1_viewer
         yield 0.4
         # Without the fade between two menus, so that every picture shows one page.
         config.intra_transition = config.enter_transition = config.exit_transition = None
         ec1_watch()
         config.developer = False
-        store.main_menu = True
+        store.main_menu = views is ec1_views
         persistent.ui_lang = lang
         renpy.music.stop(channel='music', fadeout=0)
         for size, hc in (('100', False), ('max', False), ('max', True)) if lang == 'de_de' else (('100', False), ('max', lang == 'fr_fr')):
             eb3_look(size, hc=hc)
             look = '-%s-%s%s' % (lang, size, '-hc' if hc else '')
             bad, count, texts = [], 0, 0
-            def views():
-                ec1_player('none')
-                store.NEWS_POSTS = []
-                yield 'news-empty', 'news_updates', {}, {}
-                store.NEWS_POSTS = EC1_POSTS
-                yield 'news', 'news_updates', {}, {}
-                yield 'roadmap', 'roadmap_updates_detail', {}, {}
-                yield 'extras', 'extra_menu', {}, {}
-                yield 'gallery-none', 'extra_image_gallery', {}, {}
-                yield 'gallery-empty', 'extra_image_gallery', {}, dict(gl_kind='gameplay', gl_key=None)
-                yield 'collections-none', 'extra_collections', {}, {}
-                yield 'achievements-none', 'achievement_gallery', {}, {}
-                yield 'music-none', 'music_room3', dict(mr=music_room), {}
-                eui_vault_note.update(text=None, kind=None)
-                yield 'vault-none', 'secret_codes', {}, {}
-                redeem_secret_code('NOSUCHCODE')
-                yield 'vault-wrong', 'secret_codes', {}, {}
-                redeem_secret_code('STARFALL')
-                yield 'vault-right', 'secret_codes', {}, {}
-                redeem_secret_code('MELODYKEY')
-                yield 'vault-both', 'secret_codes', {}, {}
-                ec1_player('all')
-                yield 'gallery', 'extra_image_gallery', {}, {}
-                yield 'collections', 'extra_collections', {}, dict(cl_id='picture_frames')
-                yield 'collections-later', 'extra_collections', {}, dict(cl_id='mystic_relics')
-                yield 'characters', 'extra_characters', {}, {}
-                yield 'achievements', 'achievement_gallery', {}, {}
-                yield 'achievements-platinum', 'achievement_gallery', {}, dict(ac_id='platinum_achievement')
-                yield 'achievements-locked', 'achievement_gallery', {}, dict(ac_show='locked')
-                yield 'music', 'music_room3', dict(mr=music_room), dict(mu_kind='story')
-                for tab in ('free', 'paid', 'supporter'):
-                    yield 'dlc-' + tab, 'extra_dlc_menu', {}, dict(dl_tab=tab)
-                yield 'dlc-starlit', 'extra_dlc_menu', {}, dict(dl_id='starlit_paws_dlc')
             for name, screen, args, scope in views():
                 yield ec1_open(screen, 0.5, **args)
                 if scope:
@@ -539,18 +550,14 @@ init 1000 python:
                 bad += eb4_fits(screen, name) + ec1_words(screen, name)
                 texts = len(EC1_DRAWN)
                 count += 1
-            yield ec1_open('extra_image_gallery', 0.4)
-            yield from eb4_press_id('extra_image_gallery', 'gl_open', 0.5)
-            eb2_take('viewer' + look)
-            yield 0.1
-            bad += [b for b in eb4_fits('extra_gallery_lightbox', 'viewer') if '(0, 0, 1920, 1080)' not in b]
-            yield eb4_key(EB4_ESC, 0.3)
-            eb2_check('%s, text %s%s: everything on %d views fits' % (lang, size, ', high contrast' if hc else '', count + 1), not bad and texts > 200, eb2_json.dumps(bad, ensure_ascii=False)[:6000])
-        keys = [k for k in UI_TEXT['en_gb'] if k.startswith(('nw_', 'ex_', 'coll_', 'ch_', 'gl_', 'ach_', 'mu_', 'dl_', 'sv_'))]
+            yield from close_up(look, bad)
+            count += 1
+            eb2_check('%s, text %s%s: everything on %d views fits' % (lang, size, ', high contrast' if hc else '', count), not bad and texts > 200, eb2_json.dumps(bad, ensure_ascii=False)[:6000])
+        keys = [k for k in UI_TEXT['en_gb'] if k.startswith(prefixes)]
         lacking = [k for k in keys if not UI_TEXT[lang].get(k)]
         import re
         broken = [k for k in keys if sorted(re.findall(r'\{\w+\}', UI_TEXT[lang].get(k, ''))) != sorted(re.findall(r'\{\w+\}', UI_TEXT['en_gb'][k]))]
-        eb2_check('%s has every new text (%d), each with the same gaps to fill' % (lang, len(keys)), not lacking and not broken and len(keys) > 100, (lacking, broken))
+        eb2_check('%s has every new text (%d), each with the same gaps to fill' % (lang, len(keys)), not lacking and not broken and len(keys) > least, (lacking, broken))
         eb3.goto = '_eb2_done'
         yield 0.3
 
@@ -577,11 +584,11 @@ label _eb2_part_fit:
 HARNESS = HARNESS.replace('label _eb2_part_reach:', 'label _eb2_part_settings_reach:', 1)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(harness=HARNESS, parts=PARTS, name='c1', stage='Stage 1', doc=__doc__):
+    parser = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--part', action='append', choices=PARTS, help='run only this part (can be repeated)')
+    parser.add_argument('--part', action='append', choices=parts, help='run only this part (can be repeated)')
     parser.add_argument('--game', type=Path, default=ROOT / 'game')
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -590,28 +597,28 @@ def main():
     shots.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
     failed = total = 0
-    with tempfile.TemporaryDirectory(prefix='ell-ui-c1-') as temp:
+    with tempfile.TemporaryDirectory(prefix='ell-ui-' + name + '-') as temp:
         project = Path(temp) / 'game-copy'
         snapshot(args.game, project / 'game')
         patch_start(project, '_eb2_start')
         busy_picture(project / 'game/eb3_busy.png')
-        (project / 'game/zz_eb2_test.rpy').write_text(HARNESS, encoding='utf-8')
+        (project / 'game/zz_eb2_test.rpy').write_text(harness, encoding='utf-8')
         done = launch(command, project, 'compile', env, 120)
         if done.returncode or (project / 'errors.txt').exists():
-            failure_details(project, 'c1')
+            failure_details(project, name)
             raise SystemExit('The game does not compile (exit {}).'.format(done.returncode))
-        for part in args.part or PARTS:
+        for part in args.part or parts:
             began = time.time()
             for saved in (project / 'isolated-saves', project / 'game/saves', project / 'shots'):
                 shutil.rmtree(saved, ignore_errors=True)
-            for name in ('results.json', 'progress.txt', 'test-error.txt', 'hang-traceback.txt'):
-                (project / name).unlink(missing_ok=True)
+            for left in ('results.json', 'progress.txt', 'test-error.txt', 'hang-traceback.txt'):
+                (project / left).unlink(missing_ok=True)
             (project / 'part.txt').write_text(part)
-            done = run_game(command, project, env, 'c1', timeout=300)
+            done = run_game(command, project, env, name, timeout=300)
             for shot in (project / 'shots').glob('*.png') if (project / 'shots').exists() else []:
                 shutil.copy2(shot, shots / shot.name)
             if done.returncode or not (project / 'results.json').exists():
-                failure_details(project, 'c1')
+                failure_details(project, name)
                 checks, pictures = [dict(name=part + ' runs to its end', ok=False, detail='the run stopped (exit {})'.format(done.returncode))], []
             else:
                 data = json.loads((project / 'results.json').read_text())
@@ -627,7 +634,7 @@ def main():
     print('{} of {} checks passed'.format(total - failed, total))
     if failed:
         raise SystemExit('{} check(s) failed'.format(failed))
-    print('All Stage 1 checks passed.')
+    print('All {} checks passed.'.format(stage))
 
 
 if __name__ == '__main__':
