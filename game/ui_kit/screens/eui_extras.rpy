@@ -333,7 +333,7 @@ screen eui_character_title(c, xsize, size=46):
         box_wrap True
         spacing 10
         box_wrap_spacing 10
-        use eui_tag(c["role"], EUI_PINK_2, EUI_ROSE_DEEP)
+        use eui_tag(c["role"], EUI_PINK_2, EUI_TAG_ROSE)
         use eui_tag(L("ch_year").format(year=c["year"]))
         transclude
 

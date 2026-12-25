@@ -322,7 +322,7 @@ screen eui_hub_quests_right(q, words):
                         box_wrap True
                         spacing 10
                         box_wrap_spacing 10
-                        use eui_tag(eui_hub_quest_kind(q), EUI_PINK_2, EUI_ROSE_DEEP)
+                        use eui_tag(eui_hub_quest_kind(q), EUI_PINK_2, EUI_TAG_ROSE)
                         if q["done"]:
                             use eui_tag(L("hub_done"), "#dcefe5", "#2c6a4c", "check")
                     null height 2
@@ -421,7 +421,7 @@ screen eui_hub_bag_right(chosen, words, large):
                         box_wrap_spacing 10
                         if eui_hub_item_kind(chosen[1]) != "other":
                             use eui_tag(L("hub_" + eui_hub_item_kind(chosen[1])))
-                        use eui_tag(L("hub_quantity").format(count=chosen[2]), EUI_PINK_2, EUI_ROSE_DEEP)
+                        use eui_tag(L("hub_quantity").format(count=chosen[2]), EUI_PINK_2, EUI_TAG_ROSE)
                     if chosen[1] in ELL_FISHING_SPECIES:
                         text eui_plain(ELL_FISHING_SPECIES[chosen[1]]["description"]) style "eui_body_text" xmaximum 720
                 elif not eui_hub_items():
@@ -600,7 +600,7 @@ screen eui_hub_map_right(home, places, chosen, now, adj, large):
             spacing 14
             use eui_hub_title(chosen["full"], 744)
             if eui_hub_place_words(chosen):
-                use eui_tag(eui_hub_place_words(chosen), EUI_PINK_2 if chosen["here"] else EUI_LAVENDER_2, EUI_ROSE_DEEP if chosen["here"] else EUI_PLUM_2)
+                use eui_tag(eui_hub_place_words(chosen), EUI_PINK_2 if chosen["here"] else EUI_LAVENDER_2, EUI_TAG_ROSE if chosen["here"] else EUI_PLUM_2)
             if chosen["state"] == "locked":
                 frame:
                     style "empty"

@@ -20,6 +20,7 @@ init -30 python:
     EUI_PINK_2 = "#f7d3dc"
     EUI_ROSE = "#c4567a"
     EUI_ROSE_DEEP = "#a33f62"
+    EUI_TAG_ROSE = "#8f3354"        # words on a pale pink tag: 5.5:1 (EUI_ROSE_DEEP has 4.4:1 there)
     EUI_COCOA = "#4a3631"
     EUI_MUTED = "#7a625a"
     EUI_LAVENDER = "#c8b6e2"
