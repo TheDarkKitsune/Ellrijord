@@ -537,6 +537,13 @@
    "sha256": "df9fa524a9534314f4c5dd90402d2e4dd07be3bd74dc8d8dd55882ee0ebe0698"
   },
   {
+   "path": "Map/house_blank.png",
+   "kind": "kit",
+   "source": "PNG_2x/Map/house_blank.png",
+   "note": "",
+   "sha256": "3d7b07199d5b7b5d870785463a18cb78ba6e8ec67d8dc2ca04c4749e6c26efd0"
+  },
+  {
    "path": "Map/player_marker.png",
    "kind": "kit",
    "source": "PNG_2x/Map/player_marker.png",

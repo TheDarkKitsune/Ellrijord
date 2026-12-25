@@ -55,6 +55,65 @@ screen eui_achievement_picture(a, state, size):
         else:
             add eui_icon("lock", int(size * 0.5), alpha=0.8) align (0.5, 0.5)
 
+## These two are shared by Achievements in Extras and the Player Hub (eui_hub.rpy).
+screen eui_achievement_details(a, state, xsize):
+    $ ac_name, ac_text = eui_achievement_words(a, state)
+    $ ac_bar = eui_achievement_bar(a, state)
+    fixed:
+        xysize (170, 170)
+        use eui_achievement_picture(a, state, 170)
+    text eui_plain(ac_name) style "eui_subheading_text" size eui_title_size(EUI_SIZE_SUBHEADING)
+    hbox:
+        spacing 12
+        if state == "unlocked":
+            use eui_tag(L("ach_unlocked"), "#dcefe5", "#2c6a4c", "check")
+        elif state == "later":
+            use eui_tag(L("coll_later"))
+        else:
+            use eui_tag(L("ach_locked"), EUI_PAPER_2, EUI_COCOA, "lock")
+    text eui_plain(ac_text) style "eui_body_text"
+    if ac_bar:
+        use eui_progress(ac_bar[0], ac_bar[1], xsize=xsize - 60)
+        text L("coll_of").format(count=ac_bar[0], total=ac_bar[1]) style "eui_accent_text"
+    if state == "unlocked" and eui_achievement_date(a):
+        text L("ach_date").format(date=eui_achievement_date(a)) style "eui_muted_text"
+
+screen eui_achievement_row(a, state, chosen, actions, xsize, button_id):
+    $ _name, _text = eui_achievement_words(a, state)
+    $ _bar = eui_achievement_bar(a, state)
+    $ _right = {"unlocked": eui_achievement_date(a) or L("ach_unlocked"), "later": L("coll_later")}.get(state) or ("%d / %d" % _bar if _bar else L("ach_locked"))
+    button:
+        style "eui_row_button"
+        id button_id
+        xsize xsize
+        yminimum 124
+        padding (24, 12)
+        action actions
+        selected chosen
+        default_focus chosen
+        alt eui_spoken(_name, _text, L("ach_unlocked") if state == "unlocked" else None, _right)
+        side "l c r":
+            spacing 20
+            xfill True
+            yalign 0.5
+            fixed:
+                xysize (84, 84)
+                yalign 0.5
+                use eui_achievement_picture(a, state, 84)
+            vbox:
+                yalign 0.5
+                yoffset eui_label_nudge(EUI_SIZE_SMALL)
+                spacing 2 - eui_line_extra(EUI_SIZE_BODY)
+                text eui_plain(_name) style "eui_row_button_text"
+                if not eui_settings_large():
+                    text eui_plain(_text) style "eui_muted_text"
+            hbox:
+                yalign 0.5
+                spacing 8
+                if state == "unlocked":
+                    add eui_icon("check_rose", 24) yalign 0.5
+                text _right style "eui_accent_text" size EUI_SIZE_CAPTION yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+
 screen achievement_gallery():
     tag menu
     modal True
@@ -64,7 +123,6 @@ screen achievement_gallery():
     default ac_adj = ui.adjustment()
     default ac_words = ui.adjustment()
     $ ac_back = eui_extras_back()
-    $ ac_large = eui_settings_large()
     $ ac_items = eui_achievements(ac_show)
     $ ac_now = next((p for p in ac_items if p[0].id == ac_id), ac_items[0] if ac_items else None)
     $ ac_have, ac_all = eui_achievement_count()
@@ -90,26 +148,7 @@ screen achievement_gallery():
                     xsize 620
                     spacing 12
                     if ac_now:
-                        $ ac_name, ac_text = eui_achievement_words(*ac_now)
-                        $ ac_bar = eui_achievement_bar(*ac_now)
-                        fixed:
-                            xysize (170, 170)
-                            use eui_achievement_picture(ac_now[0], ac_now[1], 170)
-                        text eui_plain(ac_name) style "eui_subheading_text" size eui_title_size(EUI_SIZE_SUBHEADING)
-                        hbox:
-                            spacing 12
-                            if ac_now[1] == "unlocked":
-                                use eui_tag(L("ach_unlocked"), "#dcefe5", "#2c6a4c", "check")
-                            elif ac_now[1] == "later":
-                                use eui_tag(L("coll_later"))
-                            else:
-                                use eui_tag(L("ach_locked"), EUI_PAPER_2, EUI_COCOA, "lock")
-                        text eui_plain(ac_text) style "eui_body_text"
-                        if ac_bar:
-                            use eui_progress(ac_bar[0], ac_bar[1], xsize=560)
-                            text L("coll_of").format(count=ac_bar[0], total=ac_bar[1]) style "eui_accent_text"
-                        if ac_now[1] == "unlocked" and eui_achievement_date(ac_now[0]):
-                            text L("ach_date").format(date=eui_achievement_date(ac_now[0])) style "eui_muted_text"
+                        use eui_achievement_details(ac_now[0], ac_now[1], 620)
             if config.developer:
                 # Never in a game players get.
                 use eui_button("Developer: all %d definitions" % Achievement.num_total(), ShowMenu("achievement_gallery_legacy"), size="sm", button_id="ac_dev")
@@ -138,40 +177,7 @@ screen achievement_gallery():
                                 align (0.5, 0.0)
                                 use eui_empty_state("ribbon", L("ach_none_" + ac_show), None, xsize=800)
                     for _a, _state in ac_items:
-                        $ _name, _text = eui_achievement_words(_a, _state)
-                        $ _bar = eui_achievement_bar(_a, _state)
-                        $ _right = {"unlocked": eui_achievement_date(_a) or L("ach_unlocked"), "later": L("coll_later")}.get(_state) or ("%d / %d" % _bar if _bar else L("ach_locked"))
-                        button:
-                            style "eui_row_button"
-                            id ("ac_" + _a.id)
-                            xsize 1015
-                            yminimum 124
-                            padding (24, 12)
-                            action [SetScreenVariable("ac_id", _a.id), Function(ac_words.change, 0)]
-                            selected _a is ac_now[0]
-                            default_focus _a is ac_now[0]
-                            alt eui_spoken(_name, _text, L("ach_unlocked") if _state == "unlocked" else None, _right)
-                            side "l c r":
-                                spacing 20
-                                xfill True
-                                yalign 0.5
-                                fixed:
-                                    xysize (84, 84)
-                                    yalign 0.5
-                                    use eui_achievement_picture(_a, _state, 84)
-                                vbox:
-                                    yalign 0.5
-                                    yoffset eui_label_nudge(EUI_SIZE_SMALL)
-                                    spacing 2 - eui_line_extra(EUI_SIZE_BODY)
-                                    text eui_plain(_name) style "eui_row_button_text"
-                                    if not ac_large:
-                                        text eui_plain(_text) style "eui_muted_text"
-                                hbox:
-                                    yalign 0.5
-                                    spacing 8
-                                    if _state == "unlocked":
-                                        add eui_icon("check_rose", 24) yalign 0.5
-                                    text _right style "eui_accent_text" size EUI_SIZE_CAPTION yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+                        use eui_achievement_row(_a, _state, _a is ac_now[0], [SetScreenVariable("ac_id", _a.id), Function(ac_words.change, 0)], 1015, "ac_" + _a.id)
     add eui_ach_keys
 
 ################################################################################

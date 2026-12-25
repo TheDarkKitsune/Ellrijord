@@ -157,31 +157,107 @@ screen extra_menu():
 ## Collections
 ################################################################################
 
-screen eui_collection_cell(name, small, full, number):
+## Shared by Collections in Extras and the Player Hub (eui_hub.rpy).
+screen eui_collection_cell(name, small, full, number, size=(212, 196)):
     if name is None:
         frame:
             style "empty"
             background eui_frame("hint")
-            xysize (212, 196)
+            xysize size
             padding (10, 12)
             fixed:
-                add eui_icon("lock", 44, alpha=0.75) xalign 0.5 ypos 40
-                text L("coll_missing") style "eui_caption_text" size eui_title_size(EUI_SIZE_CAPTION) xalign 0.5 yalign 1.0 yoffset (2 * eui_label_nudge(EUI_SIZE_CAPTION))
+                add eui_icon("lock", 44, alpha=0.75) xalign 0.5 ypos (40 if size[1] > 180 else 14)
+                text L("coll_missing") style "eui_caption_text" size eui_word_size(L("coll_missing"), "eui_caption_text", eui_title_size(EUI_SIZE_CAPTION), size[0] - 20) text_align 0.5 xalign 0.5 yalign 1.0 yoffset (2 * eui_label_nudge(EUI_SIZE_CAPTION))
     else:
         button:
             style "eui_card_button"
-            xysize (212, 196)
+            xysize size
             padding (10, 12)
             action (Show("extra_gallery_lightbox", image_path=full, image_list=[full], image_index=0, titles=[name], category=L("coll_one")) if full and renpy.loadable(full) else NullAction())
             alt name
             at eui_lift
             fixed:
                 if small and renpy.loadable(small):
-                    $ cc_size = (192, 112 if eui_settings_large() else 128)
+                    $ cc_size = (size[0] - 20, size[1] - (84 if eui_settings_large() else 68))
                     add eui_small_picture(small, cc_size) xysize cc_size
                 else:
                     add eui_icon("sparkle", 64) xalign 0.5 ypos 34
-                text eui_plain(name) style "eui_label_text" size eui_fit_size(eui_plain(name), "eui_label_text", EUI_SIZE_CAPTION, 188) xalign 0.5 yalign 1.0 yoffset (2 * eui_label_nudge(EUI_SIZE_CAPTION))
+                text eui_plain(name) style "eui_label_text" size eui_fit_size(eui_plain(name), "eui_label_text", EUI_SIZE_CAPTION, size[0] - 24) xalign 0.5 yalign 1.0 yoffset (2 * eui_label_nudge(EUI_SIZE_CAPTION))
+
+## A collection in the list on the left.
+screen eui_collection_button(c, chosen, actions, xsize, button_id, ysize=118):
+    button:
+        style "eui_card_button"
+        id button_id
+        xysize (xsize, ysize)
+        padding (14, 8)
+        action actions
+        selected chosen
+        default_focus chosen
+        alt eui_spoken(c["name"], L("coll_later") if c["later"] else L("coll_of").format(count=c["found_count"], total=c["total_count"]))
+        hbox:
+            spacing 16
+            yalign 0.5
+            fixed:
+                xysize (64, 64)
+                yalign 0.5
+                use eui_badge(EUI_COLLECTION_ICONS[c["id"]][0], 64, EUI_COLLECTION_ICONS[c["id"]][1])
+            vbox:
+                yalign 0.5
+                yoffset (eui_label_nudge(EUI_SIZE_CAPTION) if c["later"] else 0)
+                spacing 6 - eui_line_extra(EUI_SIZE_BODY)
+                text c["name"] style "eui_card_button_text" size eui_fit_size(c["name"], "eui_card_button_text", EUI_SIZE_BODY, xsize - 114)
+                if c["later"]:
+                    text L("coll_later") style "eui_muted_text" size EUI_SIZE_CAPTION
+                else:
+                    hbox:
+                        spacing 16
+                        fixed:
+                            xysize (xsize - 234, 12)
+                            yalign 0.5
+                            use eui_progress(c["found_count"], c["total_count"], xsize=xsize - 234)
+                        text "%d / %d" % (c["found_count"], c["total_count"]) style "eui_accent_text" size EUI_SIZE_CAPTION yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+
+## The chosen collection: its name, how much of it was found, and a cell for each piece. room: the width of the page.
+screen eui_collection_view(c, vp_id, adj, room, cell=(212, 196), gap=18, columns=5, line=None):
+    $ cv_entries = eui_collection_entries(c)
+    $ cv_cells = cv_entries + [(None, None, None)] * max(0, c["total_count"] - len(cv_entries))
+    $ cv_count = None if c["later"] else L("coll_of").format(count=c["found_count"], total=c["total_count"])
+    $ cv_beside = cv_count and eui_text_size(cv_count, "eui_accent_text")[0] + eui_text_size(c["name"], "eui_subheading_text")[0] / max(1.0, _preferences.font_size / 1.25) + 90 <= room
+    side "t c":
+        spacing 14
+        vbox:
+            spacing 12
+            side "c r":
+                xsize room
+                xfill True
+                hbox:
+                    spacing 16
+                    add eui_icon(EUI_COLLECTION_ICONS[c["id"]][0], 48) yalign 0.5
+                    text c["name"] style "eui_subheading_text" size eui_fit_size(c["name"], "eui_subheading_text", eui_title_size(EUI_SIZE_SUBHEADING), room - 70) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_SUBHEADING)
+                if cv_beside:
+                    text cv_count style "eui_accent_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
+                else:
+                    null
+            if cv_count and not cv_beside:
+                text cv_count style "eui_accent_text"
+            if line:
+                text line style "eui_muted_text" xmaximum room
+            add eui_line() xysize (room, 1)
+        if c["later"]:
+            fixed:
+                vbox:
+                    align (0.5, 0.4)
+                    use eui_empty_state(EUI_COLLECTION_ICONS[c["id"]][0], L("coll_later"), L("coll_later_body"), xsize=min(900, room))
+        else:
+            use eui_list(vp_id, adj):
+                vbox:
+                    spacing gap
+                    for _row in range(0, len(cv_cells), columns):
+                        hbox:
+                            spacing gap
+                            for _i, (_name, _small, _full) in enumerate(cv_cells[_row:_row + columns]):
+                                use eui_collection_cell(_name, _small, _full, _row + _i, cell)
 
 screen extra_collections():
     tag menu
@@ -193,8 +269,6 @@ screen extra_collections():
     $ cl_back = eui_extras_back()
     $ cl_all = eui_collections()
     $ cl_now = next((c for c in cl_all if c["id"] == cl_id), cl_all[0])
-    $ cl_entries = eui_collection_entries(cl_now)
-    $ cl_cells = cl_entries + [(None, None, None)] * max(0, cl_now["total_count"] - len(cl_entries))
 
     use eui_page(L("ex_coll"), "paw", cl_back[0], cl_back[1], back_id="cl_back")
 
@@ -214,78 +288,64 @@ screen extra_collections():
                 vbox:
                     spacing 12
                     for _c in cl_all:
-                        button:
-                            style "eui_card_button"
-                            id ("cl_" + _c["id"])
-                            xysize (504, 118)
-                            padding (14, 8)
-                            action [SetScreenVariable("cl_id", _c["id"]), Function(cl_adj.change, 0)]
-                            selected _c["id"] == cl_now["id"]
-                            default_focus _c["id"] == cl_now["id"]
-                            alt eui_spoken(_c["name"], L("coll_later") if _c["later"] else L("coll_of").format(count=_c["found_count"], total=_c["total_count"]))
-                            hbox:
-                                spacing 16
-                                yalign 0.5
-                                fixed:
-                                    xysize (64, 64)
-                                    yalign 0.5
-                                    use eui_badge(EUI_COLLECTION_ICONS[_c["id"]][0], 64, EUI_COLLECTION_ICONS[_c["id"]][1])
-                                vbox:
-                                    yalign 0.5
-                                    yoffset (eui_label_nudge(EUI_SIZE_CAPTION) if _c["later"] else 0)
-                                    spacing 6 - eui_line_extra(EUI_SIZE_BODY)
-                                    text _c["name"] style "eui_card_button_text" size eui_fit_size(_c["name"], "eui_card_button_text", EUI_SIZE_BODY, 390)
-                                    if _c["later"]:
-                                        text L("coll_later") style "eui_muted_text" size EUI_SIZE_CAPTION
-                                    else:
-                                        hbox:
-                                            spacing 16
-                                            fixed:
-                                                xysize (270, 12)
-                                                yalign 0.5
-                                                use eui_progress(_c["found_count"], _c["total_count"], xsize=270)
-                                            text "%d / %d" % (_c["found_count"], _c["total_count"]) style "eui_accent_text" size EUI_SIZE_CAPTION yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
+                        use eui_collection_button(_c, _c["id"] == cl_now["id"], [SetScreenVariable("cl_id", _c["id"]), Function(cl_adj.change, 0)], 504, "cl_" + _c["id"])
 
     frame:
         style "eui_frame"
         pos (638, 155)
         xysize (1215, 860)
         padding (30, 26, 14, 20)
-        side "t c":
-            spacing 14
-            vbox:
-                spacing 12
-                side "c r":
-                    xsize 1155
-                    xfill True
-                    hbox:
-                        spacing 16
-                        add eui_icon(EUI_COLLECTION_ICONS[cl_now["id"]][0], 48) yalign 0.5
-                        text cl_now["name"] style "eui_subheading_text" size eui_title_size(EUI_SIZE_SUBHEADING) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_SUBHEADING)
-                    if not cl_now["later"]:
-                        text L("coll_of").format(count=cl_now["found_count"], total=cl_now["total_count"]) style "eui_accent_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
-                    else:
-                        null
-                add eui_line() xysize (1155, 1)
-            if cl_now["later"]:
-                fixed:
-                    vbox:
-                        align (0.5, 0.4)
-                        use eui_empty_state(EUI_COLLECTION_ICONS[cl_now["id"]][0], L("coll_later"), L("coll_later_body"), xsize=900)
-            else:
-                use eui_list("cl_view", cl_adj):
-                    vbox:
-                        spacing 18
-                        for _row in range(0, len(cl_cells), 5):
-                            hbox:
-                                spacing 18
-                                for _i, (_name, _small, _full) in enumerate(cl_cells[_row:_row + 5]):
-                                    use eui_collection_cell(_name, _small, _full, _row + _i)
+        use eui_collection_view(cl_now, "cl_view", cl_adj, 1155)
     add eui_coll_keys
 
 ################################################################################
 ## Characters
 ################################################################################
+
+## These three are shared by Characters in Extras and the Player Hub (eui_hub.rpy).
+screen eui_character_button(c, chosen, actions, xsize, button_id):
+    button:
+        style "eui_row_button"
+        id button_id
+        xsize xsize
+        yminimum 118
+        padding (22, 12)
+        action actions
+        selected chosen
+        default_focus chosen
+        alt eui_spoken(c["name"], c["role"])
+        hbox:
+            spacing 20
+            yalign 0.5
+            add Transform(EUI_CHARACTER_PORTRAITS.get(c["id"], c["portrait"]), xysize=(88, 88), fit="contain") yalign 0.5
+            vbox:
+                yalign 0.5
+                yoffset eui_label_nudge(EUI_SIZE_SMALL)
+                spacing 2 - eui_line_extra(EUI_SIZE_BODY)
+                # A name the player typed: it can be long, and is shown as it is.
+                text eui_plain(c["name"]) style "eui_row_button_text" size eui_fit_size(eui_plain(c["name"]), "eui_row_button_text", EUI_SIZE_BODY, xsize - 170)
+                text c["role"] style "eui_muted_text"
+
+screen eui_character_title(c, xsize, size=46):
+    text eui_plain(c["name"]) style "eui_title_text" size eui_fit_size(eui_plain(c["name"]), "eui_title_text", eui_title_size(size), xsize - 25)
+    hbox:
+        xmaximum xsize
+        box_wrap True
+        spacing 10
+        box_wrap_spacing 10
+        use eui_tag(c["role"], EUI_PINK_2, EUI_ROSE_DEEP)
+        use eui_tag(L("ch_year").format(year=c["year"]))
+        transclude
+
+screen eui_character_traits(c, xsize):
+    text L("ch_traits") style "eui_accent_text"
+    hbox:
+        xmaximum xsize
+        box_wrap True
+        spacing 10
+        box_wrap_spacing 10
+        for _t in c["traits"]:
+            use eui_tag(_t, "#fdf1ea", EUI_COCOA)
 
 screen extra_characters():
     tag menu
@@ -313,27 +373,7 @@ screen extra_characters():
                 vbox:
                     spacing 10
                     for _c in ch_all:
-                        button:
-                            style "eui_row_button"
-                            id ("ch_" + _c["id"])
-                            xsize 620
-                            yminimum 118
-                            padding (22, 12)
-                            action [SetScreenVariable("ch_id", _c["id"]), Function(ch_words.change, 0)]
-                            selected _c["id"] == ch_now["id"]
-                            default_focus _c["id"] == ch_now["id"]
-                            alt eui_spoken(_c["name"], _c["role"])
-                            hbox:
-                                spacing 20
-                                yalign 0.5
-                                add Transform(EUI_CHARACTER_PORTRAITS.get(_c["id"], _c["portrait"]), xysize=(88, 88), fit="contain") yalign 0.5
-                                vbox:
-                                    yalign 0.5
-                                    yoffset eui_label_nudge(EUI_SIZE_SMALL)
-                                    spacing 2 - eui_line_extra(EUI_SIZE_BODY)
-                                    # A name the player typed: it can be long, and is shown as it is.
-                                    text eui_plain(_c["name"]) style "eui_row_button_text" size eui_fit_size(eui_plain(_c["name"]), "eui_row_button_text", EUI_SIZE_BODY, 450)
-                                    text _c["role"] style "eui_muted_text"
+                        use eui_character_button(_c, _c["id"] == ch_now["id"], [SetScreenVariable("ch_id", _c["id"]), Function(ch_words.change, 0)], 620, "ch_" + _c["id"])
 
     frame:
         style "eui_frame"
@@ -354,22 +394,8 @@ screen extra_characters():
                 vbox:
                     xsize 985
                     spacing 14
-                    text eui_plain(ch_now["name"]) style "eui_title_text" size eui_fit_size(eui_plain(ch_now["name"]), "eui_title_text", eui_title_size(46), 960)
-                    hbox:
-                        xmaximum 985
-                        box_wrap True
-                        spacing 10
-                        box_wrap_spacing 10
-                        use eui_tag(ch_now["role"], EUI_PINK_2, EUI_ROSE_DEEP)
-                        use eui_tag(L("ch_year").format(year=ch_now["year"]))
+                    use eui_character_title(ch_now, 985)
                     text ch_now["overview"] style "eui_body_text" substitute False
                     add eui_line() xysize (985, 1)
-                    text L("ch_traits") style "eui_accent_text"
-                    hbox:
-                        xmaximum 985
-                        box_wrap True
-                        spacing 10
-                        box_wrap_spacing 10
-                        for _t in ch_now["traits"]:
-                            use eui_tag(_t, "#fdf1ea", EUI_COCOA)
+                    use eui_character_traits(ch_now, 985)
     add eui_char_keys

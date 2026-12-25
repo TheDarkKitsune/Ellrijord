@@ -357,7 +357,8 @@
         if collectible_id == "plushies":
             found_ids = sorted(unlock_set("plushies_found"))
         else:
-            found_ids = sorted(unlock_set("picture_frames_found"))
+            # Each set its own finds: the others used to show the frames, without a picture, which stopped the game (bug #84).
+            found_ids = sorted(unlock_set(collectible_id + "_found"))
 
         previews = []
 
@@ -760,7 +761,7 @@ style inv_char_heart is text:
     size 24
     color "#ff92ba"
 
-screen inventory_character_detail(character=None):
+screen inventory_character_detail_legacy(character=None):
 
     modal True
     zorder 200
@@ -783,8 +784,8 @@ screen inventory_character_detail(character=None):
 
         add Solid("#04030ddd")
 
-        key "game_menu" action Hide("inventory_character_detail")
-        key "dismiss" action Hide("inventory_character_detail")
+        key "game_menu" action Hide("inventory_character_detail_legacy")
+        key "dismiss" action Hide("inventory_character_detail_legacy")
 
         fixed:
             xfill True
@@ -1137,10 +1138,11 @@ screen inventory_character_detail(character=None):
                                     xalign 0.5
                                     spacing 20
 
-                                    use ui_png_button(_("Back"), Hide("inventory_character_detail"), xsize=290, ysize=62, text_style="ui_btn_text_small")
+                                    use ui_png_button(_("Back"), Hide("inventory_character_detail_legacy"), xsize=290, ysize=62, text_style="ui_btn_text_small")
 
 
-screen inventory_menu():
+## The Player Hub is in ui_kit/screens/eui_hub.rpy (Phase C). This is the old one; nothing opens it. Its data above is in use.
+screen inventory_menu_legacy():
 
     tag menu
 
@@ -1987,7 +1989,7 @@ screen inventory_menu():
                                                             style "inv_card_button"
                                                             xsize 1060
                                                             ysize 150
-                                                            action Show("inventory_character_detail", character=ch)
+                                                            action Show("inventory_character_detail_legacy", character=ch)
 
                                                             fixed:
                                                                 xsize 1060

@@ -7,11 +7,14 @@
 ##   eui_pill_look    a round button that is only drawn, for a card that is one large button
 ##   eui_picture_box  a picture on a dark field: whole, or filling the field
 
+define EUI_SCENE_TINT = "#2b2036c4"
+
 init -15 python:
 
     def eui_picture(path, size, fit="contain"):
-        """The picture at `path` inside (w, h), or None when the game doesn't have it. fit "cover" fills the whole of it."""
-        if not path or not renpy.loadable(path):
+        """The picture at `path` inside (w, h), or None when the game doesn't have it. fit "cover" fills the whole of it.
+        path can also be a displayable."""
+        if not path or (isinstance(path, str) and not renpy.loadable(path)):
             return None
         return Transform(path, xysize=size, fit=fit, align=(0.5, 0.5))
 
@@ -46,12 +49,17 @@ init -1 python:
                 renpy.restart_interaction()
             return super(EuiDetailsWatch, self).event(ev, x, y, st)
 
-screen eui_page(title, icon, back_label, back_action, back_id="page_back"):
+## scene: a picture to stand behind the page, out of focus, instead of the observatory.
+screen eui_page(title, icon, back_label, back_action, back_id="page_back", scene=None, back_kind="normal"):
     # The main menu's "Now playing" note would sit over the title. From there this screen replaces the menu.
     on "show" action Hide("eui_now_playing")
     on "replace" action Hide("eui_now_playing")
-    use eui_backdrop()
-    use eui_chrome(title, icon, back_label, back_action, back_id=back_id)
+    if scene:
+        add Transform(scene, xysize=(1920, 1080), fit="cover", blur=26)
+        add EuiContrast(Solid(EUI_SCENE_TINT), Solid(EUI_HC_BACKDROP))
+    else:
+        use eui_backdrop()
+    use eui_chrome(title, icon, back_label, back_action, back_id=back_id, back_kind=back_kind)
     key "game_menu" action back_action
     key pad_config.get_event("cancel") action back_action
 

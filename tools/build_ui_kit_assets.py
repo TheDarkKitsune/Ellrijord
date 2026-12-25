@@ -62,7 +62,7 @@ CURATED = {
     'Loading': ['bar', 'bar_fill'],
     'Interaction': ['keyboard_key', 'keyboard_key_wide'],
     'Collectibles': ['dot_collected', 'dot_empty'],
-    'Map': ['player_marker'],
+    'Map': ['house_blank', 'player_marker'],
     'Icons': None,  # every icon
 }
 

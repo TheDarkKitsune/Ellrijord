@@ -31,6 +31,12 @@ init -15 python:
 
     # ------------------------------------------------------------------ what a new save notes about itself
 
+    def eui_story_dlc():
+        """The DLC that is being played ("summer_festival"), or None."""
+        node = renpy.game.script.namemap.get(renpy.game.contexts[0].current)
+        path = str(node.filename).replace("\\", "/") if node is not None else ""
+        return _eui_re.sub(r"_dlc$", "", path.rsplit("/", 1)[-1].split(".")[0]) if "dlc_scripts/" in path else None
+
     def eui_save_note(data):
         """config.save_json_callbacks: a few plain facts for the save's card. A save must never fail because of them."""
         try:
@@ -38,10 +44,9 @@ init -15 python:
                         name=eui_name_clean(store.mc_first_name))
             if note["day"] >= 2 and store.ell_world_location in ELL_WORLD_LOCATIONS:
                 note["place"] = str(store.ell_world_location)
-            context = renpy.game.contexts[0]
-            node = renpy.game.script.namemap.get(context.current)
-            if node is not None and "dlc_scripts/" in str(node.filename).replace("\\", "/"):
-                note["dlc"] = _eui_re.sub(r"_dlc$", "", str(node.filename).replace("\\", "/").rsplit("/", 1)[-1].split(".")[0])
+            dlc = eui_story_dlc()
+            if dlc:
+                note["dlc"] = dlc
             data["ell"] = note
         except Exception:
             data.pop("ell", None)
