@@ -1,3 +1,6 @@
+# UI Pass 2 Phase C, Stage 3: the game shows the new free roam screens (ui_kit/screens/eui_world.rpy). These are the old ones,
+# kept until Stage 5 decides about old screens.
+
 style ell_world_text is inv_body_text:
     size 23
     outlines [(1, "#000000bb", 0, 0)]
@@ -24,7 +27,7 @@ screen ell_world_outline(rect):
         add Solid("#ffe69c") xpos (w - 4) xsize 4 ysize h
 
 
-screen ell_world_room():
+screen ell_world_room_legacy():
     tag room
     zorder 250
     modal True
@@ -185,7 +188,7 @@ screen ell_world_room():
             text _world_tip style "ell_world_text" size 18
 
     if ell_world_tutorial_active:
-        use ell_world_tutorial
+        use ell_world_tutorial_legacy
 
 
 style ell_world_action_text is ui_btn_text_small:
@@ -193,7 +196,7 @@ style ell_world_action_text is ui_btn_text_small:
     kerning 0
 
 
-screen ell_world_tutorial():
+screen ell_world_tutorial_legacy():
     $ _key, _message = ELL_WORLD_TUTORIAL[ell_world_tutorial_step]
     $ _targets = {"map": (1126, 22, 198, 84), "inventory": (1764, 12, 130, 130), "pc": (160, 790, 470, 250), "time": (24, 22, 478, 113), "door": (35, 260, 340, 510)}
     if _key in _targets:
@@ -227,7 +230,7 @@ screen ell_world_tutorial():
                     use ui_png_button("Skip tutorial", Return(("tutorial_skip", None)), xsize=250, ysize=50, text_style="ui_btn_text_small", button_id="world_tutorial_skip")
 
 
-screen ell_world_map(tutorial=False):
+screen ell_world_map_legacy(tutorial=False):
     modal True
     zorder 250
     tag world_map
@@ -271,7 +274,7 @@ screen ell_world_map(tutorial=False):
         use ui_png_button("Back", Return("cancel"), xsize=270, ysize=65, text_style="ui_btn_text_small", button_id="world_map_back")
 
 
-screen ell_world_wait():
+screen ell_world_wait_legacy():
     modal True
     zorder 250
     key "game_menu" action Return("cancel")
@@ -291,7 +294,7 @@ screen ell_world_wait():
             use ui_png_button("Back", Return("cancel"), xsize=610, ysize=60, text_style="ui_btn_text_small", button_id="world_wait_back")
 
 
-screen ell_world_help():
+screen ell_world_help_legacy():
     modal True
     zorder 250
     key "game_menu" action Return("cancel")
