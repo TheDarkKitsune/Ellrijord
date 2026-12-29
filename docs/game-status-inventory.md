@@ -91,8 +91,8 @@ school renders listed above. Some absent bedroom-object paths have valid
 
 ### Collectibles, galleries, and achievements
 
-- [ ] **Complete the collectible hunt** — the quest/achievement targets are 25
-  plushies and 25 picture frames, but only one plushie and one picture frame
+- [ ] **Complete the collectible hunt** — the quest/achievement targets are 15
+  plushies and 15 picture frames (decided 2026-12-29), but only one plushie and one picture frame
   asset/location are currently supplied and implemented. Add the remaining
   assets, placements, unlocks, and quest progression.
 - [ ] **Populate the character/gameplay/extra galleries** — their configured

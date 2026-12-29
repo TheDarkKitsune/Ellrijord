@@ -54,8 +54,16 @@ init -2 python:
         for item in ell_inventory_collectible_items():
             name = L("coll_" + item["id"])
             rv.append(dict(item, name=name if name != "coll_" + item["id"] else item["title"],
-                           later=item["id"] in EUI_COLLECTIONS_LATER and not item["found_count"]))
+                           later=item["id"] in EUI_COLLECTIONS_LATER and not item["found_count"],
+                           available=ell_collectibles_available(item["id"], unlock_set(EUI_COLLECTION_DATA[item["id"]]) if item["id"] in EUI_COLLECTION_DATA else ())))
         return rv
+
+    def eui_collection_note(collection):
+        """Says how much of a set is in the game already, for a set, its quest and its achievement. None once all of it is."""
+        c = next((c for c in eui_collections() if c["id"] == collection), None)
+        if not c or c["later"] or c["available"] >= c["total_count"]:
+            return None
+        return L("coll_available").format(count=c["available"], total=c["total_count"])
 
     def eui_collection_entries(coll):
         """[(name, small picture, large picture)] of what was found, in a fixed order."""
@@ -158,16 +166,18 @@ screen extra_menu():
 ################################################################################
 
 ## Shared by Collections in Extras and the Player Hub (eui_hub.rpy).
-screen eui_collection_cell(name, small, full, number, size=(212, 196)):
+## A piece without a name wasn't found yet; planned: it isn't in the game yet.
+screen eui_collection_cell(name, small, full, number, size=(212, 196), planned=False):
     if name is None:
+        $ cc_words = L("coll_later" if planned else "coll_missing")
         frame:
             style "empty"
             background eui_frame("hint")
             xysize size
             padding (10, 12)
             fixed:
-                add eui_icon("lock", 44, alpha=0.75) xalign 0.5 ypos (40 if size[1] > 180 else 14)
-                text L("coll_missing") style "eui_caption_text" size eui_word_size(L("coll_missing"), "eui_caption_text", eui_title_size(EUI_SIZE_CAPTION), size[0] - 20) text_align 0.5 xalign 0.5 yalign 1.0 yoffset (2 * eui_label_nudge(EUI_SIZE_CAPTION))
+                add eui_icon("moon" if planned else "lock", 44, alpha=0.75) xalign 0.5 ypos (40 if size[1] > 180 else 14)
+                text cc_words style "eui_caption_text" size eui_word_size(cc_words, "eui_caption_text", eui_title_size(EUI_SIZE_CAPTION), size[0] - 20) text_align 0.5 xalign 0.5 yalign 1.0 yoffset (2 * eui_label_nudge(EUI_SIZE_CAPTION))
     else:
         button:
             style "eui_card_button"
@@ -223,6 +233,7 @@ screen eui_collection_view(c, vp_id, adj, room, cell=(212, 196), gap=18, columns
     $ cv_entries = eui_collection_entries(c)
     $ cv_cells = cv_entries + [(None, None, None)] * max(0, c["total_count"] - len(cv_entries))
     $ cv_count = None if c["later"] else L("coll_of").format(count=c["found_count"], total=c["total_count"])
+    $ cv_note = eui_collection_note(c["id"])
     $ cv_beside = cv_count and eui_text_size(cv_count, "eui_accent_text")[0] + eui_text_size(c["name"], "eui_subheading_text")[0] / max(1.0, _preferences.font_size / 1.25) + 90 <= room
     side "t c":
         spacing 14
@@ -243,6 +254,8 @@ screen eui_collection_view(c, vp_id, adj, room, cell=(212, 196), gap=18, columns
                 text cv_count style "eui_accent_text"
             if line:
                 text line style "eui_muted_text" xmaximum room
+            if cv_note:
+                text cv_note style "eui_muted_text" xmaximum room
             add eui_line() xysize (room, 1)
         if c["later"]:
             fixed:
@@ -257,7 +270,7 @@ screen eui_collection_view(c, vp_id, adj, room, cell=(212, 196), gap=18, columns
                         hbox:
                             spacing gap
                             for _i, (_name, _small, _full) in enumerate(cv_cells[_row:_row + columns]):
-                                use eui_collection_cell(_name, _small, _full, _row + _i, cell)
+                                use eui_collection_cell(_name, _small, _full, _row + _i, cell, planned=_row + _i >= c["available"])
 
 screen extra_collections():
     tag menu

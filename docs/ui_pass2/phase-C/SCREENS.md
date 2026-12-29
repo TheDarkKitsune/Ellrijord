@@ -40,7 +40,7 @@ popup, music room, DLC library, Secrets Vault. New there: Collections and Charac
 | C8 | Player Hub: Overview (new) | yes | `inventory_menu` | room, dialogue portrait, pause menu | **done in Stage 2** |
 | C8 | Player Hub: Quests | yes | `inventory_menu(tab="quests")` | Player Hub | **done in Stage 2** |
 | C8 | Player Hub: Inventory | yes | `inventory_menu(tab="inventory")` | Player Hub | **done in Stage 2** |
-| C8 | Player Hub: Collectibles | yes | `inventory_menu(tab="collectibles")` | Player Hub | **done in Stage 2**; totals on hold (decision 12) |
+| C8 | Player Hub: Collectibles | yes | `inventory_menu(tab="collectibles")` | Player Hub | **done in Stage 2**; 15 per set (decision 12, 2026-12-29) |
 | C8 | Player Hub: Characters, with the details of each | yes | `inventory_menu(tab="characters")` | Player Hub | **done in Stage 2** |
 | C8 | Player Hub: Achievements | yes | `inventory_menu(tab="achievements")` | Player Hub | **done in Stage 2** |
 | C8 | Player Hub: Map (new) | yes | `inventory_menu(tab="map")` | Player Hub | **done in Stage 2** |

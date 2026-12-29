@@ -672,6 +672,7 @@ init -1 python:
         "coll_one": "Treasure",
         "coll_missing": "Not found yet",
         "coll_later": "Coming later",
+        "coll_available": "Available in this version: {count} of {total} planned.",
         "coll_later_body": "There is nothing to find in this collection yet.",
         "coll_plushies": "Tsuki's Plushies",
         "coll_picture_frames": "Picture Frames",

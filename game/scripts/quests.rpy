@@ -3,20 +3,35 @@ default ell_completed_quests = set()
 default ell_quest_progress = {}
 
 init -5 python:
+    # How many pieces a finished set is planned to have (the owner's decision 12), for every set.
+    ELL_COLLECTIBLES_PLANNED = 15
+    # The pieces that can be found in the game today. Add the id of a new one here when it gets its place in the story.
+    ELL_COLLECTIBLES_AVAILABLE = {
+        "plushies": ("cat_plush_1",),
+        "picture_frames": ("picture1",),
+    }
+
+    def ell_collectibles_available(collection, found=()):
+        """How many pieces of a set are in the game now. What was already found always counts."""
+        return min(ELL_COLLECTIBLES_PLANNED, len(set(ELL_COLLECTIBLES_AVAILABLE.get(collection, ())) | set(found)))
+
+    # The id picture_frames_25 is stored in saves and stays, though a set has 15 pieces.
     ELL_QUESTS = {
         "tsuki_lost_plushies": {
             "title": "Tsuki's Lost Plushies",
             "giver": "Tsuki",
-            "description": "Find all 25 of Tsuki's missing plushies scattered around the world.",
-            "target": 25,
+            "description": "Find all 15 of Tsuki's missing plushies scattered around the world.",
+            "target": ELL_COLLECTIBLES_PLANNED,
             "kind": "collection",
+            "collection": "plushies",
         },
         "picture_frames_25": {
             "title": "Picture Frame Collection",
             "giver": "Unknown",
-            "description": "Discover all 25 hidden picture frames.",
-            "target": 25,
+            "description": "Discover all 15 hidden picture frames.",
+            "target": ELL_COLLECTIBLES_PLANNED,
             "kind": "collection",
+            "collection": "picture_frames",
         },
         "first_day_settle_in": {
             "title": "First Day, First Steps",
@@ -95,5 +110,6 @@ init -5 python:
         if "tsuki_lost_plushies" in set(getattr(renpy.store, "ell_active_quests", set())) or "tsuki_lost_plushies" in set(getattr(renpy.store, "ell_completed_quests", set())):
             ell_set_quest_progress("tsuki_lost_plushies", plushies_found)
 
-        if "picture_frames_25" in set(getattr(renpy.store, "ell_active_quests", set())) or "picture_frames_25" in set(getattr(renpy.store, "ell_completed_quests", set())):
+        # A frame starts this quest. Frames are remembered for all playthroughs, so one found before starts it too (bug #85).
+        if picture_frames_found or "picture_frames_25" in set(getattr(renpy.store, "ell_active_quests", set())) or "picture_frames_25" in set(getattr(renpy.store, "ell_completed_quests", set())):
             ell_set_quest_progress("picture_frames_25", picture_frames_found)

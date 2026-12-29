@@ -124,7 +124,7 @@ Controller fixes need a physical controller to confirm; see `docs/ui_pass2/phase
 | 82 | Free roam, PC, minigames, Player Hub, music room, popups | The interface is only in English, whatever language is chosen. | Medium | Phase C plan | C5 to C13 | open; **done for the music room, the achievement popup and the Player Hub** |
 | 83 | `options.rpy:45`, all menus | While one menu page fades into the next (half a second, `config.intra_transition`), Esc and the controller's back button do nothing. A second press works. It was so before Pass 2. | Low | C1 test, 2026-12-23 | C15, or earlier if the owner wants it | open: for the final navigation and accessibility review |
 | 84 | `custom_inventory_menu.rpy` (`ell_collectible_preview_slots`) | Once a picture frame has been found, opening Paw Prints, Dreams or Relics in the old Player Hub stops the game with an error. | High | Stage 2 pictures, 2026-12-25 | C8 | **fixed in Stage 2**, tested in `test_ui_c2.py` |
-| 85 | `day1_intro.rpy:70` | "Picture Frame Collection" starts only when a new frame is found. Frames are remembered for all playthroughs, so a player who has it already never gets the quest in a new game. | Low | Collectibles investigation, 2026-12-25 | with decision 12 | open, needs the owner's decision |
+| 85 | `day1_intro.rpy:70` | "Picture Frame Collection" starts only when a new frame is found. Frames are remembered for all playthroughs, so a player who has it already never gets the quest in a new game. | Low | Collectibles investigation, 2026-12-25 | with decision 12 | **fixed** on 2026-12-29: frames found before count at once, and the quest starts with them. Tested in `test_ui_c2.py`, `work:totals` |
 
 ## Developer tools and release builds
 

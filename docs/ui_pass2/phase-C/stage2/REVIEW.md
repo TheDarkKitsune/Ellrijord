@@ -1,9 +1,10 @@
 # Stage 2: the Player Hub
 
-25 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved. **Waiting for the owner's review.** Stage 3 has not been started.
+25 December 2026. Branch `ui/pass2`, local. Nothing pushed, nothing merged, no tag moved.
+**Approved as a development milestone on 29 December 2026** (tag `ui-pass2-phase-C-stage2`).
 
 The Player Hub is one journal with seven pages, after your seven designs. Overview and Map are new. Everything on it is read from the game.
-**The collectible totals are unchanged.** What the game really has, and the choice to make: [COLLECTIBLES.md](COLLECTIBLES.md).
+**The collectible totals were not changed in this stage.** They were decided at its review, 15 per set, and changed after it: [COLLECTIBLES.md](COLLECTIBLES.md).
 
 ![The designs beside the game](overview.jpg)
 

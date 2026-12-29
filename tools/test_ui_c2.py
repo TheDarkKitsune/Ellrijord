@@ -5,6 +5,7 @@
 
 work:ways        The hub opens from the pause menu and from the story, and leads back to the same line: its button, Esc, the controller. LB and RB turn the pages.
 work:states      What each page shows is what the player has, with nothing, something and everything found; the same as in Extras. Looking changes nothing.
+work:totals      15 pieces make a set, for the quests, the counters and Frame Hunter. What was found before counts (bug #85); what isn't in the game yet is said to be.
 work:use         Quests, bag, collections, characters, achievements and map are used as a player uses them.
 reach:<n>        Every control of the pages is reached with the arrow keys and with a controller, and is in view when it is.
 fit:<language>   Nothing leaves its card, its button or the screen in this language, at normal and at the largest text; high contrast too.
@@ -13,7 +14,7 @@ from capture_ui_stage2 import STATES
 from engine import tool
 import test_ui_c1 as c1
 
-PARTS = ['work:ways', 'work:states', 'work:use', 'reach:1', 'reach:2', 'reach:3'] + ['fit:' + code for code in c1.LANGUAGES]
+PARTS = ['work:ways', 'work:states', 'work:totals', 'work:use', 'reach:1', 'reach:2', 'reach:3'] + ['fit:' + code for code in c1.LANGUAGES]
 
 # The players of the pictures: their quests and their bags.
 PLAYERS = STATES[STATES.index('    def eus_quests('):STATES.index('label _eus_start:')]
@@ -101,6 +102,103 @@ HARNESS += '\ninit 1000 python:\n' + PLAYERS + r'''
         eb2_check('looking at every page changed no unlocks, achievements or settings', not ec1_differs(before, ec1_data()), ec1_differs(before, ec1_data()))
         eb2_check('and nothing of the story: quests, bag, time, place, relationships', not ec1_differs(story, ec2_story()), ec1_differs(story, ec2_story()))
         # The old name with "call screen", as the rooms of Day 2 open it, returns to the room: see test_day2_exploration.py.
+        eb3.goto = '_eb2_done'
+        yield 0.3
+
+    # ------------------------------------------------------------ totals
+    def ec2_totals():
+        yield 0.4
+        config.developer = False
+        frame = 'picture_frames_25'
+        hunter = Achievement.achievement_dict['picture_frame_hunter_25']
+
+        def quests():
+            return sorted(ell_active_quests), sorted(ell_completed_quests), dict(ell_quest_progress)
+
+        def found(frames, plushies=()):
+            """Only what is remembered for all playthroughs, as it is when a new game begins."""
+            persistent.picture_frames_found, persistent.plushies_found = set(frames), set(plushies)
+
+        def look(tab='overview', **scope):
+            yield from ec2_open(tab, **scope)
+
+        asks = {q: ELL_QUESTS[q] for q in ('tsuki_lost_plushies', frame)}
+        eb2_check('both quests ask for 15, and say so', all(q['target'] == 15 and ' 15 ' in q['description'] and '25' not in q['description'] for q in asks.values()), asks)
+        eb2_check('Frame Hunter asks for 15, and says so', hunter.stat_max == 15 and ' 15 ' in hunter.description and '25' not in hunter.description, (hunter.stat_max, hunter.description))
+        eb2_check('every set counts to 15', [c['total_count'] for c in eui_collections()] == [15] * 5, [c['total_count'] for c in eui_collections()])
+        eb2_check('one plushie and one frame are in the game, nothing of the others', [c['available'] for c in eui_collections()] == [1, 1, 0, 0, 0], [c['available'] for c in eui_collections()])
+        eb2_check('what the game hands out is what is listed as available', all(ell_collectible_full_path(c, i) and renpy.loadable(ell_collectible_full_path(c, i)) for c, ids in ELL_COLLECTIBLES_AVAILABLE.items() for i in ids), ELL_COLLECTIBLES_AVAILABLE)
+
+        # A new game of somebody who found the frame before.
+        ec2_player('some')
+        eus_quests('none')
+        before = ec1_data()
+        yield from look()
+        eb2_check('new game, frame found before: opening the hub starts the quest at 1 of 15', quests() == ([frame], [], {frame: 1}) and L('hub_progress').format(count=1, total=15) in ec1_text(EC2), (quests(), ec1_text(EC2)))
+        eb2_check('that unlocks nothing and earns nothing', not ec1_differs(before, ec1_data()), ec1_differs(before, ec1_data()))
+        yield from eb4_press_id(EC2, 'hb_back', 1.0)
+        eb2_check('back in the story the quest is still there', quests() == ([frame], [], {frame: 1}), quests())
+        yield from look()
+        eb2_check('opening it again changes nothing more', quests() == ([frame], [], {frame: 1}), quests())
+        eus_quests('none')
+        ell_sync_collectible_quests()       # what the room does when the frame is looked at again
+        eb2_check('looking at the same frame again starts it too, and counts it once', quests() == ([frame], [], {frame: 1}) and unlock_set('picture_frames_found') == {'picture1'}, quests())
+
+        # Nobody gets a quest for nothing.
+        ec2_player('none')
+        yield from look()
+        eb2_check('nothing found: no quest starts', quests() == ([], [], {}), quests())
+
+        # Saves with progress.
+        for name, active, done, progress, frames, want in (
+                ('active with 0', [frame], [], {frame: 0}, ['picture1'], ([frame], [], {frame: 1})),
+                ('active with 1', [frame], [], {frame: 1}, ['picture1'], ([frame], [], {frame: 1})),
+                ('other quests', ['tsuki_lost_plushies'], ['day2_school_day'], {'tsuki_lost_plushies': 0, 'day2_school_day': 1}, ['picture1'], ([frame, 'tsuki_lost_plushies'], ['day2_school_day'], {'tsuki_lost_plushies': 0, 'day2_school_day': 1, frame: 1})),
+                ('14 frames', [frame], [], {frame: 1}, ['f%d' % i for i in range(14)], ([frame], [], {frame: 14})),
+                ('15 frames', [frame], [], {frame: 14}, ['f%d' % i for i in range(15)], ([], [frame], {frame: 15})),
+                ('15 frames, a new game', [], [], {}, ['f%d' % i for i in range(15)], ([], [frame], {frame: 15}))):
+            store.ell_active_quests, store.ell_completed_quests, store.ell_quest_progress = set(active), set(done), dict(progress)
+            found(frames)
+            yield from look()
+            eb2_check('a save with %s goes on from there' % name, quests() == want, (quests(), want))
+        store.ell_active_quests, store.ell_completed_quests, store.ell_quest_progress = set(), {frame}, {frame: 15}
+        found(['picture1'])
+        yield from look('quests', hb_quests='completed')
+        eb2_check('a finished quest stays finished', frame in ell_completed_quests and L('hub_done') in ec1_text(EC2), (quests(), ec1_text(EC2)))
+
+        # Frame Hunter.
+        ec2_player('some')
+        eb2_check('Frame Hunter keeps its progress: 1 of 15', eui_achievement_bar(hunter, 'locked') == (1, 15) and not hunter.has(), (hunter.stat_progress, hunter.has()))
+        for i in range(2, 15):
+            hunter.add_set_progress('f%d' % i)
+        eb2_check('14 frames do not earn it', hunter.stat_progress == 14 and not hunter.has(), hunter.stat_progress)
+        hunter.add_set_progress('f15')
+        eb2_check('15 do', hunter.stat_progress == 15 and hunter.has(), hunter.stat_progress)
+        yield 0.5
+
+        # Planned, and in the game.
+        ec2_player('some')
+        note = L('coll_available').format(count=1, total=15)
+        for coll in ('plushies', 'picture_frames'):
+            yield from look('collectibles', hb_coll=coll)
+            text = ec1_text(EC2)
+            have = len(unlock_set(EUI_COLLECTION_DATA[coll]))
+            eb2_check('hub, %s: says that 1 of 15 is in the game, and marks the other 14' % coll, note in text and text.count(L('coll_later')) == 14 + 3 and text.count(L('coll_missing')) == 1 - have, text)
+            yield ec1_open('extra_collections')
+            yield ec1_scope('extra_collections', cl_id=coll)
+            eb2_check('Extras, %s: the same' % coll, note in ec1_text('extra_collections') and ec1_text('extra_collections').count(L('coll_later')) == 14 + 3, ec1_text('extra_collections'))
+        for coll in EUI_COLLECTIONS_LATER:
+            yield from look('collectibles', hb_coll=coll)
+            text = ec1_text(EC2)
+            eb2_check('%s: Coming later, without a number' % coll, L('coll_later_body') in text and note not in text and L('coll_available').split('{')[0] not in text, text)
+        yield from look('quests', hb_quest=frame)
+        eb2_check('the quest says it too', note in ec1_text(EC2) and ELL_QUESTS[frame]['description'] in ec1_text(EC2), ec1_text(EC2))
+        yield from look('quests', hb_quest='day2_get_your_bearings')
+        eb2_check('a quest of the story does not', note not in ec1_text(EC2), ec1_text(EC2))
+        yield from look('achievements', hb_ach_id=hunter.id)
+        eb2_check('and Frame Hunter', note in ec1_text(EC2), ec1_text(EC2))
+        found(['f%d' % i for i in range(15)])
+        eb2_check('once all 15 are in the game nothing is said', eui_collection_note('picture_frames') is None and eui_collection_note('plushies') == note and eui_collection_note(None) is None, eui_collection_note('picture_frames'))
         eb3.goto = '_eb2_done'
         yield 0.3
 
@@ -306,7 +404,7 @@ label _eb2_part_work:
     python:
         store.main_menu = False
         store.mc_first_name = 'Mirae'
-        eb3_start({'ways': ec2_ways, 'states': ec2_states, 'use': ec2_use}[eb2_part.split(':')[1]]())
+        eb3_start({'ways': ec2_ways, 'states': ec2_states, 'totals': ec2_totals, 'use': ec2_use}[eb2_part.split(':')[1]]())
     jump _eb4_talk
 
 label _eb2_part_reach:

@@ -1,7 +1,7 @@
 # Phase C: the rest of the interface. Plan
 
 23 December 2026. Branch `ui/pass2`, local. **Stage 0 is approved as a development milestone** ([stage0/REVIEW.md](stage0/REVIEW.md),
-tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved as a development milestone** (2026-12-25, [stage1/REVIEW.md](stage1/REVIEW.md), tag `ui-pass2-phase-C-stage1`). **Stage 2, the Player Hub, is built and waits for the owner's review** ([stage2/REVIEW.md](stage2/REVIEW.md)). No later stage has been started.
+tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved as a development milestone** (2026-12-25, [stage1/REVIEW.md](stage1/REVIEW.md), tag `ui-pass2-phase-C-stage1`). **Stage 2, the Player Hub, is approved as a development milestone** (2026-12-29, [stage2/REVIEW.md](stage2/REVIEW.md), tag `ui-pass2-phase-C-stage2`).
 
 The owner's designs come first: the supplied designs in [supplied/](supplied/), then the 32 boards, then my concepts where neither covers a screen.
 The comparison: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
@@ -87,6 +87,7 @@ Automated runs send controller events; a real controller in a person's hands sta
 | **Done in Stage 0, approved** | 5, 6 |
 | **Approved on 2026-12-23, done in Stage 1** | 3, 4, 8, 9, 10, 19; 16 for the pages of Stage 1 (it applies to every stage) |
 | **Approved on 2026-12-25, done in Stage 2** | 7, 13, 14, 15 |
+| **Approved on 2026-12-29, done** | 12: 15 per set |
 | **Open for the owner's review, before the stage they belong to** | 17 and 18 (Stages 3 and 4), 20 (Stage 5) |
 
 The recommendations below are proposals until then. The concepts in [concepts/](concepts/) stay available for review before their stages.
@@ -106,7 +107,7 @@ The recommendations below are proposals until then. The concepts in [concepts/](
 | 9 | **Extras:** World codex and Minigames are on the board but have no content there | Leave the codex out until the owner has texts; the Secrets Vault takes its place. Collections and Characters as read-only pages. No Minigames there, because the games belong to a story in progress **Approved.** The World codex goes to the [backlog](../FEATURE_BACKLOG.md) |
 | 10 | **25 of 30 achievements** are samples or placeholders, and Platinum needs all of them | Players see only the 5 real ones; all definitions and IDs stay. Platinum can't be earned until the owner decides what it needs **Approved.** Platinum is not shown as something to earn until its requirements are decided |
 | 11 | **Medals** on the board | Build them once **the owner names bronze, silver or gold for each real achievement**. Until then the overall progress stands there |
-| 12 | **Collectible totals:** every design and the hub say 15 per set; two quests and one achievement say 25 | 15. That changes the goal of the two quests and the achievement, so **it needs the owner's yes before C8**. The three sets without content say "Coming later" |
+| 12 | **Collectible totals:** every design and the hub say 15 per set; two quests and one achievement say 25 | 15. That changes the goal of the two quests and the achievement, so **it needs the owner's yes before C8**. The three sets without content say "Coming later" **Approved on 2026-12-29: 15 per set.** Done: [stage2/COLLECTIBLES.md](stage2/COLLECTIBLES.md) |
 | 13 | **Characters:** fixed hearts that mean nothing; the "Koikatsu" picture | Hide the hearts, as the boards do. Use the game's own portraits |
 | 14 | **Quest pins and steps** on the boards | Leave out; the game has no such data. Mini Tsuki's tip appears only during the tutorial |
 | 15 | **"Player journal" or "Player Hub"?** The boards say the first; the game's texts and the older designs the second | Keep "Player Hub"; the PC and the lake already have a "Journal" each |

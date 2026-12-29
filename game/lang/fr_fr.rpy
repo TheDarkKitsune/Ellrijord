@@ -672,6 +672,7 @@ init -1 python:
         "coll_one": "Trésor",
         "coll_missing": "Pas encore trouvé",
         "coll_later": "Plus tard",
+        "coll_available": "Disponible dans cette version : {count} sur un total prévu de {total}.",
         "coll_later_body": "Il n’y a encore rien à trouver dans cette collection.",
         "coll_plushies": "Les peluches de Tsuki",
         "coll_picture_frames": "Cadres photo",

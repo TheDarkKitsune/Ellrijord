@@ -197,6 +197,8 @@ init 999 python:
             renpy.hide_screen('inventory_menu')
             yield 0.2
             bag = cx_story()['(inventory)']
+            quests = (ell_active_quests, ell_completed_quests, ell_quest_progress)
+            cx_check(slot + ': the picture frame found before counts, 1 of 15, and the quests of the save stay (bug #85)', quests == ({'a quest', 'picture_frames_25'}, set(), {'a quest': 2, 'picture_frames_25': 1}), quests)
             cx_check(slot + ': opening the inventory leaves the bag of 32 slots and everything in it as it was', bag == before['(inventory)'] and bag[-2:] == [32, 32] and inventory.slots[31] == {'something_31': 1}, (before['(inventory)'][-2:], bag[-2:]))
         cx_check('looking at the saves and loading them changed none of them', cx_files() == start, [k for k in start if cx_files().get(k) != start[k]])
         # And on: a line further, save, load, save again.

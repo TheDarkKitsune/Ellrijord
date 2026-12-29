@@ -672,6 +672,7 @@ init -1 python:
         "coll_one": "Schatz",
         "coll_missing": "Noch nicht gefunden",
         "coll_later": "Kommt später",
+        "coll_available": "In dieser Version verfügbar: {count} von {total} geplanten.",
         "coll_later_body": "In dieser Sammlung gibt es noch nichts zu finden.",
         "coll_plushies": "Tsukis Plüschtiere",
         "coll_picture_frames": "Bilderrahmen",

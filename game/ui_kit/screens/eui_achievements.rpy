@@ -10,6 +10,9 @@ define EUI_ACHIEVEMENTS = ["ell_fishing_first", "ell_fishing_full", "ell_fishing
 # What it takes isn't decided yet, so it isn't counted and isn't shown as something to earn.
 define EUI_ACHIEVEMENTS_LATER = ["platinum_achievement"]
 
+# The set of collectibles an achievement counts.
+define EUI_ACHIEVEMENT_SETS = {"picture_frame_hunter_25": "picture_frames"}
+
 define eui_ach_keys = EuiScrollKeys("achievement_gallery", ["ac_list"])
 
 init -2 python:
@@ -75,6 +78,9 @@ screen eui_achievement_details(a, state, xsize):
     if ac_bar:
         use eui_progress(ac_bar[0], ac_bar[1], xsize=xsize - 60)
         text L("coll_of").format(count=ac_bar[0], total=ac_bar[1]) style "eui_accent_text"
+        $ ac_note = eui_collection_note(EUI_ACHIEVEMENT_SETS.get(a.id))
+        if ac_note:
+            text ac_note style "eui_muted_text"
     if state == "unlocked" and eui_achievement_date(a):
         text L("ach_date").format(date=eui_achievement_date(a)) style "eui_muted_text"
 

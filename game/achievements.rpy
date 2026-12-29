@@ -94,13 +94,13 @@ define achievement.steam_position = None
 ## for a locked achievement.
 image locked_achievement = Text("?")
 
-## Hidden picture frame collection achievement.
+## Hidden picture frame collection achievement. The id is stored with the player's progress and stays, though a set has 15 pieces.
 define picture_frame_hunter_25 = Achievement(
     name=_("Frame Hunter"),
     id="picture_frame_hunter_25",
-    description=_("Discover 25 hidden picture frames."),
+    description=_("Discover 15 hidden picture frames."),
     unlocked_image="gui/window_icon.png",
-    stat_max=25,
+    stat_max=ELL_COLLECTIBLES_PLANNED,
     show_progress_bar=True,
 )
 

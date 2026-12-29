@@ -80,7 +80,7 @@ init -2 python:
                 giver = q.get("giver")
                 rv.append(dict(id=i, title=q.get("title", i), body=q.get("description", ""), done=done, kind=kind, target=target,
                                count=target if done else max(0, min(target, int(ell_quest_progress.get(i, 0)))),
-                               giver=giver if giver not in (None, "", "System", "Unknown") else None))
+                               collection=q.get("collection"), giver=giver if giver not in (None, "", "System", "Unknown") else None))
         rv.sort(key=lambda q: (q["done"], q["kind"] != "story"))
         return [q for q in rv if view == "all" or {"active": not q["done"], "completed": q["done"], "main": q["kind"] == "story", "side": q["kind"] != "story"}[view]]
 
@@ -330,13 +330,15 @@ screen eui_hub_quests_right(q, words):
                     text eui_plain(q["body"]) style "eui_body_text"
                     if q["giver"]:
                         text L("hub_giver").format(name=q["giver"]) style "eui_muted_text"
+                    if not q["done"] and eui_collection_note(q["collection"]):
+                        text eui_collection_note(q["collection"]) style "eui_muted_text"
             vbox:
                 spacing 14
                 text (L("hub_done") if q["done"] else L("hub_progress").format(count=q["count"], total=q["target"])) style "eui_accent_text"
                 use eui_progress(q["count"], q["target"], xsize=744, ysize=14)
                 null height 2
                 if q["kind"] == "collection":
-                    use eui_button(L("hub_see_coll"), [SetScreenVariable("hb_coll", "picture_frames" if q["id"] == "picture_frames_25" else "plushies"), SetScreenVariable("hb_tab", "collectibles")], kind="primary", size="md", xsize=eui_pill_width(L("hub_see_coll"), "md", 290), button_id="hb_quest_go")
+                    use eui_button(L("hub_see_coll"), [SetScreenVariable("hb_coll", q["collection"]), SetScreenVariable("hb_tab", "collectibles")], kind="primary", size="md", xsize=eui_pill_width(L("hub_see_coll"), "md", 290), button_id="hb_quest_go")
                 else:
                     use eui_button(L("hub_view_map"), SetScreenVariable("hb_tab", "map"), kind="primary", size="md", xsize=eui_pill_width(L("hub_view_map"), "md", 290), button_id="hb_quest_go")
 

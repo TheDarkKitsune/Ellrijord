@@ -1,6 +1,6 @@
 # UI Pass 2 — status
 
-**Updated:** 2026-12-25.
+**Updated:** 2026-12-29.
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
@@ -19,8 +19,8 @@ players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)
 **Stage 0 (the finished screens follow the owner's designs) is approved as a development milestone** (2026-12-23, tag `ui-pass2-phase-C-stage0`):
 [ui_pass2/phase-C/stage0/REVIEW.md](ui_pass2/phase-C/stage0/REVIEW.md). **Stage 1 (News and Extras) is approved as
 a development milestone** (2026-12-25, tag `ui-pass2-phase-C-stage1`): [ui_pass2/phase-C/stage1/REVIEW.md](ui_pass2/phase-C/stage1/REVIEW.md).
-**Stage 2 (the Player Hub) is built and waits for the owner's review**: [ui_pass2/phase-C/stage2/REVIEW.md](ui_pass2/phase-C/stage2/REVIEW.md). The collectible totals
-wait for the owner's choice: [ui_pass2/phase-C/stage2/COLLECTIBLES.md](ui_pass2/phase-C/stage2/COLLECTIBLES.md). No later stage has been started. The remaining release blockers are set aside until the interface is complete and stay open.
+**Stage 2 (the Player Hub) is approved as a development milestone** (2026-12-29, tag `ui-pass2-phase-C-stage2`): [ui_pass2/phase-C/stage2/REVIEW.md](ui_pass2/phase-C/stage2/REVIEW.md).
+The owner chose 15 collectibles per set, done together with bug #85: [ui_pass2/phase-C/stage2/COLLECTIBLES.md](ui_pass2/phase-C/stage2/COLLECTIBLES.md). **Stage 3 (free roam, map, Day 1, popups, PC) is in progress.** The remaining release blockers are set aside until the interface is complete and stay open.
 **Player-visible changes so far (B1 to B3, and Phase C Stages 0 to 2):** the Player Hub, News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note

@@ -661,6 +661,7 @@ label day1_secret_picture1:
         scene expression "gui/maps/bedroom1.png"
 
     if _already_found:
+        $ ell_sync_collectible_quests()
         narrator "It's the same tiny photo frame."
         jump day1_bedroom_pnc
 

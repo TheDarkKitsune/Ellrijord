@@ -1,5 +1,20 @@
 # Collectibles: what the game really has
 
+**Decided on 29 December 2026: 15 pieces make a set (choice A).** Built as follows:
+
+- Both quests and Frame Hunter ask for 15 now, and their texts say 15. Their ids keep the old "25", because saves and the achievement data know them by it.
+- **Nothing anybody found is lost.** Discoveries are stored by name, so 1 of 25 became 1 of 15. This was tried with the saves and
+  the players of all earlier versions.
+- **Bug #85 is fixed:** frames found in an earlier playthrough count at once. The quest starts, with what was found, when the hub is opened or the frame is looked at again.
+- **Planned and available are told apart:** the pages of both sets, both quests and Frame Hunter say "Available in this version: 1 of 15 planned." The 14 pieces that aren't in
+  the game yet are marked "Coming later"; only what can really be found is shown as missing. The line goes away once all 15 are in the game.
+- One place holds both numbers: `ELL_COLLECTIBLES_PLANNED` and `ELL_COLLECTIBLES_AVAILABLE` in `game/scripts/quests.rpy`. A new piece is added to the second one.
+- Foxfire paw prints, dream fragments and mystic relics stay "Coming later", without a number. No collectible was added.
+
+What follows is the investigation as it was on 25 December, before the decision.
+
+---
+
 Investigation for decision 12. **Nothing has been changed**: no total, no quest, no achievement, no stored value. The owner decides.
 
 ## The short version

@@ -333,7 +333,8 @@ One file per page in `game/ui_kit/screens/`, all on the shared parts of `eui_pag
   `eui_achievement_details`. Change them once and both places change.
 - **Data** comes from the game: `eui_hub_now()` (day, time, place, DLC), `eui_hub_quests()`, `eui_hub_items()`, `eui_hub_places()`, `eui_collections()`, `ell_inventory_character_items()`.
   Nothing is stored by looking.
-- **Collectible totals** have one source for the pages, the `total_count` in `ell_inventory_collectible_items()`. Quests and the achievement have their own numbers (decision 12).
+- **Collectible totals** come from `game/scripts/quests.rpy`: `ELL_COLLECTIBLES_PLANNED` (15 per set) for every counter, both quests and Frame Hunter, and `ELL_COLLECTIBLES_AVAILABLE` for what can be found today.
+  A new piece is added there; "Available in this version" and "Coming later" follow from it.
 - **A new room in the house:** its area on the plan goes into `EUI_HUB_HOUSE`. **A new place in town:** its spot goes into `EUI_HUB_TOWN`.
 - **Hearts** are not shown. The numbers are still in `ell_inventory_character_items()`.
 
