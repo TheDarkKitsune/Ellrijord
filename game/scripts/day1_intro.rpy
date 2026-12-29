@@ -230,7 +230,8 @@ label day1_bedroom_pnc:
     return
 
 
-screen bedroom_day1_screen():
+# UI Pass 2 Phase C, Stage 3: the game shows the new one, in ui_kit/screens/eui_day1.rpy.
+screen bedroom_day1_screen_legacy():
     tag room
     modal True
     on "show" action Function(renpy.stop_skipping)
@@ -399,7 +400,8 @@ screen bedroom_day1_screen():
                     text_xalign 0.5
 
 
-screen day1_secret_discovered_popup(image_path, message="You've discovered a secret."):
+# UI Pass 2 Phase C, Stage 3: the game shows the new one, in ui_kit/screens/eui_day1.rpy.
+screen day1_secret_discovered_popup_legacy(image_path, message="You've discovered a secret."):
     modal True
     zorder 300
     key "dismiss" action Return()
@@ -429,7 +431,8 @@ screen day1_secret_discovered_popup(image_path, message="You've discovered a sec
             action Return()
 
 
-screen day1_game_ui_popup(title, subtitle="", body=""):
+# UI Pass 2 Phase C, Stage 3: the game shows the new one, in ui_kit/screens/eui_day1.rpy.
+screen day1_game_ui_popup_legacy(title, subtitle="", body=""):
     modal True
     zorder 350
 
