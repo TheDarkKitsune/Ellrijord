@@ -1,4 +1,6 @@
 # Desktop-only presentation and window state. Actual activities stay in script.
+# UI Pass 2 Phase C, Stage 3: the game shows the new desktop, in ui_kit/screens/eui_pc.rpy. The state and the commands here are
+# in use; the screens and styles below them are the old look, kept until Stage 5 decides about old screens.
 default persistent.ell_pc_wallpaper = "moonlight"
 
 init -3 python:
@@ -38,6 +40,9 @@ init -3 python:
         return app != "minigames" or (ell_day >= 2 and not ell_world_tutorial_active)
 
     def ell_pc_window_size(app):
+        # Larger text gets larger windows (UI Pass 2, Stage 3). The usual size is as it was.
+        if _preferences.font_size > 1.2:
+            return (1500, 880)
         return (1080, 750 if app == "personalise" else 700)
 
     def ell_pc_clamp(app, x, y):
@@ -45,6 +50,9 @@ init -3 python:
         return (max(16, min(int(x), 1920 - width - 16)), max(16, min(int(y), ELL_PC_TASKBAR_Y - height - 16)))
 
     class EllPCDesktop(renpy.python.RevertableObject):
+        # Whose day the routines show. On the class, so that a desktop from an older save has it too.
+        person = "hana"
+
         def __init__(self, initial_app=None):
             self.opened = ()
             self.minimised = ()
@@ -163,7 +171,7 @@ style ell_pc_vscrollbar is vscrollbar:
     unscrollable "hide"
 
 
-screen ell_pc_button(caption, action, width=330, button_id=None, enabled=True):
+screen ell_pc_button_legacy(caption, action, width=330, button_id=None, enabled=True):
     button:
         if button_id:
             id button_id
@@ -176,7 +184,7 @@ screen ell_pc_button(caption, action, width=330, button_id=None, enabled=True):
         text caption style "ell_pc_button_text" align (0.5, 0.5)
 
 
-screen ell_world_pc(initial_tab=None, desktop=None):
+screen ell_world_pc_legacy(initial_tab=None, desktop=None):
     modal True
     zorder 250
     tag world_pc
@@ -253,9 +261,9 @@ screen ell_world_pc(initial_tab=None, desktop=None):
                         ypos 96
                         xysize (_pc_w - 76, _pc_h - 124)
                         if app == "personalise":
-                            use ell_pc_personalise(pc)
+                            use ell_pc_personalise_legacy(pc)
                         else:
-                            use ell_pc_content(app)
+                            use ell_pc_content_legacy(app)
 
     # Drawn last, outside the drag area: windows can never cover the taskbar.
     fixed:
@@ -329,7 +337,7 @@ screen ell_world_pc(initial_tab=None, desktop=None):
             text _pc_tip style "ell_pc_caption"
 
 
-screen ell_pc_content(app):
+screen ell_pc_content_legacy(app):
     if app == "bulletin":
         vbox:
             spacing 25
@@ -344,7 +352,7 @@ screen ell_pc_content(app):
                     text "School hours" style "ell_pc_heading" size 24
                     text "Morning classes end at 12:00. Lunch is 12:00-13:00; afternoon classes end at 15:00." style "ell_pc_text" xmaximum 930
             if not ell_world_bulletin_read:
-                use ell_pc_button("Read notice - 5 min", Return(("pc", "bulletin", None)), width=390, button_id="world_pc_read")
+                use ell_pc_button_legacy("Read notice - 5 min", Return(("pc", "bulletin", None)), width=390, button_id="world_pc_read")
             else:
                 text "Read. The library and park are available on your routes." style "ell_pc_text" color "#f0d49c"
     elif app == "routine":
@@ -392,10 +400,10 @@ screen ell_pc_content(app):
                         spacing 12
                         text entry["title"] style "ell_pc_heading" size 25
                         text entry["description"] style "ell_pc_text" xmaximum 930
-            use ell_pc_button("Open game library", Return(("pc", "minigames", None)), width=390, button_id="pc_open_game_library", enabled=ell_pc_app_available("minigames"))
+            use ell_pc_button_legacy("Open game library", Return(("pc", "minigames", None)), width=390, button_id="pc_open_game_library", enabled=ell_pc_app_available("minigames"))
 
 
-screen ell_pc_personalise(pc):
+screen ell_pc_personalise_legacy(pc):
     $ _preview = ell_pc_wallpaper_entry(pc.preview) or ell_pc_applied_wallpaper()
     $ _applied = ell_pc_applied_wallpaper()
     text "Desktop wallpaper" style "ell_pc_heading"
@@ -451,4 +459,4 @@ screen ell_pc_personalise(pc):
     fixed:
         xpos 656
         ypos 559
-        use ell_pc_button("Apply wallpaper", Return(("pc", "apply", None)), width=348, button_id="pc_apply_wallpaper", enabled=ell_pc_wallpaper_unlocked(_preview))
+        use ell_pc_button_legacy("Apply wallpaper", Return(("pc", "apply", None)), width=348, button_id="pc_apply_wallpaper", enabled=ell_pc_wallpaper_unlocked(_preview))
