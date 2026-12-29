@@ -431,7 +431,7 @@ init 1000 python:
                     seen.append(now)
                     queue.append(now)
         missed = [k for k in controls() if k not in seen]
-        eb2_check(where + ': every control is reached with direction presses alone', not missed and len(seen) > 2, (missed, len(seen)))
+        eb2_check(where + ': every control is reached with direction presses alone', not missed and len(seen) >= min(3, len(controls())), (missed, len(seen)))
         eb2_check(where + ': the focused control is always fully in view', not hidden, hidden)
 
     # ------------------------------------------------------------ fit

@@ -130,6 +130,26 @@ SHOTS_STAGE2 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'c
     ('Map: a room on the plan', 'map-home', (480, 505, 580, 535)),
     ('Map: where you are', 'map-home', (1015, 348, 1175, 378)),
     ('Map: a place that is locked', 'map-school', (1390, 585, 1540, 612)))]
+# Phase C, Stage 3: the same for the pictures of capture_ui_stage3.py.
+SHOTS_STAGE3 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
+    ('Room: day and time', 'room-home-bed', (128, 40, 352, 66)),
+    ('Room: the place', 'room-home-bed', (128, 72, 378, 110)),
+    ('Room: nobody is here', 'room-home-bed', (1694, 138, 1858, 164)),
+    ('Room: an action', 'room-home-bed', (752, 992, 832, 1020)),
+    ('Room: the name of something in the picture', 'room-home-bed', (1330, 656, 1438, 684)),
+    ('Room: how long a conversation takes', 'room-friends-aria', (1016, 246, 1350, 272)),
+    ('Tutorial: which step', 'tutorial-pc', (482, 698, 584, 724)),
+    ('Map: about the chosen place', 'map-night', (1318, 300, 1616, 326)),
+    ('Map: when a place is open', 'map-night', (1388, 448, 1512, 472)),
+    ('Map: the chosen place on the picture', 'map-night', (608, 320, 732, 344)),
+    ('Wait: until when', 'wait', (1220, 520, 1316, 544)),
+    ('Popup: what happened', 'popup-quest', (890, 514, 1018, 540)),
+    ('Popup: the words', 'popup-quest', (566, 568, 1340, 596)),
+    ('PC: the name of an app', 'pc-desktop-daylight', (84, 544, 164, 572)),
+    ('PC: Shut down', 'pc-bulletin', (94, 1015, 222, 1042)),
+    ('PC: the day', 'pc-bulletin', (1678, 1036, 1734, 1058)),
+    ('PC, Daily routines: the remark', 'pc-routine', (834, 268, 1280, 296)),
+    ('PC, Wallpaper: which one is applied', 'pc-personalise', (1568, 638, 1646, 664)))]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
 
@@ -306,6 +326,7 @@ def main():
     parser.add_argument('--choices', type=Path, help='screenshots of test_ui_b3.py, to measure long choices over a bright scene')
     parser.add_argument('--stage1', type=Path, help='the pictures of capture_ui_stage1.py')
     parser.add_argument('--stage2', type=Path, help='the pictures of capture_ui_stage2.py')
+    parser.add_argument('--stage3', type=Path, help='the pictures of capture_ui_stage3.py')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -320,7 +341,7 @@ def main():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
-    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2)):
+    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2), (args.stage3, SHOTS_STAGE3)):
         for what, name, box, limit in wanted if folder else ():
             fore, back, value = measure(folder / (name + '.png'), box)
             seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))

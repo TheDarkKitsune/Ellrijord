@@ -190,8 +190,12 @@ init 999 python:
                     test_check('closed school button disabled', not renpy.get_widget('ell_world_map', 'world_destination_school_gate').is_sensitive())
                     s.world_test_map_locks_checked = True
                 target = world_test_target
+                if target and renpy.get_screen('ell_world_map').scope['tm_place'] != target:
+                    # UI Pass 2, Stage 3: a place is chosen first, then travelled to.
+                    test_click('ell_world_map', 'world_destination_' + target)
+                    return
                 s.world_test_target = None
-                test_click('ell_world_map', 'world_destination_' + target if target else 'world_map_back')
+                test_click('ell_world_map', 'world_map_travel' if target else 'world_map_back')
                 return
             if renpy.get_screen('ell_world_wait'):
                 wait_id = 'world_wait_back' if world_test_wait_cancel else 'world_wait_next' if world_test_wait_lunch else 'world_wait_60'
