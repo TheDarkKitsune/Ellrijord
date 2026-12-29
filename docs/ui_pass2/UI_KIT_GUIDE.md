@@ -338,6 +338,22 @@ One file per page in `game/ui_kit/screens/`, all on the shared parts of `eui_pag
 - **A new room in the house:** its area on the plan goes into `EUI_HUB_HOUSE`. **A new place in town:** its spot goes into `EUI_HUB_TOWN`.
 - **Hearts** are not shown. The numbers are still in `ell_inventory_character_items()`.
 
+## The world: free roam, map, Day 1, popups and PC
+
+`eui_world.rpy`, `eui_day1.rpy` and `eui_pc.rpy` in `game/ui_kit/screens/`. The screens keep their old names and return what they always did, so the story scripts are unchanged.
+
+- **Parts** (`eui_world.rpy`): `eui_world_top()` is the card with the time and the place and the buttons at the right; `eui_world_dock()` the bar at the bottom; `eui_world_button()` a
+  button with a sign, a label and a key; `eui_world_name()` the name of something in the picture; `eui_world_hint()` a small card with a reason. The top, the bar and the buttons take their content
+  from the caller.
+- **Something to use in a room's picture** is a button with `hover_background eui_frame("hotspot")`. The bedroom's are in `EUI_WORLD_SPOTS`, small finds in `EUI_WORLD_FINDS`, Day 1's in `EUI_DAY1_SPOTS`.
+  Everything that can be used in the picture is in the bar too.
+- **A new action of a room** needs a line in `EUI_WORLD_ACTIONS` (sign and language key); without one it shows the game's own words.
+- **A new place on the map** needs its spot in `EUI_WORLD_PINS`. Opening hours and reasons are read from the game's rules (`eui_world_hours`, `eui_world_reason`), never written twice.
+- **Popups** (`eui_day1.rpy`): call `day1_game_ui_popup(title, subtitle, body)` as before. `EUI_POPUP_KINDS` gives a title its sign, colour and translation. Texts that explain the game go into
+  `EUI_POPUP_TEXT`; what isn't listed there is shown as it is written.
+- **PC** (`eui_pc.rpy`): see [pc-desktop.md](../pc-desktop.md). The signs of the apps are `derived/app_<name>.png`, drawn by `build_ui_kit_assets.py`.
+- **Whole numbers for sizes.** Ren'Py reads a fraction as a share of the room there is: `xmaximum 900.0` is not 900 pixels. `eui_text_size()` returns fractions; write `int(...)`.
+
 ## Known limits
 
 - **One background object per style.** Ren'Py has one hover state, and a style's background object is

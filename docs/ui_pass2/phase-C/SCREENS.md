@@ -44,16 +44,16 @@ popup, music room, DLC library, Secrets Vault. New there: Collections and Charac
 | C8 | Player Hub: Characters, with the details of each | yes | `inventory_menu(tab="characters")` | Player Hub | **done in Stage 2** |
 | C8 | Player Hub: Achievements | yes | `inventory_menu(tab="achievements")` | Player Hub | **done in Stage 2** |
 | C8 | Player Hub: Map (new) | yes | `inventory_menu(tab="map")` | Player Hub | **done in Stage 2** |
-| C9 | Room, with people and actions | none | `ell_world_room` | Day 2 | place name leaves its box |
-| C9 | Tutorial | none | `ell_world_tutorial`, `ell_world_outline` | Day 2 | covers the actions |
-| C9 | Town map | part | `ell_world_map` | room | travel times are covered |
-| C9 | Wait | part | `ell_world_wait` | room | labels leave the buttons |
-| C9 | Help | part | `ell_world_help` | room | fills the whole height |
-| C10 | Bedroom, Day 1 | none | `bedroom_day1_screen` | Day 1 | labels leave the buttons |
-| C10 | Quest, route and plushie popup | part | `day1_game_ui_popup` | story | unreadable |
-| C10 | Secret found | part | `day1_secret_discovered_popup` | story | fits; no panel |
-| C11 | PC desktop and taskbar | none | `ell_world_pc` | bedroom | labels overlap the icons |
-| C11 | Bulletin, Routines, Journal, Minigames, Personalise | none | `ell_pc_content`, `ell_pc_personalise` | PC | some leave the window |
+| C9 | Room, with people and actions | none | `ell_world_room` | Day 2 | **done in Stage 3** |
+| C9 | Tutorial | none | `eui_world_guide` | Day 2 | **done in Stage 3** |
+| C9 | Town map | part | `ell_world_map` | room | **done in Stage 3** |
+| C9 | Wait | part | `ell_world_wait` | room | **done in Stage 3** |
+| C9 | Help | part | `ell_world_help` | room | **done in Stage 3** |
+| C10 | Bedroom, Day 1 | none | `bedroom_day1_screen` | Day 1 | **done in Stage 3** |
+| C10 | Quest, route and plushie popup | part | `day1_game_ui_popup` | story | **done in Stage 3** |
+| C10 | Secret found | part | `day1_secret_discovered_popup` | story | **done in Stage 3** |
+| C11 | PC desktop and taskbar | yes (layout 1) | `ell_world_pc` | bedroom | **done in Stage 3** |
+| C11 | Bulletin, Routines, Journal, Minigames, Wallpaper | none | `eui_pc_window` | PC | **done in Stage 3** |
 | C12 | Game list | yes | `ell_minigames_menu` | PC | buttons on the edge of the panel |
 | C12 | Memory: setup, board, instructions, restart | none | `ell_memory_setup`, `ellrijord_memory_screen`, `ell_memory_instructions`, `ell_memory_restart_confirm` | game list | buttons leave the panel |
 | C13 | Fishing: setup, lesson | none | `ell_fishing_setup`, `ell_fishing_tutorial`, `ell_fishing_rules` | lake, game list | buttons cover text |

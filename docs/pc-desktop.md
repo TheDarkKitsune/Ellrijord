@@ -7,6 +7,22 @@ brings it in front. Drag the title bar to move a window. The full window stays
 inside the desktop, above the taskbar. Shut down or Escape/controller Back
 returns to the room. Menu/F1 opens the existing game menu.
 
+**Since UI Pass 2, Phase C, Stage 3** (December 2026) the game shows the new desktop
+in `game/ui_kit/screens/eui_pc.rpy`: the owner's desktop design 1 (icons on the left,
+cream taskbar) with cream windows. State, commands, wallpapers and rules below are
+unchanged and stay in `game/components/pc_desktop.rpy`; the old screens are kept
+there with `_legacy` in their names. New for the player:
+
+- The interface is in all five languages. The journal's entries belong to the story
+  and stay as they are written.
+- Large text gets larger windows (1500 x 880); high contrast is supported.
+- Arrow keys and the controller go to the window in front only, and start there when
+  a window opens. The mouse reaches every window; Ctrl+Tab and the taskbar bring any
+  of them to the front.
+- The line under an app in the taskbar shows whether it is in front (wide), or open
+  or minimised (short). A screen reader hears it in words.
+- Daily routines show one person's day at a time.
+
 All controls use Ren'Py buttons, focus navigation and accessible labels.
 Routines and wallpaper collections support wheel, drag, arrow and page scrolling.
 The interface uses the game's 1920 x 1080 logical canvas and normal screen scaling.
@@ -32,8 +48,9 @@ the existing keyboard/controller focus controls and taskbar.
 
 ## Artwork replacement
 
-Desktop-only styles, registry and screens are in
-`game/components/pc_desktop.rpy`. No other screens inherit these styles.
+The wallpapers are in use. The icons, frames and the taskbar in this table belong to
+the old look; the new app signs are `game/gui/ellrijord/derived/app_*.png`, drawn by
+`python tools/build_ui_kit_assets.py`, and everything else comes from the UI kit.
 
 | Location under `game/gui/pc/` | Replaceable artwork |
 | --- | --- |
@@ -58,7 +75,8 @@ replacement artwork unless that is intended.
 
 ## Adding wallpapers
 
-Append an entry to `ELL_PC_WALLPAPERS` in `pc_desktop.rpy`. Stable IDs are saved
+Append an entry to `ELL_PC_WALLPAPERS` in `pc_desktop.rpy`. Its name and description are shown as
+written; for translations add `pc_wp_<id>` and `pc_wp_<id>_body` to the language files. Stable IDs are saved
 in the account-wide `persistent.ell_pc_wallpaper` preference, following the
 project's existing `default persistent...` / `renpy.save_persistent()` pattern.
 Applying saves immediately; previewing does not change the preference. Closing
@@ -87,6 +105,7 @@ Use the installed Ren'Py SDK, with isolated saves and runtime snapshots:
 
 ```powershell
 python -B tools/test_pc_desktop.py --sdk ../renpy-8.5.1-sdk --output output/pc-tests/desktop
+python -B tools/test_ui_c3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c3/now --part work:pc --part reach:3
 python -B tools/test_day2_exploration.py --sdk ../renpy-8.5.1-sdk --output output/pc-tests/exploration
 python -B tools/test_memory_minigame.py --sdk ../renpy-8.5.1-sdk --output output/pc-tests/memory
 python -B tools/test_fishing_renpy.py --sdk ../renpy-8.5.1-sdk --output output/pc-tests/fishing

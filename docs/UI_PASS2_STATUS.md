@@ -20,8 +20,9 @@ players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)
 [ui_pass2/phase-C/stage0/REVIEW.md](ui_pass2/phase-C/stage0/REVIEW.md). **Stage 1 (News and Extras) is approved as
 a development milestone** (2026-12-25, tag `ui-pass2-phase-C-stage1`): [ui_pass2/phase-C/stage1/REVIEW.md](ui_pass2/phase-C/stage1/REVIEW.md).
 **Stage 2 (the Player Hub) is approved as a development milestone** (2026-12-29, tag `ui-pass2-phase-C-stage2`): [ui_pass2/phase-C/stage2/REVIEW.md](ui_pass2/phase-C/stage2/REVIEW.md).
-The owner chose 15 collectibles per set, done together with bug #85: [ui_pass2/phase-C/stage2/COLLECTIBLES.md](ui_pass2/phase-C/stage2/COLLECTIBLES.md). **Stage 3 (free roam, map, Day 1, popups, PC) is in progress.** The remaining release blockers are set aside until the interface is complete and stay open.
-**Player-visible changes so far (B1 to B3, and Phase C Stages 0 to 2):** the Player Hub, News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
+The owner chose 15 collectibles per set, done together with bug #85: [ui_pass2/phase-C/stage2/COLLECTIBLES.md](ui_pass2/phase-C/stage2/COLLECTIBLES.md). **Stage 3 (free roam, map, Day 1, popups, PC) is finished and waits for the owner's review** (2026-12-29):
+[ui_pass2/phase-C/stage3/REVIEW.md](ui_pass2/phase-C/stage3/REVIEW.md). Stage 4 has not been started. The remaining release blockers are set aside until the interface is complete and stay open.
+**Player-visible changes so far (B1 to B3, and Phase C Stages 0 to 3):** free roam, the town map, waiting, help, Day 1's bedroom, the popups, the PC, the Player Hub, News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
 (day, time, place, name) for the slot cards. No unlock or story logic was changed. Stage 1 adds one
@@ -46,7 +47,8 @@ persistent key, `news_read` (which posts were read), and now notes `STARFALL` an
 | `ui/pass2`, tag `ui-pass2-serious-bugs` | Unlock data protected, finished free DLC for everybody, secret codes, the bag. See `git log ui-pass2-phase-B3.2.1..ui-pass2-serious-bugs`. |
 | `ui/pass2`, tag `ui-pass2-phase-C-stage0` | The finished screens follow the owner's designs. See `git log ui-pass2-serious-bugs..ui-pass2-phase-C-stage0`. |
 | `ui/pass2`, tag `ui-pass2-phase-C-stage1` | News, Extras, Collections, Characters, Gallery, Achievements, Music room, DLC library, Secrets Vault. See `git log ui-pass2-phase-C-stage0..ui-pass2-phase-C-stage1`. |
-| `ui/pass2` Phase C Stage 2 commits (no tag yet) | The Player Hub. See `git log ui-pass2-phase-C-stage1..ui/pass2`. |
+| `ui/pass2`, tag `ui-pass2-phase-C-stage2` | The Player Hub. See `git log ui-pass2-phase-C-stage1..ui-pass2-phase-C-stage2`. |
+| `ui/pass2` Phase C Stage 3 commits (no tag yet) | 15 collectibles per set and bug #85; free roam, map, Day 1, popups, PC. See `git log ui-pass2-phase-C-stage2..ui/pass2`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
