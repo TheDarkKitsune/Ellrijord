@@ -142,6 +142,91 @@ def ring(size, box, radius, offset, width, rgb):
     return paint(canvas, ImageChops.subtract(outer, inner), rgb)
 
 
+def app_sign(name):
+    """The sign of an app on the PC (Stage 3), drawn here in the kit's colours after the owner's desktop designs: 96px at 1x."""
+    k, n = 8, 192
+    im = Image.new('RGBA', (n * k, n * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    def box(x0, y0, x1, y1, r, fill, line=None, width=0):
+        d.rounded_rectangle([v * k for v in (x0, y0, x1, y1)], radius=r * k, fill=fill, outline=line, width=width * k)
+
+    def dot(x, y, r, fill):
+        d.ellipse([v * k for v in (x - r, y - r, x + r, y + r)], fill=fill)
+
+    def shape(points, fill):
+        d.polygon([(x * k, y * k) for x, y in points], fill=fill)
+
+    white, rose, pink = (255, 253, 250), (222, 118, 146), (246, 184, 199)
+    if name == 'bulletin':
+        box(20, 34, 172, 168, 20, (244, 206, 112), (226, 178, 74), 5)
+        box(40, 54, 152, 148, 8, (255, 247, 220))
+        for y, x in ((78, 132), (98, 132), (118, 108)):
+            box(60, y, x, y + 8, 4, (226, 178, 74))
+        dot(96, 34, 15, rose)
+        dot(92, 30, 5, (250, 205, 216))
+    elif name == 'routine':
+        box(20, 34, 172, 170, 20, (253, 226, 232), rose, 5)
+        box(20, 34, 172, 82, 20, rose)
+        box(20, 62, 172, 82, 0, rose)
+        for x in (58, 134):
+            box(x - 6, 18, x + 6, 50, 6, (190, 86, 116))
+        for y in (96, 120, 144):
+            for x in (42, 74, 106, 138):
+                if (x, y) != (138, 144):
+                    box(x, y, x + 16, y + 14, 4, white if (x + y) % 3 else pink)
+        d.line([(v[0] * k, v[1] * k) for v in ((118, 142), (134, 158), (164, 122))], fill=(163, 63, 98), width=11 * k, joint='curve')
+        for x, y in ((118, 142), (134, 158), (164, 122)):
+            dot(x, y, 5.4, (163, 63, 98))
+    elif name == 'journal':
+        box(32, 20, 164, 168, 16, (139, 184, 224), (94, 146, 194), 5)
+        box(32, 20, 56, 168, 12, (94, 146, 194))
+        box(46, 150, 160, 164, 6, (255, 250, 244))
+        shape(((74, 146), (98, 146), (98, 184), (86, 173), (74, 184)), rose)
+        c, r = (110, 82), 34
+        shape([(c[0] + (r if i % 2 == 0 else r * 0.36) * np.sin(i * np.pi / 4), c[1] - (r if i % 2 == 0 else r * 0.36) * np.cos(i * np.pi / 4)) for i in range(8)], (250, 218, 132))
+    elif name == 'minigames':
+        body, edge = (186, 166, 222), (146, 122, 192)
+        for grow, fill in ((5, edge), (0, body)):
+            box(28 - grow, 52 - grow, 164 + grow, 122 + grow, 35 + grow, fill)
+            for (x0, y0), (x1, y1) in (((54, 92), (37, 142)), ((138, 92), (155, 142))):
+                for i in range(41):     # a grip: a thick line that gets thinner
+                    t = i / 40
+                    dot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 28 - 9 * t + grow, fill)
+        box(48, 84, 84, 96, 4, (250, 218, 132))
+        box(60, 72, 72, 108, 4, (250, 218, 132))
+        for x, y, fill in ((126, 74, pink), (126, 104, white), (111, 89, white), (141, 89, pink)):
+            dot(x, y, 7, fill)
+    elif name == 'personalise':
+        box(18, 30, 174, 164, 18, (255, 250, 244), (223, 185, 174), 5)
+        box(32, 44, 160, 150, 8, (174, 216, 240))
+        dot(126, 72, 13, (252, 220, 130))
+        shape(((32, 150), (32, 124), (74, 84), (112, 124), (112, 150)), (132, 196, 160))
+        shape(((78, 150), (124, 108), (160, 138), (160, 150)), (102, 172, 136))
+    elif name == 'power':
+        d.arc([v * k for v in (40, 44, 152, 156)], -52, 232, fill=rose, width=16 * k)
+        box(88, 28, 104, 96, 8, rose)
+    return im.resize((n, n), Image.LANCZOS)
+
+
+HOTSPOT = (255, 230, 156)
+
+
+def hotspot_shape(size, box, radius, line, width, fill):
+    """An outline with a faint field of the same colour inside it."""
+    canvas = paint(Image.new('RGBA', size, (0, 0, 0, 0)), mask(size, box, radius), line, fill)
+    return over(canvas, ring(size, box, radius, -width, width, line))
+
+
+def target_shape(size, box, radius):
+    """A gold line outside a box with a soft light around it (CSS outline and box-shadow); the box itself stays clear."""
+    x0, y0, x1, y1 = box
+    wide = mask(size, (x0 - 34, y0 - 34, x1 + 34, y1 + 34), radius + 34).filter(ImageFilter.GaussianBlur(18))
+    light = ImageChops.subtract(wide, mask(size, box, radius))
+    canvas = paint(Image.new('RGBA', size, (0, 0, 0, 0)), light, HOTSPOT, 0.85)
+    return over(canvas, ring(size, box, radius, 12, 10, HOTSPOT))
+
+
 def focus_ring(size, box, radius):
     """Keyboard and controller focus, as in the owner's designs (Phase C): the control's edge turns rose and a gold ring
     stands just outside it. The rose edge is the part that reads on paper, the gold one the part that reads on plum."""
@@ -442,6 +527,15 @@ def drawn_assets():
     out['cap_danger'] = (box_shape((320, 100), (0, 0, 320, 100), 50, C['paper'], C['rose'], 4), 'an answer or button that loses something')
     # The row the player is at, and the new one of two values: Nine_Slice/choice in the same pale pink.
     out['row_now'] = (box_shape((256, 160), (0, 0, 256, 160), 28, C['soft'], C['rose'], 4), 'Nine_Slice/choice filled pale pink with a rose edge')
+    # Stage 3: the outline of something in a room that can be used, over the picture of the room, and the light around what
+    # Mini Tsuki points at. Gold, with a thin dark line outside it so that it also shows on a pale wall.
+    spot = ((160, 160), (0, 0, 160, 160), 52)
+    out['hotspot'] = (over(hotspot_shape(*spot, HOTSPOT, 11, 0.14), ring(*spot, -3, 3, NIGHT)),
+                      'something in a room that can be used: 4px gold line, faint gold field')
+    out['target'] = (target_shape((288, 288), (88, 88, 200, 200), 56), 'what the tutorial points at: a 5px gold line 6px outside it, and a glow; outset 44')
+    # Stage 3: the PC's apps and its power sign.
+    for name in ('bulletin', 'routine', 'journal', 'minigames', 'personalise', 'power'):
+        out['app_' + name] = (app_sign(name), 'the PC, drawn in the kit\'s colours after the owner\'s desktop designs')
     # A soft light, white: drawn in any colour behind the chosen character and as the small lights of that screen.
     y, x = np.mgrid[0:256, 0:256]
     far = np.clip(1 - np.hypot(x - 127.5, y - 127.5) / 127.5, 0, 1) ** 1.8
@@ -584,6 +678,9 @@ def high_contrast_assets():
     out['cap_outline_hover'] = box_shape(*cap, HC['accent_dark'], HC['gold'], 8)
     out['cap_ring'] = focus_rings((512, 132), (16, 16, 496, 116), 50, (5, 6, 5))
     out['focus_round'] = focus_rings((160, 128), (16, 16, 144, 112), 28, (5, 6, 5))
+
+    spot = ((160, 160), (0, 0, 160, 160), 52)
+    out['hotspot'] = over(over(hotspot_shape(*spot, HC['gold'], 14, 0.24), ring(*spot, -4, 4, HC['night'])), ring(*spot, -16, 3, HC['night']))
 
     # Tabs, field.
     out['tab'] = tab_shape(white, ink)

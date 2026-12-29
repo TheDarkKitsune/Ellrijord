@@ -922,6 +922,48 @@
    "sha256": "119ce7d10cc2764a2f6241083b0752ecf469cffebed96f99d55689a1b13626a2"
   },
   {
+   "path": "derived/app_bulletin.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the PC, drawn in the kit's colours after the owner's desktop designs",
+   "sha256": "a0ab324b50a666b3a6fb85b130ea61bfca89d21162566d936b11269e162aa490"
+  },
+  {
+   "path": "derived/app_journal.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the PC, drawn in the kit's colours after the owner's desktop designs",
+   "sha256": "1e1ca77e2f8b0ae0b18fe305aa91008b2e9e8d432f9870fd9da9524a8ea628be"
+  },
+  {
+   "path": "derived/app_minigames.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the PC, drawn in the kit's colours after the owner's desktop designs",
+   "sha256": "5d82a7b782bddaf2c55160ec41f2a4159daebb69ab7cc61e284367f76cea7b98"
+  },
+  {
+   "path": "derived/app_personalise.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the PC, drawn in the kit's colours after the owner's desktop designs",
+   "sha256": "bbd278a2e569b37d57638a511aa8924483c5b421df456fb67cb0b3581ec49dfc"
+  },
+  {
+   "path": "derived/app_power.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the PC, drawn in the kit's colours after the owner's desktop designs",
+   "sha256": "dd6e2dc8a9eb3aaf8ab61bd26d981d2fed01156591a8e4ddc38fcbf75f6c745b"
+  },
+  {
+   "path": "derived/app_routine.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "the PC, drawn in the kit's colours after the owner's desktop designs",
+   "sha256": "7929f13307077a37b8f47aa6145a61129afc244853027749fd55037377e21c91"
+  },
+  {
    "path": "derived/cap_danger.png",
    "kind": "drawn",
    "source": "styles.css / build.cjs",
@@ -1032,6 +1074,13 @@
    "source": "styles.css / build.cjs",
    "note": "a round light that fades out",
    "sha256": "c6a4585428ff5c99d63f3293a20f2a6e60729fb61db4c1f79e8857aedf3f527d"
+  },
+  {
+   "path": "derived/hotspot.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "something in a room that can be used: 4px gold line, faint gold field",
+   "sha256": "d922477565f9d5f57d37211805da550ac566510edb97dcfd4a7ddd52c55f116d"
   },
   {
    "path": "derived/icon_disabled.png",
@@ -1242,6 +1291,13 @@
    "source": "styles.css / build.cjs",
    "note": "track at CSS disabled opacity .5",
    "sha256": "be5952ec5d7f7c131f67cce26601afa92a85f24c6e2db488ef6c70699eb37265"
+  },
+  {
+   "path": "derived/target.png",
+   "kind": "drawn",
+   "source": "styles.css / build.cjs",
+   "note": "what the tutorial points at: a 5px gold line 6px outside it, and a glow; outset 44",
+   "sha256": "8a6a9085b4f1a7ed17672a23c534128788710972a358421e3ce89fb9afd156e5"
   },
   {
    "path": "derived/toggle_off.png",
@@ -1494,6 +1550,13 @@
    "source": "high-contrast palette",
    "note": "high-contrast history",
    "sha256": "711c13fdf6fa886b333bbebb92ce3b49205a14a66a53871ebd29ddc7ce7f6e00"
+  },
+  {
+   "path": "high_contrast/hotspot.png",
+   "kind": "drawn",
+   "source": "high-contrast palette",
+   "note": "high-contrast hotspot",
+   "sha256": "1355395d4a27320a92bc05a2222494c3aaa0d2218b254a7eaa467affd655b68d"
   },
   {
    "path": "high_contrast/icon_disabled.png",

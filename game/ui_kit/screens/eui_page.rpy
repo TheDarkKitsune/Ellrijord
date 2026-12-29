@@ -64,7 +64,7 @@ screen eui_page(title, icon, back_label, back_action, back_id="page_back", scene
     key pad_config.get_event("cancel") action back_action
 
 ## owner: the name of the screen this is in. The room is what its parent gives, or xsize and ysize.
-screen eui_details(owner, vp_id, adj, xsize=None, ysize=None):
+screen eui_details(owner, vp_id, adj, xsize=None, ysize=None, keyboard=True):
     $ dt_on = adj.eui_scrolls = adj.range > 0
     fixed:
         xsize xsize
@@ -77,7 +77,7 @@ screen eui_details(owner, vp_id, adj, xsize=None, ysize=None):
                 yadjustment adj
                 mousewheel "change"
                 draggable dt_on
-                properties {"keyboard_focus": dt_on}
+                properties {"keyboard_focus": dt_on and keyboard}
                 transclude
             if dt_on:
                 vbar:

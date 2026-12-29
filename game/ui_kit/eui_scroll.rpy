@@ -212,6 +212,13 @@ init -16 python:
                             self.go(f)
                             self.show(vp, f)
                             return
+                # A control outside the scrolling areas.
+                for f in self.on_screen():
+                    if f.widget is widget:
+                        _eui_focus_request[0] = None
+                        self.waited = 0
+                        self.go(f)
+                        return
             if self.waited > 60:
                 _eui_focus_request[0] = None
                 self.waited = 0
