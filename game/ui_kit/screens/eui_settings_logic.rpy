@@ -198,7 +198,7 @@ init -14 python:
 
     # ------------------------------------------------------------------ Audio
 
-    EUI_TEST_SOUND = "gui/clean_ui/audio/notify.ogg"
+    EUI_TEST_SOUND = "gui/sounds/notify.ogg"
 
     def eui_volume_cards():
         """(language key, icon, bar value, current fraction) for each volume card."""

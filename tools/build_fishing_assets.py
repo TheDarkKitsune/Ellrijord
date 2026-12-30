@@ -227,12 +227,6 @@ def gear_and_effects():
 
 
 def panels():
-    for name,size in [("hud",(900,112)),("notice",(800,65))]:
-        im=make(size);d=ImageDraw.Draw(im)
-        box=(2*S,2*S,(size[0]-2)*S,(size[1]-2)*S)
-        d.rounded_rectangle(box,24*S,fill="#251f36ed",outline=GOLD,width=2*S)
-        d.rounded_rectangle((8*S,8*S,(size[0]-8)*S,(size[1]-8)*S),19*S,outline="#78617b",width=S)
-        save(im,"ui",name)
     im=make((240,200))
     poly(im,[(27,29),(115,20),(215,38),(211,169),(120,159),(27,174)],"#513d66")
     poly(im,[(38,37),(119,29),(120,151),(37,162)],"#f4e4c1")

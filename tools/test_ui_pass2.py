@@ -31,7 +31,7 @@ from engine import Command, launch, snapshot, tool
 from test_memory_minigame import lint
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / 'Ellrijord_UI_Redesign_Pass2_Claude_Kit' / 'ui_src' / 'Ellrijord_UI_Kit'
+KIT = ROOT / 'art_source' / 'ui_kit'
 LANGS = ['en_gb', 'de_de', 'fr_fr', 'es_es', 'pt_br']
 PAGES = ['states_a', 'states_b', 'type', 'panels', 'journal', 'story', 'icons', 'live']
 SMALL_PAGES = ['states_a', 'panels', 'lang']

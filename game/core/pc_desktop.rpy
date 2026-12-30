@@ -14,9 +14,9 @@ init -3 python:
     # Append entries here. An optional unlock is a side-effect-free callable;
     # locked entries remain visible in the picker with their unlock_hint.
     ELL_PC_WALLPAPERS = (
-        dict(id="daylight", name="Daylight", image="gui/pc/wallpapers/daylight.png", description="A little sunlight, a quiet lake, a fresh beginning."),
-        dict(id="twilight", name="Twilight", image="gui/pc/wallpapers/twilight.png", description="The last warm light, before the stars come out."),
-        dict(id="moonlight", name="Moonlight", image="gui/pc/wallpapers/moonlight.png", description="Moonlit water and a moment of stillness."),
+        dict(id="daylight", name="Daylight", image="images/minigames/fishing/backgrounds/day.png", description="A little sunlight, a quiet lake, a fresh beginning."),
+        dict(id="twilight", name="Twilight", image="images/minigames/fishing/backgrounds/twilight.png", description="The last warm light, before the stars come out."),
+        dict(id="moonlight", name="Moonlight", image="images/minigames/fishing/backgrounds/night.png", description="Moonlit water and a moment of stillness."),
     )
 
     def ell_pc_wallpaper_entry(wallpaper_id):

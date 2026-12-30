@@ -116,76 +116,6 @@ def panel(path, fill, radius=22, width=2):
     save(im, path)
 
 
-def ui_assets():
-    folder = DEST / 'ui'
-    panel(folder / 'panel.png', '#30243Ef5')
-    panel(folder / 'dialogue.png', '#21192ded')
-    panel(folder / 'stat.png', '#45344fee', radius=18, width=1)
-    panel(folder / 'button.png', '#544068', radius=24, width=2)
-    panel(folder / 'button_hover.png', '#745a8a', radius=24, width=2)
-    panel(folder / 'button_disabled.png', '#3b3045', radius=24, width=1)
-    mask = canvas((160, 160))
-    rounded(ImageDraw.Draw(mask), (0, 0, 160, 160), 14, '#ffffff')
-    save(mask, folder / 'portrait_mask.png')
-    for name in ('restart', 'instructions', 'exit', 'save', 'menu', 'play', 'moon', 'clock', 'pairs', 'trophy'):
-        im = canvas((64, 64))
-        d = ImageDraw.Draw(im)
-        if name == 'moon':
-            moon(im, (30, 33), 20)
-            star(d, 49, 18, 6)
-        elif name == 'clock':
-            d.ellipse((11*SCALE,11*SCALE,53*SCALE,53*SCALE), outline=GOLD, width=3*SCALE)
-            line(d, ((32,20),(32,33),(42,39)), width=3)
-        elif name == 'pairs':
-            rounded(d, (10,18,35,52), 4, outline=GOLD, width=2)
-            rounded(d, (28,10,53,44), 4, '#544068', GOLD, 2)
-            star(d, 41, 27, 6)
-        elif name == 'trophy':
-            d.polygon([(21*SCALE,13*SCALE),(43*SCALE,13*SCALE),(39*SCALE,35*SCALE),(32*SCALE,40*SCALE),(25*SCALE,35*SCALE)], fill=GOLD)
-            line(d, ((32,39),(32,49)), width=3)
-            line(d, ((22,51),(42,51)), width=3)
-            line(d, ((21,19),(13,19),(14,30),(25,35)), width=2)
-            line(d, ((43,19),(51,19),(50,30),(39,35)), width=2)
-        elif name == 'restart':
-            d.arc((12*SCALE,12*SCALE,52*SCALE,52*SCALE), 35, 310, fill=GOLD, width=3*SCALE)
-            d.polygon([(46*SCALE,8*SCALE),(50*SCALE,26*SCALE),(34*SCALE,21*SCALE)], fill=GOLD)
-        elif name == 'instructions':
-            rounded(d, (11,11,53,53), 8, outline=GOLD, width=2)
-            d.ellipse((30*SCALE,19*SCALE,34*SCALE,23*SCALE), fill=GOLD)
-            line(d, ((32,29),(32,44)), width=3)
-        elif name == 'exit':
-            line(d, ((31,12),(15,12),(15,52),(31,52)), width=3)
-            line(d, ((29,32),(53,32),(44,23)), width=3)
-            line(d, ((53,32),(44,41)), width=3)
-        elif name == 'save':
-            rounded(d, (12,11,52,53), 5, outline=GOLD, width=2)
-            rounded(d, (21,13,43,28), 2, outline=GOLD, width=2)
-            rounded(d, (21,37,43,51), 2, outline=GOLD, width=2)
-        elif name == 'menu':
-            for y in (19,32,45):
-                line(d, ((16,y),(48,y)), width=3)
-        else:
-            d.polygon([(23*SCALE,15*SCALE),(49*SCALE,32*SCALE),(23*SCALE,49*SCALE)], fill=GOLD)
-        save(im, folder / ('icon_' + name + '.png'))
-    # A quiet, intentionally unobtrusive plum/lavender surface for the game UI.
-    im = gradient((1920, 1080), '#30243E', '#1e1729')
-    decor = canvas((1920, 1080))
-    d = ImageDraw.Draw(decor)
-    for bounds, color in (((-300,-450,950,700),'#A58AC522'),((1200,300,2300,1500),'#A58AC51c')):
-        d.ellipse(tuple(int(n*SCALE) for n in bounds), fill=color)
-    decor = decor.filter(ImageFilter.GaussianBlur(80*SCALE))
-    im.alpha_composite(decor)
-    d = ImageDraw.Draw(im)
-    rng = random.Random(23)
-    for _ in range(65):
-        x, y = rng.randrange(35,1885), rng.randrange(25,1055)
-        star(d,x,y,rng.choice((1,1,2,3)), '#E4C57545')
-    rounded(d, (24,24,1896,1056), 30, outline='#E4C57560', width=1)
-    line(d, ((64,111),(550,111)), '#E4C57545')
-    line(d, ((1370,111),(1856,111)), '#E4C57545')
-    save(im, folder / 'background.png')
-
-
 def illustrations():
     folder = DEST / 'tsuki_plushies/illustrations'
     folder.mkdir(parents=True, exist_ok=True)
@@ -206,6 +136,5 @@ def illustrations():
 
 if __name__ == '__main__':
     card_textures()
-    ui_assets()
     illustrations()
     print('Temporary skin written to', DEST)

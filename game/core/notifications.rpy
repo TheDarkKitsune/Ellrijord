@@ -1,10 +1,10 @@
 init python:
     def pm_notify(message, sound_type="default", item=None):
         sound_map = {
-            "default": "gui/custom_notification/notification.mp3",
-            "error": "gui/custom_notification/error.mp3",
-            "success": "gui/custom_notification/success.mp3",
-            "remove": "gui/custom_notification/remove.mp3",
+            "default": "gui/sounds/notification.mp3",
+            "error": "gui/sounds/error.mp3",
+            "success": "gui/sounds/success.mp3",
+            "remove": "gui/sounds/remove.mp3",
         }
 
         sound_path = sound_map.get(sound_type, sound_map["default"])

@@ -28,3 +28,12 @@
 # Editor settings.
 /.vscode
 /.vscode/settings.json
+
+# The background packs (1.3 GB) are kept on this computer only. Every folder in game/scenes is left out, except the ones named here.
+/game/scenes/*/
+!/game/scenes/plush_quest/
+
+# Pictures for looking back at the redesign, and what the tests write.
+/UI_Review_Archive/
+/output/
+__pycache__/

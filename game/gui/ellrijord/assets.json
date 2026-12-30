@@ -2164,7 +2164,7 @@
    "path": "derived/backdrop_observatory.jpg",
    "kind": "blur",
    "source": "game/gui",
-   "note": "docs/ui_pass2/phase-C/supplied/character-selection-background.png (supplied by the owner), cover 1920x1080",
+   "note": "art_source/menu_art/character-selection-background.png (supplied by the owner), cover 1920x1080",
    "sha256": "2519b93c223400c2eefa7c25c724305672297a909e54e7aec7200b8188742ad6"
   },
   {

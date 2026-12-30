@@ -1,0 +1,2306 @@
+[
+  {
+    "path": "Icons/fox",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/cat",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/bunny",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/moon",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/paw",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/flower",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/mug",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/star",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/book",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/leaf",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/bow",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/cake",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/sun",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/pan",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/heart",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/camera",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/map",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/broom",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/ribbon",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/bed",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/bubbles",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/plate",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/cushion",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/frame",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/cards",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/sparkle",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/frog",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/blossom",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/journal",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/gear",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/gear_white",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/gear_rose",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/close",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/close_white",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/close_rose",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/pin",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/pin_white",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/pin_rose",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/check",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/check_white",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/check_rose",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/lock",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/lock_white",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/lock_rose",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/note",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Icons/music",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "icons.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/flour",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/egg",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/milk",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/bread",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/butter",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/fruit",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/honey",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/rice",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/tea",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Ingredients/yogurt",
+    "kind": "source vector",
+    "size": [
+      64,
+      64
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_plain_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_plain_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_plain_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_plain_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_strawberry_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_strawberry_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_strawberry_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_strawberry_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_blueberry_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_blueberry_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_blueberry_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_blueberry_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_honey_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_honey_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_honey_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_honey_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_heart_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_heart_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_heart_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_heart_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_star_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_star_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_star_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_star_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_fan_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_fan_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_fan_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/pancakes_fan_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_plain_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_plain_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_plain_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_plain_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_strawberry_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_strawberry_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_strawberry_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_strawberry_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_blueberry_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_blueberry_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_blueberry_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_blueberry_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_honey_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_honey_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_honey_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_honey_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_heart_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_heart_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_heart_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_heart_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_star_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_star_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_star_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_star_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_fan_cream",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_fan_pink",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_fan_blue",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/toast_fan_wood",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/action_mix",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/action_pour",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Cooking/Plates/action_prepare",
+    "kind": "source vector",
+    "size": [
+      240,
+      240
+    ],
+    "padding": 0,
+    "selector": "CookingView.ts"
+  },
+  {
+    "path": "Buttons/normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn"
+  },
+  {
+    "path": "Buttons/hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn"
+  },
+  {
+    "path": "Buttons/primary",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn primary"
+  },
+  {
+    "path": "Buttons/primary_hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn primary"
+  },
+  {
+    "path": "Buttons/disabled",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn"
+  },
+  {
+    "path": "Buttons/primary_disabled",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn primary"
+  },
+  {
+    "path": "Buttons/small",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      40
+    ],
+    "padding": 0,
+    "selector": "btn small"
+  },
+  {
+    "path": "Buttons/pressed",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn"
+  },
+  {
+    "path": "Buttons/focus",
+    "kind": "browser-rendered CSS",
+    "size": [
+      240,
+      50
+    ],
+    "padding": 8,
+    "selector": "btn"
+  },
+  {
+    "path": "Buttons/icon_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      46,
+      46
+    ],
+    "padding": 0,
+    "selector": "btn icon-btn"
+  },
+  {
+    "path": "Panels/plain",
+    "kind": "browser-rendered CSS",
+    "size": [
+      460,
+      220
+    ],
+    "padding": 48,
+    "selector": "panel"
+  },
+  {
+    "path": "Nine_Slice/plain",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      96
+    ],
+    "padding": 0,
+    "selector": "panel",
+    "nine_slice_margins_1x": [
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "path": "Panels/stitched",
+    "kind": "browser-rendered CSS",
+    "size": [
+      460,
+      220
+    ],
+    "padding": 48,
+    "selector": "panel stitched"
+  },
+  {
+    "path": "Nine_Slice/stitched",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      96
+    ],
+    "padding": 0,
+    "selector": "panel stitched",
+    "nine_slice_margins_1x": [
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "path": "Panels/modal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      740,
+      420
+    ],
+    "padding": 48,
+    "selector": "panel modal"
+  },
+  {
+    "path": "Panels/confirm",
+    "kind": "browser-rendered CSS",
+    "size": [
+      460,
+      220
+    ],
+    "padding": 48,
+    "selector": "panel confirm"
+  },
+  {
+    "path": "Panels/journal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      740,
+      420
+    ],
+    "padding": 48,
+    "selector": "panel journal"
+  },
+  {
+    "path": "Panels/cooking",
+    "kind": "browser-rendered CSS",
+    "size": [
+      740,
+      420
+    ],
+    "padding": 48,
+    "selector": "panel cook"
+  },
+  {
+    "path": "Panels/desktop",
+    "kind": "browser-rendered CSS",
+    "size": [
+      740,
+      420
+    ],
+    "padding": 48,
+    "selector": "panel pc"
+  },
+  {
+    "path": "Panels/summary",
+    "kind": "browser-rendered CSS",
+    "size": [
+      740,
+      420
+    ],
+    "padding": 48,
+    "selector": "panel summary"
+  },
+  {
+    "path": "HUD/clock",
+    "kind": "browser-rendered CSS",
+    "size": [
+      200,
+      92
+    ],
+    "padding": 48,
+    "selector": "panel hud-clock"
+  },
+  {
+    "path": "HUD/objective",
+    "kind": "browser-rendered CSS",
+    "size": [
+      350,
+      104
+    ],
+    "padding": 48,
+    "selector": "panel hud-obj"
+  },
+  {
+    "path": "HUD/plush_tracker",
+    "kind": "browser-rendered CSS",
+    "size": [
+      190,
+      42
+    ],
+    "padding": 48,
+    "selector": "panel hud-plush"
+  },
+  {
+    "path": "HUD/carrying",
+    "kind": "browser-rendered CSS",
+    "size": [
+      210,
+      36
+    ],
+    "padding": 48,
+    "selector": "panel hud-carry"
+  },
+  {
+    "path": "HUD/key_help",
+    "kind": "browser-rendered CSS",
+    "size": [
+      330,
+      30
+    ],
+    "padding": 0,
+    "selector": "hud-keys"
+  },
+  {
+    "path": "HUD/phase_day",
+    "kind": "browser-rendered CSS",
+    "size": [
+      53,
+      53
+    ],
+    "padding": 0,
+    "selector": "phase"
+  },
+  {
+    "path": "HUD/phase_golden_hour",
+    "kind": "browser-rendered CSS",
+    "size": [
+      53,
+      53
+    ],
+    "padding": 0,
+    "selector": "phase"
+  },
+  {
+    "path": "HUD/phase_night",
+    "kind": "browser-rendered CSS",
+    "size": [
+      53,
+      53
+    ],
+    "padding": 0,
+    "selector": "phase"
+  },
+  {
+    "path": "Collectibles/dot_empty",
+    "kind": "browser-rendered CSS",
+    "size": [
+      22,
+      22
+    ],
+    "padding": 0,
+    "selector": "dot"
+  },
+  {
+    "path": "Collectibles/dot_collected",
+    "kind": "browser-rendered CSS",
+    "size": [
+      22,
+      22
+    ],
+    "padding": 0,
+    "selector": "dot got"
+  },
+  {
+    "path": "Interaction/normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      66
+    ],
+    "padding": 48,
+    "selector": "prompt"
+  },
+  {
+    "path": "Interaction/normal_key",
+    "kind": "browser-rendered CSS",
+    "size": [
+      40,
+      40
+    ],
+    "padding": 0,
+    "selector": "key"
+  },
+  {
+    "path": "Interaction/normal_assembled",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      66
+    ],
+    "padding": 48,
+    "selector": "prompt"
+  },
+  {
+    "path": "Interaction/blocked",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      66
+    ],
+    "padding": 48,
+    "selector": "prompt blocked"
+  },
+  {
+    "path": "Interaction/blocked_key",
+    "kind": "browser-rendered CSS",
+    "size": [
+      40,
+      40
+    ],
+    "padding": 0,
+    "selector": "key"
+  },
+  {
+    "path": "Interaction/blocked_assembled",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      66
+    ],
+    "padding": 48,
+    "selector": "prompt blocked"
+  },
+  {
+    "path": "Interaction/high_contrast",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      66
+    ],
+    "padding": 48,
+    "selector": "prompt hc"
+  },
+  {
+    "path": "Interaction/high_contrast_key",
+    "kind": "browser-rendered CSS",
+    "size": [
+      40,
+      40
+    ],
+    "padding": 0,
+    "selector": "key"
+  },
+  {
+    "path": "Interaction/high_contrast_assembled",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      66
+    ],
+    "padding": 48,
+    "selector": "prompt hc"
+  },
+  {
+    "path": "Interaction/keyboard_key",
+    "kind": "browser-rendered CSS",
+    "size": [
+      30,
+      28
+    ],
+    "padding": 0,
+    "selector": ""
+  },
+  {
+    "path": "Interaction/keyboard_key_wide",
+    "kind": "browser-rendered CSS",
+    "size": [
+      58,
+      28
+    ],
+    "padding": 0,
+    "selector": ""
+  },
+  {
+    "path": "Notifications/default",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      52
+    ],
+    "padding": 48,
+    "selector": "toast "
+  },
+  {
+    "path": "Notifications/collect",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      52
+    ],
+    "padding": 48,
+    "selector": "toast collect"
+  },
+  {
+    "path": "Notifications/memory",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      52
+    ],
+    "padding": 48,
+    "selector": "toast memory"
+  },
+  {
+    "path": "Notifications/task",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      52
+    ],
+    "padding": 48,
+    "selector": "toast task"
+  },
+  {
+    "path": "Notifications/warn",
+    "kind": "browser-rendered CSS",
+    "size": [
+      340,
+      52
+    ],
+    "padding": 48,
+    "selector": "toast warn"
+  },
+  {
+    "path": "Dialogue/speech_bubble",
+    "kind": "browser-rendered CSS",
+    "size": [
+      560,
+      64
+    ],
+    "padding": 48,
+    "selector": "bark"
+  },
+  {
+    "path": "Dialogue/dialogue_box",
+    "kind": "browser-rendered CSS",
+    "size": [
+      1104,
+      162
+    ],
+    "padding": 48,
+    "selector": "panel stitched"
+  },
+  {
+    "path": "Dialogue/nameplate",
+    "kind": "browser-rendered CSS",
+    "size": [
+      180,
+      40
+    ],
+    "padding": 18,
+    "selector": "speaker"
+  },
+  {
+    "path": "Dialogue/choice_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      600,
+      52
+    ],
+    "padding": 0,
+    "selector": "choice"
+  },
+  {
+    "path": "Dialogue/choice_selected",
+    "kind": "browser-rendered CSS",
+    "size": [
+      600,
+      52
+    ],
+    "padding": 0,
+    "selector": "choice sel"
+  },
+  {
+    "path": "Dialogue/choice_hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      600,
+      52
+    ],
+    "padding": 0,
+    "selector": "choice"
+  },
+  {
+    "path": "Dialogue/choice_number",
+    "kind": "browser-rendered CSS",
+    "size": [
+      28,
+      28
+    ],
+    "padding": 0,
+    "selector": "num"
+  },
+  {
+    "path": "Dialogue/history",
+    "kind": "browser-rendered CSS",
+    "size": [
+      800,
+      300
+    ],
+    "padding": 48,
+    "selector": "panel history"
+  },
+  {
+    "path": "Tabs/normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      150,
+      44
+    ],
+    "padding": 0,
+    "selector": "tab"
+  },
+  {
+    "path": "Tabs/selected",
+    "kind": "browser-rendered CSS",
+    "size": [
+      150,
+      44
+    ],
+    "padding": 0,
+    "selector": "tab"
+  },
+  {
+    "path": "Journal/quest_pinned",
+    "kind": "browser-rendered CSS",
+    "size": [
+      620,
+      95
+    ],
+    "padding": 0,
+    "selector": "quest pinned"
+  },
+  {
+    "path": "Journal/hint",
+    "kind": "browser-rendered CSS",
+    "size": [
+      420,
+      60
+    ],
+    "padding": 0,
+    "selector": "hint-text"
+  },
+  {
+    "path": "Journal/plush_found",
+    "kind": "browser-rendered CSS",
+    "size": [
+      192,
+      220
+    ],
+    "padding": 0,
+    "selector": "plush-card"
+  },
+  {
+    "path": "Journal/plush_missing",
+    "kind": "browser-rendered CSS",
+    "size": [
+      192,
+      220
+    ],
+    "padding": 0,
+    "selector": "plush-card missing"
+  },
+  {
+    "path": "Journal/memory_found",
+    "kind": "browser-rendered CSS",
+    "size": [
+      280,
+      105
+    ],
+    "padding": 0,
+    "selector": "mem-entry"
+  },
+  {
+    "path": "Journal/memory_locked",
+    "kind": "browser-rendered CSS",
+    "size": [
+      280,
+      105
+    ],
+    "padding": 0,
+    "selector": "mem-entry locked"
+  },
+  {
+    "path": "Journal/sticker_found",
+    "kind": "browser-rendered CSS",
+    "size": [
+      140,
+      140
+    ],
+    "padding": 0,
+    "selector": "sticker got"
+  },
+  {
+    "path": "Journal/sticker_locked",
+    "kind": "browser-rendered CSS",
+    "size": [
+      140,
+      140
+    ],
+    "padding": 0,
+    "selector": "sticker locked"
+  },
+  {
+    "path": "Journal/quest_progress",
+    "kind": "browser-rendered CSS",
+    "size": [
+      260,
+      7
+    ],
+    "padding": 0,
+    "selector": "qbar"
+  },
+  {
+    "path": "Journal/quest_state_empty",
+    "kind": "browser-rendered CSS",
+    "size": [
+      33,
+      33
+    ],
+    "padding": 0,
+    "selector": "state"
+  },
+  {
+    "path": "Journal/quest_state_done",
+    "kind": "browser-rendered CSS",
+    "size": [
+      33,
+      33
+    ],
+    "padding": 0,
+    "selector": "state"
+  },
+  {
+    "path": "Journal/quest_state_locked",
+    "kind": "browser-rendered CSS",
+    "size": [
+      33,
+      33
+    ],
+    "padding": 0,
+    "selector": "state"
+  },
+  {
+    "path": "Journal/quest_progress_fill",
+    "kind": "browser-rendered CSS",
+    "size": [
+      260,
+      7
+    ],
+    "padding": 0,
+    "selector": "qbar"
+  },
+  {
+    "path": "Cooking/step_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      190,
+      40
+    ],
+    "padding": 0,
+    "selector": "st"
+  },
+  {
+    "path": "Cooking/step_current",
+    "kind": "browser-rendered CSS",
+    "size": [
+      190,
+      40
+    ],
+    "padding": 0,
+    "selector": "st on"
+  },
+  {
+    "path": "Cooking/step_done",
+    "kind": "browser-rendered CSS",
+    "size": [
+      190,
+      40
+    ],
+    "padding": 0,
+    "selector": "st done"
+  },
+  {
+    "path": "Cooking/hana_hint",
+    "kind": "browser-rendered CSS",
+    "size": [
+      600,
+      54
+    ],
+    "padding": 0,
+    "selector": "hana-line"
+  },
+  {
+    "path": "Cooking/recipe_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      360,
+      170
+    ],
+    "padding": 6,
+    "selector": "card-btn"
+  },
+  {
+    "path": "Cooking/recipe_selected",
+    "kind": "browser-rendered CSS",
+    "size": [
+      360,
+      170
+    ],
+    "padding": 6,
+    "selector": "card-btn sel"
+  },
+  {
+    "path": "Cooking/recipe_hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      360,
+      170
+    ],
+    "padding": 6,
+    "selector": "card-btn"
+  },
+  {
+    "path": "Cooking/slot_empty",
+    "kind": "browser-rendered CSS",
+    "size": [
+      74,
+      74
+    ],
+    "padding": 0,
+    "selector": "ing-slot"
+  },
+  {
+    "path": "Cooking/slot_collected",
+    "kind": "browser-rendered CSS",
+    "size": [
+      74,
+      74
+    ],
+    "padding": 0,
+    "selector": "ing-slot got"
+  },
+  {
+    "path": "Cooking/ingredient_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      110
+    ],
+    "padding": 0,
+    "selector": "ing"
+  },
+  {
+    "path": "Cooking/ingredient_hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      110
+    ],
+    "padding": 0,
+    "selector": "ing"
+  },
+  {
+    "path": "Cooking/ingredient_taken",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      110
+    ],
+    "padding": 0,
+    "selector": "ing taken"
+  },
+  {
+    "path": "Cooking/meter_empty",
+    "kind": "browser-rendered CSS",
+    "size": [
+      440,
+      34
+    ],
+    "padding": 0,
+    "selector": "meter"
+  },
+  {
+    "path": "Cooking/meter_fill",
+    "kind": "browser-rendered CSS",
+    "size": [
+      440,
+      34
+    ],
+    "padding": 0,
+    "selector": "meter"
+  },
+  {
+    "path": "Cooking/meter_timing",
+    "kind": "browser-rendered CSS",
+    "size": [
+      440,
+      34
+    ],
+    "padding": 0,
+    "selector": "meter"
+  },
+  {
+    "path": "Minigames/memory_back",
+    "kind": "browser-rendered CSS",
+    "size": [
+      144,
+      192
+    ],
+    "padding": 20,
+    "selector": "face back"
+  },
+  {
+    "path": "Minigames/memory_front",
+    "kind": "browser-rendered CSS",
+    "size": [
+      144,
+      192
+    ],
+    "padding": 20,
+    "selector": "face front"
+  },
+  {
+    "path": "Minigames/memory_matched",
+    "kind": "browser-rendered CSS",
+    "size": [
+      144,
+      192
+    ],
+    "padding": 20,
+    "selector": "face front"
+  },
+  {
+    "path": "Desktop/tile_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      145,
+      130
+    ],
+    "padding": 0,
+    "selector": "desk-icon"
+  },
+  {
+    "path": "Desktop/tile_hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      145,
+      130
+    ],
+    "padding": 0,
+    "selector": "desk-icon"
+  },
+  {
+    "path": "Menus/stat_card",
+    "kind": "browser-rendered CSS",
+    "size": [
+      200,
+      90
+    ],
+    "padding": 0,
+    "selector": "stat"
+  },
+  {
+    "path": "Menus/select",
+    "kind": "browser-rendered CSS",
+    "size": [
+      220,
+      42
+    ],
+    "padding": 0,
+    "selector": ""
+  },
+  {
+    "path": "Menus/binding_listening",
+    "kind": "browser-rendered CSS",
+    "size": [
+      180,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn bind-btn listening"
+  },
+  {
+    "path": "Menus/checkbox_unchecked",
+    "kind": "browser-rendered CSS",
+    "size": [
+      25,
+      25
+    ],
+    "padding": 0,
+    "selector": ""
+  },
+  {
+    "path": "Menus/checkbox_checked",
+    "kind": "browser-rendered CSS",
+    "size": [
+      25,
+      25
+    ],
+    "padding": 0,
+    "selector": ""
+  },
+  {
+    "path": "Menus/slider",
+    "kind": "browser-rendered CSS",
+    "size": [
+      300,
+      26
+    ],
+    "padding": 0,
+    "selector": ""
+  },
+  {
+    "path": "Loading/bar",
+    "kind": "browser-rendered CSS",
+    "size": [
+      420,
+      12
+    ],
+    "padding": 0,
+    "selector": "loading-bar"
+  },
+  {
+    "path": "Loading/bar_fill",
+    "kind": "browser-rendered CSS",
+    "size": [
+      420,
+      12
+    ],
+    "padding": 0,
+    "selector": "loading-bar"
+  },
+  {
+    "path": "Overlays/title_gradient",
+    "kind": "browser-rendered CSS",
+    "size": [
+      1920,
+      1080
+    ],
+    "padding": 0,
+    "selector": "title-screen"
+  },
+  {
+    "path": "Overlays/loading_background",
+    "kind": "browser-rendered CSS",
+    "size": [
+      1920,
+      1080
+    ],
+    "padding": 0,
+    "selector": "loading"
+  },
+  {
+    "path": "Overlays/modal_backdrop",
+    "kind": "browser-rendered CSS",
+    "size": [
+      1920,
+      1080
+    ],
+    "padding": 0,
+    "selector": "backdrop"
+  },
+  {
+    "path": "Overlays/vignette",
+    "kind": "browser-rendered CSS",
+    "size": [
+      1920,
+      1080
+    ],
+    "padding": 0,
+    "selector": "vignette on"
+  },
+  {
+    "path": "Map/house_blank",
+    "kind": "source geometry, static snapshot",
+    "size": [
+      737,
+      790
+    ],
+    "padding": 0,
+    "selector": "MapView.ts + layout.ts"
+  },
+  {
+    "path": "Map/house_labelled",
+    "kind": "source geometry, static snapshot",
+    "size": [
+      737,
+      790
+    ],
+    "padding": 0,
+    "selector": "MapView.ts + layout.ts"
+  },
+  {
+    "path": "Map/player_marker",
+    "kind": "source vector",
+    "size": [
+      48,
+      60
+    ],
+    "padding": 0,
+    "selector": "MapView.ts"
+  },
+  {
+    "path": "Nine_Slice/choice",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      80
+    ],
+    "padding": 0,
+    "selector": "choice",
+    "nine_slice_margins_1x": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "fixed_height": false
+  },
+  {
+    "path": "Nine_Slice/card",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      96
+    ],
+    "padding": 0,
+    "selector": "plush-card",
+    "nine_slice_margins_1x": [
+      22,
+      22,
+      22,
+      22
+    ],
+    "fixed_height": false
+  },
+  {
+    "path": "Nine_Slice/hint",
+    "kind": "browser-rendered CSS",
+    "size": [
+      128,
+      64
+    ],
+    "padding": 0,
+    "selector": "hint-text",
+    "nine_slice_margins_1x": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "fixed_height": false
+  },
+  {
+    "path": "Nine_Slice/button_normal",
+    "kind": "browser-rendered CSS",
+    "size": [
+      160,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn",
+    "nine_slice_margins_1x": [
+      25,
+      24,
+      25,
+      24
+    ],
+    "fixed_height": true
+  },
+  {
+    "path": "Nine_Slice/button_hover",
+    "kind": "browser-rendered CSS",
+    "size": [
+      160,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn",
+    "nine_slice_margins_1x": [
+      25,
+      24,
+      25,
+      24
+    ],
+    "fixed_height": true
+  },
+  {
+    "path": "Nine_Slice/button_primary",
+    "kind": "browser-rendered CSS",
+    "size": [
+      160,
+      50
+    ],
+    "padding": 0,
+    "selector": "btn primary",
+    "nine_slice_margins_1x": [
+      25,
+      24,
+      25,
+      24
+    ],
+    "fixed_height": true
+  }
+]

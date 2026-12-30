@@ -164,7 +164,7 @@ style window:
     yminimum 309
     top_padding 25
     bottom_padding 70
-    # gui/clean_ui/gui/textbox.png, a little darker behind the words (tools/build_ui_kit_assets.py, bug #60).
+    # gui/Classic/textbox.png, a little darker behind the words (tools/build_ui_kit_assets.py, bug #60).
     background Frame("gui/ellrijord/classic/window.png", left=0, right=0, top=100, bottom=60)
 
 style namebox:
@@ -366,9 +366,9 @@ style choice_button is default:
     xalign 0.5
     xminimum 1185
     yminimum 80
-    background Transform(Frame("gui/clean_ui/gui/button/choice_idle_background.png", 35, 35), xsize=1185, ysize=80)
-    hover_background Transform(Frame("gui/clean_ui/gui/button/choice_hover_background.png", 35, 35), xsize=1185, ysize=80)
-    insensitive_background Transform(Frame("gui/clean_ui/gui/button/choice_idle_background.png", 35, 35), xsize=1185, ysize=80)
+    background Transform(Frame("gui/Classic/button/choice_idle_background.png", 35, 35), xsize=1185, ysize=80)
+    hover_background Transform(Frame("gui/Classic/button/choice_hover_background.png", 35, 35), xsize=1185, ysize=80)
+    insensitive_background Transform(Frame("gui/Classic/button/choice_idle_background.png", 35, 35), xsize=1185, ysize=80)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
