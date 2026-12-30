@@ -254,7 +254,7 @@ screen eui_profile_card(gender, pronouns, button_id):
         padding (13, 13)
         action Function(eui_name_choose, gender)
         selected _on
-        alt eui_spoken(_name + " " + mc_last_name, pronouns, L("name_chosen") if _on else None)
+        alt eui_spoken(_name + " " + mc_last_name, pronouns)
         background eui_frame("card_selected" if _on else "card")
         hover_background eui_frame("card_selected" if _on else "card_hover")
         hover_foreground eui_frame("focus_round")

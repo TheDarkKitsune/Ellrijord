@@ -342,4 +342,4 @@ screen ell_memory_restart_confirm():
     key "game_menu" action Return(False)
     key pad_config.get_event("cancel") action Return(False)
     use eui_backdrop()
-    use eui_game_prompt("?", L("mm_new_title"), L("mm_new_body"), [(L("mm_keep"), Return(False), "soft", "memory_restart_no"), (L("mm_restart"), Return(True), "danger", "memory_restart_yes")])
+    use eui_game_prompt("?", L("mm_new_title"), L("mm_new_body"), [(L("mm_restart"), Return(True), "danger", "memory_restart_yes"), (L("mm_keep"), Return(False), "soft", "memory_restart_no")])

@@ -178,7 +178,7 @@ screen ell_fishing_setup():
                             action SetScreenVariable("selected_rod", rod_id)
                             selected _on
                             sensitive _own
-                            alt eui_spoken(eui_plain(rod_spec["name"]), _words, L("pc_wp_chosen") if _on else None)
+                            alt eui_spoken(eui_plain(rod_spec["name"]), _words)
                             at eui_lift
                             side "l c r":
                                 xfill True
@@ -236,9 +236,9 @@ screen ell_fishing_play(period, rod):
         if overlay == "help":
             use eui_lesson("ell_fishing_play", L("fs_lesson"), L("fs_lesson_body"), eui_fish_lesson(), lesson_adj, L("fs_resume"), eui_fish_over(lake, None), "fishing_resume")
         elif overlay == "exit":
-            use eui_game_prompt("?", L("fs_leave_title"), L("fs_leave_body"), [(L("fs_resume"), eui_fish_over(lake, None), "soft", "fishing_resume"), (L("fs_leave_yes"), Function(lake.leave), "normal", "fishing_exit_confirm")])
+            use eui_game_prompt("?", L("fs_leave_title"), L("fs_leave_body"), [(L("fs_leave_yes"), Function(lake.leave), "normal", "fishing_exit_confirm"), (L("fs_resume"), eui_fish_over(lake, None), "soft", "fishing_resume")])
         elif overlay == "restart":
-            use eui_game_prompt("!", L("fs_again_title"), L("fs_again_body"), [(L("fs_resume"), eui_fish_over(lake, None), "soft", "fishing_resume"), (L("fs_again_yes"), Return("restart"), "danger", "fishing_restart_confirm")])
+            use eui_game_prompt("!", L("fs_again_title"), L("fs_again_body"), [(L("fs_again_yes"), Return("restart"), "danger", "fishing_restart_confirm"), (L("fs_resume"), eui_fish_over(lake, None), "soft", "fishing_resume")])
         else:
             use eui_game_prompt("pause", L("fs_paused"), L("fs_paused_body"), [
                 (L("fs_resume"), eui_fish_over(lake, None), "primary", "fishing_resume"),
@@ -491,7 +491,7 @@ screen eui_fish_page(spec, entry):
             add eui_line(EUI_LINE) xysize (720, 2)
             null height 12
             for _label, _value in ((L("fs_j_caught"), eui_number(entry["count"])), (L("fs_j_waters"), ", ".join(L("place_" + k) for k in spec["locations"])),
-                    (L("fs_j_when"), eui_fish_times(spec)), (L("fs_j_first"), L("save_day").format(day=entry["first_day"]) + " ({})".format(entry["first_discovery"]))):
+                    (L("fs_j_when"), eui_fish_times(spec)), (L("fs_j_first"), L("save_day").format(day=entry["first_day"]) + " ({})".format("/".join(reversed(entry["first_discovery"].split("-")))))):
                 text _label + ("\u00a0: " if get_ui_lang() == "fr_fr" else ": ") + "{instance=extrabold}" + _value + "{/instance}" style "eui_body_text"
                 null height max(4, 12 - eui_line_extra(EUI_SIZE_BODY))
         else:

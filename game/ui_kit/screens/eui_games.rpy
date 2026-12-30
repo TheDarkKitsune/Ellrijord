@@ -108,6 +108,8 @@ screen eui_game_prompt(sign, title, words, answers, stack=False):
     $ _in = _w - 2 * 62
     $ _size = "menu" if stack else "prompt"
     $ _wide = max(eui_pill_width(a[0], _size, 0) for a in answers)
+    # The safe answer ("soft") has the focus. Of two, it stands on the right, as in every other question of the game.
+    $ _safe = next((n for n, a in enumerate(answers) if a[2] == "soft"), 0)
     $ _stack = stack or len(answers) * _wide + (len(answers) - 1) * 40 > _in
     $ _btn = _in if stack else min(_in, _wide + 20) if _stack else max(_wide, (_in - 60) // 2)
     frame:
@@ -129,7 +131,7 @@ screen eui_game_prompt(sign, title, words, answers, stack=False):
                 xalign 0.5
                 spacing (16 if _stack else _in - 2 * _btn if len(answers) == 2 else 40)
                 for _n, (_label, _action, _kind, _id) in enumerate(answers):
-                    use eui_button(_label, _action, kind=_kind, size=_size, xsize=_btn, default_focus=(_n == 0), alt=(eui_spoken(title, words) + " " + _label if _n == 0 else _label), button_id=_id)
+                    use eui_button(_label, _action, kind=_kind, size=_size, xsize=_btn, default_focus=(_n == _safe), alt=(eui_spoken(title, words) + " " + _label if _n == _safe else _label), button_id=_id)
 
 ## cards: (icon, title, None, words), as in the reminders of free roam. adj is kept by the screen.
 screen eui_lesson(owner, title, words, cards, adj, label, action, button_id):

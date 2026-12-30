@@ -388,7 +388,7 @@ init -1 python:
         "st_key_self_voicing": "Activer ou couper la synthèse vocale",
         "st_key_access_menu": "Menu d’accessibilité",
         "st_key_roam_map": "Ouvrir la carte",
-        "st_key_roam_inventory": "Ouvrir l’inventaire",
+        "st_key_roam_inventory": "Ouvrir l’Espace joueur",
         "st_key_roam_wait": "Attendre",
         "st_key_roam_help": "Aide",
         "st_key_settings_pages": "Page précédente ou suivante",

@@ -388,7 +388,7 @@ init -1 python:
         "st_key_self_voicing": "Sprachausgabe an oder aus",
         "st_key_access_menu": "Menü für Barrierefreiheit",
         "st_key_roam_map": "Karte öffnen",
-        "st_key_roam_inventory": "Inventar öffnen",
+        "st_key_roam_inventory": "Spieler-Hub öffnen",
         "st_key_roam_wait": "Warten",
         "st_key_roam_help": "Hilfe",
         "st_key_settings_pages": "Vorherige oder nächste Seite",
