@@ -118,7 +118,7 @@ init -2 python:
         if not cfg or not (cfg.get("finished") or (config.developer and item_owned)):
             return NullAction()
         if not item_owned:
-            return Notify("You do not own this DLC.")
+            return Notify(L("dl_not_owned"))
         return Confirm(
             L("dl_ask").format(name=next((i["name"] for i in DLC_ITEMS if i["id"] == str(item_id)), "DLC")),
             yes=[Hide("extra_dlc_menu"), Start(cfg.get("router", "start"))],

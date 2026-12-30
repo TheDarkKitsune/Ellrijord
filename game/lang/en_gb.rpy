@@ -1162,6 +1162,7 @@ init -1 python:
         "kb_letters": "Letters",
         "kb_left": "Move left in the text",
         "kb_right": "Move right in the text",
+        "dl_not_owned": "You don’t own this DLC.",
         "qm_skipping": "Skipping",
         "start_any": "Press any button to continue",
     })
