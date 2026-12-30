@@ -1,6 +1,6 @@
 """UI Pass 2 Phase C, Stage 4: the list of minigames, Tsuki's Memory Challenge and fishing.
 
-    python -B tools/test_ui_c4.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c4/now                     every part
+    python -B tools/test_ui_c4.py --sdk ../renpy-8.5.1-sdk --output output/c4/now                     every part
     python -B tools/test_ui_c4.py --sdk ... --output ... --part work:fishing --part fit:de_de                  only these
 
 work:games       The list shows the games there are, opens each with the keyboard, a controller and the mouse, and leads back.
@@ -12,15 +12,15 @@ fit:<language>   Nothing leaves its card, its button or the screen in this langu
 """
 from textwrap import dedent, indent
 
-from capture_ui_stage4 import STATES
 from engine import tool
+import test_states
 import test_ui_c1 as c1
 import test_ui_c3 as c3
 
 PARTS = ['work:games', 'work:memory', 'work:fishing', 'work:rules', 'reach:1', 'reach:2', 'reach:3', 'reach:4'] + ['fit:' + code for code in c1.LANGUAGES]
 
 # The boards, the lakes and the results of the pictures.
-PLAYERS = indent(dedent(STATES[STATES.index('        def eus_board('):STATES.index("        eus_at(2, 735, 'courtyard')")]), '    ')
+PLAYERS = test_states.MINIGAMES
 
 HARNESS = c3.HARNESS
 for _name in ('work', 'reach', 'fit'):

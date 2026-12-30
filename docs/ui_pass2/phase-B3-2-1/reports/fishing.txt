@@ -1,2 +1,0 @@
-Passed 53 assertions; captured 16 screens.
-real player data: 91 files, unchanged byte for byte

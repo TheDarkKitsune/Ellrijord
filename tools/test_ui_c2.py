@@ -1,6 +1,6 @@
 """UI Pass 2 Phase C, Stage 2: the Player Hub.
 
-    python -B tools/test_ui_c2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c2/now                     every part
+    python -B tools/test_ui_c2.py --sdk ../renpy-8.5.1-sdk --output output/c2/now                     every part
     python -B tools/test_ui_c2.py --sdk ... --output ... --part work:ways --part fit:de_de                     only these
 
 work:ways        The hub opens from the pause menu and from the story, and leads back to the same line: its button, Esc, the controller. LB and RB turn the pages.
@@ -10,14 +10,14 @@ work:use         Quests, bag, collections, characters, achievements and map are 
 reach:<n>        Every control of the pages is reached with the arrow keys and with a controller, and is in view when it is.
 fit:<language>   Nothing leaves its card, its button or the screen in this language, at normal and at the largest text; high contrast too.
 """
-from capture_ui_stage2 import STATES
 from engine import tool
+import test_states
 import test_ui_c1 as c1
 
 PARTS = ['work:ways', 'work:states', 'work:totals', 'work:use', 'reach:1', 'reach:2', 'reach:3'] + ['fit:' + code for code in c1.LANGUAGES]
 
 # The players of the pictures: their quests and their bags.
-PLAYERS = STATES[STATES.index('    def eus_quests('):STATES.index('label _eus_start:')]
+PLAYERS = test_states.HUB
 
 HARNESS = c1.HARNESS
 for _name in ('work', 'reach', 'fit'):

@@ -1,7 +1,7 @@
 """Contrast of the UI kit's colour pairs (UI Pass 2 B2.1, B2R-02 and B2R-12).
 
     python -B tools/check_ui_contrast.py                                  the pairs, from game/ui_kit/eui_tokens.rpy
-    python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots --write docs/ui_pass2/phase-B2.1/CONTRAST.md
+    python -B tools/check_ui_contrast.py --shots <the screenshots of test_ui_b2.py> --write output/contrast.md
 
 With --shots it also measures real screenshots: inside each named box it takes the surface (the most common colour) and
 the colour furthest from it in luminance, so what is measured is what the player sees, art and anti-aliasing included.
@@ -103,95 +103,6 @@ SHOTS = [
     ('Ellrijord dialogue at 40% over black', 'say-ellrijord-40-on-dark', (490, 806, 1400, 848), TEXT),
     ('Ellrijord dialogue, high contrast', 'probe-say-ellrijord-high-contrast', (490, 806, 1400, 848), TEXT),
 ]
-# Phase C, Stage 1: measured in the pictures of capture_ui_stage1.py, in the normal look and in high contrast.
-SHOTS_STAGE1 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
-    ('News: the title on the picture', 'news-posts', (110, 488, 360, 530)),
-    ('Roadmap: words on the background', 'roadmap', (300, 150, 1700, 215)),
-    ('Extras: Gallery on its picture', 'extras', (120, 540, 290, 590)),
-    ('Extras: the line under a name', 'extras', (1245, 250, 1520, 275)),
-    ('Collections: not found yet', 'collections-some', (930, 415, 1080, 450)),
-    ('Achievements: locked', 'achievements-some', (1700, 420, 1830, 455)),
-    ('Music room: the artist', 'music-playing', (330, 590, 530, 625)),
-    ('DLC library: the name on its picture', 'dlc-starlit', (120, 650, 400, 690)),
-    ('DLC library: a name in the list', 'dlc-starlit', (1505, 508, 1590, 530)),
-    ('DLC library: available', 'dlc-free', (1505, 356, 1600, 376)),
-    ('Secrets Vault: the line of a code', 'vault-some', (880, 440, 1200, 470)))]
-# Phase C, Stage 2: the same for the pictures of capture_ui_stage2.py.
-SHOTS_STAGE2 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
-    ('Player Hub: the day over the scene', 'overview', (1105, 55, 1275, 92)),
-    ('Player Hub: the place on its picture', 'overview', (225, 700, 330, 740)),
-    ('Player Hub: a tab that isn\'t open', 'overview', (1425, 185, 1580, 216)),
-    ('Player Hub: the open tab', 'overview', (188, 185, 292, 216)),
-    ('Quests: what kind it is', 'quests-active', (276, 474, 384, 503)),
-    ('Quests: how far it is', 'quests-active', (776, 535, 842, 561)),
-    ('Inventory: an empty place', 'inventory-some', (460, 670, 560, 710)),
-    ('Collectibles: not found yet', 'collectibles-some', (1160, 490, 1280, 530)),
-    ('Characters: affinity', 'characters', (1306, 520, 1454, 546)),
-    ('Characters: the pink tag', 'characters', (1015, 520, 1165, 546)),
-    ('Characters: Year 1', 'characters', (1203, 520, 1270, 546)),
-    ('Map: a room on the plan', 'map-home', (480, 505, 580, 535)),
-    ('Map: where you are', 'map-home', (1015, 348, 1175, 378)),
-    ('Map: a place that is locked', 'map-school', (1390, 585, 1540, 612)))]
-# Phase C, Stage 3: the same for the pictures of capture_ui_stage3.py.
-SHOTS_STAGE3 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
-    ('Room: day and time', 'room-home-bed', (128, 40, 352, 66)),
-    ('Room: the place', 'room-home-bed', (128, 72, 378, 110)),
-    ('Room: nobody is here', 'room-home-bed', (1694, 138, 1858, 164)),
-    ('Room: an action', 'room-home-bed', (752, 992, 832, 1020)),
-    ('Room: the name of something in the picture', 'room-home-bed', (1330, 656, 1438, 684)),
-    ('Room: how long a conversation takes', 'room-friends-aria', (1016, 246, 1350, 272)),
-    ('Tutorial: which step', 'tutorial-pc', (482, 698, 584, 724)),
-    ('Map: about the chosen place', 'map-night', (1318, 300, 1616, 326)),
-    ('Map: when a place is open', 'map-night', (1388, 448, 1512, 472)),
-    ('Map: the chosen place on the picture', 'map-night', (608, 320, 732, 344)),
-    ('Wait: until when', 'wait', (1220, 520, 1316, 544)),
-    ('Popup: what happened', 'popup-quest', (890, 514, 1018, 540)),
-    ('Popup: the words', 'popup-quest', (566, 568, 1340, 596)),
-    ('PC: the name of an app', 'pc-desktop-daylight', (84, 544, 164, 572)),
-    ('PC: Shut down', 'pc-bulletin', (94, 1015, 222, 1042)),
-    ('PC: the day', 'pc-bulletin', (1678, 1036, 1734, 1058)),
-    ('PC, Daily routines: the remark', 'pc-routine', (834, 268, 1280, 296)),
-    ('PC, Wallpaper: which one is applied', 'pc-personalise', (1568, 638, 1646, 664)))]
-# Phase C, Stage 4: the same for the pictures of capture_ui_stage4.py.
-SHOTS_STAGE4 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
-    ('Games: what the game is', 'games', (440, 396, 720, 424)),
-    ('Games: how far you are', 'games', (460, 606, 730, 630)),
-    ('Games: Play', 'games', (610, 674, 680, 704)),
-    ('Memory: the size of a board', 'memory-setup', (956, 394, 1026, 420)),
-    ('Memory: more will open', 'memory-setup', (232, 752, 770, 780)),
-    ('Memory: the title on the picture', 'memory-play', (60, 30, 590, 68)),
-    ('Memory: what a number means', 'memory-play', (120, 110, 180, 134)),
-    ('Memory: what Tsuki says', 'memory-play', (1312, 792, 1534, 820)),
-    ('Memory: the hint', 'memory-play', (1336, 944, 1816, 972)),
-    ('Memory: a new best', 'memory-done-best', (1540, 476, 1626, 500)),
-    ('Fishing: what the lake holds', 'fishing-setup', (230, 258, 440, 286)),
-    ('Fishing: the rod you have', 'fishing-setup', (1380, 200, 1580, 226)),
-    ('Fishing: the time and the rod', 'fishing-hooked', (52, 78, 190, 104)),
-    ('Fishing: a number at the top', 'fishing-hooked', (484, 70, 548, 96)),
-    ('Fishing: the hint over the water', 'fishing-hooked', (715, 1006, 1190, 1034)),
-    ('Fishing: the guardian listens', 'fishing-legend', (838, 168, 1100, 192)),
-    ('Fishing: slowed', 'fishing-slowed', (812, 642, 900, 668)),
-    ('Pause: Resume fishing', 'fishing-pause', (860, 534, 1060, 560)),
-    ('Result: how it ended', 'fishing-result', (155, 176, 480, 202)),
-    ('Result: the points', 'fishing-result', (180, 220, 300, 280)),
-    ('Result: how rare a fish is', 'fishing-result', (1180, 236, 1260, 260)),
-    ('Journal: not caught yet', 'fishing-journal', (640, 412, 784, 440)),
-    ('Journal: the story of a fish', 'fishing-journal', (990, 520, 1700, 594)),
-    ('Midgard: the heading', 'map-midday', (130, 50, 620, 96)))]
-# Phase C, Stage 5: the same for the pictures of capture_ui_stage5.py.
-SHOTS_STAGE5 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
-    ('Controller gone: the words', 'controller-lost', (546, 536, 1372, 566)),
-    ('Controller gone: Continue', 'controller-lost', (900, 672, 1018, 700)),
-    ('Choose a controller: the question', 'controller-choose', (734, 468, 1186, 494)),
-    ('Choose a controller: a name', 'controller-choose', (594, 556, 812, 582)),
-    ('Calibration: which step', 'controller-step-dpad', (782, 476, 1140, 498)),
-    ('Calibration: if there is no such button', 'controller-step-dpad', (718, 520, 1200, 546)),
-    ('Calibration: what the buttons do', 'controller-step-dpad', (618, 762, 1300, 788)),
-    ('Keyboard: Shift', 'keyboard', (394, 768, 460, 796)),
-    ('Keyboard: Done', 'keyboard', (1408, 768, 1476, 796)),
-    ('Start: press any button', 'start', (690, 934, 1232, 972)),
-    ('Auto-forward sign', 'sign-auto', (1718, 660, 1860, 684)),
-    ('Skipping sign', 'sign-skip', (1774, 672, 1860, 698)))]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
 
@@ -366,11 +277,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots', type=Path)
     parser.add_argument('--choices', type=Path, help='screenshots of test_ui_b3.py, to measure long choices over a bright scene')
-    parser.add_argument('--stage1', type=Path, help='the pictures of capture_ui_stage1.py')
-    parser.add_argument('--stage2', type=Path, help='the pictures of capture_ui_stage2.py')
-    parser.add_argument('--stage3', type=Path, help='the pictures of capture_ui_stage3.py')
-    parser.add_argument('--stage4', type=Path, help='the pictures of capture_ui_stage4.py')
-    parser.add_argument('--stage5', type=Path, help='the pictures of capture_ui_stage5.py')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -385,7 +291,7 @@ def main():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
-    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2), (args.stage3, SHOTS_STAGE3), (args.stage4, SHOTS_STAGE4), (args.stage5, SHOTS_STAGE5)):
+    for folder, wanted in ((args.shots, SHOTS),):
         for what, name, box, limit in wanted if folder else ():
             fore, back, value = measure(folder / (name + '.png'), box)
             seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))

@@ -8,7 +8,7 @@
 ##     warning toast, success -> tick), so the toast matches the sound it already played.
 ##   * showmenu: every entry kept, in the same order, with the same actions and keys.
 ##
-## Phase C, Stage 0: all three follow the owner's designs (docs/ui_pass2/phase-C/supplied). Prompts asked during the
+## Phase C, Stage 0: all three follow the owner's designs (UI_Review_Archive/10-phase-C-plan). Prompts asked during the
 ## story show it behind them; the safe answer is always the filled one; notifications are small cards at the top left.
 
 init -15 python:

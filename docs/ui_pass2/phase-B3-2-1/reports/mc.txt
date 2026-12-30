@@ -1,7 +1,0 @@
-female typed 'Mirae'     -> name 'Mirae'   dialogue 'Mirae'   speaker 'Mirae'   pronouns she/her ok
-male   typed 'Ren'       -> name 'Ren'     dialogue 'Ren'     speaker 'Ren'     pronouns he/him ok
-female typed '  Sora  '  -> name 'Sora'    dialogue 'Sora'    speaker 'Sora'    pronouns she/her ok
-female typed ''          -> name 'Akari'   dialogue 'Akari'   speaker 'Akari'   pronouns she/her ok
-male   typed '   '       -> name 'Kaito'   dialogue 'Kaito'   speaker 'Kaito'   pronouns he/him ok
-All profile cases passed.
-real player data: 91 files, unchanged byte for byte

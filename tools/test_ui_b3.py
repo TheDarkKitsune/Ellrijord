@@ -1,6 +1,6 @@
 """UI Pass 2 B3 checks and screenshots: the dialogue window, story choices and quick menu, in KOMIC, Classic and Ellrijord.
 
-    python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3              every part
+    python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/b3              every part
     python -B tools/test_ui_b3.py --sdk ... --output ... --part story --part choices                only these
     python -B tools/test_ui_b3.py --list
 

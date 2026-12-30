@@ -55,7 +55,7 @@ init -30 python:
     EUI_CONTROL_LINE = "#a98075"
 
     # High contrast (Settings > Accessibility). The art is in gui/ellrijord/high_contrast; these are the same
-    # values as HC in tools/build_ui_kit_assets.py. Measured pairs: docs/ui_pass2/phase-B2.1/CONTRAST.md.
+    # values as HC in tools/build_ui_kit_assets.py. tools/check_ui_contrast.py measures them.
     EUI_HC_INK = "#2a1a17"          # text and edges on light surfaces
     EUI_HC_ACCENT = "#7a2446"       # chosen, filled, group labels
     EUI_HC_TINT = "#f7d3dc"         # chosen or hovered row

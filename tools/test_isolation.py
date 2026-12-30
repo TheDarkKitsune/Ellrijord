@@ -1,6 +1,6 @@
 """Proves that no tool can reach real player data. Run it before any other game test.
 
-    python -B tools/test_isolation.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/isolation
+    python -B tools/test_isolation.py --sdk ../renpy-8.5.1-sdk --output output/isolation
 
 A tiny game with this game's save folder name is started in every way the tools use. Requests for real places are only made
 where they are refused before an engine starts; what the guard inside the engine stops is tried on a decoy folder.

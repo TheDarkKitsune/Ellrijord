@@ -1,6 +1,6 @@
 """UI Pass 2 Phase C, Stage 3: free roam, the tutorial, the town map, waiting, the reminders, Day 1, the popups and the PC.
 
-    python -B tools/test_ui_c3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c3/now                     every part
+    python -B tools/test_ui_c3.py --sdk ../renpy-8.5.1-sdk --output output/c3/now                     every part
     python -B tools/test_ui_c3.py --sdk ... --output ... --part work:pc --part fit:de_de                       only these
 
 work:world       The real free roam of Day 2, played with the keyboard, the mouse and a controller: room, map, waiting, reminders. What a place costs, when it opens and what looking around changes is as before.

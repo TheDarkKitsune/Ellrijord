@@ -132,7 +132,7 @@ init -28 python:
             return [self.child]
 
     # name: (asset, borders (l, t, r, b) at 1x, outset (l, t, r, b) or None, tile)
-    # Borders are at least the measured minimum uniform margins (see docs/UI_PASS2_STATUS.md).
+    # Borders are at least the measured minimum uniform margins (see docs/guides/ui-kit.md).
     EUI_FRAMES = {
         # panels
         "plain": ("Nine_Slice/plain", (24, 24, 24, 24), None, False),

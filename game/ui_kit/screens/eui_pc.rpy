@@ -1,5 +1,5 @@
 ## UI Pass 2, Phase C, Stage 3: the bedroom PC, after the concept pc and the owner's desktop designs
-## (docs/ui_pass2/phase-C/concepts/pc.jpg, docs/ui_pass2/phase-C/supplied/pc-desktop-*.jpg).
+## (UI_Review_Archive/10-phase-C-plan/pc.jpg, UI_Review_Archive/10-phase-C-plan/pc-desktop-*.jpg).
 ##
 ## Its data is in core/pc_desktop.rpy. The state of the desktop
 ## (EllPCDesktop: which windows are open, small or in front, and where they are), the commands it takes, the wallpapers, the saved

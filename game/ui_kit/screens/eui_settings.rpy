@@ -1,4 +1,4 @@
-## UI Pass 2, B2: Settings (design_pass2/screens/settings_display.png and the five other settings boards).
+## UI Pass 2, B2: Settings (UI_Review_Archive/20-your-design-kit/design_pass2/screens/settings_display.png and the five other settings boards).
 ##
 ## Six pages: Display, Audio, Story & text, Gameplay, Controls (three subpages) and Accessibility. Every control
 ## changes a real preference (see eui_settings_logic.rpy).

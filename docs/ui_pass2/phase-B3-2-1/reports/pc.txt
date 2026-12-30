@@ -1,4 +1,0 @@
-RenPy compile/lint passed
-navigation: 76 checks passed, 15 screenshots
-restart: 4 checks passed, 1 screenshots
-real player data: 91 files, unchanged byte for byte

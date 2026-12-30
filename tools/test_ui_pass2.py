@@ -1,8 +1,8 @@
 """UI Pass 2 checks: the Ellrijord UI kit layer in real, isolated Ren'Py sessions.
 
-python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/phase-A
+python -B tools/test_ui_pass2.py --sdk ../renpy-8.5.1-sdk --output output/phase-A
 
-1. Lint a snapshot of the game and compare it with docs/ui_pass2/baseline_lint.txt: no added warnings.
+1. Lint a snapshot of the game and compare it with tools/baseline_lint.txt: no added warnings.
 2. Run the game with a harness that renders kit components offscreen and captures every page of the
    developer showcase at 1920x1080 (and a selection at 1280x720), the language page in all five
    languages, and keyboard focus on the live page.
@@ -319,7 +319,7 @@ def main():
     command = Command(args.sdk)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', SDL_VIDEODRIVER='windows', SDL_AUDIODRIVER='dummy', RENPY_RENDERER='gl2',
                RENPY_DISABLE_SOUND='1', RENPY_SKIP_SPLASHSCREEN='1', RENPY_SKIP_MAIN_MENU='1')
-    baseline = baseline_counter(ROOT / 'docs/ui_pass2/baseline_lint.txt')
+    baseline = baseline_counter(ROOT / 'tools/baseline_lint.txt')
     report = {}
     failures = []
 

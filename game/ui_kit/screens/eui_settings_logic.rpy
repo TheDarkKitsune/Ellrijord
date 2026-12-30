@@ -271,7 +271,7 @@ init -14 python:
         return str(transform)
 
     def eui_font_there(key):
-        """Water Lemon's licence is open (docs/ui_pass2/phase-B3-2-1/FONT_LICENCES.md). Without its files the game's own
+        """Water Lemon's licence is open (docs/FONT_LICENCES.md). Without its files the game's own
         fonts are used, and it isn't offered."""
         return key != "water_lemon" or any(renpy.loadable("fonts/water_lemon/Water Lemon" + end) for end in (".otf", ".ttf"))
 

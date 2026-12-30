@@ -1,6 +1,6 @@
 """UI Pass 2 B1 checks and "after" screenshots: main menu, confirmation prompts, toasts and the pause menu.
 
-python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b1
+python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/b1
 
 One run of the real game in an isolated copy (scripts, saves and persistent data are temporary; the project,
 real saves and preferences are never touched). It checks behaviour and captures screenshots:

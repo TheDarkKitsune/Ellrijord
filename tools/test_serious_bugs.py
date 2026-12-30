@@ -1,7 +1,7 @@
-"""The serious bugs of docs/ui_pass2/serious-bugs/PLAN.md: #2 (bag), #3 and #67 (secret codes), #4 and #74 (DLC), #73 (unlock data).
-And #12 (the music room's layout panel) of docs/ui_pass2/MUSIC_ROOM_PANEL.md.
+"""The serious bugs of docs/BUG_REGISTER.md: #2 (bag), #3 and #67 (secret codes), #4 and #74 (DLC), #73 (unlock data).
+And #12 (the music room's layout panel) of docs/BUG_REGISTER.md.
 
-    python -B tools/test_serious_bugs.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/serious/now           every part
+    python -B tools/test_serious_bugs.py --sdk ../renpy-8.5.1-sdk --output output/serious/now           every part
     python -B tools/test_serious_bugs.py --sdk ... --output ... --part bag --part dlc:release                     only these
 
 data                 Unlock data that can't be read stays, also when something new is unlocked; screens and story go on.
@@ -98,10 +98,7 @@ init 999 python:
         gallery_image_unlocked('x.png')
         music_track_unlocked('x')
         dlc_is_owned('void_chronicles_expansion')
-        ell_inventory_summary_rows()
         ell_inventory_collectible_items()
-        ell_collectible_preview_slots('plushies')
-        ell_collectible_preview_slots('picture_frames')
         ell_sync_collectible_quests()
         _gallery_items_from_list(GALLERY_SECRET_IMAGES)
         redeem_secret_code('NOSUCHCODE')

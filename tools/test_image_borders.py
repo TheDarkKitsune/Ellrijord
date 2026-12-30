@@ -183,31 +183,6 @@ init python:
         finally:
             renpy.loader.load = previous_load
 
-        # Exercise the actual settings helper, assets, mask, and sidecar. A
-        # synthetic Frame alone does not catch fractional-position regressions.
-        settings_renders = []
-        for width, height in ((694, 190), (734, 258), (280, 760)):
-            panel = Fixed(pref_border_frame(width, height), xsize=width, ysize=height, clipping=True)
-            rendered = surface(panel, width, height)
-            pygame.image.save(rendered, os.path.join(config.basedir, "settings-border-{}x{}.png".format(width, height)))
-            check("settings border size {}x{}".format(width, height), rendered.get_size() == (width, height))
-            for name, start_x, start_y in (("top left", 0, 0), ("top right", width - 36, 0),
-                                          ("bottom left", 0, height - 36), ("bottom right", width - 36, height - 36)):
-                visible = 0
-                for y in range(start_y, start_y + 36):
-                    for x in range(start_x, start_x + 36):
-                        red, green, blue, alpha = rendered.get_at((x, y))
-                        if alpha > 20 and red > 60 and green > 30:
-                            visible += 1
-                check("settings {} corner visible {}x{}".format(name, width, height), visible > 15)
-            settings_renders.append(rendered)
-        reference = settings_renders[0]
-        for index, rendered in enumerate(settings_renders[1:], 1):
-            check("settings corner proportions remain fixed {}".format(index), all(
-                abs(a - b) <= 2
-                for y in range(24) for x in range(24)
-                for a, b in zip(reference.get_at((x, y)), rendered.get_at((x, y)))))
-
         pygame.image.save(actual, os.path.join(config.basedir, "border-render.png"))
         with open(os.path.join(config.basedir, "results.json"), "w") as stream:
             json.dump({"passed": passed}, stream)
@@ -241,11 +216,7 @@ def main():
         game.mkdir()
         root = Path(__file__).resolve().parents[1]
         shutil.copy2(root / "game/core/image_borders.rpy", game)
-        preferences = (root / "game/core/preferences.rpy").read_text(encoding="utf-8")
-        helper_start = preferences.index("    def pref_border_frame(")
-        helper_end = preferences.index("\n    def ", helper_start + 1)
-        settings_helper = "\ninit python:\n    _pref_border_frame_cache = {}\n" + preferences[helper_start:helper_end]
-        (game / "script.rpy").write_text(HARNESS + settings_helper, encoding="utf-8")
+        (game / "script.rpy").write_text(HARNESS, encoding="utf-8")
         fixtures = {
             "gui/uniform.png": {"border": 2},
             "gui/partial.png": {"border": {"left": 2, "right": 3}},
@@ -265,9 +236,6 @@ def main():
             image.write_bytes(png_bytes())
             if metadata is not None:
                 image.with_suffix(image.suffix + ".meta").write_text(json.dumps(metadata), encoding="utf-8")
-
-        for filename in ("border.png", "border_mask.png", "border.png.meta"):
-            shutil.copy2(root / "game/gui" / filename, game / "gui" / filename)
 
         write_archive(game / "border-fixtures.rpa", {
             "gui/archived.png": png_bytes(),

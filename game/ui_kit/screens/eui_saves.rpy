@@ -1,4 +1,4 @@
-## UI Pass 2, B3: save and load, in the kit style (design_pass2/screens/save.png and load.png).
+## UI Pass 2, B3: save and load, in the kit style (UI_Review_Archive/20-your-design-kit/design_pass2/screens/save.png and load.png).
 ##
 ## No save is renamed, moved or rewritten:
 ##   * Manual saves keep their names, 1-1 to 1-11 and on. A page shows six of them. When every slot is used, the save screen

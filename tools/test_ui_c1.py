@@ -1,6 +1,6 @@
 """UI Pass 2 Phase C, Stage 1: News, Extras, Collections, Characters, Gallery, Achievements, Music room, DLC library, Secrets Vault.
 
-    python -B tools/test_ui_c1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c1/now                     every part
+    python -B tools/test_ui_c1.py --sdk ../renpy-8.5.1-sdk --output output/c1/now                     every part
     python -B tools/test_ui_c1.py --sdk ... --output ... --part work:ways --part fit:de_de                     only these
 
 work:ways        Every page opens from Extras and leads back to it: with its button, Esc and the controller. News too. Looking changes no data.

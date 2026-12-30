@@ -1,3 +1,0 @@
-RenPy compile/lint passed
-navigation: 76 checks passed, 15 screenshots
-restart: 4 checks passed, 1 screenshots

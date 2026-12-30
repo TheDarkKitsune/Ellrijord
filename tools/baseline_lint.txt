@@ -1,0 +1,646 @@
+﻿Ren'Py 8.5.3.26051504 lint report, generated at: Wed Dec 30 19:31:55 2026
+
+game/scripts/day1_intro.rpy:127 unable to evaluate filename '_day1_music'
+
+game/scripts/day1_intro.rpy:129 Could not evaluate 'tsuki_unknown' in the who part of a say statement.
+Perhaps you forgot to define a character?
+
+game/scripts/day1_intro.rpy:130 Could not evaluate 'tsuki_unknown' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:131 Could not evaluate 'tsuki_unknown' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:140 Could not evaluate 'tsuki_unknown' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:141 Could not evaluate 'tsuki_unknown' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:142 Could not evaluate 'tsuki_unknown' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:149 'wakeup' is not an image.
+
+game/scripts/day1_intro.rpy:151 'bedroom_morning' is not an image.
+
+game/scripts/day1_intro.rpy:153 'bg morning_city' is not an image.
+
+game/scripts/day1_intro.rpy:164 'arms_crossed' is not an image.
+
+game/scripts/day1_intro.rpy:171 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:175 'arms_crossed_after' is not an image.
+
+game/scripts/day1_intro.rpy:176 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:177 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:178 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:179 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:186 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:187 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:192 'turnaround' is not an image.
+
+game/scripts/day1_intro.rpy:196 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:200 'moving' is not an image.
+
+game/scripts/day1_intro.rpy:201 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:203 The image tag 'tsuki' is not the prefix of a declared image, nor was it used in a show statement before this hide statement.
+
+game/scripts/day1_intro.rpy:208 'doorway' is not an image.
+
+game/scripts/day1_intro.rpy:215 'tsukigone' is not an image.
+
+game/scripts/day1_intro.rpy:236 'dresser' is not an image.
+
+game/scripts/day1_intro.rpy:266 'pickup' is not an image.
+
+game/scripts/day1_intro.rpy:274 'pickedup' is not an image.
+
+game/scripts/day1_intro.rpy:287 'dresser2' is not an image.
+
+game/scripts/day1_intro.rpy:301 'dresser2' is not an image.
+
+game/scripts/day1_intro.rpy:314 'dressed' is not an image.
+
+game/scripts/day1_intro.rpy:329 'onsiedoor' is not an image.
+
+game/scripts/day1_intro.rpy:339 'uniformdoor' is not an image.
+
+game/scripts/day1_intro.rpy:349 'bed' is not an image.
+
+game/scripts/day1_intro.rpy:366 'desk' is not an image.
+
+game/scripts/day1_intro.rpy:450 'living_room_morning' is not an image.
+
+game/scripts/day1_intro.rpy:452 'bg morning_city' is not an image.
+
+game/scripts/day1_intro.rpy:459 'hana neutral' is not an image.
+
+game/scripts/day1_intro.rpy:461 'tsuki happy' is not an image.
+
+game/scripts/day1_intro.rpy:463 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:464 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:475 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:479 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:528 'tsuki neutral' is not an image.
+
+game/scripts/day1_intro.rpy:532 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:533 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:546 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:547 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:551 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:564 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:601 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:616 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:629 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:633 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:637 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:645 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:660 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:661 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:665 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:680 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:683 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:693 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:704 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:710 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:716 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:717 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:724 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:725 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:726 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:728 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:730 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:734 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:735 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:743 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:746 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:759 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:762 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:766 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:770 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:778 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:786 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:787 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:788 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:789 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:790 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:798 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:799 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:803 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:807 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:815 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:816 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:829 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:842 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:855 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:856 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:864 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:865 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:866 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:876 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:877 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:883 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:886 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:890 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:894 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:895 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:916 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:927 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:940 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:973 'school_walk_morning' is not an image.
+
+game/scripts/day1_intro.rpy:980 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:982 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:984 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:986 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:992 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:994 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:996 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1003 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1008 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1012 'school_gate_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1019 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1021 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1023 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1042 'school_courtyard_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1047 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1050 'aria neutral' is not an image.
+
+game/scripts/day1_intro.rpy:1052 'poko grin' is not an image.
+
+game/scripts/day1_intro.rpy:1054 'mimi smile' is not an image.
+
+game/scripts/day1_intro.rpy:1061 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1063 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1064 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1065 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1074 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1078 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1079 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1082 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1092 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1093 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1094 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1099 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1100 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1102 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1110 'school_hallway_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1117 'kuroe neutral' is not an image.
+
+game/scripts/day1_intro.rpy:1119 'sakura smile' is not an image.
+
+game/scripts/day1_intro.rpy:1121 'rika grin' is not an image.
+
+game/scripts/day1_intro.rpy:1123 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1125 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1127 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1129 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1131 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1132 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1133 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1137 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1138 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1139 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1140 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1142 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1143 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1147 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1148 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1150 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1153 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1154 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1155 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1156 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1166 'classroom_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1173 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1174 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1176 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1179 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1180 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1181 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1182 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1196 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1201 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1224 'school_courtyard_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1244 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1246 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1247 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1248 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1250 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1253 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1255 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1257 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1270 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1272 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1273 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1274 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1277 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1279 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1281 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1282 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1283 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1302 'classroom_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1307 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1308 Could not evaluate 'ell_teacher' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1319 'school_gate_afternoon' is not an image.
+
+game/scripts/day1_intro.rpy:1321 'school_gate_morning' is not an image.
+
+game/scripts/day1_intro.rpy:1328 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1330 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1332 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1333 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1334 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1337 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1339 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1343 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1346 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1347 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1350 'school_walk_afternoon' is not an image.
+
+game/scripts/day1_intro.rpy:1355 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1357 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1359 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1370 'living_room_evening' is not an image.
+
+game/scripts/day1_intro.rpy:1375 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1376 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1377 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1379 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1384 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1385 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1387 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1399 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1400 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1404 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1406 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1408 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1410 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1413 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1421 'bedroom_night' is not an image.
+
+game/scripts/day1_intro.rpy:1438 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1440 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day1_intro.rpy:1442 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:148 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:152 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:154 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:156 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:159 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:161 Could not evaluate 'hana' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:163 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:165 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:166 Could not evaluate 'tsuki' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:175 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:177 Could not evaluate 'poko' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:179 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:181 Could not evaluate 'mimi' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:183 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:185 Could not evaluate 'kuroe' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:188 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:190 Could not evaluate 'sakura' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:192 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/day2_intro.rpy:194 Could not evaluate 'rika' in the who part of a say statement.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:64 'bg rooftop_twilight' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:67 'audio/Ambience/Wind Soft.wav' is not loadable
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:74 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:84 'aria smile' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:89 'aria neutral' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:95 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:112 'aria sad' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:122 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:137 'aria tear' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:159 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:168 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:182 'aria surprised' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:187 'aria smile' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:191 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:205 'bg city_street_day' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:215 'aria smile' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:223 'bg bakery_day' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:232 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:245 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:268 'aria smile' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:277 'bg city_street_day' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:281 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:285 'bg toyshop_day' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:323 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:338 'bg park_afternoon' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:347 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:377 'aria sad' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:413 'aria tear' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:423 'bg city_street_day' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:431 'aria smile' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:442 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:456 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:474 'bg aria_apartment_evening' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:484 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:521 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:526 'aria sad' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:556 'aria tear' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:579 'aria surprised' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:586 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:599 'bg rooftop_night' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:603 'audio/Ambience/Wind Soft.wav' is not loadable
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:609 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:632 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:644 'aria tear' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:707 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:720 'bg aria_apartment_evening' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:728 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:767 'bg dream_meadow' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:769 'audio/Ambience/Dream_Meadow_Ambience.wav' is not loadable
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:777 'aria surprised' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:782 'poppy child' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:783 'gizmo child' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:796 'aria tear' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:845 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:893 'aria tear' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:914 'bg dream_meadow' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:928 'bg morning_city' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:935 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:944 'aria smile' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:973 'aria soft' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:978 'aria laugh' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:1000 'bg secret_meadow' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:1002 'audio/Ambience/Dream_Meadow_Ambience.wav' is not loadable
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:1007 'poppy child' is not an image.
+
+game/scripts/dlc_scripts/starlit_paws_dlc.rpy:1008 'gizmo child' is not an image.
+
+
+Statistics:
+
+The game contains 1,090 dialogue blocks, containing 8,810 words and 48,938
+characters, for an average of 8.1 words and 45 characters per block.
+
+The game contains 23 menus, 52 images, and 255 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.

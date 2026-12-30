@@ -76,8 +76,6 @@ define config.thumbnail_height = 540
 
 define config.window_icon = "gui/window_icon.png"
 
-# Ensure pref_tab exists in store for any legacy preferences screen code.
-default pref_tab = "display"
 
 ## Build configuration #########################################################
 
@@ -87,6 +85,14 @@ init python:
     build.classify('**/.**', None)
     build.classify('**/#**', None)
     build.classify('**/thumbs.db', None)
+
+    # What is only for making the game stays out of the players' download.
+    for _folder in ('docs', 'tools', 'art_source', 'output', 'UI_Review_Archive'):
+        build.classify(_folder + '/', None)
+        build.classify(_folder + '/**', None)
+    del _folder
+    build.classify('*.md', None)
+    build.classify('*.code-workspace', None)
 
     build.documentation('*.html')
     build.documentation('*.txt')

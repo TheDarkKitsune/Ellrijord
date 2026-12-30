@@ -30,7 +30,7 @@ def play(period, seed):
 
 if __name__=="__main__":
     results=[play(period,seed) for period in ("day","twilight","night") for seed in (11,42,93)]
-    destination=Path(__file__).resolve().parents[1]/"output/fishing-tests/simulated-sessions.json"
+    destination=Path(__file__).resolve().parents[1]/"output/fishing/simulated-sessions.json"
     destination.parent.mkdir(parents=True,exist_ok=True)
     destination.write_text(json.dumps(results,indent=2),encoding="utf-8")
     for result in results:

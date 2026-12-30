@@ -1,7 +1,7 @@
 """Exercise fishing screens, input, progression and save/load in real Ren'Py.
 
 Copies scripts into an isolated project and hard-links read-only artwork.
-Usage: python tools/test_fishing_renpy.py --sdk ../renpy-8.5.1-sdk --output output/fishing-tests
+Usage: python tools/test_fishing_renpy.py --sdk ../renpy-8.5.1-sdk --output output/fishing
 """
 import argparse
 import json

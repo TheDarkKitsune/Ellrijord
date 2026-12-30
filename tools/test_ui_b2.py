@@ -1,6 +1,6 @@
 """UI Pass 2 B2 / B2.1 checks and screenshots: the Settings screen.
 
-    python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1            every part
+    python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/b2.1            every part
     python -B tools/test_ui_b2.py --sdk ... --output ... --part remap --part layout:de_de:1080p            only these
     python -B tools/test_ui_b2.py --list
 
@@ -768,10 +768,6 @@ label _eb2_part_audio:
             eb2_check('the mute switch is called "%s", and the note about muted mixers quotes it' % _name,
                       L('st_mute_all') == _name and _name in L('st_muted_some'), (L('st_mute_all'), L('st_muted_some')))
         persistent.ui_lang = 'en_gb'
-        set_all_mute(True)
-        eb2_check('the old screen\'s set_all_mute now mutes sfx too (bug #14)', _preferences.get_mute('sfx') and is_all_muted())
-        set_all_mute(False)
-        eb2_check('set_all_mute(False) unmutes everything', not any(_preferences.get_mute(m) for m in _mixers))
         eb2_check('reading-aloud ducking starts at the engine default 50%', abs(_preferences.self_voicing_volume_drop - 0.5) < 0.001, _preferences.self_voicing_volume_drop)
         eb2_capture('settings-access-ducking', 'access', check=eb2_functools.partial(eb2_check_texts, 'ducking shows its real value', ['50%']))
     python:

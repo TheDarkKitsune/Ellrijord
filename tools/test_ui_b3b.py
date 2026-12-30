@@ -1,7 +1,7 @@
 """UI Pass 2 B3, second part: history, player name, credits, save and load. (The Ellrijord dialogue style is tested by
 tools/test_ui_b3.py, like Classic and KOMIC.)
 
-    python -B tools/test_ui_b3b.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3b                every part
+    python -B tools/test_ui_b3b.py --sdk ../renpy-8.5.1-sdk --output output/b3b                every part
     python -B tools/test_ui_b3b.py --sdk ... --output ... --part saves --part history                   only these
     python -B tools/test_ui_b3b.py --sdk ... --output ... --part before --game OLDER/game               "before" pictures
     python -B tools/test_ui_b3b.py --list
@@ -1310,7 +1310,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--part', action='append', help='run only this part (can be repeated)')
     parser.add_argument('--game', type=Path, default=ROOT / 'game', help='the game folder to copy (an older checkout, for "before" pictures)')
-    parser.add_argument('--older', type=Path, default=ROOT / 'output/ui-pass2/old-game/game', help='the version whose saves play:old:load loads')
+    parser.add_argument('--older', type=Path, default=ROOT / 'output/old-game/game', help='the version whose saves play:old:load loads: unpack "git archive ui-pass2-phase-B3-dialogue-2 game" there')
     parser.add_argument('--timeout', type=int, default=240, help='seconds before a part that is stuck is stopped')
     parser.add_argument('--list', action='store_true')
     args = parser.parse_args()

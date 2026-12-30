@@ -1,6 +1,6 @@
 """UI Pass 2 Phase C, Stage 5: the controller's screens, the on-screen keyboard, the start, and the way back out of every menu.
 
-    python -B tools/test_ui_c5.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c5/now                     every part
+    python -B tools/test_ui_c5.py --sdk ../renpy-8.5.1-sdk --output output/c5/now                     every part
     python -B tools/test_ui_c5.py --sdk ... --output ... --part work:keyboard --part fit:de_de                  only these
 
 work:connection  A controller is unplugged and connected again: in the story, in a menu, at a game of Memory, at the lake. The game waits, and goes on where it was.

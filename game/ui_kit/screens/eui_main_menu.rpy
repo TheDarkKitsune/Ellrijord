@@ -1,4 +1,4 @@
-## UI Pass 2, B1: the main menu (design_pass2/screens/main.png).
+## UI Pass 2, B1: the main menu (UI_Review_Archive/20-your-design-kit/design_pass2/screens/main.png).
 ##
 ## Built from kit components with live data. Every entry of the previous main menu is kept:
 ##   * Continue (new, decision D-B1): loads the newest valid save. Without one, New game is the main action.

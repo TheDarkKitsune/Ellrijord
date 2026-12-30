@@ -1,3 +1,0 @@
-female: passed 39 checks; captured 22 screens
-male: passed 39 checks; captured 22 screens
-real player data: 91 files, unchanged byte for byte

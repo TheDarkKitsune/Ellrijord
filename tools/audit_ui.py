@@ -1,6 +1,6 @@
 """UI Pass 2 Phase C, Stage 5: looks over every screen of the game for what doesn't belong to the new interface.
 
-    python -B tools/audit_ui.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c5/audit [--part de_de]
+    python -B tools/audit_ui.py --sdk ../renpy-8.5.1-sdk --output output/c5/audit [--part de_de]
 
 Opens every screen a player can reach, in every state the Stage 1 to 5 tests know, in German (or, with a look such as audit:1:max, in English
 for the archive of pictures), and writes down each text, font, style and picture

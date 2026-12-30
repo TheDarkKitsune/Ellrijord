@@ -1,6 +1,6 @@
 """UI Pass 2 B3.2.1: saves of older versions, and players of older versions, in this version of the game.
 
-    python -B tools/test_ui_compat.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/compat            everything
+    python -B tools/test_ui_compat.py --sdk ../renpy-8.5.1-sdk --output output/compat            everything
     python -B tools/test_ui_compat.py --sdk ... --output ... --part saves:ui-pass2-baseline --part players
 
 saves:<tag>  An older version of the game (a Git tag) plays the real story and saves in it. Its scripts are then replaced by

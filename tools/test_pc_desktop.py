@@ -1,6 +1,6 @@
 """Exercise the PC in real, isolated Ren'Py sessions, including a process restart.
 
-python -B tools/test_pc_desktop.py --sdk ../renpy-8.5.1-sdk --output output/pc-tests
+python -B tools/test_pc_desktop.py --sdk ../renpy-8.5.1-sdk --output output/pc
 Optional --baseline compares lint against an untouched pre-change project.
 """
 import argparse
