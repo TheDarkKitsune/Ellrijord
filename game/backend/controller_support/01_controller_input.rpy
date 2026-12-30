@@ -391,7 +391,7 @@ init python:
             only_numpad = all(x in '0123456789' for x in allow)
         ## It would be pretty silly to try to instead exclude everything but
         ## numbers, so we don't check for that.
-        kwargs['suggested_screen'] = "onscreen_numpad" if only_numpad else None
+        kwargs['suggested_screen'] = "onscreen_numpad" if only_numpad and renpy.has_screen("onscreen_numpad") else None
 
         done_action = kwargs.pop('done_action', QueueEvent("input_enter"))
         kwargs['done_action'] = done_action

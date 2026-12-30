@@ -1,8 +1,7 @@
 ## UI Pass 2, B2: Settings (design_pass2/screens/settings_display.png and the five other settings boards).
 ##
 ## Six pages: Display, Audio, Story & text, Gameplay, Controls (three subpages) and Accessibility. Every control
-## changes a real preference (see eui_settings_logic.rpy). The previous screen is kept as preferences_legacy in
-## custom_menus/custom_preferences.rpy, with its tab screens in game/preferences_tabs/.
+## changes a real preference (see eui_settings_logic.rpy).
 ##
 ## Layout: the board's 1440 grid scaled by 4/3. The left rail sits on the blurred menu art; the page is one paper
 ## panel with two columns, a vertical hairline between them and the footer with the one way out. Each page scrolls

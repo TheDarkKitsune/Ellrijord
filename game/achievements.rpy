@@ -454,74 +454,7 @@ label achievement_examples():
 ################################################################################
 ## SCREENS
 ################################################################################
-## POPUP SCREEN
-################################################################################
-## A screen which shows a popup for an achievement the first time
-## it is obtained. You may modify this however you like.
-## The relevant information is:
-## a.name = the human-readable name of the achievement
-## a.description = the description
-## a.unlocked_image = the image of the achievement, now that it's unlocked
-## a.timestamp = the time the achievement was unlocked at
-## The card players see is in ui_kit/screens/eui_achievements.rpy (Phase C). This is the old one; nothing shows it.
-screen achievement_popup_legacy(a, tag, num):
-
-    zorder 190
-
-    ## Allows multiple achievements to be slightly offset from each other.
-    ## This number should be at least as tall as one achievement.
-    default achievement_yoffset = num*170
-
-    frame:
-        style_prefix 'achieve_popup'
-        ## The transform that makes it pop out
-        at achievement_popout()
-        ## Offsets the achievement down if there are multiple
-        yoffset achievement_yoffset
-        has hbox
-        add a.unlocked_image:
-            ## Make sure the image is within a certain size. Useful because
-            ## often popups are smaller than the full gallery image.
-            ## In this case it will not exceed 95 pixels tall but will retain
-            ## its dimensions.
-            fit "contain" ysize 95 align (0.5, 0.5)
-        vbox:
-            text a.name
-            text a.description size 25
-
-    ## Hide the screen after 5 seconds. You can change the time but shouldn't
-    ## change the action.
-    timer 5.0 action [Hide("achievement_popup_legacy"),
-            Show('finish_animating_achievement', num=num, _tag=tag+"1")]
-
-style achieve_popup_frame:
-    is confirm_frame
-    align (0.0, 0.0)
-style achieve_popup_hbox:
-    spacing 10
-style achieve_popup_vbox:
-    spacing 2
-style achieve_popup_text:
-    is text
-
-
-## A transform that pops the achievement out from the left side of
-## the screen and bounces it slightly into place, then does the
-## reverse when the achievement is hidden.
-transform achievement_popout():
-    ## The `on show` event occurs when the screen is first shown.
-    on show:
-        ## Align it off-screen at the left. Note that no y information is
-        ## given, as that is handled on the popup screen.
-        xpos 0.0 xanchor 1.0
-        ## Ease it on-screen
-        easein_back 1.0 xpos 0.0 xanchor 0.0
-    ## The `on hide, replaced` event occurs when the screen is hidden.
-    on hide, replaced:
-        ## Ease it off-screen again.
-        ## This uses the hide time above so it supports displaying multiple
-        ## achievements at once.
-        easeout_back myconfig.ACHIEVEMENT_HIDE_TIME xpos 0.0 xanchor 1.0
+## The card that says one was earned is in ui_kit/screens/eui_achievements.rpy.
 
 ################################################################################
 ## ACHIEVEMENT GALLERY SCREEN

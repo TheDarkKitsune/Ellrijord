@@ -1,7 +1,7 @@
 ## UI Pass 2, Phase C, Stage 3: free roam. The room, Mini Tsuki's tutorial, the town map, waiting and the reminders, after the
 ## concepts room_*, town_map, wait and help (docs/ui_pass2/phase-C/concepts).
 ##
-## They replace the screens of components/exploration.rpy, which are kept there as ..._legacy. The rules, the clock, the places
+## The rules, the clock, the places
 ## and what each button returns to day2_free_roam (scripts/exploration.rpy, scripts/day2_intro.rpy) are unchanged, and so are the
 ## keys (M, I, W, H, Esc). Two things are new for the player:
 ##   * a place that can't be reached yet says why, also in the room and with the keyboard;

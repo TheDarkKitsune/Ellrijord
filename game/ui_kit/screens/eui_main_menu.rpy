@@ -6,7 +6,6 @@
 ##   * itch.io, Website and Discord, and the light / dark / twilight mode toggle, in a small bottom strip.
 ## The menu art, the logo with its bob, the light-mode petals, the mode music, the music-room unlock and the
 ## "now playing" note all stay. The version is config.version (decision D-B3).
-## The previous screen is kept as main_menu_legacy in custom_menus/custom_main_menu.rpy.
 
 init -15 python:
     # Saves Continue may load: manual slots (page-slot), autosaves and quick saves.

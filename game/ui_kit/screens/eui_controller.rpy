@@ -5,7 +5,7 @@
 ##   onscreen_keyboard                   opened by ShowOnscreenInput and by renpy.input while a controller is used
 ##   intro_press_any_to_continue         after the opening film
 ##
-## They keep their old names, parameters and results. The old versions end in _legacy.
+## They keep their old names, parameters and results.
 
 init python:
     import types as _eui_pad_types

@@ -90,7 +90,6 @@ style frame:
     background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
 
 
-
 ################################################################################
 ## In-game screens
 ################################################################################
@@ -196,16 +195,8 @@ style say_dialogue:
     adjust_spacing False
     color "#f6f1ee"
 
-style komic_say_label is default
-style komic_say_dialogue is default
 style komic_input_prompt is default
 
-style komic_say_label:
-    text_align 0.5
-
-style komic_say_dialogue:
-    text_align 0.5
-    adjust_spacing False
 
 style komic_input_prompt:
     text_align 0.5
@@ -415,18 +406,11 @@ default quick_menu = True
 style quick_menu is hbox
 style quick_button is default
 style quick_button_text is button_text
-style msgbox_quick_menu is default
-style msgbox_btn_button is button
-style msgbox_btn_button_text is button_text
 
 style quick_menu:
     xalign 0.5
     yalign 1.0
 
-style msgbox_quick_menu:
-    xpos 848
-    ypos 188
-    spacing 13
 
 style quick_button:
     properties gui.button_properties("quick_button")
@@ -434,48 +418,6 @@ style quick_button:
 style quick_button_text:
     properties gui.text_properties("quick_button")
 
-style msgbox_btn_button:
-    background None
-    hover_background None
-    selected_background None
-    insensitive_background None
-    xpadding 0
-    ypadding 0
-
-style msgbox_btn_button_text:
-    properties gui.text_properties("quick_button")
-    xalign 0.5
-    yalign 0.5
-    size 28
-    idle_color "#ffffff"
-    hover_color "#ffffff"
-    selected_idle_color "#f2df57"
-    selected_hover_color "#f2df57"
-    insensitive_color "#ffffff"
-    outlines [ ]
-    text_align 0.5
-
-transform clean_quick_menu_atl:
-    zoom 0.2
-
-transform clean_ctc_appear:
-    parallel:
-        alpha 0.0
-        linear 0.3 alpha 1.0
-    parallel:
-        yoffset 0
-        ease 0.5 yoffset 10
-        pause 0.1
-        ease 0.1 yoffset 0
-        repeat
-
-style dialogue_quick_hint is default
-
-style dialogue_quick_hint:
-    font gui.interface_text_font
-    size 22
-    color "#efe7e1"
-    outlines [ (1, "#000000aa", 0, 0) ]
 
 ## Auto indicator screen #######################################################
 ##
@@ -504,36 +446,9 @@ screen skip_indicator():
     zorder 210
     use eui_reading_sign("story/icon_skip", L("qm_skipping"), "skip_sign")
 
-# UI Pass 2 B1: replaced by the kit version in game/ui_kit/screens/eui_overlays.rpy; kept for reference.
-screen notify_legacy(message, timer=3.25):
 
-    zorder 205
-    style_prefix "notify"
-
-    frame at notify_appear:
-        text "[message!tq]":
-            style "notify_text"
-
-    timer timer action Hide("notify")
-
-transform notify_appear:
-    on show:
-        alpha 0.0
-        linear 0.25 alpha 1.0
-    on hide:
-        linear 0.5 alpha 0.0
-
-style notify_frame is empty
 style notify_text is gui_text
 
-style notify_frame:
-    xalign 0.5
-    yalign 0.0
-    ypos 0
-    xminimum 600
-    yminimum 75
-    background Frame("gui/clean_ui/gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
-    padding gui.notify_frame_borders.padding
 
 style notify_text:
     properties gui.text_properties("notify")
@@ -544,40 +459,10 @@ style notify_text:
     outlines [ (1, "#00000088", 0, 0) ]
 
 
-
 ################################################################################
 ## Main and Game Menu Screens
 ################################################################################
 
-screen navigation():
-
-    vbox:
-        style_prefix "navigation"
-
-        xpos gui.navigation_xpos
-        yalign 0.5
-        spacing gui.navigation_spacing
-
-        if main_menu:
-            textbutton _("Start") action Start()
-        else:
-            textbutton _("Save") action ShowMenu("save")
-
-        textbutton _("Load") action ShowMenu("load")
-        textbutton _("Preferences") action ShowMenu("preferences")
-
-        if _in_replay:
-            textbutton _("End Replay") action EndReplay(confirm=True)
-        elif not main_menu:
-            textbutton _("Main Menu") action MainMenu()
-
-        textbutton _("About") action ShowMenu("about")
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-            textbutton _("Help") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-            textbutton _("Quit") action Quit(confirm=not main_menu)
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -590,116 +475,17 @@ style navigation_button_text:
     properties gui.text_properties("navigation_button")
 
 
-# Old default main menu (kept, but not used)
-screen main_menu_old():
-    tag menu
-    add gui.main_menu_background
-    frame:
-        style "main_menu_frame"
-    use navigation
-
-style main_menu_frame is empty
-style main_menu_vbox is vbox
 style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-style main_menu_version is main_menu_text
 
-
-
-screen game_menu(title="", scroll=None, yinitial=0.0, spacing=0, can_focus=True, show_footer=True):
-
-    style_prefix "game_menu"
-
-    if main_menu:
-        add gui.main_menu_background
-    else:
-        add pref_game_menu_background()
-
-    frame:
-        style "game_menu_outer_frame"
-
-        hbox:
-            frame:
-                style "game_menu_navigation_frame"
-
-            frame:
-                style "game_menu_content_frame"
-
-                if scroll == "viewport":
-
-                    viewport:
-                        yinitial yinitial
-                        scrollbars "vertical"
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-                        side_yfill True
-
-                        vbox:
-                            spacing spacing
-                            transclude
-
-                elif scroll == "vpgrid":
-
-                    vpgrid:
-                        cols 1
-                        yinitial yinitial
-                        scrollbars "vertical"
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-                        side_yfill True
-                        spacing spacing
-                        transclude
-
-                else:
-                    transclude
-
-    use navigation
-
-    if show_footer:
-        textbutton _("Return"):
-            style "return_button"
-            action Return()
-
-        label title
-
-    if main_menu:
-        key "game_menu" action ShowMenu("main_menu")
-
-style game_menu_outer_frame is empty
-style game_menu_navigation_frame is empty
-style game_menu_content_frame is empty
-style game_menu_viewport is gui_viewport
-style game_menu_side is gui_side
-style game_menu_scrollbar is vscrollbar
 
 style game_menu_label is gui_label
 style game_menu_label_text is gui_label_text
 
-style return_button is navigation_button
-style return_button_text is navigation_button_text
 
-style history_window is empty
-style history_name is gui_label
-style history_name_text is gui_label_text
 style history_text is gui_text
 style history_label is gui_label
 style history_label_text is gui_label_text
-style history_rollback is gui_button
-style history_rollback_text is gui_button_text
 
-style history_window:
-    xfill True
-    ysize gui.history_height
-
-style history_name:
-    xpos gui.history_name_xpos
-    ypos gui.history_name_ypos
-    xanchor gui.history_name_xalign
-    xsize gui.history_name_width
-    xminimum gui.history_name_width
-    text_align gui.history_name_xalign
 
 style history_text:
     xpos gui.history_text_xpos
@@ -717,244 +503,20 @@ style history_label_text:
     xalign 0.5
     text_align 0.5
 
-style history_rollback:
-    xpos gui.history_text_xpos
-    ypos gui.history_text_ypos
-
-
-
-screen about():
-
-    tag menu
-
-    use game_menu(_("About"), scroll="viewport"):
-
-        style_prefix "about"
-
-        vbox:
-            label "[config.name!t]"
-            text _("Version [config.version!t]\n")
-
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
-
 
 label history_screen:
     return
-
-
-# UI Pass 2 B3: history is in ui_kit/screens/eui_history.rpy, save and load in eui_saves.rpy; these are kept for reference.
-screen history_legacy():
-
-    tag menu
-    predict False
-
-    use game_menu(_("History")):
-        vbox:
-            xalign 0.5
-            yalign 0.5
-            spacing 20
-
-            label _("History is disabled."):
-                xalign 0.5
-
-            textbutton _("Return"):
-                xalign 0.5
-                action Return()
-
-
-
-screen save_stock():
-    tag menu
-    use file_slots(_("Save"))
-
-screen load_stock():
-    tag menu
-    use file_slots(_("Load"))
-
-
-screen file_slots(title):
-
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
-    $ _slot_idle_bg = Transform(pref_slot_button_asset(), size=(gui.slot_button_width, gui.slot_button_height))
-    $ _slot_hover_bg = Transform(pref_slot_button_asset(True), size=(gui.slot_button_width, gui.slot_button_height))
-
-    use game_menu(title):
-
-        fixed:
-            order_reverse True
-
-            button:
-                style "page_label"
-                key_events True
-                xalign 0.5
-                action page_name_value.Toggle()
-
-                input:
-                    style "page_label_text"
-                    value page_name_value
-
-            grid gui.file_slot_cols gui.file_slot_rows:
-                style_prefix "slot"
-                xalign 0.5
-                yalign 0.5
-                spacing gui.slot_spacing
-
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
-                    $ slot = i + 1
-
-                    button:
-                        action FileAction(slot)
-                        background _slot_idle_bg
-                        hover_background _slot_hover_bg
-                        selected_background _slot_hover_bg
-                        selected_hover_background _slot_hover_bg
-                        has vbox
-
-                        add FileScreenshot(slot) xalign 0.5
-
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
-                            style "slot_time_text"
-
-                        text FileSaveName(slot):
-                            style "slot_name_text"
-
-                        key "save_delete" action FileDelete(slot)
-
-            vbox:
-                style_prefix "page"
-                xalign 0.5
-                yalign 1.0
-
-                hbox:
-                    xalign 0.5
-                    spacing gui.page_spacing
-
-                    textbutton _("<") action FilePagePrevious()
-                    key "save_page_prev" action FilePagePrevious()
-
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
-
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
-
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
-
-                    textbutton _(">") action FilePageNext()
-                    key "save_page_next" action FilePageNext()
-
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("Upload Sync"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("Download Sync"):
-                            action DownloadSync()
-                            xalign 0.5
-
 
 
 ################################################################################
 ## Confirm Screen
 ################################################################################
 
-transform confirm_panel_enter:
-    alpha 0.0
-    yoffset 24
-    ease 0.25 alpha 1.0 yoffset 0
-
-style confirm_frame:
-    background None
-    xpadding 90
-    ypadding 62
-
-style confirm_vbox:
-    spacing 34
-
-style confirm_prompt:
-    font "fonts/cinzel/Cinzel-Bold.otf"
-    size 56
-    color "#f7f1d6"
-    outlines [(2, "#00000088", 0, 0)]
-    text_align 0.5
-    xalign 0.5
-
-style confirm_hbox:
-    spacing 28
-    xalign 0.5
-
-style confirm_button:
-    background "#1f1a12cc"
-    hover_background "#6b5520dd"
-    insensitive_background "#3b3428aa"
-    xpadding 34
-    ypadding 14
-    xminimum 260
-
-style confirm_button_text:
-    font "fonts/cinzel/Cinzel-Bold.otf"
-    size 44
-    color "#f6ebc8"
-    hover_color "#fff7da"
-    insensitive_color "#b7ad93"
-    outlines [(1, "#00000099", 0, 0)]
-    xalign 0.5
-    text_align 0.5
-
-# UI Pass 2 B1: replaced by the kit version in game/ui_kit/screens/eui_overlays.rpy; kept for reference.
-screen confirm_legacy(message, yes_action, no_action=None):
-    if not pref_visual_bool("pref_confirm_prompts", True):
-        timer 0.01 action yes_action
-
-    modal True
-    zorder 200
-    style_prefix "confirm"
-
-    $ _confirm_msg = (message or "")
-    $ _confirm_bg = "gui/menu/starlit_paws.png" if "starlit paws" in _confirm_msg.lower() else "gui/menu/exit.jpg"
-    add Transform(_confirm_bg, xalign=0.5, yalign=0.5, fit="contain")
-    add Solid("#00000066")
-
-    frame at confirm_panel_enter:
-        style "confirm_frame"
-        xalign 0.5
-        yalign 0.82
-        xmaximum 1500
-
-        vbox:
-            style "confirm_vbox"
-
-            text message style "confirm_prompt"
-
-            if no_action is None:
-                textbutton _("Confirm"):
-                    action yes_action
-                    xalign 0.5
-            else:
-                hbox:
-                    style "confirm_hbox"
-
-                    textbutton _("Yes"):
-                        action yes_action
-
-                    textbutton _("No"):
-                        action no_action
-
-    key "game_menu" action (no_action if no_action is not None else yes_action)
-
 
 ################################################################################
 ## Mobile Variants
 ################################################################################
 
-style pref_vbox:
-    variant "medium"
-    xsize 675
 
 screen quick_menu():
     variant "touch"

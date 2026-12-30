@@ -1,4 +1,4 @@
-## UI Pass 2, B3: dialogue history, in the kit style (screens.rpy's own only said "History is disabled.").
+## UI Pass 2, B3: dialogue history, in the kit style.
 ##
 ## It shows what Ren'Py already keeps (_history_list, up to config.history_length lines): nothing is stored, changed or
 ## replayed here, so rollback and saves are untouched. It opens at the newest line, which is the one the story is waiting

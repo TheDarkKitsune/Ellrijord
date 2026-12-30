@@ -1,7 +1,7 @@
 ## UI Pass 2, Phase C, Stage 3: the bedroom of Day 1, and the two popups of the story, after the concepts day1_room, popup_quest
 ## and popup_found (docs/ui_pass2/phase-C/concepts).
 ##
-## They replace the screens of the same names in scripts/day1_intro.rpy, which are kept there as ..._legacy. What can be used in the
+## The story shows them from scripts/day1_intro.rpy. What can be used in the
 ## room, where it is in the picture, when it is there and where it leads are unchanged. New: names for what can be used in the
 ## picture, and the way to the pause menu, as in every other room.
 

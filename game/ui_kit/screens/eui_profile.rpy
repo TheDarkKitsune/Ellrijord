@@ -1,5 +1,5 @@
-## UI Pass 2, B3: the player's name and character, in the kit style. It replaces script.rpy's mc_profile_setup (kept there
-## as mc_profile_setup_legacy) and does the same work: set_mc_gender(), finalize_mc_profile(), mc_profile_done.
+## UI Pass 2, B3: the player's name and character, in the kit style. It uses script.rpy's
+## set_mc_gender(), finalize_mc_profile(), mc_profile_done.
 ##
 ##   * The name starts empty. An empty name means the character's own, Akari or Kaito, and the screen says so.
 ##   * A name the story couldn't show is refused, with the reason, before it can be confirmed: no letter or digit in it, or
@@ -186,32 +186,6 @@ style eui_name_field_text is eui_serif_text:
     size 40
     layout "nobreak"
     color EUI_TEXT
-
-## The on-screen keyboard's own look (controller_input.rpy), in the kit's fonts and colours. Its first font drew small
-## letters as capitals, so a name typed with a controller couldn't be read as it was.
-init offset = 1
-
-style ckeyboard_input:
-    font EUI_FONT_SERIF
-    color EUI_WHITE
-style ckeyboard_text:
-    font EUI_FONT_SANS
-    color EUI_WHITE
-style ckeyboard_button:
-    background "#3a2e4d"
-    hover_background EUI_ROSE_DEEP
-    selected_background EUI_ROSE_DEEP
-    selected_hover_background EUI_ROSE_DEEP
-style ckeyboard_button_text:
-    font EUI_FONT_SANS
-    color EUI_WHITE
-style ckeyboard2_button:
-    background "#4d3e63"
-    hover_background EUI_ROSE_DEEP
-    selected_background "#4d3e63"
-    selected_hover_background EUI_ROSE_DEEP
-
-init offset = 0
 
 ## The chosen character comes in from the right while the other one leaves to the left. Without `moving` they only fade.
 transform eui_name_swoop(moving=True):

@@ -32,37 +32,6 @@ init python:
         eui_pad_found()
 
 
-# The screens since UI Pass 2, Phase C, Stage 5 are in ui_kit/screens/eui_controller.rpy. Those that end in _legacy are kept until the owner decides.
-screen controller_disconnected_prompt_legacy():
-    zorder 300
-    tag controller_connection
-    modal True
-
-    add "#0008"
-
-    frame:
-        style_prefix 'confirm'
-        has vbox
-        label _("The controller was disconnected.") style "confirm_prompt"
-        textbutton _("OK") action Hide("controller_disconnected_prompt_legacy")
-
-    key pad_config.get_event("button_select") action Hide("controller_disconnected_prompt_legacy")
-
-screen controller_reconnected_prompt_legacy():
-    zorder 300
-    tag controller_connection
-    modal True
-
-    add "#0008"
-
-    frame:
-        style_prefix 'confirm'
-        has vbox
-        label _("Controller reconnected.") style "confirm_prompt"
-
-    timer 1.0 action Hide("controller_reconnected_prompt_legacy")
-    key pad_config.get_event("button_select") action Hide("controller_reconnected_prompt_legacy")
-
 ## Add the function to the list of callbacks
 define pad_config.CONTROLLER_DISCONNECT_CALLBACKS += [ pause_on_controller_disconnect ]
 define pad_config.CONTROLLER_CONNECT_CALLBACKS += [ reconnect_controller ]

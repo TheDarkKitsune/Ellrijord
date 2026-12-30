@@ -263,10 +263,6 @@ screen news_updates():
     add eui_news_keys
 
 ## The old name of a post's page: it opens News with that post.
-screen news_updates_detail(news_id):
-    tag menu
-    modal True
-    timer 0.01 action ShowMenu("news_updates")
 
 # The owner's words, as they were on the old page.
 define EUI_ROADMAP_INTRO = "The story of Ellrijord unfolds in three great chapters \u2014 each expanding the world, deepening its bonds,\nand drawing the light and the Void ever closer together.\nWhat begins as a quiet tale of school life and hidden emotions will grow into something far greater."

@@ -1,7 +1,6 @@
 ## UI Pass 2, B1: confirmation prompt, notification toast and pause menu, in the kit style.
 ##
-## They replace screens.rpy's confirm and notify and showmenu.rpy's showmenu; those are kept as
-## confirm_legacy, notify_legacy and showmenu_legacy. Behaviour is unchanged:
+## Their behaviour:
 ##   * confirm: modal at zorder 200, the exit / Starlit Paws art behind it, answered at once with yes when the
 ##     player turned confirmation prompts off, a single button when there is no "no" action, Esc = no.
 ##     Overwriting, deleting and loading over a running story always ask (B3.2.1).

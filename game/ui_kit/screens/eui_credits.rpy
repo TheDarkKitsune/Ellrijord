@@ -1,5 +1,4 @@
-## UI Pass 2, B3: the credits, in the kit style. It replaces custom_credits_menu.rpy's extra_credits_board (kept there as
-## extra_credits_board_legacy). Every name and role comes from the same list, CREDITS_ENTRIES, exactly as written there.
+## UI Pass 2, B3: the credits, in the kit style. Every name and role comes from the same list, CREDITS_ENTRIES, exactly as written there.
 ##
 ##   * Contributors are grouped by role, in the order the list first names it. Roles that are plain go under Game development,
 ##     Artwork or Music (EUI_CR_SECTIONS). All others stand under More contributors until the owner says what they mean.

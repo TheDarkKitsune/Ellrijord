@@ -1093,14 +1093,6 @@ init -50 python in pad_remap:
                     renpy.redraw(self, 0)
 
 
-## A label which is called in a new context to enable remapping of controller
-## events.
-label listen_for_remap(title, which_key, yadj, remapper):
-    show screen controller_remap(underlay=True, vp_yadj=yadj)
-    call screen listen_remap(title, which_key, remapper)
-    return
-
-
 ################################################################################
 ## Remapping setup
 ################################################################################

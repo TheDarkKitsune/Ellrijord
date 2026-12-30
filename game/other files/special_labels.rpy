@@ -9,31 +9,9 @@
 ##
 ## Put the splash screen code here. It runs when the game is launched.
 ##
-screen press_any_button():
-    add "#292835"
-    label _("Press any button") at gentle_flash style 'press_any'
-    ## This a special version of the EventListener class which will
-    ## end the interaction when a button is pressed.
-    add pad_config.PRESS_ANYTHING
 
-style press_any:
-    is gui_label
-    xcenter 0.5 ycenter 0.8
-    xfill True
-    background "#0005"
-    ypadding 25
-style press_any_text:
-    is gui_label_text
-    xalign 0.5 text_align 0.5 yalign 0.5
 
 ## A transform which becomes semi-transparent and opaque in a loop.
-transform gentle_flash:
-    alpha 1.0
-    pause 1.0
-    ease 2.0 alpha 0.3
-    ease 2.0 alpha 1.0
-    pause 1.0
-    repeat
 
 init -1 python:
     def play_unmuted_launch_video(filename):
