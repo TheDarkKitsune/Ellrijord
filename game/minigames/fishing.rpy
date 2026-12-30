@@ -59,8 +59,11 @@ init -2 python:
             journal[fish_id]["locations"] = sorted(set(journal[fish_id]["locations"]) | {result["location"]})
             pending[fish_id] = pending.get(fish_id, 0) + count
         s.ell_fishing_journal, s.ell_fishing_pending = journal, pending
+        before = dict(ell_fishing_pending)
         delivered = ell_fishing_deliver()
-        result["rewards"] = {"inventory": delivered, "stored": sum(ell_fishing_pending.values()), "discoveries": discoveries}
+        # The lake may still have kept fish from earlier sessions. What was landed now counts first, and theirs apart from it.
+        now = sum(min(count, before[fish_id] - ell_fishing_pending.get(fish_id, 0)) for fish_id, count in result["catches"].items())
+        result["rewards"] = {"inventory": now, "earlier": delivered - now, "stored": sum(ell_fishing_pending.values()), "discoveries": discoveries}
         result["personal_best"] = max(result["score"], persistent.ell_fishing_best or 0)
         result["new_best"] = result["score"] > (persistent.ell_fishing_best or 0)
         persistent.ell_fishing_best = result["personal_best"]

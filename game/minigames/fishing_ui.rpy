@@ -1,3 +1,4 @@
+# The screens since UI Pass 2, Phase C, Stage 4 are in ui_kit/screens/eui_fishing.rpy. These stay until Stage 5.
 # Screens share Ellrijord's existing plum, cream and gold minigame skin.
 style ell_fishing_small is ell_minigame_body:
     size 20
@@ -9,7 +10,7 @@ style ell_fishing_vscrollbar is vscrollbar:
     thumb "#a58ac5"
     unscrollable "hide"
 
-screen ell_fishing_rules():
+screen ell_fishing_rules_legacy():
     hbox:
         spacing 36
         add Transform("gui/hud/portraits/tsuki.png", xysize=(210, 245), fit="contain") yalign 0.5
@@ -24,19 +25,19 @@ screen ell_fishing_rules():
             text "A secret of the night: if the deep stirs, keep a Moonfin on your hook and offer it below. Ordinary bait will not tempt the guardian." style "ell_fishing_small" color "#d7c5fa"
             text "Esc / Space pauses. Instructions and exit also freeze the lake. Finished catches are kept when you return early; restarting discards the current session." style "ell_fishing_muted"
 
-screen ell_fishing_tutorial():
+screen ell_fishing_tutorial_legacy():
     modal True
     zorder 270
     key "game_menu" action Return(True)
     use ell_minigame_shell("A little patience. A little wonder.", "Forest Lake Fishing"):
         fixed:
             ysize 700
-            use ell_fishing_rules
+            use ell_fishing_rules_legacy
         hbox:
             xalign 0.5
             use ell_minigame_button("Let's cast!", Return(True), "play", width=420, button_id="fishing_tutorial_start")
 
-screen ell_fishing_setup():
+screen ell_fishing_setup_legacy():
     modal True
     zorder 250
     default selected_rod = ell_fishing_rod
@@ -79,10 +80,10 @@ screen ell_fishing_setup():
                 xalign 0.5
                 spacing 18
                 use ell_minigame_button("Cast a line", [SetVariable("ell_fishing_rod", selected_rod), Return("play")], "play", width=400, button_id="fishing_play")
-                use ell_minigame_button("Journal", Show("ell_fishing_journal_screen"), "pairs", width=290, button_id="fishing_journal")
+                use ell_minigame_button("Journal", Show("ell_fishing_journal_screen_legacy"), "pairs", width=290, button_id="fishing_journal")
                 use ell_minigame_button("Return", Return(None), "exit", width=290, button_id="fishing_return")
 
-screen ell_fishing_play(period, rod):
+screen ell_fishing_play_legacy(period, rod):
     modal True
     zorder 250
     default lake = EllFishingDisplayable(period, rod)
@@ -111,7 +112,7 @@ screen ell_fishing_play(period, rod):
                 spacing 25
                 if overlay == "help":
                     text "The lake can wait" style "ell_minigame_title" size 40 xalign 0.5
-                    use ell_fishing_rules
+                    use ell_fishing_rules_legacy
                 elif overlay == "exit":
                     text "Return to shore?" style "ell_minigame_title" size 42 xalign 0.5
                     text "Keep the fish already landed and finish this session. A fish still on the hook will swim free." style "ell_minigame_body" text_align 0.5
@@ -128,7 +129,7 @@ screen ell_fishing_play(period, rod):
                     use ell_minigame_button("Return to shore", SetScreenVariable("overlay", "exit"), "exit", width=900, button_id="fishing_pause_exit")
                 use ell_minigame_button("Resume fishing", [Function(lake.set_pause, False), SetScreenVariable("overlay", None)], "play", width=900, button_id="fishing_resume")
 
-screen ell_fishing_results(result):
+screen ell_fishing_results_legacy(result):
     modal True
     zorder 250
     key "game_menu" action Return("return")
@@ -172,14 +173,14 @@ screen ell_fishing_results(result):
             xalign 0.5
             spacing 24
             use ell_minigame_button("Play again", Return("again"), "play", width=350, button_id="fishing_again")
-            use ell_minigame_button("Journal", Show("ell_fishing_journal_screen"), "pairs", width=350, button_id="fishing_results_journal")
+            use ell_minigame_button("Journal", Show("ell_fishing_journal_screen_legacy"), "pairs", width=350, button_id="fishing_results_journal")
             use ell_minigame_button("Return", Return("return"), "exit", width=350, button_id="fishing_results_return")
 
-screen ell_fishing_journal_screen():
+screen ell_fishing_journal_screen_legacy():
     modal True
     zorder 290
     default selected = "goldenfin"
-    key "game_menu" action Hide("ell_fishing_journal_screen")
+    key "game_menu" action Hide("ell_fishing_journal_screen_legacy")
     use ell_minigame_shell("The Lakekeeper's Journal", "{} of {} species discovered".format(len(ell_fishing_journal), len(ELL_FISHING_SPECIES))):
         hbox:
             spacing 42
@@ -206,4 +207,4 @@ screen ell_fishing_journal_screen():
                     text "Land this fish to reveal its name, habits and story." style "ell_fishing_muted" xalign 0.5
         hbox:
             xalign 0.5
-            use ell_minigame_button("Close journal", Hide("ell_fishing_journal_screen"), "exit", width=450, button_id="fishing_journal_close")
+            use ell_minigame_button("Close journal", Hide("ell_fishing_journal_screen_legacy"), "exit", width=450, button_id="fishing_journal_close")

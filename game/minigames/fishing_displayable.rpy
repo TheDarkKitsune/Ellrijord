@@ -15,12 +15,17 @@ init -1 python:
             self.last_st = None
             self.cache = {}
             self.text_cache = {}
+            self.keys = {}              # what is held down now, and which way it moves the hook: -1 up, 1 down
+            self.steered = False        # the hook was last moved without the mouse, and stays where it was left
+            self.shown = None           # what the screen shows of the session; it is drawn again when this changes
             self.background = Transform("images/minigames/fishing/backgrounds/" + period + ".png", xysize=(1920, 1080))
             self.shade = Solid("#0d052a99", xysize=(1920, 778))
 
         def set_pause(self, value=True):
             self.model.paused = value
             self.last_st = None
+            # A key that is still held down moves on with its next repeat.
+            self.keys = {}
             renpy.redraw(self, 0)
 
         def abandon(self):
@@ -41,12 +46,13 @@ init -1 python:
             rendered = renpy.render(child, 1920, 1080, st, st)
             render.blit(rendered, (int(x), int(y)))
 
-        def label(self, render, text, x, y, st, size=24, color="#fff1db"):
+        def label(self, render, text, x, y, st, size=24, color="#fffaf4"):
+            """Words in the water: points, and what happened to the hook. They have a dark edge, so they can be read on every lake."""
             key = (text, size, color)
             if key not in self.text_cache:
                 if len(self.text_cache) > 160:
                     self.text_cache.clear()
-                self.text_cache[key] = Text(text, font="DejaVuSans.ttf", size=size, color=color, substitute=False, outlines=[(1, "#111827aa", 0, 1)])
+                self.text_cache[key] = Text(text, style="eui_label_text", instance="extrabold", size=size, color=color, substitute=False, outlines=[(3, "#1a1226", 0, 0)])
             self.draw(render, self.text_cache[key], x, y, st)
 
         def render(self, width, height, st, at):
@@ -98,35 +104,104 @@ init -1 python:
             for i in range(5):
                 sy = 302 + int(fishing_math.sin(t * 1.3 + i) * 2)
                 canvas.line("#cbfff650", (i * 410 + 10, sy), (i * 410 + 240, sy), width=2)
-            self.draw(render, self.sprite("images/minigames/fishing/ui/hud.png", (1872, 112)), 24, 18, t)
-            self.label(render, "FOREST LAKE", 54, 36, t, 31, "#e4c575")
-            self.label(render, "{}  |  {}".format(m.period.title(), ELL_FISHING_RODS[m.rod_id]["name"]), 54, 80, t, 20)
-            stats = [("CATCH", "{} / {}".format(m.caught, m.config["target"])), ("BAIT", "{} / {}".format(m.bait, m.config["max_bait"])), ("SCORE", "{:,}".format(m.score)), ("STREAK", "{}  /  x{}".format(m.streak, m.multiplier))]
-            for i, (caption, value) in enumerate(stats):
-                sx = 490 + i * 212
-                self.label(render, caption, sx, 35, t, 15, "#bfaed1")
-                self.label(render, value, sx, 66, t, 29)
-            self.draw(render, self.sprite("images/minigames/fishing/ui/notice.png", (1300, 65)), 310, 991, t)
-            message = m.notice if m.notice_time else "Lower the hook to meet a fish. Raise it above the glowing waterline to land it."
-            self.label(render, message, 340, 1010, t, 21)
-            if m.encounter:
-                self.label(render, "THE DEEP IS LISTENING  |  {}s".format(max(0, int(m.config["legendary_duration"] - m.encounter_time))), 1240, 930, t, 20, "#dbc5ff")
+            # The bar at the top, the hint at the bottom and the buttons are the screen's (ell_fishing_play).
             if m.reverse or m.slow or m.snare:
-                status = "REVERSED" if m.reverse else "SNAGGED" if m.snare else "SLOWED"
-                self.label(render, status, x + 50, m.hook_y - 65, t, 20, "#ffc79d")
+                self.label(render, L("fs_reversed" if m.reverse else "fs_snagged" if m.snare else "fs_slowed"), x + 50, m.hook_y - 65, t, 24, "#ffd2a8")
             renpy.redraw(self, 1.0 / 60.0)
             renpy.timeout(1.0 / 120.0)
             return render
 
+        def held(self, ev):
+            """Up and Down on the keyboard and the directional buttons of a controller. True when the event was one of them; then
+            nothing else gets it, so the focus doesn't wander over the buttons while the hook moves."""
+            if ev.type in (fishing_pygame.KEYDOWN, fishing_pygame.KEYUP):
+                way = {fishing_pygame.K_UP: -1, fishing_pygame.K_DOWN: 1}.get(ev.key)
+                if way is None:
+                    return False
+                name, down = ev.key, ev.type == fishing_pygame.KEYDOWN
+            elif ev.type == renpy.display.core.EVENTNAME:
+                name = next((n for n in ev.eventnames if n.startswith(("pad_", "repeat_pad_"))), "")
+                # The left and the right stick are read in stick(); only their move of the focus is taken away here.
+                if "pad_lefty_" in name or "pad_righty_" in name:
+                    return True
+                way = -1 if "pad_dpup_" in name else 1 if "pad_dpdown_" in name else None
+                if way is None:
+                    return False
+                name, down = "pad" + str(way), name.endswith("press")
+            else:
+                return False
+            if down:
+                self.keys[name] = way
+            else:
+                self.keys.pop(name, None)
+            return True
+
+        def stick(self):
+            """How far a controller's stick is moved up (-1.0) or down (1.0), with the player's own settings for it."""
+            most = 0.0
+            for key, pad in (getattr(renpy.store, "renpy_controllers", None) or {}).items():
+                for side, axis in (("left", fishing_pygame.CONTROLLER_AXIS_LEFTY), ("right", fishing_pygame.CONTROLLER_AXIS_RIGHTY)):
+                    try:
+                        value = pad.get_axis(axis)
+                        dead = pad_config.get_stick_dead_zone(key, side)
+                        full = pad_config.get_stick_max(key, side)
+                    except Exception:
+                        continue            # unplugged a moment ago
+                    if abs(value) > dead:
+                        way = min(1.0, (abs(value) - dead) / float(max(1, full - dead))) * (1 if value > 0 else -1)
+                        if getattr(persistent, side + "_stick_invert_y", False):
+                            way = -way
+                        if abs(way) > abs(most):
+                            most = way
+            return most
+
+        def steer(self, dt):
+            """Moves the hook with keys and buttons by the rules of the lake: this only says where it should go, as the mouse does.
+            How fast it gets there, and what slows it or turns it around, is the model's."""
+            m = self.model
+            way = max(-1.0, min(1.0, sum(self.keys.values()))) if self.keys else self.stick()
+            if way:
+                self.steered = True
+            if not self.steered:
+                return
+            low, high = m.config["min_y"], m.config["max_y"]
+            if abs(way) > 0.95:
+                target = high if way > 0 else low
+            else:
+                # Half a stick moves it half as fast, also in weeds. With nothing held it stays where it is.
+                # The model moves in whole steps of 1/120 second, so only those that are due now count.
+                time = int((m.accumulator + max(0.0, min(0.25, dt)) + 1e-9) * 120) / 120.0
+                target = m.hook_y + way * m.config["hook_speed"] * m.rod["speed"] * (0.36 if m.slow else 1.0) * time * (-1 if m.reverse else 1)
+                target = max(low, min(high, target))
+                if m.reverse:
+                    target = low + high - target
+            m.mouse_y = target
+
+        def state(self):
+            m = self.model
+            return (m.caught, m.bait, m.score, m.streak, m.notice if m.notice_time else None, self.listening())
+
+        def listening(self):
+            """The seconds the guardian of the deep still stays, or None."""
+            m = self.model
+            return max(0, int(m.config["legendary_duration"] - m.encounter_time)) if m.encounter else None
+
         def event(self, ev, x, y, st):
             m = self.model
-            if ev.type == fishing_pygame.MOUSEMOTION:
+            taken = not m.paused and self.held(ev)
+            if ev.type == fishing_pygame.MOUSEMOTION and not self.keys:
                 # Ren'Py supplies these in virtual displayable coordinates.
                 m.mouse_y = float(y)
+                self.steered = False
             if ev.type == fishing_pygame.ACTIVEEVENT and not ev.gain:
-                self.set_pause(True)
-                renpy.run(SetScreenVariable("overlay", "pause"))
+                # Another window is in front. A question that is open stays open.
+                if not m.paused:
+                    self.set_pause(True)
+                    renpy.run(SetScreenVariable("overlay", "pause"))
+                    eui_fish_focus("pause")
             if self.last_st is not None:
+                if not m.paused:
+                    self.steer(st - self.last_st)
                 m.update(st - self.last_st)
             self.last_st = st
             while m.events:
@@ -136,6 +211,11 @@ init -1 python:
             if m.finished:
                 return m.result()
             renpy.timeout(1.0 / 120.0)
+            if self.shown != self.state():
+                self.shown = self.state()
+                renpy.restart_interaction()
+            if taken:
+                raise renpy.IgnoreEvent()
 
         def visit(self):
             return [self.background, self.shade] + list(self.cache.values()) + list(self.text_cache.values())
