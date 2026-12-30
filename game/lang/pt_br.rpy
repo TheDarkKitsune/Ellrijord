@@ -180,7 +180,7 @@ init -1 python:
         "pause_save": "Salvar jogo",
         "pause_load": "Carregar jogo",
         "pause_codex": "Códex e referências",
-        "pause_inventory": "Inventário",
+        "pause_inventory": "Central do jogador",
         "pause_settings": "Configurações",
         "pause_main_menu": "Menu principal",
         "pause_quit": "Sair",
