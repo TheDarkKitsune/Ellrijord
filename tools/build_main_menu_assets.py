@@ -444,30 +444,55 @@ def capsule_path(w, h, inset=0.0, x=0, y=0):
     return np.concatenate([R, L])
 
 
-def button(T, kind, contrast=False):
-    w, h = BUTTON
+TILE = (60, 60)             # the square buttons, top right
+
+
+def tile_path(w, h, inset=0.0, x=0, y=0):
+    """A rounded square. The corners of the rings around it follow its own."""
+    r = 17 + (w - TILE[0]) / 2.0 - inset
+    q = np.linspace(0, math.pi / 2, 30)
+    e = 2 / 2.35
+    s, k = r * np.sin(q) ** e, r * np.cos(q) ** e
+    x0, y0, x1, y1 = x + inset, y + inset, x + w - inset, y + h - inset
+    return np.concatenate([np.stack([x1 - r + s, y0 + r - k], 1), np.stack([x1 - r + k, y1 - r + s], 1),
+                           np.stack([x0 + r - s, y1 - r + k], 1), np.stack([x0 + r - k, y0 + r - s], 1)])
+
+
+def badge(T, contrast=False):
+    """The mark on the News button while there is something to read: 22 across, with a star."""
+    c = Canvas(56, 56, origin=(-14, -14))
+    c.dot((0, 0), 12.6, '#ffffff')
+    c.dot((0, 0), 11, ACCENT if contrast else T['primary'][1])
+    sparkle(c, (0, 0), 7.4, '#ffffff')
+    if not contrast:
+        c.under(np.roll(blurred(c.alpha(), c.k * 1.4), int(c.k * 1), 0) * .4, T['shadow'])
+    return c.image()
+
+
+def button(T, kind, contrast=False, size=BUTTON, path=capsule_path):
+    w, h = size
     c = Canvas((w + 2 * ROOM) * 2, (h + 2 * ROOM) * 2, origin=(-ROOM, -ROOM))
     if kind == 'ring':
-        c.poly(capsule_path(w + 16, h + 16, x=-8, y=-8), GOLD if contrast else '#fff6df')
-        c.poly(capsule_path(w + 12, h + 12, x=-6, y=-6), INK if contrast else '#c98a2b')
-        hole, x, y = c.cover(capsule_path(w + 4, h + 4, x=-2, y=-2))
+        c.poly(path(w + 16, h + 16, x=-8, y=-8), GOLD if contrast else '#fff6df')
+        c.poly(path(w + 12, h + 12, x=-6, y=-6), INK if contrast else '#c98a2b')
+        hole, x, y = c.cover(path(w + 4, h + 4, x=-2, y=-2))
         c.px[y:y + hole.shape[0], x:x + hole.shape[1]] *= (1 - hole)[..., None]
         return c.image()
     if contrast:
         dark = kind != 'idle'
-        c.poly(capsule_path(w, h), INK)
-        c.poly(capsule_path(w, h, 2.5), ACCENT if dark else '#ffffff')
+        c.poly(path(w, h), INK)
+        c.poly(path(w, h, 2.5), ACCENT if dark else '#ffffff')
         return c.image()
     if kind == 'idle':
-        c.poly(capsule_path(w, h), T['button_line'])
-        c.poly(capsule_path(w, h, 1), T['button'], shade=lambda X, Y: Y / h)
+        c.poly(path(w, h), T['button_line'])
+        c.poly(path(w, h, 1), T['button'], shade=lambda X, Y: Y / h)
     else:
         a, b, d = T['primary']
         if kind == 'primary_hover':
             a, b, d = ('#%02x%02x%02x' % tuple(int(v) for v in mix(x, T['primary'][2], .30)) for x in (a, b, d))
-        c.poly(capsule_path(w, h), T['primary_line'])
-        c.poly(capsule_path(w, h, 1.2), (a, b), shade=lambda X, Y: Y / (h * .5))
-        low, x, y = c.cover(capsule_path(w, h, 1.2))
+        c.poly(path(w, h), T['primary_line'])
+        c.poly(path(w, h, 1.2), (a, b), shade=lambda X, Y: Y / (h * .5))
+        low, x, y = c.cover(path(w, h, 1.2))
         _X, Y = c.grid(low.shape, x, y)
         c.blend(low * np.clip((Y - h * .5) / (h * .5), 0, 1), rgb(d), x, y)
         # a soft light along the upper edge
@@ -543,19 +568,6 @@ def icon(name):
             c.poly(np.array([(9, -4.3), (15.6, -3.0), (15.6, 3.0), (9, 4.3)]) @ m + (20, 20), WHITE)
         c.poly(circle(20, 20, 11.8), WHITE)
         cut(circle(20, 20, 5.2))
-    elif name == 'news':
-        c.poly(rounded(8, 6.5, 36, 33.5, 2.6), WHITE)
-        c.poly(rounded(4, 13, 10, 33.5, 2.6), WHITE)
-        cut(rounded(8.0, 13, 9.4, 30.5, .6))
-        cut(rounded(12.8, 11, 21.4, 19.6, .8))
-        for x0, y0, x1 in ((24.2, 11.4, 32), (24.2, 16.6, 32), (12.8, 22.6, 32), (12.8, 27.4, 32)):
-            cut(rounded(x0, y0, x1, y0 + 2.2, 1))
-    elif name == 'picture':
-        c.poly(rounded(3.5, 6.5, 36.5, 33.5, 3), WHITE)
-        cut(rounded(6.6, 9.6, 33.4, 30.4, 1))
-        c.poly([(8.4, 28.6), (15.5, 17), (20.5, 24), (25, 19.5), (31.6, 28.6)], WHITE)
-        c.poly(circle(26.6, 14.6, 2.7), WHITE)
-        c.poly(circle(12.4, 14, 1.5), WHITE)
     elif name == 'people':
         for x in (8.6, 31.4):
             c.poly(circle(x, 14.5, 4.4), WHITE)
@@ -569,6 +581,29 @@ def icon(name):
         a = np.radians(np.linspace(-52, 232, 80))
         c.stroke(np.stack([20 + 13 * np.cos(a), 21.5 + 13 * np.sin(a)], 1), 4, 4, WHITE)
         c.stroke(np.linspace((20, 5.8), (20, 19.5), 4), 4, 4, WHITE)
+    elif name == 'book':
+        for s in (1, -1):
+            f = lambda pts: [(20 + s * x, y) for x, y in pts]
+            c.stroke(f(curve((0, 11.4), (4, 7.2), (11, 7), (15.6, 9))), 2.5, 2.5, WHITE)            # the page's upper edge
+            c.stroke(f(curve((0, 33.2), (4, 29.6), (11, 29.4), (16.8, 31))), 2.7, 2.7, WHITE)
+            c.stroke(f([(16.8, 12.2), (16.8, 21), (16.8, 31)]), 2.7, 2.7, WHITE)
+            for y in (15.4, 20.4):
+                c.stroke(f(curve((4.4, y + .9), (7, y - .6), (10, y - .9), (12.8, y - .4))), 1.9, 1.9, WHITE)
+        c.stroke(np.linspace((20, 11.4), (20, 33), 4), 2.7, 2.7, WHITE)
+    elif name == 'envelope':
+        c.poly(rounded(3.6, 8, 36.4, 32.6, 3.4), WHITE)
+        cut(rounded(6.4, 10.8, 33.6, 29.8, 1.2))
+        c.stroke([(5.4, 10.2), (12.6, 16.6), (20, 23)], 2.8, 2.8, WHITE)
+        c.stroke([(34.6, 10.2), (27.4, 16.6), (20, 23)], 2.8, 2.8, WHITE)
+        for s in (1, -1):
+            c.stroke([(20 + s * 7.4, 21.6), (20 + s * 10.4, 24.8), (20 + s * 13.4, 28)], 1.6, 1.6, WHITE)
+    elif name == 'music':
+        for x, y in ((10.6, 30), (28.8, 26.6)):
+            a = np.linspace(0, 2 * math.pi, 50)
+            c.poly(np.stack([x + 5.6 * np.cos(a) - 1.0 * np.sin(a), y - 1.6 * np.cos(a) + 4.2 * np.sin(a)], 1), WHITE)
+        c.stroke(np.linspace((15.0, 29), (15.0, 9.5), 4), 2.8, 2.8, WHITE)
+        c.stroke(np.linspace((33.2, 25.6), (33.2, 6.2), 4), 2.8, 2.8, WHITE)
+        c.poly([(13.6, 8.6), (34.6, 4.6), (34.6, 11), (13.6, 15)], WHITE)
     elif name == 'sparkle':
         sparkle(c, (20, 20), 18, WHITE)
     elif name == 'enderfall':
@@ -587,18 +622,19 @@ def icon(name):
     return c.image()
 
 
-ICONS = ('play', 'bookmark', 'folder', 'gear', 'news', 'picture', 'people', 'power', 'sparkle', 'enderfall')
+ICONS = ('play', 'bookmark', 'folder', 'gear', 'people', 'book', 'envelope', 'power', 'music', 'sparkle', 'enderfall')
 
 
 def jobs():
     """Every picture: its path, what draws it, and the theme."""
     rv = {}
     for name in THEMES:
-        for what in ('logo', 'panel', 'sprig_top', 'sprig_bottom', 'blossom', 'divider', 'capsule', 'button', 'button_on', 'button_on_hover'):
+        for what in ('logo', 'panel', 'sprig_top', 'sprig_bottom', 'blossom', 'divider', 'capsule', 'button', 'button_on', 'button_on_hover', 'tile', 'tile_on', 'badge'):
             rv['%s/%s.png' % (name, what)] = (what, name, False)
-    for what in ('panel', 'capsule', 'button', 'button_on', 'ring'):
+    for what in ('panel', 'capsule', 'button', 'button_on', 'ring', 'tile', 'tile_on', 'tile_ring', 'badge'):
         rv['high_contrast/%s.png' % what] = (what, 'light', True)
     rv['ring.png'] = ('ring', 'light', False)
+    rv['tile_ring.png'] = ('tile_ring', 'light', False)
     for name in ICONS:
         rv['icons/%s.png' % name] = ('icon', name, False)
     return rv
@@ -611,8 +647,11 @@ def draw(what, theme, contrast):
     kinds = {'button': 'idle', 'button_on': 'primary', 'button_on_hover': 'primary_hover', 'ring': 'ring'}
     if what in kinds:
         return button(T, kinds[what], contrast)
-    if what in ('panel', 'capsule'):
-        return {'panel': panel, 'capsule': capsule}[what](T, contrast)
+    tiles = {'tile': 'idle', 'tile_on': 'primary', 'tile_ring': 'ring'}
+    if what in tiles:
+        return button(T, tiles[what], contrast, TILE, tile_path)
+    if what in ('panel', 'capsule', 'badge'):
+        return {'panel': panel, 'capsule': capsule, 'badge': badge}[what](T, contrast)
     return {'logo': logo, 'sprig_top': sprig, 'sprig_bottom': lambda T: sprig(T, False), 'blossom': panel_blossom, 'divider': divider}[what](T)
 
 
