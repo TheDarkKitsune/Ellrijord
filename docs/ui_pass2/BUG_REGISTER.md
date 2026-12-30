@@ -5,6 +5,22 @@ the owner's work-in-progress commit `195537c`). **None of them was fixed in Phas
 player sees. Fixes made since then are marked in the Status column. Each row names the phase whose screen work touches the code involved. A fix that changes game
 logic, saved data or content is proposed at that phase and made only with the owner's approval.
 
+## Open on 30 December 2026
+
+| | What | Waits for |
+|---|---|---|
+| #17 | A path in the settings of your editor (VS Code) that doesn't exist | owner; not part of the game |
+| #22 | A leftover call to a test that doesn't exist; harmless | the list of [old screens](phase-C/stage5/OLD_SCREENS.md) |
+| #29 | Window opacity does nothing in the Classic style; Settings says so | a decision about Classic's look |
+| #76 | Seven places have no picture of their own | the owner's pictures |
+| #101 | Letters with accents can't be typed with a controller | [backlog](FEATURE_BACKLOG.md#controller-and-touch) |
+| #102 | The quick menu for touch screens has the old look | [backlog](FEATURE_BACKLOG.md#controller-and-touch) |
+| #103 | Messages about new bag slots are English only; nothing calls them yet | [backlog](FEATURE_BACKLOG.md#inventory) |
+| #11, #18, #19 | Old texts with wrong spelling. Players no longer see them | the list of [old screens](phase-C/stage5/OLD_SCREENS.md) |
+
+Starlit Paws (#6) has [its own list](STARLIT_PAWS.md). Settings that never did anything (#33, #34, #41) are hidden, their values kept. What has to be settled before a release is in
+[RELEASE_BLOCKERS.md](RELEASE_BLOCKERS.md).
+
 **Severity:**
 - **High:** loses player data, blocks progress or may crash.
 - **Medium:** visibly wrong, or a developer tool exposed to players.

@@ -129,7 +129,7 @@ def main():
             count = {}
             for part, _n, _w in rows:
                 count[part] = count.get(part, 0) + 1
-            lines.append('| %s | %d | %s |' % (title, len(rows), 'all of the phase' if list(count) == ['all'] else ', '.join('%s: %d' % c for c in count.items())))
+            lines.append('| %s | %d | %s |' % (title, len(rows), 'the pictures of its review' if list(count) == ['all'] else ', '.join('%s: %d' % c for c in count.items())))
         lines += ['| **Together** | **%d** | |' % len(jobs), '', 'The finished game at a glance, 24 screens on a sheet: [phase-C/stage5/final](phase-C/stage5/final), at normal text (`standard-*.jpg`) and at maximum text',
                   'with high contrast (`both-*.jpg`).']
         (DOCS / 'SCREENSHOTS.md').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
