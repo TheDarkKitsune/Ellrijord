@@ -5,6 +5,9 @@
 The new interface is finished: every screen a player can open uses it, in five languages. All phases are approved as development
 milestones, **not for a public release**. **Phase C is complete**: the owner approved it, with the clean-up, on 30 December 2026.
 
+**In review:** the main menu after the owner's own design (logo, panel, buttons, version panel, three themes). New backgrounds and
+characters come only after the owner has approved it. The checkpoint before it is the tag `ui-pass2-before-main-menu`.
+
 ## What is open
 
 - [RELEASE_BLOCKERS.md](RELEASE_BLOCKERS.md): what has to be settled before a public release
@@ -21,10 +24,10 @@ milestones, **not for a public release**. **Phase C is complete**: the owner app
 | `game/core/` | Logic and data behind the pages: achievements, gallery, music, inventory, DLC, saves, secrets, settings, unlocks |
 | `game/backend/controller_support/` | Controllers |
 | `game/lang/` | The texts of the interface, one file per language |
-| `game/gui/` | Interface pictures. `ellrijord/` is drawn by `tools/build_ui_kit_assets.py`; `Classic/` and `KOMIC/` are the other two styles; `sounds/` its sounds |
+| `game/gui/` | Interface pictures. `ellrijord/` is drawn by `tools/build_ui_kit_assets.py`, `main_menu/` by `tools/build_main_menu_assets.py`; `Classic/` and `KOMIC/` are the other two styles; `sounds/` its sounds |
 | `game/characters/`, `game/images/`, `game/fonts/` | The cast, pictures of the minigames, fonts with their licences |
 | `game/scenes/`, `game/secrets/`, `game/movies/`, `game/audio/` | Story pictures, collectibles, films, music. Saves and unlocks remember these paths: **don't move or rename them** |
-| `art_source/` | Art that isn't in the game: `not_used_in_game/`, `menu_art/`, and `ui_kit/`, from which the interface is drawn |
+| `art_source/` | Art that isn't in the game: `not_used_in_game/`, `menu_art/`, and `ui_kit/` and `main_menu/`, from which the interface is drawn |
 | `tools/` | Tests and the tools that draw art. Every one starts the game through `engine.py`, on a copy |
 | `UI_Review_Archive/` | Pictures of the redesign, before and after; open `index.html`. Only on this computer, not in git. Nothing needs it |
 
@@ -55,8 +58,8 @@ stay until the owner decides.
 
 ## Checkpoints
 
-`git tag -l "ui-pass2*"` lists them, from `ui-pass2-baseline` (before the redesign) to `ui-pass2-before-cleanup`. The plans, reviews and
-reports of every phase, and the old screens, are in that last one:
+`git tag -l "ui-pass2*"` lists them, from `ui-pass2-baseline` (before the redesign) to `ui-pass2-before-main-menu`. The plans, reviews and
+reports of every phase, and the old screens, are in `ui-pass2-before-cleanup`:
 `git show ui-pass2-before-cleanup:docs/UI_PASS2_STATUS.md`.
 
 ## Guides

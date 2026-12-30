@@ -49,7 +49,7 @@ artwork is incomplete or unwired.
 
 | Area | Current state |
 | --- | --- |
-| Main menu | Backgrounds for light/dark/twilight, logo, petals, social icons, and settings/mode icons exist and are referenced. The four large New Game / Continue / Extra / Exit buttons still use generic shared button art. |
+| Main menu | Backgrounds for light/dark/twilight, logo, petals, social icons, and settings/mode icons exist and are referenced. The logo, panel and buttons are new (`game/gui/main_menu/`); the owner will provide new backgrounds and characters. |
 | Protagonist selection | Background and separate Akari/Kaito portraits exist. |
 | Day 1 bedroom opening | Wake-up and Tsuki pose images exist. Bedroom maps and object images exist; some missing scene-specific details fall back to `gui/maps/` art. |
 | Day 1 breakfast / home | Hallway, kitchen, Hana, table, food, eating, talking, and leaving images exist. The breakfast sequence has substantial image coverage. |

@@ -16,10 +16,11 @@ DLC pages and future features. Nothing in it is player-visible until a screen us
 | `game/ui_kit/eui_dialogue.rpy` | -15, then 1 | Dialogue and choices (B3): how tall a line needs its window, lines and choice lists that scroll, `eui_choice_look()` |
 | `game/ui_kit/eui_dark_styles.rpy` | -15 | Classic and KOMIC (Phase C): their windows, words, names and the round quick menu |
 | `game/ui_kit/eui_build.rpy` | 0 | Build rules: `game/ui_kit/dev/**` and the asset notes are left out of distributions |
-| `game/ui_kit/screens/eui_main_menu.rpy` | -15 | The main menu (B1) |
+| `game/ui_kit/screens/eui_main_menu.rpy` | -15 | The main menu: independent layers, themes and buttons (see below) |
 | `game/ui_kit/screens/eui_overlays.rpy` | -15 | `confirm`, `notify` and the pause menu `showmenu` (B1) |
 | `game/ui_kit/dev/eui_showcase.rpy` | -10 | The developer-only component showcase (never in a build) |
 | `game/gui/ellrijord/` | — | Kit PNGs (2x) and `derived/`, all written by `tools/build_ui_kit_assets.py` |
+| `game/gui/main_menu/` | — | The main menu's own art (2x), one folder per theme, written by `tools/build_main_menu_assets.py` |
 | `game/fonts/lora/`, `game/fonts/nunito/` | — | Lora and Nunito variable fonts with their OFL licences |
 
 The `eui_` prefix keeps the kit apart from the game's existing `ell_*` styles and screens. It doesn't
@@ -99,8 +100,6 @@ restyle any shared style (`news_*`, `inv_*`, `pref_*`, `ui_png_button`).
     `eui_button_style(kind, size)` to get the name.
   - Others: `eui_icon_button`, `eui_tab`, `eui_choice_button`, `eui_row_button`, `eui_nav_button`,
     `eui_card_button`, `eui_toggle`, `eui_checkbox`, `eui_select`, `eui_keycap`
-  - On plum (main-menu strip, B1): `eui_strip_button` (icon and cream label; hover shows a plum-2 pill and
-    gold text) and `eui_strip_icon_button` (52 px round), on the `menu_strip` frame.
 - **Six states.** Each button style draws them with the kit art:
   - **Normal and disabled** are ordinary Ren'Py idle and insensitive.
   - **Hover** comes from `EuiHoverSkin`, which also shows **pressed** (the kit's pressed surface, shaded
@@ -253,7 +252,20 @@ open. Never start `renpy.py` on the project from a script. `test_ui_pass2.py` ch
 `test_ui_b3.py` plays the story's dialogue, choices and quick menu in both styles; `--game` runs it against an older checkout.
 `test_ui_c1.py` uses every page of News and Extras as a player does, in five languages.
 `test_ui_b1.py` checks the main menu, prompts and pause menu, and captures them.
+`test_main_menu.py` presses every button of the main menu with the keyboard, the mouse and a controller, and takes its pictures.
 Pictures of the redesign, before and after, are in `UI_Review_Archive/` (open `index.html`); it is not in git.
+
+## The main menu
+
+`eui_main_menu.rpy` is a stack of screens, each with one task. From the back: `mm_scene_layer` (the background), `mm_character_layer`
+(empty), `mm_effects_layer` (petals), then the interface: `mm_logo`, `mm_navigation`, `mm_links`, `mm_version`. The first three get
+`mode` ("light", "dark", "twilight") and `still` (Reduce motion is on) and nothing else, so a scene from the game, characters that
+move, particles or a parallax can go into them without touching the interface. Anything that moves there must stand still when
+`still` is true. The backgrounds of today have the characters painted in; new ones need a picture without them.
+
+The art is drawn by `tools/build_main_menu_assets.py` (`--check` compares) after `art_source/main_menu/reference.png`: the title's
+letters are traced from it, the rest is drawn in code. A theme's colours are in `THEMES` there and, for words and icons, in
+`EUI_MENU_LOOKS`. The panel and the capsules are nine-slices: the panel is as tall as its entries need.
 
 ## Dialogue and choices
 
