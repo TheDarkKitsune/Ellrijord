@@ -10,7 +10,7 @@
 ## If you use this code in your projects, credit me as Feniks @ feniksdev.com
 ##
 ## If you'd like to see how to use this tool, check the other file,
-## music_room.rpy! This is just the backend; you don't need to understand
+## core/music_room.rpy! This is just the backend; you don't need to understand
 ## everything in this file.
 ##
 ## Leave a comment on the tool page on itch.io or an issue on the GitHub

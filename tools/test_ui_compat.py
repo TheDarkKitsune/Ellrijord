@@ -394,8 +394,8 @@ def put_today(game, source, extra=False):
                 (game / rel).unlink()
                 os.link(p, game / rel)
     if extra:
-        for rel, head, new in (('custom_menus/custom_credits_menu.rpy', 'define CREDITS_ENTRIES = [\n', '    {"role": "BGM", "name": "@NewContributor", "avatar": None, "details": ""},\n'),
-                               ('Gallery/gallery_secret.rpy', 'define GALLERY_SECRET_IMAGES = [\n', '    {"name": "New Picture", "path": "gui/menu/logo.png", "unlock_key": "gui/menu/logo.png"},\n')):
+        for rel, head, new in (('core/credits.rpy', 'define CREDITS_ENTRIES = [\n', '    {"role": "BGM", "name": "@NewContributor", "avatar": None, "details": ""},\n'),
+                               ('core/gallery_secret.rpy', 'define GALLERY_SECRET_IMAGES = [\n', '    {"name": "New Picture", "path": "gui/menu/logo.png", "unlock_key": "gui/menu/logo.png"},\n')):
             text = (game / rel).read_text(encoding='utf-8-sig')
             at = text.rindex(head) + len(head)
             (game / rel).write_text(text[:at] + new + text[at:], encoding='utf-8')

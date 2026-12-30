@@ -2,7 +2,7 @@
 ##
 ## After the board "music": the player at the left, the soundtrack at the right. What the old page could do and the board doesn't
 ## show stays: three categories, shuffle, repeat all or one, the volume, moving within a track, and hints for locked tracks.
-## The tracks and the player itself are in game/music_room.rpy and game/01_music_room_backend.rpy. The five old layouts are there
+## The tracks and the player itself are in game/core/music_room.rpy and game/core/01_music_room_backend.rpy. The five old layouts are there
 ## too; only a developer build has a button for them.
 
 define EUI_MUSIC_KINDS = [("menu", "mu_kind_menu"), ("story", "mu_kind_story"), ("dlc", "mu_kind_dlc")]

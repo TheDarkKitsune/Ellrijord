@@ -1,6 +1,6 @@
 ## Ellrijord UI kit (UI Pass 2, Phase C, C3): the Gallery and the picture viewer.
 ##
-## After the board "gallery" and the concept "gallery_picture". The pictures come from game/Gallery/gallery_*.rpy, as before. Only
+## After the board "gallery" and the concept "gallery_picture". The pictures come from game/core/gallery_*.rpy, as before. Only
 ## pictures that are listed there are shown: a category without any says so (bug #9: it used to show twelve made-up tiles).
 ##
 ## The three old ways in stay: extra_image_gallery (everything), extra_character_gallery and extra_image_gallery_grid(initial_tab).

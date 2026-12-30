@@ -1,4 +1,4 @@
-# custom_credits_menu.rpy
+# credits.rpy
 # Standalone credits board screen used by Extras -> Credits.
 
 # The list belongs to the game, not to the player, so it is `define`d: saves don't keep a copy, and a save from an older

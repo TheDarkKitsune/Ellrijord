@@ -1,4 +1,4 @@
-# custom_preferences.rpy
+# preferences.rpy
 
 init -2 python:
 

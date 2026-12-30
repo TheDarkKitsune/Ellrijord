@@ -1,4 +1,4 @@
-# custom_dlc_menu.rpy
+# dlc.rpy
 # DLC menu with sidebar tabs and ownership display.
 
 default persistent.dlc_owned_ids = set()

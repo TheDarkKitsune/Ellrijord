@@ -26,10 +26,6 @@
 ## This will also let you see the achievement popup screen, similarly declared
 ## below. It can be customized however you like.
 ##
-## There's also an example label you can jump to via a line like
-## `jump achievement_examples` which has examples of how to grant achievements
-## and track progress during gameplay.
-##
 ## If you use this code in your projects, credit me as Feniks @ feniksdev.com
 ##
 ## Leave a comment on the tool page on itch.io or an issue on the GitHub
@@ -367,86 +363,6 @@ define extra_achievement_18 = Achievement(
     hide_name=True, hide_description=True,
 )
 
-## This is an example of what granting achievements and recording progress
-## will look like in-script. You can remove this label if you don't need it.
-label achievement_examples():
-    ## For this demonstration, we reset all achievements first.
-    ## Generally you wouldn't do this in-game except for testing.
-    $ Achievement.reset()
-    "Here are some examples of granting achievements during the game."
-    $ sample_achievement.grant()
-    "First up: the sample achievement."
-    "Next, a progress achievement. This one needs [progress_achievement.stat_max] steps to complete. You have [progress_achievement.stat_progress] steps completed."
-    menu achievement_example_add_progress:
-        "You currently have [progress_achievement.stat_progress] steps completed."
-        "Add 1 step":
-            $ progress_achievement.add_progress(1)
-            "Added 1 step. You now have [progress_achievement.stat_progress] steps completed."
-            jump achievement_example_add_progress
-        "Add 4 steps":
-            $ progress_achievement.add_progress(4)
-            "Added 4 steps. You now have [progress_achievement.stat_progress] steps completed."
-            jump achievement_example_add_progress
-        "Set progress to 5":
-            $ progress_achievement.progress(5)
-            "Set progress to 5. You now have [progress_achievement.stat_progress] steps completed. Note that you can't reverse progress - if your progress is higher than 5, it won't be reduced to 5."
-            jump achievement_example_add_progress
-        "Reset this achievement's progress":
-            $ progress_achievement.clear()
-            "Reset progress. You now have [progress_achievement.stat_progress] steps completed."
-            jump achievement_example_add_progress
-        "Done adding progress":
-            pass
-    "Note that the progress you add is {i}not{/i} rollback or repeat-safe! If you roll back, you can add more progress. You will also add more progress picking the same option multiple times."
-    "We can fix that with the next type of progress progression: using sets."
-    "This achievement uses a set to track unique progress towards the achievement."
-    "You don't have to do anything special to use it; just set a stat_max and use the add_set_progress method."
-    menu achievement_example_set_progress:
-        "You currently have [set_progress_achievement.stat_progress] unique steps completed."
-        "See the Good End":
-            $ set_progress_achievement.add_set_progress("good_end")
-            "You saw the good end! You now have [set_progress_achievement.stat_progress] unique steps completed."
-            jump achievement_example_set_progress
-        "See the Bad End":
-            $ set_progress_achievement.add_set_progress("bad_end")
-            "You saw the bad end! You now have [set_progress_achievement.stat_progress] unique steps completed."
-            jump achievement_example_set_progress
-        "See the Neutral End":
-            $ set_progress_achievement.add_set_progress("neutral_end")
-            "You saw the neutral end! You now have [set_progress_achievement.stat_progress] unique steps completed."
-            jump achievement_example_set_progress
-        "See the second Bad End":
-            $ set_progress_achievement.add_set_progress("bad_end2")
-            "You saw the second bad end! You now have [set_progress_achievement.stat_progress] unique steps completed."
-            jump achievement_example_set_progress
-        "Reset this achievement's progress":
-            $ set_progress_achievement.clear()
-        "Done adding set progress":
-            pass
-    "This set progress {i}is{/i} rollback safe. If you roll back or choose the same ending over and over, it will not count towards the achievement's completion multiple times."
-    "Note also that there are 4 possible values that can be added to the set, but the achievement only requires 3 of them to be added to unlock."
-    "The rest of the achievements are fairly straightforward to achieve."
-    menu get_remaining_achievements:
-        "Unlock the hidden achievement" if not hidden_achievement.has():
-            $ hidden_achievement.grant()
-            "You unlocked the hidden achievement!"
-            jump get_remaining_achievements
-        "Unlock the hidden description achievement" if not hidden_description.has():
-            $ hidden_description.grant()
-            "You unlocked the hidden description achievement!"
-            jump get_remaining_achievements
-        "Unlock the hidden name only achievement" if not hidden_name_only.has():
-            $ hidden_name_only.grant()
-            "You unlocked the hidden name only achievement!"
-            jump get_remaining_achievements
-        "Start over and reset achievement progress.":
-            $ Achievement.reset()
-            "All achievements have been reset. You can now start over and earn them again."
-            jump achievement_examples
-        "I'm done with achievements":
-            "I hope this helped you understand how to use achievements in Ren'Py!"
-            return
-    return
 ################################################################################
 ## End of example achievement declarations and in-game examples.
 ################################################################################

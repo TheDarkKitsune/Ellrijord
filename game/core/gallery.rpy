@@ -1,4 +1,4 @@
-# custom_extra_menu.rpy
+# gallery.rpy
 # Extra menu hub + destination pages.
 #
 # FULL FILE (as requested) with the following upgrades applied:

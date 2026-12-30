@@ -1,7 +1,7 @@
 ## Ellrijord UI kit (UI Pass 2, Phase C, C6): the DLC library.
 ##
 ## After the owner's design (docs/ui_pass2/phase-C/supplied/dlc-library.jpg, option 2). The entries and what can be played are in
-## custom_menus/custom_dlc_menu.rpy. An entry says "Available" and has a Play button only when its story is finished; every other
+## core/dlc.rpy. An entry says "Available" and has a Play button only when its story is finished; every other
 ## one says "Coming soon". Names and descriptions are the owner's and are not translated here.
 ##
 ## HOW TO GIVE AN ENTRY A PICTURE (for the owner): put the file in game/ and add it to EUI_DLC_ART. Without one it has a plain frame.

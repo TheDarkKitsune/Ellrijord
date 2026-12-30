@@ -6,7 +6,7 @@
 ##
 ## Frames are nine-sliced at margins measured from the PNGs: corners, borders and shadows never stretch.
 ## Other heights scale the whole component uniformly (EuiScaled), so its proportions stay the kit's.
-## These files have no .meta sidecar, so components/image_borders.rpy never slices them a second time.
+## These files have no .meta sidecar, so core/image_borders.rpy never slices them a second time.
 
 init -28 python:
     import pygame_sdl2 as _eui_pygame

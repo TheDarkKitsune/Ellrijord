@@ -1,4 +1,4 @@
-﻿# custom_roadmap_updates.rpy
+﻿# roadmap.rpy
 # Dedicated roadmap screen opened from the Roadmap news tile.
 
 init -2 python:

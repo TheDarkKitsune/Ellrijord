@@ -1,7 +1,7 @@
 ## UI Pass 2, B2: what the Settings screens read and change (the screens are in eui_settings.rpy).
 ##
 ## Everything here works on the game's existing preferences: Ren'Py's own preferences, the persistent pref_*
-## values in custom_menus/custom_preferences.rpy, and the controller backend (pad_remap, pad_config). Nothing
+## values in core/preferences.rpy, and the controller backend (pad_remap, pad_config). Nothing
 ## here touches saves, achievements, collectibles, gallery or music unlocks, DLC data or the story.
 ##
 ## Decisions applied (UI_PASS2_PLAN.md, D-B6 and D-B7):

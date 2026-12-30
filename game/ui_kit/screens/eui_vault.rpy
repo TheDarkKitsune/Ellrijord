@@ -1,7 +1,7 @@
 ## Ellrijord UI kit (UI Pass 2, Phase C, C7): the Secrets Vault.
 ##
 ## After the owner's design (docs/ui_pass2/phase-C/supplied/secrets-vault.jpg, option 1). The codes and what they do are in
-## custom_menus/custom_secrets_codes.rpy. A player sees a code and its reward only after redeeming it. Codes that reset something,
+## core/secrets_vault.rpy. A player sees a code and its reward only after redeeming it. Codes that reset something,
 ## and Undo, are for a developer build only. VOIDMODE does nothing yet, so it is neither accepted nor shown.
 
 # (icon, reward, badge colour)

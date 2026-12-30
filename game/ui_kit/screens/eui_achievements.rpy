@@ -1,9 +1,9 @@
 ## Ellrijord UI kit (UI Pass 2, Phase C, C4): achievements, the list and the card that says one was earned.
 ##
 ## After the board "awards" and the concept "popup_quest". Players see the achievements of EUI_ACHIEVEMENTS. The 25 others in
-## game/achievements.rpy are samples; they keep their definitions, ids and stored values, and a developer build still lists them.
+## game/core/achievements.rpy are samples; they keep their definitions, ids and stored values, and a developer build still lists them.
 ##
-## HOW TO SHOW A NEW ACHIEVEMENT (for the owner): define it in game/achievements.rpy and add its id to EUI_ACHIEVEMENTS.
+## HOW TO SHOW A NEW ACHIEVEMENT (for the owner): define it in game/core/achievements.rpy and add its id to EUI_ACHIEVEMENTS.
 ## The board has bronze, silver and gold medals. No achievement has a medal yet, so none is shown.
 
 define EUI_ACHIEVEMENTS = ["ell_fishing_first", "ell_fishing_full", "ell_fishing_legend", "picture_frame_hunter_25"]
@@ -197,7 +197,7 @@ transform eui_achievement_in():
     on hide, replaced:
         easeout eui_motion(0.3) alpha 0.0 xoffset (0 if eui_reduced_motion() else -420)
 
-## Called by the achievements themselves (achievement_backend.rpy). num: how many are on the screen above it.
+## Called by the achievements themselves (core/achievement_backend.rpy). num: how many are on the screen above it.
 screen achievement_popup(a, tag, num):
     zorder 190
     fixed:

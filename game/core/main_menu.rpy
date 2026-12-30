@@ -1,4 +1,4 @@
-# custom_main_menu.rpy
+# main_menu.rpy
 # Uses:
 #   gui/menu/mainmenu_bg.png
 #   gui/menu/logo.png

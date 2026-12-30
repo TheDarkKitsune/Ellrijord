@@ -1,4 +1,4 @@
-# preferences_tabs/controls_tab.rpy
+# core/preferences_controls.rpy
 
 default pref_controls_section_tab = "bindings"
 default pref_controls_binding_category = "all"

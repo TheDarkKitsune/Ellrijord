@@ -2,8 +2,8 @@
 ##
 ## Seven pages in one journal: Overview, Quests, Inventory, Collectibles, Characters, Achievements, Map.
 ##
-## Everything here is read from the game: quests.rpy, inventory_core.rpy, exploration.rpy, achievements.rpy and the character notes
-## in custom_inventory_menu.rpy. Nothing is stored by looking. Collectibles, Characters and Achievements are drawn by the same
+## Everything here is read from the game: quests.rpy, inventory.rpy, exploration.rpy, core/achievements.rpy and the character notes
+## in player_hub.rpy. Nothing is stored by looking. Collectibles, Characters and Achievements are drawn by the same
 ## screens as in Extras (eui_extras.rpy, eui_achievements.rpy), so both always say the same.
 ##
 ## Left out on purpose, by the owner's decisions of 2026-12-25: quest pins and steps (the game has no such data), travelling from

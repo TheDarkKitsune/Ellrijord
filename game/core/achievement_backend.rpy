@@ -11,7 +11,7 @@
 ## If you use this code in your projects, credit me as Feniks @ feniksdev.com
 ##
 ## If you'd like to see how to use this tool, check the other file,
-## achievements.rpy!
+## core/achievements.rpy!
 ##
 ## Leave a comment on the tool page on itch.io or an issue on the GitHub
 ## if you run into any issues.
@@ -495,7 +495,7 @@ init -500 python in custom_achievements:
             return
 
 ## Note: DO NOT change these configuration values in this block! See
-## `achievements.rpy` for how to change them. This is just for setup so they
+## `core/achievements.rpy` for how to change them. This is just for setup so they
 ## exist in the game, and then you can modify them with `define` in a different
 ## file.
 init -999 python in myconfig:
@@ -508,7 +508,7 @@ init -999 python in myconfig:
     ## released DRM-free on itch.io.
     INGAME_POPUP_WITH_STEAM = True
     ## The length of time the in-game popup spends hiding itself (see
-    ## transform achievement_popout in achievements.rpy).
+    ## transform achievement_popout in core/achievements.rpy).
     ACHIEVEMENT_HIDE_TIME = 1.0
     ## True if the game should show in-game achievement popups when an
     ## achievement is earned. You can set this to False if you just want an

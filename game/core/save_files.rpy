@@ -1,4 +1,4 @@
-# custom_save_files.rpy
+# save_files.rpy
 # Custom save/load layout.
 
 default save_ui_selected_slot = 1

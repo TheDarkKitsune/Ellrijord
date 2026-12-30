@@ -240,8 +240,8 @@ def main():
         game = project / "game"
         game.mkdir()
         root = Path(__file__).resolve().parents[1]
-        shutil.copy2(root / "game/components/image_borders.rpy", game)
-        preferences = (root / "game/custom_menus/custom_preferences.rpy").read_text(encoding="utf-8")
+        shutil.copy2(root / "game/core/image_borders.rpy", game)
+        preferences = (root / "game/core/preferences.rpy").read_text(encoding="utf-8")
         helper_start = preferences.index("    def pref_border_frame(")
         helper_end = preferences.index("\n    def ", helper_start + 1)
         settings_helper = "\ninit python:\n    _pref_border_frame_cache = {}\n" + preferences[helper_start:helper_end]

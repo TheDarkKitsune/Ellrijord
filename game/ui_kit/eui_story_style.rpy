@@ -3,7 +3,7 @@
 ## The kit's cream, stitched paper: a cream plate for the speaker's name, a lavender one for the player's own, a small
 ## gold divider for narration, and a gold ring around the portrait (Phase C, after the owner's designs). It is narrower
 ## than Classic and KOMIC, so more of the scene shows. It is what new
-## players start with, and what Reset to defaults gives (VISUAL_PREF_DEFAULTS in custom_preferences.rpy). Everybody else
+## players start with, and what Reset to defaults gives (VISUAL_PREF_DEFAULTS in preferences.rpy). Everybody else
 ## keeps the style they had: see eui_known_player() below.
 ##
 ## How the window grows, scrolls and turns pages is shared with the other styles (eui_dialogue.rpy). The window below is

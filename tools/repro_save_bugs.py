@@ -141,7 +141,7 @@ def main():
         patch_start(project, '_eb2_start')
         busy_picture(project / 'game/eb3_busy.png')
         (project / 'game/zz_eb2_test.rpy').write_text(HARNESS, encoding='utf-8')
-        credits = project / 'game/custom_menus/custom_credits_menu.rpy'
+        credits = project / 'game/core/credits.rpy'
         original = credits.read_text(encoding='utf-8-sig')
         head = 'default credits_entries = ['
         more = '\n    {"role": "BGM", "name": "@added_by_an_update", "avatar": None, "details": ""},'

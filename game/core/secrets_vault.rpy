@@ -1,4 +1,4 @@
-# custom_secrets_codes.rpy
+# secrets_vault.rpy
 # Standalone Secrets code-entry screen and unlock handlers.
 
 default secrets_feedback = "Enter a secret code to unlock special content."
