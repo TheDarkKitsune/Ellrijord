@@ -1,7 +1,7 @@
 # Phase C: the rest of the interface. Plan
 
 23 December 2026. Branch `ui/pass2`, local. **Stage 0 is approved as a development milestone** ([stage0/REVIEW.md](stage0/REVIEW.md),
-tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved as a development milestone** (2026-12-25, [stage1/REVIEW.md](stage1/REVIEW.md), tag `ui-pass2-phase-C-stage1`). **Stage 2, the Player Hub, is approved as a development milestone** (2026-12-29, [stage2/REVIEW.md](stage2/REVIEW.md), tag `ui-pass2-phase-C-stage2`). **Stage 3, free roam, map, Day 1, popups and PC, is finished and waits for the owner's review** (2026-12-29, [stage3/REVIEW.md](stage3/REVIEW.md)).
+tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved as a development milestone** (2026-12-25, [stage1/REVIEW.md](stage1/REVIEW.md), tag `ui-pass2-phase-C-stage1`). **Stage 2, the Player Hub, is approved as a development milestone** (2026-12-29, [stage2/REVIEW.md](stage2/REVIEW.md), tag `ui-pass2-phase-C-stage2`). **Stage 3, free roam, map, Day 1, popups and PC, is approved as a development milestone** (2026-12-29, [stage3/REVIEW.md](stage3/REVIEW.md), tag `ui-pass2-phase-C-stage3`). **Stage 4, the minigames, is finished and waits for the owner's review** (2026-12-29, [stage4/REVIEW.md](stage4/REVIEW.md)).
 
 The owner's designs come first: the supplied designs in [supplied/](supplied/), then the 32 boards, then my concepts where neither covers a screen.
 The comparison: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
@@ -89,7 +89,8 @@ Automated runs send controller events; a real controller in a person's hands sta
 | **Approved on 2026-12-25, done in Stage 2** | 7, 13, 14, 15 |
 | **Approved on 2026-12-29, done** | 12: 15 per set |
 | **Decided on 2026-12-29, done in Stage 3** | 18: cream windows, desktop layout 1 |
-| **Open for the owner's review, before the stage they belong to** | 17 (Stage 4), 20 (Stage 5) |
+| **Approved on 2026-12-29, done in Stage 4** | 17: fishing with the keyboard and a controller |
+| **Open for the owner's review, before the stage they belong to** | 20 (Stage 5) |
 
 The recommendations below are proposals until then. The concepts in [concepts/](concepts/) stay available for review before their stages.
 
@@ -113,7 +114,7 @@ The recommendations below are proposals until then. The concepts in [concepts/](
 | 14 | **Quest pins and steps** on the boards | Leave out; the game has no such data. Mini Tsuki's tip appears only during the tutorial |
 | 15 | **"Player journal" or "Player Hub"?** The boards say the first; the game's texts and the older designs the second | Keep "Player Hub"; the PC and the lake already have a "Journal" each |
 | 16 | **English-only screens** | Translate buttons, labels and instructions with each step; new texts join the open translation review (M4). Story, quests, places, fish and character texts stay as they are **Approved.** Story dialogue is not changed |
-| 17 | **Fishing without a mouse** | Up and down on keyboard and controller move the hook; the rules and scores don't change |
+| 17 | **Fishing without a mouse** | Up and down on keyboard and controller move the hook; the rules and scores don't change **Approved on 2026-12-29** |
 | 18 | **PC:** cream windows instead of dark purple | As in the concept. Wallpapers, windows, dragging and saved choices stay **Decided on 2026-12-29:** of the four desktop designs, layout 1 (icons on the left, cream taskbar) |
 | 19 | **Music room layouts** | Players get the board's design. All five old layouts stay in developer builds; decide on them at the Stage 1 review **Approved** |
 | 20 | **Old screens nobody can open** | Keep them until C15, then propose a list for removal |

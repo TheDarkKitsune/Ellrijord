@@ -237,6 +237,7 @@ python -B tools/test_ui_b1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/
 python -B tools/test_ui_b2.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b2.1 [--part NAME ...]
 python -B tools/test_ui_b3.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/b3 [--part NAME ...]
 python -B tools/test_ui_c1.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c1 [--part NAME ...]
+python -B tools/test_ui_c4.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c4 [--part NAME ...]
 python -B tools/check_ui_contrast.py --shots output/ui-pass2/b2.1/screenshots
 python -B tools/test_mc_profile.py --sdk ../renpy-8.5.1-sdk
 python -B tools/make_before_after.py --before ... --after ... --out ... NAME=BEFORE:AFTER ...
@@ -353,6 +354,18 @@ One file per page in `game/ui_kit/screens/`, all on the shared parts of `eui_pag
   `EUI_POPUP_TEXT`; what isn't listed there is shown as it is written.
 - **PC** (`eui_pc.rpy`): see [pc-desktop.md](../pc-desktop.md). The signs of the apps are `derived/app_<name>.png`, drawn by `build_ui_kit_assets.py`.
 - **Whole numbers for sizes.** Ren'Py reads a fraction as a share of the room there is: `xmaximum 900.0` is not 900 pixels. `eui_text_size()` returns fractions; write `int(...)`.
+
+## The minigames
+
+`eui_games.rpy`, `eui_memory.rpy` and `eui_fishing.rpy` in `game/ui_kit/screens/`. The screens keep their old names and return what they always did. The rules stay in `game/minigames/`.
+
+- **A new minigame** is registered in `ELL_MINIGAMES` as before. Its card on the list needs a line in `EUI_GAMES` (picture and language keys).
+- **Shared parts** (`eui_games.rpy`): `eui_games_page()` is a page with Save, Menu and a way back; `eui_game_prompt()` a question or a pause, the first answer has the focus; `eui_lesson()` the
+  rules of a game on cards.
+- **Focus names.** A screen that is called again and again, like the Memory board, gives its buttons a `focus` name (`focus_name` of `eui_button`). Without it the engine counts the buttons, and
+  the focus jumps when their number changes. Don't end such a screen with a timer only to draw a clock: a key pressed at that moment gets lost.
+- **Moving the hook** (`fishing_displayable.rpy`): keys and buttons only set the target the mouse would set (`steer`). Speed, weeds, branches and void magic stay in `fishing_model.rpy`, which has no input.
+- **What the lake says** is written in English in the model and shown through `EUI_FISH_NOTICES` and `EUI_FISH_NAMED`. A new message needs a line there; `test_ui_c4.py` finds a missing one.
 
 ## Known limits
 

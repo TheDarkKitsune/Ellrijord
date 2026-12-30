@@ -54,12 +54,12 @@ popup, music room, DLC library, Secrets Vault. New there: Collections and Charac
 | C10 | Secret found | part | `day1_secret_discovered_popup` | story | **done in Stage 3** |
 | C11 | PC desktop and taskbar | yes (layout 1) | `ell_world_pc` | bedroom | **done in Stage 3** |
 | C11 | Bulletin, Routines, Journal, Minigames, Wallpaper | none | `eui_pc_window` | PC | **done in Stage 3** |
-| C12 | Game list | yes | `ell_minigames_menu` | PC | buttons on the edge of the panel |
-| C12 | Memory: setup, board, instructions, restart | none | `ell_memory_setup`, `ellrijord_memory_screen`, `ell_memory_instructions`, `ell_memory_restart_confirm` | game list | buttons leave the panel |
-| C13 | Fishing: setup, lesson | none | `ell_fishing_setup`, `ell_fishing_tutorial`, `ell_fishing_rules` | lake, game list | buttons cover text |
-| C13 | Fishing: play, pause, help, exit | none | `ell_fishing_play` | setup | tight; mouse only |
-| C13 | Fishing: result | none | `ell_fishing_results` | fishing | text leaves the panel |
-| C13 | Lakekeeper's Journal | part | `ell_fishing_journal_screen` | fishing, lake | labels leave the buttons |
+| C12 | Game list | yes | `ell_minigames_menu` | PC | **done in Stage 4** |
+| C12 | Memory: setup, board, instructions, restart | none | `ell_memory_setup`, `ellrijord_memory_screen`, `ell_memory_instructions`, `ell_memory_restart_confirm` | game list | **done in Stage 4** |
+| C13 | Fishing: setup, lesson | none | `ell_fishing_setup`, `ell_fishing_tutorial`, `ell_fishing_rules` | lake, game list | **done in Stage 4** |
+| C13 | Fishing: play, pause, help, exit | none | `ell_fishing_play` | setup | **done in Stage 4** |
+| C13 | Fishing: result | none | `ell_fishing_results` | fishing | **done in Stage 4** |
+| C13 | Lakekeeper's Journal | part | `ell_fishing_journal_screen` | fishing, lake | **done in Stage 4** |
 | C14 | Controller disconnected, reconnected | part | `controller_disconnected_prompt`, `controller_reconnected_prompt` | any time | fits; unstyled, in the corner |
 | C14 | On-screen keyboard | none | `onscreen_keyboard` | name entry | labels are cut |
 | C14 | Calibration | part | `_gamepad_select`, `_gamepad_control` | Settings | fits; the engine's own look |
