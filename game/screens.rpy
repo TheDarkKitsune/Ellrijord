@@ -402,9 +402,6 @@ screen quick_menu():
     if quick_menu and not renpy.get_screen("intro_press_any_to_continue") and not renpy.get_screen("mc_profile_setup"):
         key pad_config.get_event("history") action ShowMenu("history")
 
-    if _show_quick and renpy.is_skipping():
-        use skip_indicator
-
     if _show_quick and eui_story_style():
         use eui_story_quick_menu(clean_quick_tab)
     elif _show_quick:
@@ -497,102 +494,15 @@ init python:
     if auto_indicator not in config.overlay_functions:
         config.overlay_functions.append(auto_indicator)
 
+# UI Pass 2 C, Stage 5: both signs are drawn by the kit, eui_reading_sign in game/ui_kit/screens/eui_overlays.rpy.
 screen auto_indicator():
-
     zorder 205
-    style_prefix "auto"
+    use eui_reading_sign("story/icon_auto", L("qm_auto"), "auto_sign")
 
-    frame:
-        id "auto_sign"
-        yoffset eui_sign_lift()
-        hbox:
-            spacing 5
-
-            text _("Auto-Forward") style "auto_text"
-            null width 15
-
-            text "▸" at delayed_blink(0.0, 1.0) style "auto_triangle"
-            text "▸" at delayed_blink(0.2, 1.0) style "auto_triangle"
-            text "▸" at delayed_blink(0.4, 1.0) style "auto_triangle"
-
+# The engine shows this one itself while the story skips. The quick menu drew a second one on top of it.
 screen skip_indicator():
-
     zorder 210
-    style_prefix "skip"
-
-    frame:
-        yoffset eui_sign_lift()
-        hbox:
-            xanchor 1.0
-            xpos 0.9
-            spacing 5
-
-            text _("Skipping") style "skip_text"
-            null width 15
-
-            text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle"
-
-## This transform blinks the indicator arrow.
-transform auto_blink(cycle):
-    alpha 0.0
-    linear 0.5 alpha 1.0
-    pause 0.2
-    linear 0.5 alpha 0.0
-    pause (cycle - .4)
-    repeat
-
-transform delayed_blink(delay, cycle):
-    alpha 0.5
-    pause delay
-
-    block:
-        linear 0.2 alpha 1.0
-        pause 0.2
-        linear 0.2 alpha 0.5
-        pause (cycle - 0.4)
-        repeat
-
-style auto_hbox:
-    spacing 9
-
-style auto_frame:
-    is empty
-    xalign 1.0
-    yanchor 1.0
-    ypos 0.945
-    background Frame("gui/clean_ui/gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
-    padding gui.skip_frame_borders.padding
-
-style auto_text:
-    size gui.notify_text_size
-    color "#ffffff"
-    outlines [ (1, "#00000088", 0, 0) ]
-
-style auto_triangle:
-    is auto_text
-    font "DejaVuSans.ttf"
-
-style skip_frame is empty
-style skip_text is gui_text
-style skip_triangle is skip_text
-
-style skip_frame:
-    xalign 1.0
-    yanchor 1.0
-    ypos 0.945
-    background Frame("gui/clean_ui/gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
-    padding gui.skip_frame_borders.padding
-
-style skip_text:
-    size gui.notify_text_size
-    color "#ffffff"
-    outlines [ (1, "#00000088", 0, 0) ]
-
-style skip_triangle:
-    font "DejaVuSans.ttf"
-
+    use eui_reading_sign("story/icon_skip", L("qm_skipping"), "skip_sign")
 
 # UI Pass 2 B1: replaced by the kit version in game/ui_kit/screens/eui_overlays.rpy; kept for reference.
 screen notify_legacy(message, timer=3.25):

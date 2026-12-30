@@ -1162,6 +1162,7 @@ init -1 python:
         "kb_letters": "Letras",
         "kb_left": "Ir a la izquierda en el texto",
         "kb_right": "Ir a la derecha en el texto",
+        "qm_skipping": "Saltando",
         "start_any": "Pulsa cualquier botón para continuar",
     })
 

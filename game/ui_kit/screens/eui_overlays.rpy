@@ -209,6 +209,29 @@ screen notify(message, timer=3.25):
         use eui_notice_card(eui_notify_text(message), nt_kind[0], nt_kind[1], nt_item, timer)
     timer timer action Hide("notify")
 
+## The Auto-forward and Skipping signs: small, at the right, clear of the words and the quick menu.
+screen eui_reading_sign(sign, label, frame_id):
+    frame:
+        id frame_id
+        background eui_frame("stitched_shadow")
+        xalign 1.0
+        xoffset -36
+        yanchor 1.0
+        ypos 1020
+        yoffset eui_sign_lift()
+        yminimum 60
+        padding (16, 5, 24, 9)
+        hbox:
+            spacing 10
+            yalign 0.5
+            fixed:
+                xysize (34, 34)
+                yalign 0.5
+                at (Transform() if eui_reduced_motion() else eui_sign_pulse)
+                add eui_circle(34, eui_color(EUI_LAVENDER_2), ring=eui_high_contrast())
+                add eui_sign(sign, 24, eui_color(EUI_PLUM_2)) align (0.5, 0.5)
+            text label style "eui_label_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
+
 ## Pause menu (the game menu): the scene stays visible behind a plum dim. Two groups, as in the owner's design.
 screen showmenu():
     tag menu

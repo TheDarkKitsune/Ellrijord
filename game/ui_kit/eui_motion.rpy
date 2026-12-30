@@ -55,6 +55,14 @@ init -26:
         on hide:
             easeout_cubic eui_motion(0.4) alpha 0.0 yoffset -8
 
+    # The Auto-forward and Skipping signs, while they are up. Not used with Reduce motion on.
+    transform eui_sign_pulse:
+        alpha 1.0
+        block:
+            easeout 0.7 alpha 0.4
+            easein 0.7 alpha 1.0
+            repeat
+
     # Dimmed backdrop behind a modal.
     transform eui_backdrop_fade:
         on show:

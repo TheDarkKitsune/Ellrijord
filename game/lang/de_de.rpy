@@ -1162,6 +1162,7 @@ init -1 python:
         "kb_letters": "Buchstaben",
         "kb_left": "Im Text nach links",
         "kb_right": "Im Text nach rechts",
+        "qm_skipping": "Wird übersprungen",
         "start_any": "Drücken Sie eine beliebige Taste",
     })
 
