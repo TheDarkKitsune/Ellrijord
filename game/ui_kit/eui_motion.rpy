@@ -9,6 +9,18 @@ init -26 python:
         """The duration to use for an animation: 0 when the player has reduced motion."""
         return 0.0 if eui_reduced_motion() else seconds
 
+    # Bug #83: while one page of a menu fades into the next, the engine's Dissolve lets no key through, so Esc and the controller's
+    # back button did nothing for half a second. Here the ways back work at once. Everything else still waits: the second click of
+    # a double click must not press what lies at that place on the next page.
+    class EuiMenuFade(renpy.display.transition.Dissolve):
+
+        def event(self, ev, x, y, st):
+            if not self.events and (renpy.map_event(ev, "game_menu") or renpy.map_event(ev, pad_config.get_event("cancel"))):
+                return self.new_widget.event(ev, x, y, st)
+            return super(EuiMenuFade, self).event(ev, x, y, st)
+
+    eui_menu_fade = renpy.curry(EuiMenuFade)(0.5)
+
     # Capsules, cards and choices lift 1 px on mouse hover and sink 1 px while pressed (kit CSS).
     eui_lift = Transform(function=_eui_lift_fx)
 

@@ -258,3 +258,4 @@ screen showmenu():
                 text L("pause_return") style "eui_muted_text" alt ""
 
     key "game_menu" action Return()
+    key pad_config.get_event("cancel") action Return()

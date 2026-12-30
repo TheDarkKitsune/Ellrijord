@@ -40,9 +40,10 @@ define config.has_voice = True
 
 ## Transitions #################################################################
 
-define config.enter_transition = dissolve
+# As dissolve, but Esc and the controller's back button work meanwhile (ui_kit/eui_motion.rpy).
+define config.enter_transition = eui_menu_fade
 define config.exit_transition = dissolve
-define config.intra_transition = dissolve
+define config.intra_transition = eui_menu_fade
 define config.after_load_transition = None
 define config.end_game_transition = None
 
