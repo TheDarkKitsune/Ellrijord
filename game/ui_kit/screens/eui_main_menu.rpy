@@ -6,14 +6,16 @@
 ##   3. mm_effects_layer     petals; for particles
 ##   4. mm_logo              the logo
 ##   5. mm_navigation        the panel and its buttons
-##   6. mm_links, mm_version links, theme, studio and version
+##   6. mm_shortcuts         Credits, Extras and News, top right
+##   7. mm_links, mm_version links, theme, studio and version
 ## The first three get the theme and whether motion is reduced, and know nothing of the others. A new scene, a character that moves
 ## or a parallax goes into one of them, and the interface above stays as it is.
 ##
 ## What the menu does is what it did before:
 ##   * Continue loads the newest valid save. It is only there when there is one; without it, New game is the main action.
-##   * New game, Load game, Settings, News, Extras, Credits and Quit; itch.io, Website, Discord; the light, dark and twilight theme.
-##   * The theme's music, its unlock in the music room and the "now playing" note.
+##   * New game, Load game, Settings and Quit in the panel; Credits, Extras and News top right, with a mark on News while there is
+##     something to read (eui_news_unread); itch.io, Website, Discord; the light, dark and twilight theme.
+##   * The theme's music, its unlock in the music room and the "now playing" note, in the theme's colours.
 ## The version is config.version. The art is drawn by tools/build_main_menu_assets.py.
 
 init -15 python:
@@ -99,6 +101,9 @@ init -15 python:
     # Made once, while the game starts, so that they never become part of a save.
     EUI_MENU_FRAMES = {(mode, name): _eui_menu_frame(mode, name) for mode in EUI_MENU_LOOKS
                        for name in ("panel", "capsule", "button", "button_on", "button_on_hover")}
+    # The square buttons and the mark on News are drawn at one size: 60 and 28 across, with 10 around a button for its shadow.
+    EUI_MENU_TILES = {(mode, name): EuiContrast(eui_menu_art(mode + "/" + name), eui_menu_art("high_contrast/" + name))
+                      for mode in EUI_MENU_LOOKS for name in ("tile", "tile_on", "badge")}
 
     def eui_menu_frame(mode, name):
         """The panel, the capsule or a button: a nine-slice in the theme's colours, with its high-contrast version."""
@@ -118,6 +123,22 @@ init -15 python:
         if width <= 220:
             return 144, size
         return 84, size if width <= 296 else int(size * 296 / float(width))
+
+    class EuiMenuFirstFocus(renpy.Displayable):
+        """The first press of an arrow key or the d-pad goes to the main button, although the buttons in the corner are higher up."""
+
+        def render(self, width, height, st, at):
+            return renpy.Render(0, 0)
+
+        def event(self, ev, x, y, st):
+            focus = renpy.display.focus
+            if focus.get_focused() is not None or not any(renpy.map_event(ev, "focus_" + way) for way in ("up", "down", "left", "right")):
+                return None
+            for f in focus.focus_list:
+                if f.x is not None and isinstance(f.widget, renpy.display.behavior.Button):     # in the order of the screen
+                    focus.pending_focus_type = "keyboard"
+                    focus.change_focus(f)
+                    raise renpy.IgnoreEvent()
 
     class EuiThemeFade(renpy.display.transition.Dissolve):
         """A fade between two themes. The menu takes clicks and keys while it runs."""
@@ -183,19 +204,40 @@ init -15:
         focus_mask None
         hover_foreground EuiHoverSkin(Null(), Null(), EuiOutset(Transform(eui_art("derived/icon_focus_ring", "icon_focus_ring"), xysize=(66, 66)), 7))
 
+    style eui_menu_tile is empty:
+        xysize (60, 60)
+        focus_mask None
+        hover_foreground EuiHoverSkin(Null(), Null(), EuiOutset(EuiContrast(
+            eui_menu_art("tile_ring"), eui_menu_art("high_contrast/tile_ring")), 10))
+
+    style eui_menu_note_text is eui_text:
+        size EUI_SIZE_LABEL
+        instance "extrabold"
+        layout "nobreak"
+
     style eui_menu_version_text is eui_text:
         size 24
         instance "semibold"
         layout "nobreak"
 
-## "Now playing: ..." for the main-menu track (the previous menu showed it top left for 4 seconds).
+## "Now playing: ..." for the main-menu track, top left for 4 seconds, in the colours of the theme.
 screen eui_now_playing(text):
     zorder 150
-    fixed:
-        pos (EUI_PAGE_MARGIN, 40)
-        fit_first True
+    $ mode = get_main_menu_mode()
+    $ look = eui_menu_look(mode)
+    # Never as far as the logo.
+    $ tsize = eui_fit_size(text, "eui_menu_note_text", EUI_SIZE_LABEL, 430)
+    frame:
+        background eui_menu_frame(mode, "button")
+        pos (31, 31)
+        yminimum 59
+        padding (22, 0, 28, 0)
         at eui_toast_motion
-        use eui_toast(text, "default", "music")
+        hbox:
+            spacing 10
+            yalign 0.5
+            add eui_menu_icon("music", look["icon"], 30) yalign 0.5
+            text text style "eui_menu_note_text" size tsize color look["ink"] yalign 0.5 yoffset eui_label_nudge(tsize) + 1
     timer 4.0 action Hide("eui_now_playing")
 
 # ---------------------------------------------------------------------- layers behind the interface
@@ -267,9 +309,6 @@ screen mm_navigation(slot, mode, still):
         (L("mm_new_game"), "play", Start(), L("mm_tip_new_game")),
         (L("mm_load_game"), "folder", ShowMenu("load"), L("mm_tip_load_game")),
         (L("mm_settings"), "gear", ShowMenu("preferences"), L("mm_tip_settings")),
-        (L("mm_news"), "news", ShowMenu("news_updates"), L("mm_tip_news")),
-        (L("mm_extra"), "picture", ShowMenu("extra_menu"), L("mm_tip_extra")),
-        (L("mm_credits"), "people", ShowMenu("extra_credits_board"), L("mm_tip_credits")),
         (L("mm_exit"), "power", Quit(confirm=True), L("mm_tip_exit")),
     ]
     $ tall = 146 + EUI_MENU_STEP * len(entries)
@@ -292,6 +331,50 @@ screen mm_navigation(slot, mode, still):
                 use mm_button(label, icon, action, mode, main=(n == 0), tooltip=tip, still=still)
         if not eui_high_contrast():
             add eui_menu_art(mode + "/blossom") xalign 0.5 ypos (tall - 62)
+
+## A square button with an icon. `label` is the hint next to it, `spoken` what self-voicing reads.
+screen mm_tile(icon, action, label, spoken, mode, mark=False):
+    $ look = eui_menu_look(mode)
+    fixed:
+        xysize (60, 60)
+        button:
+            style "eui_menu_tile"
+            action action
+            tooltip label
+            alt spoken
+            at eui_lift
+            fixed:
+                add EUI_MENU_TILES[mode, "tile"] pos (-10, -10)
+                add eui_menu_icon(icon, look["icon"], 38) align (0.5, 0.5)
+                fixed:
+                    at eui_menu_fill(eui_motion(0.18))
+                    add EUI_MENU_TILES[mode, "tile_on"] pos (-10, -10)
+                    add eui_menu_icon(icon, "#ffffff", 38) align (0.5, 0.5)
+        if mark:
+            # Over the ring of the focus.
+            add EUI_MENU_TILES[mode, "badge"] xycenter (56, 4)
+
+## Top right: Credits, Extras and News.
+screen mm_shortcuts(mode, tips, unread):
+    hbox:
+        pos (1889, 31)
+        xanchor 1.0
+        spacing 16
+        at eui_menu_in(eui_motion(0.45), 0.3, 0)
+        use mm_tile("people", ShowMenu("extra_credits_board"), tips[0], eui_spoken(tips[0], L("mm_tip_credits")), mode)
+        use mm_tile("book", ShowMenu("extra_menu"), tips[1], eui_spoken(tips[1], L("mm_tip_extra")), mode)
+        use mm_tile("envelope", ShowMenu("news_updates"), tips[2], eui_spoken(tips[2], L("mm_tip_news")), mode, mark=bool(unread))
+
+## The name of an icon-only button, while it is pointed at or has the focus.
+screen mm_hint(tip, place, anchor):
+    frame:
+        background eui_frame("pill", scale=40 / 36.0, tint=EUI_PLUM)
+        pos place
+        anchor anchor
+        yminimum 40
+        xmaximum 640
+        padding (18, 4)
+        text tip style "eui_on_dark_text" size EUI_SIZE_CAPTION yalign 0.5
 
 screen mm_link(image, action, label, mode):
     $ look = eui_menu_look(mode)
@@ -367,22 +450,22 @@ screen main_menu():
     $ mm_tips = (L("mm_tip_itch"), L("mm_tip_website"), L("mm_tip_discord"),
                  get_main_menu_current_mode_label() + " \u00b7 " + get_main_menu_toggle_tooltip())
 
+    $ mm_unread = len(eui_news_unread())
+    $ mm_names = (L("mm_credits"), L("mm_extra"),
+                  L("mm_news") + (" \u00b7 " + L("nw_unread").format(count=mm_unread) if mm_unread else ""))
+
+    add EuiMenuFirstFocus()
     use mm_scene_layer(mm_mode, mm_still)
     use mm_character_layer(mm_mode, mm_still)
     use mm_effects_layer(mm_mode, mm_still)
 
     use mm_logo(mm_mode, mm_still)
     use mm_navigation(mm_slot, mm_mode, mm_still)
+    use mm_shortcuts(mm_mode, mm_names, mm_unread)
     use mm_links(mm_mode, mm_tips)
     use mm_version(mm_mode)
 
-    # Names for the icon-only buttons, just above them.
     if mm_tip in mm_tips:
-        frame:
-            background eui_frame("pill", scale=40 / 36.0, tint=EUI_PLUM)
-            pos (31, 948)
-            yanchor 1.0
-            yminimum 40
-            xmaximum 640
-            padding (18, 4)
-            text mm_tip style "eui_on_dark_text" size EUI_SIZE_CAPTION yalign 0.5
+        use mm_hint(mm_tip, (31, 948), (0.0, 1.0))
+    elif mm_tip in mm_names:
+        use mm_hint(mm_tip, (1889, 107), (1.0, 0.0))
