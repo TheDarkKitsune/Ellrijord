@@ -150,6 +150,32 @@ SHOTS_STAGE3 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'c
     ('PC: the day', 'pc-bulletin', (1678, 1036, 1734, 1058)),
     ('PC, Daily routines: the remark', 'pc-routine', (834, 268, 1280, 296)),
     ('PC, Wallpaper: which one is applied', 'pc-personalise', (1568, 638, 1646, 664)))]
+# Phase C, Stage 4: the same for the pictures of capture_ui_stage4.py.
+SHOTS_STAGE4 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
+    ('Games: what the game is', 'games', (440, 396, 720, 424)),
+    ('Games: how far you are', 'games', (460, 606, 730, 630)),
+    ('Games: Play', 'games', (610, 674, 680, 704)),
+    ('Memory: the size of a board', 'memory-setup', (956, 394, 1026, 420)),
+    ('Memory: more will open', 'memory-setup', (232, 752, 770, 780)),
+    ('Memory: the title on the picture', 'memory-play', (60, 30, 590, 68)),
+    ('Memory: what a number means', 'memory-play', (120, 110, 180, 134)),
+    ('Memory: what Tsuki says', 'memory-play', (1312, 792, 1534, 820)),
+    ('Memory: the hint', 'memory-play', (1336, 944, 1816, 972)),
+    ('Memory: a new best', 'memory-done-best', (1540, 476, 1626, 500)),
+    ('Fishing: what the lake holds', 'fishing-setup', (230, 258, 440, 286)),
+    ('Fishing: the rod you have', 'fishing-setup', (1380, 200, 1580, 226)),
+    ('Fishing: the time and the rod', 'fishing-hooked', (52, 78, 190, 104)),
+    ('Fishing: a number at the top', 'fishing-hooked', (484, 70, 548, 96)),
+    ('Fishing: the hint over the water', 'fishing-hooked', (715, 1006, 1190, 1034)),
+    ('Fishing: the guardian listens', 'fishing-legend', (838, 168, 1100, 192)),
+    ('Fishing: slowed', 'fishing-slowed', (812, 642, 900, 668)),
+    ('Pause: Resume fishing', 'fishing-pause', (860, 534, 1060, 560)),
+    ('Result: how it ended', 'fishing-result', (155, 176, 480, 202)),
+    ('Result: the points', 'fishing-result', (180, 220, 300, 280)),
+    ('Result: how rare a fish is', 'fishing-result', (1180, 236, 1260, 260)),
+    ('Journal: not caught yet', 'fishing-journal', (640, 412, 784, 440)),
+    ('Journal: the story of a fish', 'fishing-journal', (990, 520, 1700, 594)),
+    ('Midgard: the heading', 'map-midday', (130, 50, 620, 96)))]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
 
@@ -327,6 +353,7 @@ def main():
     parser.add_argument('--stage1', type=Path, help='the pictures of capture_ui_stage1.py')
     parser.add_argument('--stage2', type=Path, help='the pictures of capture_ui_stage2.py')
     parser.add_argument('--stage3', type=Path, help='the pictures of capture_ui_stage3.py')
+    parser.add_argument('--stage4', type=Path, help='the pictures of capture_ui_stage4.py')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -341,7 +368,7 @@ def main():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
-    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2), (args.stage3, SHOTS_STAGE3)):
+    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2), (args.stage3, SHOTS_STAGE3), (args.stage4, SHOTS_STAGE4)):
         for what, name, box, limit in wanted if folder else ():
             fore, back, value = measure(folder / (name + '.png'), box)
             seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))
