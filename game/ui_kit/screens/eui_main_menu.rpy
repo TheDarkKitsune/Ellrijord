@@ -1,11 +1,20 @@
-## UI Pass 2, B1: the main menu (UI_Review_Archive/20-your-design-kit/design_pass2/screens/main.png).
+## The main menu (after the owner's design of 30 December 2026, art_source/main_menu/reference.png).
 ##
-## Built from kit components with live data. Every entry of the previous main menu is kept:
-##   * Continue (new, decision D-B1): loads the newest valid save. Without one, New game is the main action.
-##   * New game, Load game, Settings, News, Extras, Quit, and Credits (the existing credits screen).
-##   * itch.io, Website and Discord, and the light / dark / twilight mode toggle, in a small bottom strip.
-## The menu art, the logo with its bob, the light-mode petals, the mode music, the music-room unlock and the
-## "now playing" note all stay. The version is config.version (decision D-B3).
+## The screen is a stack of independent layers, from the back:
+##   1. mm_scene_layer       the background picture
+##   2. mm_character_layer   empty; for characters of their own
+##   3. mm_effects_layer     petals; for particles
+##   4. mm_logo              the logo
+##   5. mm_navigation        the panel and its buttons
+##   6. mm_links, mm_version links, theme, studio and version
+## The first three get the theme and whether motion is reduced, and know nothing of the others. A new scene, a character that moves
+## or a parallax goes into one of them, and the interface above stays as it is.
+##
+## What the menu does is what it did before:
+##   * Continue loads the newest valid save. It is only there when there is one; without it, New game is the main action.
+##   * New game, Load game, Settings, News, Extras, Credits and Quit; itch.io, Website, Discord; the light, dark and twilight theme.
+##   * The theme's music, its unlock in the music room and the "now playing" note.
+## The version is config.version. The art is drawn by tools/build_main_menu_assets.py.
 
 init -15 python:
     # Saves Continue may load: manual slots (page-slot), autosaves and quick saves.
@@ -58,27 +67,126 @@ init -15 python:
         return {"light": "gui/logos/sun_icon.png", "dark": "gui/logos/dark_icon.png"}.get(
             mode or get_main_menu_mode(), get_main_menu_toggle_icon())
 
+    # ------------------------------------------------------------------ the look of each theme
+
+    EUI_MENU_LOOKS = {
+        "light": dict(ink="#4a2a2a", icon="#b04069", quiet="#64202f", line="#d98594"),
+        "dark": dict(ink="#fff1ea", icon="#f3a3bd", quiet="#ffeadb", line="#d9ab72"),
+        "twilight": dict(ink="#43234f", icon="#8d4396", quiet="#4d2060", line="#a56bb4"),
+    }
+    EUI_MENU_BUTTON = (404, 59)
+    EUI_MENU_STEP = 68          # from one button to the next
+
+    def eui_menu_look(mode):
+        """The colours of words and icons. In high contrast they are the same in every theme."""
+        if eui_high_contrast():
+            return dict(ink=EUI_HC_INK, icon=EUI_HC_ACCENT, quiet=EUI_HC_INK, line=EUI_HC_INK)
+        return EUI_MENU_LOOKS[mode]
+
+    def eui_menu_art(name):
+        """A picture of the menu at its size on the canvas."""
+        return Image("gui/main_menu/" + name + ".png", oversample=2)
+
+    def _eui_menu_frame(mode, name):
+        borders, tile, outset = {
+            "panel": ((294, 180, 294, 180), False, 26),     # its waves and the point in the middle never stretch
+            "capsule": ((53, 52, 53, 52), "integer", 10),   # whole stitches
+        }.get(name, ((40, 39, 40, 39), False, 10))
+        make = lambda folder, file: Frame(eui_menu_art(folder + "/" + file), *borders, tile=tile)
+        high = "button_on" if name == "button_on_hover" else name
+        return EuiOutset(EuiContrast(make(mode, name), make("high_contrast", high)), outset)
+
+    # Made once, while the game starts, so that they never become part of a save.
+    EUI_MENU_FRAMES = {(mode, name): _eui_menu_frame(mode, name) for mode in EUI_MENU_LOOKS
+                       for name in ("panel", "capsule", "button", "button_on", "button_on_hover")}
+
+    def eui_menu_frame(mode, name):
+        """The panel, the capsule or a button: a nine-slice in the theme's colours, with its high-contrast version."""
+        return EUI_MENU_FRAMES[mode, name]
+
+    def eui_menu_icon(name, color, size=40):
+        return Transform(eui_menu_art("icons/" + name), xysize=(size, size), fit="contain", matrixcolor=TintMatrix(color))
+
+    def eui_menu_logo_icon(path, color):
+        """One of the link icons: the shape of the gold picture, filled with the theme's colour."""
+        r, g, b = Color(color).rgb
+        return Transform(path, xysize=(30, 30), fit="contain", matrixcolor=Matrix([0, 0, 0, r, 0, 0, 0, g, 0, 0, 0, b, 0, 0, 0, 1]))
+
+    def eui_menu_label(label, size=26):
+        """(left edge, size) of a button's label: where the design has it, closer to the edge and then smaller when it is long."""
+        width = eui_text_size(label, "eui_menu_button_text")[0]
+        if width <= 220:
+            return 144, size
+        return 84, size if width <= 296 else int(size * 296 / float(width))
+
+    class EuiThemeFade(renpy.display.transition.Dissolve):
+        """A fade between two themes. The menu takes clicks and keys while it runs."""
+
+        def event(self, ev, x, y, st):
+            return self.new_widget.event(ev, x, y, st)
+
+    def eui_menu_next_theme():
+        """The next theme. The old one fades into it, unless motion is reduced."""
+        if not eui_reduced_motion():
+            renpy.transition(renpy.curry(EuiThemeFade)(0.6), layer="screens")
+        cycle_main_menu_mode()
+
 init -15:
-    # The logo bob of the previous main menu (10 px over 1.6 s each way); still when motion is reduced.
+    # The logo appears, then moves very little (6 px over 2.6 s each way). Neither with Reduce motion on.
+    transform eui_menu_logo_in(duration):
+        alpha 0.0
+        easeout duration alpha 1.0
+
     transform eui_logo_bob:
         yoffset 0
-        linear 1.6 yoffset -10
-        linear 1.6 yoffset 0
+        ease 2.6 yoffset -6
+        ease 2.6 yoffset 0
         repeat
 
-    # Text on the menu art: a soft plum shadow keeps cream text readable on the bright light-mode art.
-    style eui_menu_byline_text is eui_text:
-        size EUI_SIZE_LABEL
-        instance "extrabold"
-        color EUI_ON_DARK
-        outlines [(2, "#20182b66", 0, 1)]
-        xalign 0.5
-        text_align 0.5
+    # The panel and the two capsules come in after it.
+    transform eui_menu_in(duration, delay=0.0, dy=18):
+        alpha 0.0 yoffset (dy if duration else 0)
+        pause (delay if duration else 0.0)
+        easein_cubic duration alpha 1.0 yoffset 0
 
-    style eui_menu_version_text is eui_menu_byline_text:
-        size EUI_SIZE_CAPTION
+    # The filled look of a button over its plain one.
+    transform eui_menu_fill(duration):
+        alpha 0.0
+        on idle, selected_idle, insensitive:
+            linear duration alpha 0.0
+        on hover, selected_hover:
+            linear duration alpha 1.0
+
+    # The sparkles on the main button: slow and never fully out, so that nothing flashes.
+    transform eui_menu_sparkle(delay=0.0):
+        transform_anchor True
+        alpha 0.95 zoom 1.0
+        pause delay
+        block:
+            ease 1.9 alpha 0.45 zoom 0.8
+            ease 1.9 alpha 0.95 zoom 1.0
+            repeat
+
+    style eui_menu_button is empty:
+        xysize EUI_MENU_BUTTON
+        focus_mask None
+        hover_foreground EuiHoverSkin(Null(), Null(), EuiOutset(EuiContrast(
+            Frame(eui_menu_art("ring"), 40, 39, 40, 39), Frame(eui_menu_art("high_contrast/ring"), 40, 39, 40, 39)), 10))
+
+    style eui_menu_button_text is eui_text:
+        size 26
+        instance "extrabold"
+        layout "nobreak"
+
+    style eui_menu_link is empty:
+        xysize (52, 52)
+        focus_mask None
+        hover_foreground EuiHoverSkin(Null(), Null(), EuiOutset(Transform(eui_art("derived/icon_focus_ring", "icon_focus_ring"), xysize=(66, 66)), 7))
+
+    style eui_menu_version_text is eui_text:
+        size 24
         instance "semibold"
-        color EUI_ON_DARK_MUTED
+        layout "nobreak"
 
 ## "Now playing: ..." for the main-menu track (the previous menu showed it top left for 4 seconds).
 screen eui_now_playing(text):
@@ -90,32 +198,158 @@ screen eui_now_playing(text):
         use eui_toast(text, "default", "music")
     timer 4.0 action Hide("eui_now_playing")
 
-## One entry of the plum strip: icon and label.
-screen eui_strip_entry(label, icon, action, tooltip=None):
+# ---------------------------------------------------------------------- layers behind the interface
+
+screen mm_scene_layer(mode, still):
+    add im.Scale(get_main_menu_bg_path(), 1920, 1080)
+
+screen mm_character_layer(mode, still):
+    # The characters are still part of the background pictures.
+    null
+
+screen mm_effects_layer(mode, still):
+    if mode == "light" and not still:
+        use menu_petals
+
+# ---------------------------------------------------------------------- interface
+
+screen mm_logo(mode, still):
+    # game/gui/main_menu/<theme>/logo.png: 760 x 306 here, twice that in the file.
+    fixed:
+        xysize (760, 306)
+        xalign 0.5
+        at eui_menu_logo_in(eui_motion(0.8))
+        if still:
+            add eui_menu_art(mode + "/logo")
+        else:
+            add eui_menu_art(mode + "/logo") at eui_logo_bob
+
+## One entry of the panel. `main` is the filled button with the sparkles.
+screen mm_button(label, icon, action, mode, main=False, tooltip=None, still=False):
+    $ look = eui_menu_look(mode)
+    $ on = action is not None and renpy.is_sensitive(action)
+    $ lx, lsize = eui_menu_label(label)
+    $ ix = 92 if lx > 100 else 48
+    $ ly = eui_label_nudge(lsize) + 2
     button:
-        style "eui_strip_button"
+        style "eui_menu_button"
         action action
         tooltip tooltip
         alt label
         at eui_lift
-        hbox:
-            spacing 12
-            align (0.5, 0.5)
-            add eui_icon(icon, 33) yalign 0.5
-            text label style "eui_strip_button_text" yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_LABEL)
+        fixed:
+            at (Transform() if on else Transform(alpha=0.5, matrixcolor=SaturationMatrix(0.3)))
+            add eui_menu_frame(mode, "button_on" if main else "button")
+            if not main:
+                add eui_menu_icon(icon, look["icon"]) xcenter ix yalign 0.5
+                text label style "eui_menu_button_text" size lsize color look["ink"] xpos lx yalign 0.5 yoffset ly
+            # The filled look fades in for the mouse, the keyboard and a controller.
+            fixed:
+                at eui_menu_fill(eui_motion(0.18))
+                add eui_menu_frame(mode, "button_on_hover" if main else "button_on")
+                if not main:
+                    add eui_menu_icon(icon, "#ffffff") xcenter ix yalign 0.5
+                    text label style "eui_menu_button_text" size lsize color "#ffffff" xpos lx yalign 0.5 yoffset ly
+            if main:
+                add eui_menu_icon(icon, "#ffffff") xcenter ix yalign 0.5
+                text label style "eui_menu_button_text" size lsize color "#ffffff" xpos lx yalign 0.5 yoffset ly
+                # Sparkles, unless a long label needs their place.
+                if on and lx > 100 and lx + eui_text_size(label, "eui_menu_button_text")[0] < 326:
+                    for sx, sy, ssize, wait in ((35, 31, 19, 0.0), (342, 30, 15, 1.3), (369, 31, 18, 0.6)):
+                        if still:
+                            add eui_menu_icon("sparkle", "#ffffff", ssize) xycenter (sx, sy)
+                        else:
+                            add eui_menu_icon("sparkle", "#ffffff", ssize) xycenter (sx, sy) at eui_menu_sparkle(wait)
 
-## A round button with a brand logo or mode icon, for the small strip of links.
-screen eui_strip_logo(image, action, label):
+screen mm_navigation(slot, mode, still):
+    $ entries = [(L("mm_continue"), "bookmark", FileLoad(slot, confirm=False, slot=True), L("mm_tip_continue"))] if slot is not None else []
+    $ entries += [
+        (L("mm_new_game"), "play", Start(), L("mm_tip_new_game")),
+        (L("mm_load_game"), "folder", ShowMenu("load"), L("mm_tip_load_game")),
+        (L("mm_settings"), "gear", ShowMenu("preferences"), L("mm_tip_settings")),
+        (L("mm_news"), "news", ShowMenu("news_updates"), L("mm_tip_news")),
+        (L("mm_extra"), "picture", ShowMenu("extra_menu"), L("mm_tip_extra")),
+        (L("mm_credits"), "people", ShowMenu("extra_credits_board"), L("mm_tip_credits")),
+        (L("mm_exit"), "power", Quit(confirm=True), L("mm_tip_exit")),
+    ]
+    $ tall = 146 + EUI_MENU_STEP * len(entries)
+    fixed:
+        xysize (538, tall)
+        xalign 0.5
+        ypos 302
+        at eui_menu_in(eui_motion(0.45), 0.15)
+        add eui_menu_frame(mode, "panel")
+        if not eui_high_contrast():
+            add eui_menu_art(mode + "/divider") xalign 0.5 ypos -42
+            for side in (0, 1):
+                add Transform(eui_menu_art(mode + "/sprig_top"), xzoom=(-1.0 if side else 1.0)) xalign (0.945 if side else 0.055) ypos 22
+                add Transform(eui_menu_art(mode + "/sprig_bottom"), xzoom=(-1.0 if side else 1.0)) xalign (0.93 if side else 0.07) ypos (tall - 72)
+        vbox:
+            xalign 0.5
+            ypos 66
+            spacing EUI_MENU_STEP - EUI_MENU_BUTTON[1]
+            for n, (label, icon, action, tip) in enumerate(entries):
+                use mm_button(label, icon, action, mode, main=(n == 0), tooltip=tip, still=still)
+        if not eui_high_contrast():
+            add eui_menu_art(mode + "/blossom") xalign 0.5 ypos (tall - 62)
+
+screen mm_link(image, action, label, mode):
+    $ look = eui_menu_look(mode)
     button:
-        style "eui_strip_icon_button"
+        style "eui_menu_link"
         action action
         tooltip label
         alt label
         at eui_lift
-        add Transform(image, xysize=(30, 30), fit="contain") align (0.5, 0.5)
+        fixed:
+            add eui_menu_logo_icon(image, look["icon"]) align (0.5, 0.5)
+            fixed:
+                at eui_menu_fill(eui_motion(0.18))
+                add Transform(eui_image("derived/mask_circle"), xysize=(52, 52), matrixcolor=TintMatrix("#a53b66" if mode == "dark" and not eui_high_contrast() else look["icon"]))
+                add eui_menu_logo_icon(image, "#ffffff") align (0.5, 0.5)
 
-screen eui_strip_divider(height=37):
-    add Solid("#e8c27a55") xysize (1, height) yalign 0.5
+screen mm_divider(mode):
+    add Solid(eui_menu_look(mode)["line"]) xysize (2, 38) yalign 0.5
+
+## Bottom left: the links and the theme.
+screen mm_links(mode, tips):
+    frame:
+        background eui_menu_frame(mode, "capsule")
+        pos (31, 962)
+        ysize 86
+        padding (28, 0)
+        at eui_menu_in(eui_motion(0.45), 0.3, 0)
+        hbox:
+            yalign 0.5
+            spacing 6
+            use mm_link("gui/logos/itch_logo.png", OpenURL(SOCIAL_URL_ITCH), tips[0], mode)
+            use mm_link("gui/logos/enderfall_logo.png", OpenURL(SOCIAL_URL_WEBSITE), tips[1], mode)
+            use mm_link("gui/logos/discord_logo.png", OpenURL(SOCIAL_URL_DISCORD), tips[2], mode)
+            null width 4
+            use mm_divider(mode)
+            null width 4
+            use mm_link(eui_mode_icon(mode), Function(eui_menu_next_theme), tips[3], mode)
+
+## Bottom right: the studio and the game's version. It grows to the left when the words need more room.
+screen mm_version(mode):
+    $ look = eui_menu_look(mode)
+    frame:
+        background eui_menu_frame(mode, "capsule")
+        pos (1889, 962)
+        xanchor 1.0
+        ysize 86
+        xminimum 404
+        padding (31, 0)
+        at eui_menu_in(eui_motion(0.45), 0.3, 0)
+        hbox:
+            align (0.5, 0.5)
+            spacing 17
+            add eui_menu_icon("enderfall", look["icon"], 38) yalign 0.5
+            text "Enderfall" style "eui_menu_version_text" color look["quiet"] yalign 0.5 yoffset eui_label_nudge(24) + 1
+            null width 1
+            use mm_divider(mode)
+            null width 1
+            text L("mm_version").format(version=config.version) style "eui_menu_version_text" color look["quiet"] yalign 0.5 yoffset eui_label_nudge(24) + 1
 
 screen main_menu():
     tag menu
@@ -125,111 +359,30 @@ screen main_menu():
     $ mm_mode = get_main_menu_mode()
     $ mm_track = eui_main_menu_music()
     if mm_announced != mm_track and not renpy.predicting():
-        # Announce once per visit to the menu, and again when the mode changes the track.
+        # Announce once per visit to the menu, and again when the theme changes the track.
         $ eui_announce_track(mm_track)
         $ mm_announced = mm_track
     $ mm_still = eui_reduced_motion()
     $ mm_tip = GetTooltip()
-    $ mm_mode_tip = get_main_menu_current_mode_label() + " \u00b7 " + get_main_menu_toggle_tooltip()
-    $ mm_named = (L("mm_tip_itch"), L("mm_tip_website"), L("mm_tip_discord"), mm_mode_tip)
+    $ mm_tips = (L("mm_tip_itch"), L("mm_tip_website"), L("mm_tip_discord"),
+                 get_main_menu_current_mode_label() + " \u00b7 " + get_main_menu_toggle_tooltip())
 
-    add im.Scale(get_main_menu_bg_path(), 1920, 1080)
-    if mm_mode == "light" and not mm_still:
-        use menu_petals
-    # Board #fade: a plum fade behind the buttons, gentler on the bright light-mode art.
-    add Transform(eui_image("derived/vfade"), xysize=(1920, 620), matrixcolor=TintMatrix("#20182b"),
-                  alpha=(0.55 if mm_mode == "light" else 0.8)) ypos 460
+    use mm_scene_layer(mm_mode, mm_still)
+    use mm_character_layer(mm_mode, mm_still)
+    use mm_effects_layer(mm_mode, mm_still)
 
-    if mm_still:
-        add Transform("gui/menu/logo.png", xysize=(560, 455)) xalign 0.5 ypos 26
-    else:
-        add Transform("gui/menu/logo.png", xysize=(560, 455)) xalign 0.5 ypos 26 at eui_logo_bob
-
-    # Main actions (board: Continue 587 x 75 at y 612; New game and Load game 284 x 64 below).
-    vbox:
-        xalign 0.5
-        ypos 612
-        spacing 14
-        if mm_slot is not None:
-            fixed:
-                xysize (587, 75)
-                use eui_button(L("mm_continue"), FileLoad(mm_slot, confirm=False, slot=True), kind="primary",
-                               size="xl", xsize=587, tooltip=L("mm_tip_continue"))
-            hbox:
-                xalign 0.5
-                spacing 19
-                use eui_button(L("mm_new_game"), Start(), size="lg", xsize=284, tooltip=L("mm_tip_new_game"))
-                use eui_button(L("mm_load_game"), ShowMenu("load"), size="lg", xsize=284, tooltip=L("mm_tip_load_game"))
-        else:
-            fixed:
-                xysize (587, 75)
-                use eui_button(L("mm_new_game"), Start(), kind="primary", size="xl", xsize=587,
-                               tooltip=L("mm_tip_new_game"))
-            hbox:
-                xalign 0.5
-                use eui_button(L("mm_load_game"), ShowMenu("load"), size="lg", xsize=284, tooltip=L("mm_tip_load_game"))
-
-    # The plum strip (board: 896 x 84 at y 825): Settings, News, Extras, Quit.
-    frame:
-        background eui_frame("menu_strip")
-        xalign 0.5
-        ypos 825
-        ysize 84
-        xminimum 896
-        padding (14, 14)
-        hbox:
-            align (0.5, 0.5)
-            spacing 0
-            use eui_strip_entry(L("mm_settings"), "gear_rose", ShowMenu("preferences"), L("mm_tip_settings"))
-            use eui_strip_divider()
-            use eui_strip_entry(L("mm_news"), "note", ShowMenu("news_updates"), L("mm_tip_news"))
-            use eui_strip_divider()
-            use eui_strip_entry(L("mm_extra"), "sparkle", ShowMenu("extra_menu"), L("mm_tip_extra"))
-            use eui_strip_divider()
-            use eui_strip_entry(L("mm_exit"), "close_rose", Quit(confirm=True), L("mm_tip_exit"))
-
-    # Bottom left: the existing links and the mode toggle.
-    frame:
-        background eui_frame("menu_strip", scale=64 / 84.0)
-        pos (EUI_PAGE_MARGIN, 982)
-        ysize 64
-        padding (10, 6)
-        hbox:
-            yalign 0.5
-            spacing 8
-            use eui_strip_logo("gui/logos/itch_logo.png", OpenURL(SOCIAL_URL_ITCH), L("mm_tip_itch"))
-            use eui_strip_logo("gui/logos/enderfall_logo.png", OpenURL(SOCIAL_URL_WEBSITE), L("mm_tip_website"))
-            use eui_strip_logo("gui/logos/discord_logo.png", OpenURL(SOCIAL_URL_DISCORD), L("mm_tip_discord"))
-            use eui_strip_divider(30)
-            use eui_strip_logo(eui_mode_icon(mm_mode), Function(cycle_main_menu_mode), mm_mode_tip)
+    use mm_logo(mm_mode, mm_still)
+    use mm_navigation(mm_slot, mm_mode, mm_still)
+    use mm_links(mm_mode, mm_tips)
+    use mm_version(mm_mode)
 
     # Names for the icon-only buttons, just above them.
-    if mm_tip in mm_named:
+    if mm_tip in mm_tips:
         frame:
             background eui_frame("pill", scale=40 / 36.0, tint=EUI_PLUM)
-            pos (EUI_PAGE_MARGIN, 970)
+            pos (31, 948)
             yanchor 1.0
-            ysize 40
-            padding (18, 0)
+            yminimum 40
+            xmaximum 640
+            padding (18, 4)
             text mm_tip style "eui_on_dark_text" size EUI_SIZE_CAPTION yalign 0.5
-
-    # Bottom centre: the studio byline and the real version string, centred on the footer row (y 1014,
-    # the middle of the two plum footer controls), so larger accessibility text grows evenly up and down
-    # and keeps clear of the strip above (bottom at 909) and the screen edge.
-    vbox:
-        xalign 0.5
-        ypos 1014
-        yanchor 0.5
-        spacing 0
-        text "Enderfall" style "eui_menu_byline_text" yoffset eui_label_nudge(EUI_SIZE_LABEL)
-        text L("mm_version").format(version=config.version) style "eui_menu_version_text" yoffset eui_label_nudge(EUI_SIZE_CAPTION)
-
-    # Bottom right: Credits, a plum-and-gold footer control matching the link strip opposite (same frame,
-    # height and row). Cream label (12:1 on plum), gold when hovered or focused, the kit focus ring.
-    frame:
-        background eui_frame("menu_strip", scale=64 / 84.0)
-        pos (1856, 982)
-        xanchor 1.0
-        yminimum 64
-        padding (4, 4)
-        use eui_strip_entry(L("mm_credits"), "heart", ShowMenu("extra_credits_board"), L("mm_tip_credits"))

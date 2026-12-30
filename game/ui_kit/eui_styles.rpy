@@ -158,27 +158,6 @@ style eui_icon_button is empty:
     xysize (46, 46)
     focus_mask None
 
-# On plum (the main-menu strip, the pause menu): cream labels; hover shows a plum-2 pill and gold text;
-# keyboard and controller focus add the rose capsule ring.
-style eui_strip_button is empty:
-    yminimum 56
-    xpadding 22
-    xminimum 196
-
-style eui_strip_button_text is eui_text:
-    size EUI_SIZE_LABEL
-    instance "extrabold"
-    color EUI_ON_DARK
-    hover_color EUI_GOLD
-    selected_color EUI_GOLD
-    insensitive_color "#fffaf480"
-    yalign 0.5
-    layout "nobreak"
-
-style eui_strip_icon_button is empty:
-    xysize (52, 52)
-    focus_mask None
-
 # Tabs (Tabs/normal and Tabs/selected, at the boards' 4/3 size).
 style eui_tab is empty:
     yminimum 59
@@ -449,19 +428,6 @@ init 1 python:
 
     _eui_set_skin(style.eui_icon_button, eui_image_skin(
         "derived/ctl_icon", "derived/icon_hover", "derived/icon_focus_ring", 6, "derived/icon_disabled"), "eui_icon_button")
-
-    # Strip buttons on plum.
-    _eui_strip_pill = eui_frame("pill", scale=56 / 36.0, tint=EUI_PLUM_2)
-    _eui_strip_ring = eui_frame("cap_ring", scale=56 / 50.0)
-    _eui_strip_hover = EuiHoverSkin(_eui_strip_pill, _eui_strip_pill, eui_focus_layers(_eui_strip_pill, _eui_strip_ring))
-    _eui_set_skin(style.eui_strip_button, dict(
-        idle=Null(), hover=_eui_strip_hover, insensitive=Null(),
-        selected_idle=_eui_strip_pill, selected_hover=_eui_strip_hover, selected_insensitive=Null()), "eui_strip_button")
-    _eui_strip_dot = Transform(eui_image("derived/mask_circle"), xysize=(52, 52), matrixcolor=TintMatrix(EUI_PLUM_2))
-    _eui_strip_dot_ring = EuiOutset(Transform(eui_image("derived/icon_focus_ring"), xysize=(66, 66)), 7)
-    _eui_set_skin(style.eui_strip_icon_button, dict(
-        idle=Null(), hover=EuiHoverSkin(_eui_strip_dot, _eui_strip_dot, eui_focus_layers(_eui_strip_dot, _eui_strip_dot_ring)),
-        insensitive=Null()), "eui_strip_icon_button")
 
     def _eui_skin(idle, hover, pressed, focus, selected=None, selected_hover=None, selected_focus=None,
                   disabled=None, selected_disabled=None):
