@@ -53,7 +53,8 @@ screen ell_minigame_controls(exit_action, exit_label="Back"):
         use ell_minigame_button(exit_label, exit_action, "exit", width=340, height=60, button_id="minigame_back")
 
 
-screen ell_minigames_menu():
+# Since UI Pass 2, Phase C, Stage 4 the list is ui_kit/screens/eui_games.rpy. This one stays until Stage 5.
+screen ell_minigames_menu_legacy():
     modal True
     zorder 250
     key "game_menu" action Return(None)

@@ -54,6 +54,7 @@ transform ell_memory_error_flash:
     ease 0.75 alpha 0.15
 
 
+# The screens since UI Pass 2, Phase C, Stage 4 are in ui_kit/screens/eui_memory.rpy. Those that end in _legacy stay until Stage 5.
 screen ell_memory_stat(caption, value, icon):
     frame:
         xysize (374, 78)
@@ -68,7 +69,7 @@ screen ell_memory_stat(caption, value, icon):
                 text value style "ell_minigame_body" size 23
 
 
-screen ell_memory_setup(deck_id="tsuki_plushies"):
+screen ell_memory_setup_legacy(deck_id="tsuki_plushies"):
     modal True
     zorder 250
     key "game_menu" action Return(None)
@@ -89,7 +90,7 @@ screen ell_memory_setup(deck_id="tsuki_plushies"):
         use ell_minigame_controls(Return(None))
 
 
-screen ell_memory_card(deck_id, card_id, revealed, matched, card_width, card_height):
+screen ell_memory_card_legacy(deck_id, card_id, revealed, matched, card_width, card_height):
     $ _base = ell_memory_art(deck_id, "front" if revealed else "back")
     $ _illustration = ell_memory_art(deck_id, "illustration", card_id) if revealed else None
     fixed:
@@ -113,7 +114,7 @@ screen ell_memory_card(deck_id, card_id, revealed, matched, card_width, card_hei
             add Transform(ell_minigame_ui("icon_moon"), xysize=(card_width // 2, card_width // 2)) align (0.5, 0.5)
 
 
-screen ell_memory_card_button(game, index, card_id, card_width, card_height):
+screen ell_memory_card_button_legacy(game, index, card_id, card_width, card_height):
     $ _revealed = index in game.opened or index in game.matched
     $ _matched = index in game.matched
     $ _turning = index in getattr(game, "turning", ())
@@ -130,12 +131,12 @@ screen ell_memory_card_button(game, index, card_id, card_width, card_height):
             if _turning:
                 fixed at ell_memory_face_out:
                     xysize (card_width, card_height)
-                    use ell_memory_card(game.deck_id, card_id, not _revealed, False, card_width, card_height)
+                    use ell_memory_card_legacy(game.deck_id, card_id, not _revealed, False, card_width, card_height)
                 fixed at ell_memory_face_in:
                     xysize (card_width, card_height)
-                    use ell_memory_card(game.deck_id, card_id, _revealed, _matched, card_width, card_height)
+                    use ell_memory_card_legacy(game.deck_id, card_id, _revealed, _matched, card_width, card_height)
             else:
-                use ell_memory_card(game.deck_id, card_id, _revealed, _matched, card_width, card_height)
+                use ell_memory_card_legacy(game.deck_id, card_id, _revealed, _matched, card_width, card_height)
             if _matched:
                 $ _glow = ell_memory_art(game.deck_id, "highlight")
                 if _glow:
@@ -146,7 +147,7 @@ screen ell_memory_card_button(game, index, card_id, card_width, card_height):
                     add Transform(_error, xysize=(card_width, card_height)) at ell_memory_error_flash
 
 
-screen ell_memory_companion(game):
+screen ell_memory_companion_legacy(game):
     frame:
         xpos 1232
         ypos 230
@@ -172,7 +173,7 @@ screen ell_memory_companion(game):
                     text ell_memory_reaction(game) style "ell_minigame_body" size 23 xmaximum 505
 
 
-screen ellrijord_memory_screen(game):
+screen ellrijord_memory_screen_legacy(game):
     modal True
     zorder 250
     key "game_menu" action ShowMenu("showmenu")
@@ -216,8 +217,8 @@ screen ellrijord_memory_screen(game):
                 align (0.5, 0.5)
                 spacing 12
                 for i, card_id in enumerate(game.cards):
-                    use ell_memory_card_button(game, i, card_id, _card_width, _card_height)
-    use ell_memory_companion(game)
+                    use ell_memory_card_button_legacy(game, i, card_id, _card_width, _card_height)
+    use ell_memory_companion_legacy(game)
     text ("Every plushie has found a friend!" if game.complete else "Find two matching plushies. Each pair of flips is one move.") style "ell_minigame_body" color ("#E4C575" if game.complete else "#A58AC5") size 19 xalign 0.5 ypos 930
     hbox:
         xalign 0.5
@@ -235,7 +236,7 @@ screen ellrijord_memory_screen(game):
         timer 1.0 action Return(("tick", None))
 
 
-screen ell_memory_instructions():
+screen ell_memory_instructions_legacy():
     tag menu
     modal True
     key "game_menu" action Return()
@@ -258,7 +259,7 @@ screen ell_memory_instructions():
             use ell_minigame_button("Back to the cards", Return(), "play", width=370, button_id="memory_instructions_back")
 
 
-screen ell_memory_restart_confirm():
+screen ell_memory_restart_confirm_legacy():
     modal True
     zorder 250
     key "game_menu" action Return(False)
