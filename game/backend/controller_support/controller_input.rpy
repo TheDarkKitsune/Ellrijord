@@ -40,7 +40,8 @@ style pad_prompt_text:
 ## player. Most of these will be automatically filled out; the main new one
 ## is dim (True by default; will dim the screen behind the keyboard).
 ## You can also provide a more specific done action if needed.
-screen onscreen_keyboard(prompt=None, value=None, has_numbers=True, has_symbols=True,
+# UI Pass 2, Phase C, Stage 5: replaced by ui_kit/screens/eui_controller.rpy; kept until the owner decides.
+screen onscreen_keyboard_legacy(prompt=None, value=None, has_numbers=True, has_symbols=True,
     done_action=Return(), dim=True, **input_properties):
 
     modal True
@@ -109,7 +110,7 @@ screen onscreen_keyboard(prompt=None, value=None, has_numbers=True, has_symbols=
                 for let in input_check("`~_-+=:;'\"", False, input_properties):
                     textbutton let action InputLetter("tinput", let)
             hbox:
-                for let in input_check("<>,.?/\|", False, input_properties):
+                for let in input_check(r"<>,.?/\|", False, input_properties):
                     textbutton let action InputLetter("tinput", let)
 
         # else:

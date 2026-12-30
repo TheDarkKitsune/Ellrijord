@@ -65,7 +65,8 @@ init python:
     # finalize_mc_profile() is in ui_kit/screens/eui_profile.rpy, with the rules for names (UI Pass 2 B3).
 
 
-screen intro_press_any_to_continue():
+# UI Pass 2, Phase C, Stage 5: replaced by ui_kit/screens/eui_controller.rpy; kept until the owner decides.
+screen intro_press_any_to_continue_legacy():
     modal True
     key "dismiss" action Return()
     key "mouseup_1" action Return()

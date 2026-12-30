@@ -19,7 +19,8 @@
 ## Modified from 00gamepad.rpy so you can update the styling however you like.
 ## This is the screen that's shown when the GamepadCalibrate() action is called.
 ## It allows the player to select which gamepad they want to calibrate.
-screen _gamepad_select(joysticks):
+# UI Pass 2, Phase C, Stage 5: replaced by ui_kit/screens/eui_controller.rpy; kept until the owner decides.
+screen _gamepad_select_legacy(joysticks):
 
     modal True
     style_prefix "gamepad1"
@@ -116,7 +117,8 @@ init python in pad_remap:
 ## i - The current index of the control the player is updating
 ## total - The total number of controls the player will update
 ################################################################################
-screen _gamepad_control(name, control, kind, mappings, back, i, total):
+# Replaced in the same way.
+screen _gamepad_control_legacy(name, control, kind, mappings, back, i, total):
 
     modal True
     style_group "calibrate"

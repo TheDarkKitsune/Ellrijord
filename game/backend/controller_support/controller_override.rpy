@@ -152,8 +152,14 @@ init python:
 
         def __call__(self):
             store.pad_is_calibrating = True
-            renpy.run(old_gamepad_calibrate())
-            store.pad_is_calibrating = False
+            try:
+                renpy.run(old_gamepad_calibrate())
+            except OSError:
+                # The engine writes the setup into the game's folder. Where that isn't allowed, the game stopped with an error.
+                renpy.config.pass_joystick_events = False
+                renpy.notify(L("cp_not_saved"))
+            finally:
+                store.pad_is_calibrating = False
     GamepadCalibrate = CustomGamepadCalibrate
 
     def hide_windows_without_focus_drop():

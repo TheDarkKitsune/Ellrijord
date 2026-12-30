@@ -25,15 +25,15 @@ init python:
         else:
             pad_connection_action = Return()
 
-        renpy.show_screen("controller_disconnected_prompt")
+        eui_pad_lost()
 
     def reconnect_controller(index):
         global pad_connection_action
-        if renpy.get_screen("controller_disconnected_prompt"):
-            renpy.show_screen("controller_reconnected_prompt")
+        eui_pad_found()
 
 
-screen controller_disconnected_prompt():
+# The screens since UI Pass 2, Phase C, Stage 5 are in ui_kit/screens/eui_controller.rpy. Those that end in _legacy are kept until the owner decides.
+screen controller_disconnected_prompt_legacy():
     zorder 300
     tag controller_connection
     modal True
@@ -44,11 +44,11 @@ screen controller_disconnected_prompt():
         style_prefix 'confirm'
         has vbox
         label _("The controller was disconnected.") style "confirm_prompt"
-        textbutton _("OK") action Hide("controller_disconnected_prompt")
+        textbutton _("OK") action Hide("controller_disconnected_prompt_legacy")
 
-    key pad_config.get_event("button_select") action Hide("controller_disconnected_prompt")
+    key pad_config.get_event("button_select") action Hide("controller_disconnected_prompt_legacy")
 
-screen controller_reconnected_prompt():
+screen controller_reconnected_prompt_legacy():
     zorder 300
     tag controller_connection
     modal True
@@ -60,8 +60,8 @@ screen controller_reconnected_prompt():
         has vbox
         label _("Controller reconnected.") style "confirm_prompt"
 
-    timer 1.0 action Hide("controller_reconnected_prompt")
-    key pad_config.get_event("button_select") action Hide("controller_reconnected_prompt")
+    timer 1.0 action Hide("controller_reconnected_prompt_legacy")
+    key pad_config.get_event("button_select") action Hide("controller_reconnected_prompt_legacy")
 
 ## Add the function to the list of callbacks
 define pad_config.CONTROLLER_DISCONNECT_CALLBACKS += [ pause_on_controller_disconnect ]
