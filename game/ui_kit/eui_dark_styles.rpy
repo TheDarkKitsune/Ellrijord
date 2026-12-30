@@ -43,10 +43,21 @@ init -15 python:
         """The words in capitals; text tags stay as they are."""
         return _eui_re.sub(r"\{\{|\{[^}]*\}|[^{]+", lambda m: m.group(0) if m.group(0).startswith("{") else m.group(0).upper(), str(text))
 
+    # Who speaks the line on the screen: True for the player's own character, False for anybody else, None if it can't be told.
+    _eui_speaking = [None]
+
+    def eui_note_speaker(who, *args, **kwargs):
+        """Runs before every line. A player may choose the name of somebody else, so the name alone doesn't say who speaks (bug #23)."""
+        name = getattr(who, "name", None)
+        _eui_speaking[0] = "mc_first_name" in name if isinstance(name, str) and not getattr(who, "dynamic", False) else None
+        return args, kwargs
+
+    config.say_arguments_callback = eui_note_speaker
+
     def eui_is_player(who):
-        """Is this line the player's own character? Theirs is the only name the player can choose."""
+        """Is this line the player's own character?"""
         name = renpy.filter_text_tags(str(who or ""), allow=[]).strip().lower()
-        return bool(name) and name == str(getattr(store, "mc_first_name", "") or "").strip().lower()
+        return bool(name) and _eui_speaking[0] is not False and name == str(getattr(store, "mc_first_name", "") or "").strip().lower()
 
     def _eui_luminance(rgb):
         r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb)

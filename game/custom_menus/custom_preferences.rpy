@@ -508,9 +508,8 @@ init -2 python:
             return None
 
         key = "_".join(key.split())
-        typed_name = str(getattr(renpy.store, "mc_first_name", "") or "").strip().lower()
 
-        if typed_name and key == "_".join(typed_name.split()):
+        if eui_is_player(who):
             return None
 
         aliases = {

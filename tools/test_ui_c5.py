@@ -8,6 +8,9 @@ work:calibrate   The engine's whole routine with a controller that only exists i
 work:keyboard    A name and a code typed with a controller alone; every key; shift, symbols, the cursor, Done.
 work:start       Any key, any button and a click go on from the title picture. Esc, full screen and the like don't.
 work:back        Bug #83: Esc and the controller's back button work while two pages still fade into each other. A double click presses nothing on the next page.
+work:words       Ren'Py's own words are in the chosen language.
+work:namesake    Bug #23: a player with the name of somebody in the story. That one keeps the portrait.
+signs:<style>    One Auto-forward and one Skipping sign, readable and clear of the words.
 reach:1          Every control of these screens is reached with the arrow keys and with a controller.
 fit:<language>   Nothing leaves its card, its button or the screen in this language, at normal and at the largest text; high contrast too.
 """
@@ -15,7 +18,7 @@ from engine import tool
 import test_ui_c1 as c1
 import test_ui_c4 as c4
 
-PARTS = ['work:connection', 'work:calibrate', 'work:keyboard', 'work:start', 'work:back', 'work:words', 'signs:classic', 'signs:komic', 'signs:ellrijord', 'reach:1'] + ['fit:' + code for code in c1.LANGUAGES]
+PARTS = ['work:connection', 'work:calibrate', 'work:keyboard', 'work:start', 'work:back', 'work:words', 'work:namesake', 'signs:classic', 'signs:komic', 'signs:ellrijord', 'reach:1'] + ['fit:' + code for code in c1.LANGUAGES]
 
 HARNESS = c4.HARNESS
 for _name in ('work', 'reach', 'fit'):
@@ -514,6 +517,24 @@ init 1000 python:
         eb3.goto = '_eb2_done'
         yield 0.3
 
+    def ec5_namesake():
+        """Bug #23: the player has the name of somebody in the story. That one keeps the portrait, and only the player's own lines look like the player's."""
+        for name in ('Aria', 'Mirae'):
+            store.mc_first_name = name
+            for style in ('classic', 'komic', 'ellrijord'):
+                persistent.pref_dialogue_window_style = style
+                seen = {}
+                for who in ('aria', 'mc', 'aria'):
+                    eb3.goto = '_ec5_line_' + who
+                    yield 0.5
+                    shown = 'Aria' if who == 'aria' else name
+                    seen.setdefault(who, []).append((eui_is_player(shown), pref_dialogue_speaker_portrait(shown) is not None, eb4_said()))
+                eb2_check('namesake: %s, %s: Aria keeps her portrait, the player has none' % (name, style),
+                          [s[:2] for s in seen['aria']] == [(False, True)] * 2 and [s[:2] for s in seen['mc']] == [(True, False)]
+                          and all('lanterns' in s[2] for s in seen['aria']) and 'coming' in seen['mc'][0][2], seen)
+        eb3.goto = '_eb2_done'
+        yield 0.1
+
     def ec5_signs(style):
         yield 0.5
         config.developer = False
@@ -699,8 +720,22 @@ label _eb2_part_work:
     python:
         store.main_menu = False
         store.mc_first_name = 'Mirae'
-        eb3_start({'connection': ec5_connection, 'calibrate': ec5_calibrate, 'keyboard': ec5_keyboard, 'start': ec5_start, 'back': ec5_back, 'words': ec5_words}[eb2_part.split(':')[1]]())
+        eb3_start({'connection': ec5_connection, 'calibrate': ec5_calibrate, 'keyboard': ec5_keyboard, 'start': ec5_start, 'back': ec5_back, 'words': ec5_words, 'namesake': ec5_namesake}[eb2_part.split(':')[1]]())
     jump _eb4_talk
+
+label _ec5_line_aria:
+    $ renpy.set_return_stack([])
+    $ day1_ensure_characters()
+    scene eb3_scene
+    aria "The lanterns are lit again."
+    jump _ec5_line_aria
+
+label _ec5_line_mc:
+    $ renpy.set_return_stack([])
+    $ day1_ensure_characters()
+    scene eb3_scene
+    mc "I'm coming."
+    jump _ec5_line_mc
 
 label _ec5_skip:
     $ config.skipping = 'slow'
