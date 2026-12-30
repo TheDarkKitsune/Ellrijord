@@ -238,6 +238,11 @@ init 999 python:
                 elif name == 'load':
                     _eui_sv.slot['load', 'manual'] = '1-4'
                 yield eb4_open(screen, 1.1)
+                # On a busy computer the page may still fade in, and until it is there Enter presses nothing (on purpose).
+                for _i in range(30):
+                    if renpy.display.interface.ongoing_transition.get(None) is None:
+                        break
+                    yield 0.1
                 if name == 'load':
                     eb2_focus_named(L('save_manual'))
                     yield eb4_key(13, 0.3)
@@ -1187,6 +1192,10 @@ init 999 python:
                 elif screen == 'load':
                     _eui_sv.slot['load', 'manual'] = '1-4'
                 yield eb4_open(screen, 0.8)
+                for _i in range(30):
+                    if renpy.display.interface.ongoing_transition.get(None) is None:
+                        break
+                    yield 0.1
                 if screen == 'load':
                     yield from eb4_press_id('load', 'sv_kind_manual', 0.3)
                 if screen != 'showmenu':
