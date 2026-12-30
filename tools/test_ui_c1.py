@@ -615,7 +615,7 @@ def main(harness=HARNESS, parts=PARTS, name='c1', stage='Stage 1', doc=__doc__):
                 (project / left).unlink(missing_ok=True)
             (project / 'part.txt').write_text(part)
             done = run_game(command, project, env, name, timeout=300)
-            for shot in (project / 'shots').glob('*.png') if (project / 'shots').exists() else []:
+            for shot in [*(project / 'shots').glob('*.png'), *(project / 'shots').glob('*.json')] if (project / 'shots').exists() else []:
                 shutil.copy2(shot, shots / shot.name)
             if done.returncode or not (project / 'results.json').exists():
                 failure_details(project, name)

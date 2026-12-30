@@ -15,7 +15,7 @@ from engine import tool
 import test_ui_c1 as c1
 import test_ui_c4 as c4
 
-PARTS = ['work:connection', 'work:calibrate', 'work:keyboard', 'work:start', 'work:back', 'reach:1'] + ['fit:' + code for code in c1.LANGUAGES]
+PARTS = ['work:connection', 'work:calibrate', 'work:keyboard', 'work:start', 'work:back', 'work:words', 'signs:classic', 'signs:komic', 'signs:ellrijord', 'reach:1'] + ['fit:' + code for code in c1.LANGUAGES]
 
 HARNESS = c4.HARNESS
 for _name in ('work', 'reach', 'fit'):
@@ -487,6 +487,84 @@ init 1000 python:
         eb3.goto = '_eb2_done'
         yield 0.3
 
+    # ------------------------------------------------------------ Ren'Py's own words, and the Auto-forward and Skipping signs
+    import re as ec5_re
+
+    def ec5_words():
+        yield 0.5
+        config.developer = False
+        before = persistent.ui_lang
+        def fields(text):
+            return sorted(ec5_re.findall(r'%s|\[[^\]]*\]|\{[^}]*\}', text))
+        eb2_check('words: every message has all its fields in every language', all(fields(w) == fields(row[0]) for row in EUI_ENGINE_TEXT for w in row), [row[0] for row in EUI_ENGINE_TEXT if any(fields(w) != fields(row[0]) for w in row)])
+        eb2_check('words: every message is there once, in five languages', len(set(r[0] for r in EUI_ENGINE_TEXT)) == len(EUI_ENGINE_TEXT) and all(len(r) == 5 and all(r) for r in EUI_ENGINE_TEXT))
+        for lang in EUI_ENGINE_LANGS + ('en_gb', 'fr_fr', 'en_gb'):
+            persistent.ui_lang = lang
+            renpy.restart_interaction()
+            yield 0.4
+            column = EUI_ENGINE_LANGS.index(lang) + 1 if lang in EUI_ENGINE_LANGS else 0
+            bad = [(row[0], renpy.translate_string(row[0])) for row in EUI_ENGINE_TEXT if renpy.translate_string(row[0]) != row[column]]
+            eb2_check('words: Ren\'Py speaks ' + lang, not bad, bad)
+            renpy.show_screen('_accessibility')
+            yield 0.4
+            text = ' '.join(eb4_words('_accessibility'))
+            eb2_check('words: the accessibility menu too (%s)' % lang, all(r[column] in text for r in EUI_ENGINE_TEXT if r[0] in ('Self-Voicing and Audio', 'Mono Audio', 'Voice Volume')), text[:300])
+            renpy.hide_screen('_accessibility')
+        persistent.ui_lang = before
+        eb3.goto = '_eb2_done'
+        yield 0.3
+
+    def ec5_signs(style):
+        yield 0.5
+        config.developer = False
+        before = persistent.ui_lang
+        # While the story skips there is one sign, not two.
+        eb3_look('100', style, False)
+        yield eb3_say('long')
+        signs = []
+        def count():
+            # The lines go by without time for a step of the test, so this looks before each one.
+            if config.skipping:
+                signs.append(sum(' '.join(eb4_words(s)).count(L('qm_skipping')) for s in ('quick_menu', 'skip_indicator') if renpy.get_screen(s)))
+                if len(signs) > 12:
+                    config.skipping = None
+        config.interact_callbacks.append(count)
+        config.allow_skipping = _preferences.skip_unseen = True
+        eb3.goto = '_ec5_skip'
+        yield 1.5
+        config.interact_callbacks.remove(count)
+        config.skipping = None
+        eb2_check('signs: one Skipping sign while the story skips', len(signs) > 4 and max(signs[2:]) == 1, signs)
+        # The signs are shown here by hand; the game would take them away again, as it neither reads nor skips by itself now.
+        config.overlay_functions[:] = [f for f in config.overlay_functions if f not in (auto_indicator, _skip_indicator)]
+        for lang in ('en_gb',) + EUI_ENGINE_LANGS:
+            persistent.ui_lang = lang
+            bad, drawn = [], []
+            for size in ('100', '150', 'max'):
+                for hc in (False, True):
+                    eb3_look(size, style, hc)
+                    for line in ('short', 'long', 'extreme'):
+                        yield eb3_say(line, wait=0.2)
+                        words = eb3_rect(renpy.get_widget('say', 'what_view')) or eb3_rect(renpy.get_widget('say', 'what'))
+                        for kind, key in (('auto', 'qm_auto'), ('skip', 'qm_skipping')):
+                            renpy.show_screen(kind + '_indicator')
+                            renpy.restart_interaction()
+                            yield 0.12
+                            box = eb3_rect(renpy.get_widget(kind + '_indicator', kind + '_sign'))
+                            text = ' '.join(eb4_words(kind + '_indicator'))
+                            hit = [b[1] for b in eb3_quick() if box and eb3_overlap(box, b[3])]
+                            drawn.append(box)
+                            if not box or box[0] < 900 or box[0] + box[2] > 1920 or box[1] < 0 or text != L(key) or hit or not words or eb3_overlap(box, words):
+                                bad.append((size, hc, line, kind, box, words, text, hit))
+                            renpy.hide_screen(kind + '_indicator')
+                    if lang != 'de_de':
+                        break
+            eb2_check('signs: %s, %s: on the screen, in the language, clear of the words and buttons' % (lang, style), drawn and not bad, bad[:4])
+        eb3_look('100', 'classic', False)
+        persistent.ui_lang = before
+        eb3.goto = '_eb2_done'
+        yield 0.3
+
     # ------------------------------------------------------------ back (bug #83)
     def ec5_back():
         yield 0.5
@@ -621,8 +699,19 @@ label _eb2_part_work:
     python:
         store.main_menu = False
         store.mc_first_name = 'Mirae'
-        eb3_start({'connection': ec5_connection, 'calibrate': ec5_calibrate, 'keyboard': ec5_keyboard, 'start': ec5_start, 'back': ec5_back}[eb2_part.split(':')[1]]())
+        eb3_start({'connection': ec5_connection, 'calibrate': ec5_calibrate, 'keyboard': ec5_keyboard, 'start': ec5_start, 'back': ec5_back, 'words': ec5_words}[eb2_part.split(':')[1]]())
     jump _eb4_talk
+
+label _ec5_skip:
+    $ config.skipping = 'slow'
+    jump _eb3_talk
+
+label _eb2_part_signs:
+    python:
+        store.main_menu = False
+        eb3.line, eb3.who, eb3.back, eb3.items = '...', None, 'scene', None
+        eb3_start(ec5_signs(eb2_part.split(':')[1]))
+    jump _eb3_talk
 
 label _eb2_part_reach:
     python:

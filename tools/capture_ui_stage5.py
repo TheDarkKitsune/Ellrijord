@@ -50,6 +50,16 @@ STATES = stage3.STATES[:stage3.STATES.index('        # Free roam')] + r"""
         eus_keys('keyboard-symbols', 'SAKURA-2026', prompt='sv_field', scope=dict(which_tab=1))
         eus_keys('keyboard-long', 'The longest code that anybody would ever type in here', prompt='sv_field')
         eub_capture('start', 'intro_press_any_to_continue')
+        # The signs while the story reads or skips by itself, over a line in each dialogue style.
+        config.overlay_functions[:] = [f for f in config.overlay_functions if f not in (auto_indicator, _skip_indicator)]
+        store.quick_menu = True
+        for _eus_style, _eus_kind in (('classic', 'auto'), ('ellrijord', 'skip')):
+            persistent.pref_dialogue_window_style = _eus_style
+            if _eus_only and not any(w in 'sign-' + _eus_kind for w in _eus_only):
+                continue
+            renpy.say(tsuki, "Good morning, sleepyhead. Breakfast is ready, and if you don't hurry, Mum says I may have yours as well.", interact=False)
+            renpy.show_screen(_eus_kind + '_indicator')
+            eub_capture('sign-' + _eus_kind)
         with open(eub_os.path.join(config.basedir, 'results.json'), 'w') as _f:
             _f.write(eub_json.dumps(dict(screenshots=eub_shots), indent=2))
         renpy.quit(status=0, save=False)
