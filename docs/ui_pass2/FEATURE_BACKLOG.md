@@ -109,6 +109,13 @@ These have no support in the engine or the game:
 - Building more needs hint content per situation.
 - Pass 2 shows it only when the tutorial has a step (D-D4).
 
+## Controller and touch
+
+Found in Phase C, Stage 5. None was started.
+
+- **Letters with accents on the on-screen keyboard** (bug #101). Someone with a controller alone can't type "Zoë". It needs a second page of letters.
+- **The quick menu for touch screens** (bug #102) has the old look. A computer never shows it. It belongs to a layout for phones and tablets, which doesn't exist.
+
 ## Dialogue
 
 | Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
@@ -121,4 +128,5 @@ These have no support in the engine or the game:
 
 - Today, what the story gives to a full bag is lost, and the game says so. So far that can only happen with the uniform on Day 1. The fishing game
   already keeps what doesn't fit and hands it over later.
+- The messages about new slots (`inventory_core.rpy:136-153`, bug #103) are English only. Nothing calls them yet; they belong to this work.
 - Building it needs a storage that is saved with the game, a way to take items out, a message to the player, and old saves that still load.

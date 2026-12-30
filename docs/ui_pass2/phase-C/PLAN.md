@@ -1,7 +1,7 @@
 # Phase C: the rest of the interface. Plan
 
 23 December 2026. Branch `ui/pass2`, local. **Stage 0 is approved as a development milestone** ([stage0/REVIEW.md](stage0/REVIEW.md),
-tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved as a development milestone** (2026-12-25, [stage1/REVIEW.md](stage1/REVIEW.md), tag `ui-pass2-phase-C-stage1`). **Stage 2, the Player Hub, is approved as a development milestone** (2026-12-29, [stage2/REVIEW.md](stage2/REVIEW.md), tag `ui-pass2-phase-C-stage2`). **Stage 3, free roam, map, Day 1, popups and PC, is approved as a development milestone** (2026-12-29, [stage3/REVIEW.md](stage3/REVIEW.md), tag `ui-pass2-phase-C-stage3`). **Stage 4, the minigames, is finished and waits for the owner's review** (2026-12-29, [stage4/REVIEW.md](stage4/REVIEW.md)).
+tag `ui-pass2-phase-C-stage0`). **Stage 1, News and Extras, is approved as a development milestone** (2026-12-25, [stage1/REVIEW.md](stage1/REVIEW.md), tag `ui-pass2-phase-C-stage1`). **Stage 2, the Player Hub, is approved as a development milestone** (2026-12-29, [stage2/REVIEW.md](stage2/REVIEW.md), tag `ui-pass2-phase-C-stage2`). **Stage 3, free roam, map, Day 1, popups and PC, is approved as a development milestone** (2026-12-29, [stage3/REVIEW.md](stage3/REVIEW.md), tag `ui-pass2-phase-C-stage3`). **Stage 4, the minigames, is approved as a development milestone** (2026-12-30, [stage4/REVIEW.md](stage4/REVIEW.md), tag `ui-pass2-phase-C-stage4`). **Stage 5, controller, start and the review of the whole game, is finished and waits for the owner's final UI review** (2026-12-30, [stage5/REVIEW.md](stage5/REVIEW.md)).
 
 The owner's designs come first: the supplied designs in [supplied/](supplied/), then the 32 boards, then my concepts where neither covers a screen.
 The comparison: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
@@ -63,15 +63,17 @@ the PC they are opened from.
 
 ## 3. When a step is done
 
-- [ ] It fits at 150 % text with 150 % line spacing, also in German and French, at 1920×1080 and 1280×720.
-- [ ] It matches its supplied design in layout, order and emphasis. A difference is named in the report with its reason.
-- [ ] High contrast works, measured with `tools/check_ui_contrast.py`. Nothing is told by colour alone.
-- [ ] Every action works by mouse, by keyboard and by controller events, including scrolled lists and going back. Focus is always visible.
-- [ ] Every function of the old screen is there. Names, hand-offs and labels that saves and other files use are the same.
-- [ ] No save, setting, unlock or story value has a new meaning. Saves from all six earlier versions load.
-- [ ] Before-and-after pictures: normal, largest text, high contrast.
-- [ ] Tests: the step's own, those of every screen it touches, isolation. The complete set before each review stop. No new lint warning.
-- [ ] The real player files are the same byte for byte after every run. Tests start the game only through `tools/engine.py`.
+Checked for every stage, and again for the whole game in Stage 5 (2026-12-30). What only a person can judge stays open as M1 to M5.
+
+- [x] It fits at 150 % text with 150 % line spacing, also in German and French, at 1920×1080 and 1280×720.
+- [x] It matches its supplied design in layout, order and emphasis. A difference is named in the report with its reason.
+- [x] High contrast works, measured with `tools/check_ui_contrast.py`. Nothing is told by colour alone.
+- [x] Every action works by mouse, by keyboard and by controller events, including scrolled lists and going back. Focus is always visible.
+- [x] Every function of the old screen is there. Names, hand-offs and labels that saves and other files use are the same.
+- [x] No save, setting, unlock or story value has a new meaning. Saves from all six earlier versions load.
+- [x] Before-and-after pictures: normal, largest text, high contrast.
+- [x] Tests: the step's own, those of every screen it touches, isolation. The complete set before each review stop. No new lint warning.
+- [x] The real player files are the same byte for byte after every run. Tests start the game only through `tools/engine.py`.
 
 Automated runs send controller events; a real controller in a person's hands stays a manual test.
 
@@ -90,7 +92,7 @@ Automated runs send controller events; a real controller in a person's hands sta
 | **Approved on 2026-12-29, done** | 12: 15 per set |
 | **Decided on 2026-12-29, done in Stage 3** | 18: cream windows, desktop layout 1 |
 | **Approved on 2026-12-29, done in Stage 4** | 17: fishing with the keyboard and a controller |
-| **Open for the owner's review, before the stage they belong to** | 20 (Stage 5) |
+| **Waits for the owner** | 20: the list of old screens is ready ([stage5/OLD_SCREENS.md](stage5/OLD_SCREENS.md)); nothing has been removed |
 
 The recommendations below are proposals until then. The concepts in [concepts/](concepts/) stay available for review before their stages.
 

@@ -1,7 +1,7 @@
 # Every screen of the game, 23 December 2026
 
 Found by reading all screen definitions in `game/` and where each is opened. "Large text" is what the pictures at 150 % text and 150 % line
-spacing show. None of the screens under "To redesign" follows the high-contrast setting.
+spacing show. At that time none of the screens left to redesign followed the high-contrast setting; now all do.
 
 "Design": **yes** = the owner's design covers it, **part** = it fits in part, **none** = only my concept. Details: [DESIGN_COMPARISON.md](DESIGN_COMPARISON.md).
 
@@ -33,7 +33,9 @@ popup, music room, DLC library, Secrets Vault. New there: Collections and Charac
 | C6 | DLC library | yes | `extra_dlc_menu` | Extras | entries overlap |
 | C7 | Secrets Vault | yes | `secret_codes` | Extras | instructions run under the field |
 
-## To redesign
+## Redesigned in Stages 2 to 5
+
+Every row is done. "Design" as above.
 
 | Step | Screen | Design | In the code | Opened from | Large text today |
 |---|---|---|---|---|---|
@@ -60,10 +62,10 @@ popup, music room, DLC library, Secrets Vault. New there: Collections and Charac
 | C13 | Fishing: play, pause, help, exit | none | `ell_fishing_play` | setup | **done in Stage 4** |
 | C13 | Fishing: result | none | `ell_fishing_results` | fishing | **done in Stage 4** |
 | C13 | Lakekeeper's Journal | part | `ell_fishing_journal_screen` | fishing, lake | **done in Stage 4** |
-| C14 | Controller disconnected, reconnected | part | `controller_disconnected_prompt`, `controller_reconnected_prompt` | any time | fits; unstyled, in the corner |
-| C14 | On-screen keyboard | none | `onscreen_keyboard` | name entry | labels are cut |
-| C14 | Calibration | part | `_gamepad_select`, `_gamepad_control` | Settings | fits; the engine's own look |
-| C14 | "Press any button" | none | `intro_press_any_to_continue` | new game | fits |
+| C14 | Controller disconnected, reconnected | part | `controller_disconnected_prompt`, `controller_reconnected_prompt` | any time | **done in Stage 5** |
+| C14 | On-screen keyboard | none | `onscreen_keyboard` | name entry | **done in Stage 5** |
+| C14 | Calibration | part | `_gamepad_select`, `_gamepad_control` | Settings | **done in Stage 5** |
+| C14 | "Press any button" | none | `intro_press_any_to_continue` | new game | **done in Stage 5** |
 
 Shared parts these screens use change with them: `news_tile`, `roadmap_phase_*`, `gallery_card`, `ui_png_button`, `ui_news_tile_button`, `ell_pc_button`,
 `ell_minigame_*`, `ell_memory_card*`, `ell_memory_stat`, `ell_memory_companion`, `key_footer`.
@@ -72,7 +74,8 @@ Only in developer builds: music room layouts 1, 2, 4 and 5 (`music_room`, `music
 
 ## No way in was found for players
 
-They keep their look. Each is checked again in C15 before its removal is proposed.
+Checked again in Stage 5. The complete list, with the reason for each and a plan for the removal, waits for the owner's approval: **[stage5/OLD_SCREENS.md](stage5/OLD_SCREENS.md)**.
+Nothing has been removed.
 
 - Replaced in this redesign: every `*_legacy` screen, `extra_credits_detail`, `credits_entry_card`, the old Settings pages (`preferences_tab_*`, `pref_*`),
   parts of the old main menu and save screens (`main_menu_icon_tile`, `main_menu_mode_button`, `main_menu_now_playing`, `custom_file_slots`)
@@ -80,4 +83,4 @@ They keep their look. Each is checked again in C15 before its removal is propose
   `extra_achievements`, `custom_notification`, `name_input_screen`, `press_any_button`, `ui_rect_icon_button`, `ui_rect_text_button`, `ui_tooltip_from_rect`
 - From the controller add-on: `naming_screen`, `onscreen_numpad`, `controller_remap`, `listen_remap`
 
-Not designed here: the second `quick_menu`, for touch devices.
+Not designed here: the second `quick_menu`, for touch devices ([backlog](../FEATURE_BACKLOG.md#controller-and-touch)).

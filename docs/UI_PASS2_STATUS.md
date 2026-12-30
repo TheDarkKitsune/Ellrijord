@@ -1,6 +1,6 @@
 # UI Pass 2 — status
 
-**Updated:** 2026-12-29.
+**Updated:** 2026-12-30.
 **Branch:** `ui/pass2`. It is local only; nothing has been pushed.
 **Phase A (foundations) is approved** (owner review, 2026-12-21).
 **Phase B1 is approved.** Its corrections are done (`842466c`, `abac930`).
@@ -21,9 +21,10 @@ players (`76de749`, [ui_pass2/MUSIC_ROOM_PANEL.md](ui_pass2/MUSIC_ROOM_PANEL.md)
 a development milestone** (2026-12-25, tag `ui-pass2-phase-C-stage1`): [ui_pass2/phase-C/stage1/REVIEW.md](ui_pass2/phase-C/stage1/REVIEW.md).
 **Stage 2 (the Player Hub) is approved as a development milestone** (2026-12-29, tag `ui-pass2-phase-C-stage2`): [ui_pass2/phase-C/stage2/REVIEW.md](ui_pass2/phase-C/stage2/REVIEW.md).
 The owner chose 15 collectibles per set, done together with bug #85: [ui_pass2/phase-C/stage2/COLLECTIBLES.md](ui_pass2/phase-C/stage2/COLLECTIBLES.md). **Stage 3 (free roam, map, Day 1, popups, PC) is approved as a development milestone** (2026-12-29, tag `ui-pass2-phase-C-stage3`):
-[ui_pass2/phase-C/stage3/REVIEW.md](ui_pass2/phase-C/stage3/REVIEW.md). **Stage 4 (the minigames) is finished and waits for the owner's review** (2026-12-29):
-[ui_pass2/phase-C/stage4/REVIEW.md](ui_pass2/phase-C/stage4/REVIEW.md). Stage 5 has not been started. The remaining release blockers are set aside until the interface is complete and stay open.
-**Player-visible changes so far (B1 to B3, and Phase C Stages 0 to 4):** the minigames, free roam, the town map, waiting, help, Day 1's bedroom, the popups, the PC, the Player Hub, News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
+[ui_pass2/phase-C/stage3/REVIEW.md](ui_pass2/phase-C/stage3/REVIEW.md). **Stage 4 (the minigames) is approved as a development milestone** (2026-12-30, tag `ui-pass2-phase-C-stage4`):
+[ui_pass2/phase-C/stage4/REVIEW.md](ui_pass2/phase-C/stage4/REVIEW.md). **Stage 5 (controller, start, review of the whole game) is finished and waits for the owner's final UI review** (2026-12-30):
+[ui_pass2/phase-C/stage5/REVIEW.md](ui_pass2/phase-C/stage5/REVIEW.md). The old screens that nobody can reach are listed there for approval; nothing has been removed. The remaining release blockers are set aside until the interface is complete and stay open.
+**Player-visible changes so far (B1 to B3, and Phase C Stages 0 to 5):** the controller prompts, calibration, the on-screen keyboard, the start picture, the minigames, free roam, the town map, waiting, help, Day 1's bedroom, the popups, the PC, the Player Hub, News, Extras and everything behind it are new; the main menu, confirmation prompts, notification toasts, the pause menu, Settings,
 dialogue, choices, the quick menu, history, player name, credits, save and load use the kit; the player's typed name is kept (bug #1);
 the strings of those screens are localised in all five languages. Existing saves load unchanged; new saves also store a small note
 (day, time, place, name) for the slot cards. No unlock or story logic was changed. Stage 1 adds one
@@ -50,7 +51,8 @@ persistent key, `news_read` (which posts were read), and now notes `STARFALL` an
 | `ui/pass2`, tag `ui-pass2-phase-C-stage1` | News, Extras, Collections, Characters, Gallery, Achievements, Music room, DLC library, Secrets Vault. See `git log ui-pass2-phase-C-stage0..ui-pass2-phase-C-stage1`. |
 | `ui/pass2`, tag `ui-pass2-phase-C-stage2` | The Player Hub. See `git log ui-pass2-phase-C-stage1..ui-pass2-phase-C-stage2`. |
 | `ui/pass2` Phase C Stage 3 commits, tag `ui-pass2-phase-C-stage3` | 15 collectibles per set and bug #85; free roam, map, Day 1, popups, PC. See `git log ui-pass2-phase-C-stage2..ui-pass2-phase-C-stage3`. |
-| `ui/pass2` Phase C Stage 4 commits (no tag yet) | The minigames; bugs #27, #28, #81, #86, #87; one heading for the town map. See `git log ui-pass2-phase-C-stage3..ui/pass2`. |
+| `ui/pass2` Phase C Stage 4 commits, tag `ui-pass2-phase-C-stage4` | The minigames; bugs #27, #28, #81, #86, #87; one heading for the town map. See `git log ui-pass2-phase-C-stage3..ui-pass2-phase-C-stage4`. |
+| `ui/pass2` Phase C Stage 5 commits (no tag yet) | Controller, on-screen keyboard, start; bugs #10, #21, #23, #83, #88 to #100; review of every screen. See `git log ui-pass2-phase-C-stage4..ui/pass2`. |
 | Saves backup | `C:\Users\Galax\Desktop\Ellrijord_backups\ui-pass2-baseline-2026-12-20\` (persistent data and saves, verified byte for byte) |
 
 **Rollback:** `git switch main` returns to the game exactly as it was before Pass 2. Any Pass 2 tag can be
