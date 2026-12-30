@@ -149,7 +149,7 @@ init 999 python:
     EB1_MENU_ENTRIES = [
         'ShowMenu(preferences)', 'ShowMenu(news_updates)', 'ShowMenu(extra_menu)', 'Quit(confirm=True)',
         'OpenURL(' + SOCIAL_URL_ITCH + ')', 'OpenURL(' + SOCIAL_URL_WEBSITE + ')',
-        'OpenURL(' + SOCIAL_URL_DISCORD + ')', 'Function(cycle_main_menu_mode)', 'ShowMenu(extra_credits_board)',
+        'OpenURL(' + SOCIAL_URL_DISCORD + ')', 'Function(eui_menu_next_theme)', 'ShowMenu(extra_credits_board)',
     ]
 
     import functools as eb1_functools
