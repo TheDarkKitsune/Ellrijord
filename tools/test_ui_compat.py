@@ -287,7 +287,12 @@ init 999 python:
             reset_preferences()
             yield 0.3
             rv['after reset'] = persistent.pref_dialogue_window_style
-            rv['changed by reset'] = sorted(k for k in cx_differs(before, cx_player()) if not k.startswith(('pref_', 'left_stick', 'right_stick')))
+            after = cx_player()
+            # Ren'Py adds the line on the screen to those seen when it likes, also right now. Reset may not take any away.
+            rv['changed by reset'] = sorted(k for k in cx_differs(before, after, ('(lines seen)',)) if not k.startswith(('pref_', 'left_stick', 'right_stick')))
+            if after['(lines seen)'] < before['(lines seen)']:
+                rv['changed by reset'].append('lines seen: %d, before %d' % (after['(lines seen)'], before['(lines seen)']))
+            rv['lines seen'] = (before['(lines seen)'], after['(lines seen)'])
         renpy.save_persistent()
         rv['player'] = cx_player()
         cx_write('said.json', rv)
@@ -530,7 +535,8 @@ def main():
                         third = play(now, reset=True)
                         fourth = play(now)
                         checks.append(dict(name=who + ': Reset to defaults gives Ellrijord, and it stays', ok=third['after reset'] == fourth['style'] == 'ellrijord', detail=str((third['after reset'], fourth['style']))))
-                        checks.append(dict(name=who + ': Reset touches settings only', ok=not third['changed by reset'], detail=str(third['changed by reset'])))
+                        checks.append(dict(name=who + ': Reset touches settings only', ok=not third['changed by reset'], detail=str((third['changed by reset'], third['lines seen']))))
+                        print('{}: lines seen before and after Reset: {}'.format(who, third['lines seen']))
             for shot in (Path(temp) / 'updated/shots').glob('*.png'):
                 shutil.copy2(shot, out / 'screenshots' / (part.replace(':', '-') + '-' + shot.name))
         bad = [c for c in checks if not c['ok']]
