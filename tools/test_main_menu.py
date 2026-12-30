@@ -46,18 +46,27 @@ BODY = r'''
             bad = []
             for lang in EB1_LANGS:
                 eb1_lang(lang)
-                for key in ('mm_continue', 'mm_new_game', 'mm_load_game', 'mm_settings', 'mm_news', 'mm_extra', 'mm_credits', 'mm_exit'):
+                for key in ('mm_continue', 'mm_new_game', 'mm_load_game', 'mm_settings', 'mm_exit'):
                     x, size = eui_menu_label(L(key))
                     w = eui_text_size(L(key), 'eui_menu_button_text')[0] * size / 26.0
                     if x + w > 404 - 18 or size < 17:
                         bad.append((lang, L(key), x, size, round(w)))
+                # The hints at the edges of the screen and the note about the music.
+                for hint in (L('mm_news') + ' \u00b7 ' + L('nw_unread').format(count=88), L('mm_credits'), L('mm_extra')):
+                    if eui_text_size(hint, 'eui_on_dark_text')[0] > 604:
+                        bad.append((lang, hint))
+                for mode in EB1_MODES:
+                    note = eui_now_playing_text(get_track_for_mode(mode))
+                    size = eui_fit_size(note, 'eui_menu_note_text', EUI_SIZE_LABEL, 430)
+                    if size < 14:
+                        bad.append((lang, note, size))
             eb1_lang('en_gb')
             eb1_check('every label fits its button: ' + where, not bad, bad)
-        mm_fit('normal text')
-        renpy.run(Preference('font size', 1.5))
-        mm_fit('text at 150 %')
-        renpy.run(Preference('font transform', 'opendyslexic'))
-        mm_fit('text at 150 % in OpenDyslexic')
+        for _font in (None, 'opendyslexic', 'dejavusans'):
+            renpy.run(Preference('font transform', _font))
+            for _size in range(50, 151, 10):
+                renpy.run(Preference('font size', _size / 100.0))
+                mm_fit('%s, text at %d %%' % (_font or 'own font', _size))
         renpy.run(Preference('font transform', None))
         renpy.run(Preference('font size', 1.0))
 
@@ -93,17 +102,29 @@ BODY = r'''
             yield 1.6
             pages = [('ShowMenu(load)', 'load'), ('ShowMenu(preferences)', 'preferences'), ('ShowMenu(news_updates)', 'news_updates'),
                      ('ShowMenu(extra_menu)', 'extra_menu'), ('ShowMenu(extra_credits_board)', 'extra_credits_board'), ('Quit(confirm=True)', 'confirm')]
+            first = mm_order()[0]
+            for way in ('down', 'up', 'left', 'right'):
+                renpy.display.focus.change_focus(None)
+                mm_pad('dp' + way)
+                yield 0.15
+                eb1_check('the first press (%s) goes to the main button' % way, eb1_focused()[1] == first, eb1_focused())
             for how in ('keyboard', 'controller', 'mouse'):
                 for what, page in pages:
                     d = mm_button(what)
                     if how == 'mouse':
                         mm_mouse(d)
                     else:
-                        # Down from the first entry; the entries are the first eight buttons.
+                        # A walk as a player would do it: the panel downwards, or right to the buttons in the corner.
+                        corner = ['ShowMenu(extra_credits_board)', 'ShowMenu(extra_menu)', 'ShowMenu(news_updates)']
                         for i in range(20):
-                            if eb1_focused()[1] == what:
+                            now = eb1_focused()[1]
+                            if now == what:
                                 break
-                            mm_key('focus_down') if how == 'keyboard' else mm_pad('dpdown')
+                            if what in corner:
+                                way = 'right' if now not in corner or corner.index(now) < corner.index(what) else 'left'
+                            else:
+                                way = 'left' if now in corner else 'down'
+                            mm_key('focus_' + way) if how == 'keyboard' else mm_pad('dp' + way)
                             yield 0.07
                         eb1_check('%s: focus reaches %s' % (how, what), eb1_focused()[1] == what, eb1_focused())
                         mm_key('button_select') if how == 'keyboard' else mm_pad('a')
@@ -136,9 +157,23 @@ BODY = r'''
             renpy.restart_interaction()
             yield 0.5
             eb1_check('the version is the game\'s own', L('mm_version').format(version=config.version) in mm_words(), mm_words())
+            # The mark on News, with test posts: there while one is unread, gone when all are read.
+            posts, read = store.NEWS_POSTS, persistent.news_read
+            news = lambda: [b[1] for b in eb1_buttons('main_menu') if b[0] == 'ShowMenu(news_updates)'][0]
+            eb1_check('no mark on News without posts', '\u00b7' not in news(), news())
+            store.NEWS_POSTS = mm_posts
+            renpy.restart_interaction()
+            yield 0.4
+            eb1_check('News says how many are unread', L('nw_unread').format(count=2) in news(), news())
+            eui_news_mark_all()
+            yield 0.4
+            eb1_check('no mark when all are read', '\u00b7' not in news(), news())
+            store.NEWS_POSTS, persistent.news_read = posts, read
+            renpy.restart_interaction()
+            yield 0.3
             # Everything can be reached with the arrows, the links and the theme too.
             reached = set()
-            for control in ['dpdown'] * 9 + ['dpleft'] * 4 + ['dpright'] * 5 + ['dpup'] * 9:
+            for control in ['dpdown'] * 7 + ['dpleft'] * 5 + ['dpright'] * 5 + ['dpup'] * 7 + ['dpright'] * 4 + ['dpleft'] * 4:
                 mm_pad(control)
                 yield 0.1
                 reached.add(eb1_focused()[1])
@@ -190,6 +225,25 @@ label mm_pictures:
             eb1_mode(_mode)
             eb1_capture('controller-focus-' + _mode, 'main_menu', delay=1.8, prepare=eb1_functools.partial(mm_pads, _n))
         eb1_mode('light')
+        # The corner: News with its mark and its hint.
+        _posts = store.NEWS_POSTS
+        store.NEWS_POSTS = mm_posts
+        for _mode in EB1_MODES:
+            eb1_mode(_mode)
+            eb1_capture('news-unread-' + _mode, 'main_menu', delay=1.6, prepare=mm_right)
+        eb1_mode('light')
+        renpy.run(Preference('font size', 1.5))
+        renpy.run(Preference('font line spacing', 1.5))
+        for _lang in ('fr_fr', 'pt_br'):
+            eb1_lang(_lang)
+            eb1_capture('news-unread-text-150-' + _lang, 'main_menu', delay=1.6, prepare=mm_right)
+        eb1_lang('en_gb')
+        renpy.run(Preference('font size', 1.0))
+        renpy.run(Preference('font line spacing', 1.0))
+        pref_set_visual_value('pref_custom_high_contrast', True)
+        eb1_capture('news-unread-high-contrast', 'main_menu', delay=1.6, prepare=mm_right)
+        pref_set_visual_value('pref_custom_high_contrast', False)
+        store.NEWS_POSTS = _posts
         def mm_theme():
             renpy.run(Function(eui_menu_next_theme))
         eb1_capture('theme-changing', 'main_menu', delay=0.45, prepare=mm_theme)
@@ -232,6 +286,15 @@ label mm_pictures:
         renpy.quit(status=0, save=False)
 
 init 999 python:
+    mm_posts = [dict(id='t1', date='2026-12-30', category='update', title='A test post', body='Words.'),
+                dict(id='t2', date='2026-12-29', category='dev', title='Another', body='Words.')]
+
+    def mm_right():
+        renpy.display.focus.change_focus(None)
+        mm_pad('dpdown')
+        for _i in range(3):
+            mm_pad('dpright')
+
     import pygame as mm_pygame
     import webbrowser as mm_browser
 
@@ -295,7 +358,7 @@ def run(sdk, part, shots_out):
         snapshot(ROOT / 'game', project / 'game')
         patch_start(project, '_eb1_start')
         (project / 'game/zz_main_menu_test.rpy').write_text('define MM_PART = %r\n' % part + B1[:cut] + BODY, encoding='utf-8')
-        completed = run_game(Command(sdk), project, env, 'main-menu', timeout=150)
+        completed = run_game(Command(sdk), project, env, 'main-menu', timeout=170)
         for shot in (project / 'shots').glob('*.png') if (project / 'shots').exists() else []:
             shutil.copy2(shot, shots_out / shot.name)
         if completed.returncode or not (project / 'results.json').exists():
