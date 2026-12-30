@@ -433,7 +433,7 @@ init 1 python:
                 text.size = text_size
                 if kind in ("danger", "soft"):
                     text.color = EUI_ROSE_DEEP
-                    text.hover_color = EUI_ROSE_DEEP
+                    text.hover_color = EUI_TAG_ROSE if kind == "soft" else EUI_ROSE_DEEP     # darker on its pinker surface
                 elif kind == "outline":
                     text.color = EUI_ON_DARK
                 setattr(style, name + "_text", text)
@@ -571,7 +571,7 @@ init 1 python:
     for _size in [""] + ["_" + s for s in EUI_BUTTON_SIZES]:
         EUI_CONTRAST_RULES += [
             ("eui_button_primary%s_text" % _size, (("color", EUI_TEXT, EUI_WHITE), ("insensitive_color", _disabled, _off))),
-            ("eui_button_soft%s_text" % _size, (("color", EUI_ROSE_DEEP, EUI_WHITE), ("hover_color", EUI_ROSE_DEEP, EUI_WHITE))),
+            ("eui_button_soft%s_text" % _size, (("color", EUI_ROSE_DEEP, EUI_WHITE), ("hover_color", EUI_TAG_ROSE, EUI_WHITE))),
             ("eui_button_danger%s_text" % _size, (("color", EUI_ROSE_DEEP, EUI_HC_ACCENT), ("insensitive_color", _disabled, _off))),
         ]
     del _off, _disabled, _size

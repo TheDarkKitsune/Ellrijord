@@ -2,7 +2,8 @@
 
     python -B tools/audit_ui.py --sdk ../renpy-8.5.1-sdk --output output/ui-pass2/c5/audit [--part de_de]
 
-Opens every screen a player can reach, in every state the Stage 1 to 5 tests know, in German, and writes down each text, font, style and picture
+Opens every screen a player can reach, in every state the Stage 1 to 5 tests know, in German (or, with a look such as audit:1:max, in English
+for the archive of pictures), and writes down each text, font, style and picture
 that is drawn. Then it lists: words that don't come from the German texts (names, places, quests, fish and story texts stay in English until
 they are translated, decision 16), fonts other than Lora and Nunito, styles that aren't the kit's, and pictures from outside the kit.
 """
@@ -15,7 +16,7 @@ from engine import tool
 import test_ui_c1 as c1
 import test_ui_c5 as c5
 
-PARTS = ['audit:%d' % n for n in (1, 2, 3, 4)]
+PARTS = ['audit:%d%s' % (n, look) for look in ('', ':standard', ':max', ':contrast', ':both') for n in (1, 2, 3, 4)]
 
 HARNESS = c5.HARNESS + r'''
 init 1000 python:
@@ -83,8 +84,10 @@ init 1000 python:
         yield 0.4
         config.intra_transition = config.enter_transition = config.exit_transition = None
         config.developer = False
-        persistent.ui_lang = 'de_de'
-        eb3_look('100', hc=False)
+        # Without a look: German, for the words. With one: English, for the pictures of the finished interface.
+        look = (eb2_part.split(':') + [''])[2]
+        persistent.ui_lang = 'en_gb' if look else 'de_de'
+        eb3_look('max' if look in ('max', 'both') else '100', hc=look in ('contrast', 'both'))
         for view in views:
             for name, screen, args, scope in view():
                 if view is ec1_views:
@@ -98,11 +101,11 @@ init 1000 python:
                 if scope:
                     yield ec1_scope(screen, **scope)
                 au_look(name)
-                eb2_take('audit-' + name)
+                eb2_take((look + '-' if look else 'audit-') + name)
                 yield 0.05
                 if screen == 'confirm' or screen.endswith('_indicator') or screen == 'achievement_popup' or screen[0] == '_':
                     renpy.hide_screen(screen)
-        with open(ec1_os.path.join(config.basedir, 'shots', 'found-%s.json' % eb2_part.split(':')[1]), 'w', encoding='utf-8') as f:
+        with open(ec1_os.path.join(config.basedir, 'shots', 'found-%s.json' % eb2_part.split(':', 1)[1].replace(':', '-')), 'w', encoding='utf-8') as f:
             f.write(eb2_json.dumps(au_found, ensure_ascii=False))
         eb2_check('%d views looked over' % len(set(f[0] for f in au_found)), len(au_found) > 100, len(au_found))
         eb3.goto = '_eb2_done'

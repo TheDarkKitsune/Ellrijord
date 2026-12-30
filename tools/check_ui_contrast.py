@@ -53,6 +53,8 @@ PAIRS = [
     ('Normal', 'Edge of buttons, fields, tracks and switches', 'EUI_CONTROL_LINE', 'EUI_PAPER', EDGE),
     ('Normal', 'Focus ring', 'EUI_ROSE', 'EUI_PAPER', EDGE),
     # Phase C, Stage 1
+    ('Normal', 'The safe answer of a question', 'EUI_ROSE_DEEP', 'EUI_BADGE_ROSE', TEXT),
+    ('Normal', 'The safe answer, in focus', 'EUI_TAG_ROSE', 'EUI_PINK_2', TEXT),
     ('Normal', 'Status: unlocked, available', '#2c6a4c', '#dcefe5', TEXT),
     ('Normal', 'Status: coming soon, locked', 'EUI_COCOA', 'EUI_PAPER_2', TEXT),
     ('Normal', 'Status: a track that is playing', 'EUI_COCOA', 'EUI_PINK_2', TEXT),
@@ -176,6 +178,20 @@ SHOTS_STAGE4 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'c
     ('Journal: not caught yet', 'fishing-journal', (640, 412, 784, 440)),
     ('Journal: the story of a fish', 'fishing-journal', (990, 520, 1700, 594)),
     ('Midgard: the heading', 'map-midday', (130, 50, 620, 96)))]
+# Phase C, Stage 5: the same for the pictures of capture_ui_stage5.py.
+SHOTS_STAGE5 = [(what, look + '/' + name, box, TEXT) for look in ('standard', 'contrast') for what, name, box in (
+    ('Controller gone: the words', 'controller-lost', (546, 536, 1372, 566)),
+    ('Controller gone: Continue', 'controller-lost', (900, 672, 1018, 700)),
+    ('Choose a controller: the question', 'controller-choose', (734, 468, 1186, 494)),
+    ('Choose a controller: a name', 'controller-choose', (594, 556, 812, 582)),
+    ('Calibration: which step', 'controller-step-dpad', (782, 476, 1140, 498)),
+    ('Calibration: if there is no such button', 'controller-step-dpad', (718, 520, 1200, 546)),
+    ('Calibration: what the buttons do', 'controller-step-dpad', (618, 762, 1300, 788)),
+    ('Keyboard: Shift', 'keyboard', (394, 768, 460, 796)),
+    ('Keyboard: Done', 'keyboard', (1408, 768, 1476, 796)),
+    ('Start: press any button', 'start', (690, 934, 1232, 972)),
+    ('Auto-forward sign', 'sign-auto', (1718, 660, 1860, 684)),
+    ('Skipping sign', 'sign-skip', (1774, 672, 1860, 698)))]
 REPORT_ONLY = ()
 STORY_PAPER = 'derived/dialogue_box.png'
 
@@ -354,6 +370,7 @@ def main():
     parser.add_argument('--stage2', type=Path, help='the pictures of capture_ui_stage2.py')
     parser.add_argument('--stage3', type=Path, help='the pictures of capture_ui_stage3.py')
     parser.add_argument('--stage4', type=Path, help='the pictures of capture_ui_stage4.py')
+    parser.add_argument('--stage5', type=Path, help='the pictures of capture_ui_stage5.py')
     parser.add_argument('--write', type=Path)
     args = parser.parse_args()
     known = tokens()
@@ -368,7 +385,7 @@ def main():
         rows.append(row)
         if row[4] < row[5]:
             failed.append('%s, %s: %.2f' % (row[0], row[1], row[4]))
-    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2), (args.stage3, SHOTS_STAGE3), (args.stage4, SHOTS_STAGE4)):
+    for folder, wanted in ((args.shots, SHOTS), (args.stage1, SHOTS_STAGE1), (args.stage2, SHOTS_STAGE2), (args.stage3, SHOTS_STAGE3), (args.stage4, SHOTS_STAGE4), (args.stage5, SHOTS_STAGE5)):
         for what, name, box, limit in wanted if folder else ():
             fore, back, value = measure(folder / (name + '.png'), box)
             seen.append((what, name, '#%02x%02x%02x' % fore, '#%02x%02x%02x' % back, value, limit))
