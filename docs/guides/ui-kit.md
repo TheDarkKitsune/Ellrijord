@@ -258,7 +258,8 @@ Pictures of the redesign, before and after, are in `UI_Review_Archive/` (open `i
 ## The main menu
 
 `eui_main_menu.rpy` is a stack of screens, each with one task. From the back: `mm_scene_layer` (the background), `mm_character_layer`
-(empty), `mm_effects_layer` (petals), then the interface: `mm_logo`, `mm_navigation`, `mm_links`, `mm_version`. The first three get
+(empty), `mm_effects_layer` (petals), then the interface: `mm_logo`, `mm_navigation`, `mm_shortcuts` (Credits,
+Extras and News, top right), `mm_links`, `mm_version`. The first three get
 `mode` ("light", "dark", "twilight") and `still` (Reduce motion is on) and nothing else, so a scene from the game, characters that
 move, particles or a parallax can go into them without touching the interface. Anything that moves there must stand still when
 `still` is true. The backgrounds of today have the characters painted in; new ones need a picture without them.
@@ -266,6 +267,9 @@ move, particles or a parallax can go into them without touching the interface. A
 The art is drawn by `tools/build_main_menu_assets.py` (`--check` compares) after `art_source/main_menu/reference.png`: the title's
 letters are traced from it, the rest is drawn in code. A theme's colours are in `THEMES` there and, for words and icons, in
 `EUI_MENU_LOOKS`. The panel and the capsules are nine-slices: the panel is as tall as its entries need.
+
+The mark on News shows while `eui_news_unread()` finds a post in `NEWS_POSTS` the player hasn't opened. The first press of an arrow key
+or the d-pad goes to the main button (`EuiMenuFirstFocus`), because the engine would take the highest button on the screen.
 
 ## Dialogue and choices
 

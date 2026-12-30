@@ -15,7 +15,7 @@ feature exists.
 | Feature on the board | What exists today | What building it needs | Pass 2 handles it as |
 |---|---|---|---|
 | A real Continue (load the newest save) | Continue opens the Load screen | Pick the newest manual, quick or auto save (D-B1) | Decided at B1 |
-| News unread marker on the main menu | News itself shows what is unread since Phase C, C1 (`persistent.news_read`) | A small mark on the menu's News button | Not built: there are no posts yet |
+| News unread marker on the main menu | News itself shows what is unread since Phase C, C1 (`persistent.news_read`) | A small mark on the menu's News button | **Built** with the new main menu. It shows as soon as `NEWS_POSTS` holds a post the player hasn't opened |
 
 ## Settings
 
