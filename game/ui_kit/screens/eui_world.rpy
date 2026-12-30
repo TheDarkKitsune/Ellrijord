@@ -633,7 +633,11 @@ screen ell_world_help():
                 use eui_world_button(L("wr_back"), "close", Return("cancel"), "world_help_back", "Esc", default_focus=True)
 
 screen eui_help_grid(width):
-    $ _cards = eui_help_cards()
+    use eui_card_grid(eui_help_cards(), width)
+
+## cards: (icon, title, key or None, words), two in a row. Also the lessons of the minigames.
+screen eui_card_grid(cards, width):
+    $ _cards = cards
     vbox:
         spacing 14
         for _n in range(0, len(_cards), 2):

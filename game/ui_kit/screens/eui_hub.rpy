@@ -559,7 +559,7 @@ screen eui_hub_ach_right(items, now, show, adj, words):
 screen eui_hub_map_left(home, places, chosen, now):
     vbox:
         spacing 18
-        use eui_hub_title(L("hub_house") if home else L("hub_town"))
+        use eui_hub_title(L("hub_house") if home else L("tm_title"))
         if home:
             # The plan is a picture, so the names on it don't grow with the player's text; the list beside it does.
             fixed:

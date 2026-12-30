@@ -305,7 +305,7 @@ screen eui_empty_state(icon, title, message=None, xsize=640):
 ## icon stands beside the label; mark (a displayable, with a fixed xsize) stands at the left end, the label stays centred.
 ## default_focus=True gives the button keyboard and controller focus when the screen opens.
 screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_variant=None,
-                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False, button_id=None, mark=None, keyboard=True):
+                  selected=None, sensitive=None, xsize=None, tooltip=None, alt=None, default_focus=False, button_id=None, mark=None, keyboard=True, focus_name=None):
     $ _eui_st = eui_button_style(kind, size)
     $ _eui_wrap = eui_button_wraps(label, kind, size, xsize, icon, mark)
     $ _eui_isz = EUI_BUTTON_SIZES[size][2]
@@ -320,6 +320,9 @@ screen eui_button(label, action=None, kind="normal", size="md", icon=None, icon_
         # The label is the accessible name unless the caller gives one (self-voicing reads it).
         alt (alt if alt is not None else label)
         default_focus default_focus
+        # For a screen that is called again and again while somebody uses it: the focus finds its button by this name. Without one
+        # the engine counts the buttons, and the focus moves when their number changes.
+        focus focus_name
         # False: only the mouse reaches it, for example in a window that lies behind another one.
         keyboard_focus keyboard
         if mark is not None:
