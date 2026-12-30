@@ -37,3 +37,6 @@
 /UI_Review_Archive/
 /output/
 __pycache__/
+
+# The VS Code extension for Ren'Py puts this into the game by itself. A copy is in tools/vscode.
+/game/**/vscode_renpy_warp_*.rpe*
