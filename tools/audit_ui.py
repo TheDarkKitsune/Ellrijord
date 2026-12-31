@@ -27,7 +27,7 @@ init 1000 python:
         store.main_menu = True
         yield 'main-menu', 'main_menu', {}, {}
         for tab, sub in EB2_VIEWS:
-            persistent.pref_remember_last_tab, persistent.pref_last_settings_tab = True, tab
+            persistent.pref_reopen_last_tab, persistent.pref_last_settings_tab = True, tab
             yield 'settings-' + tab + ('-' + sub if sub else ''), 'preferences', {}, dict(st_controls=sub) if sub else {}
         yield 'load', 'load', {}, {}
         yield 'credits', 'extra_credits_board', dict(back='extra_menu'), {}

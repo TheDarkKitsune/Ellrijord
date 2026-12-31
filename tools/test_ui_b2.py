@@ -159,7 +159,7 @@ init 999 python:
     EB2_REAL_BARS = set(['MixerValue', 'FieldValue'])
 
     def eb2_open(tab, sub=None, remap=None):
-        persistent.pref_remember_last_tab = True
+        persistent.pref_reopen_last_tab = True
         persistent.pref_last_settings_tab = tab
         renpy.show_screen('preferences')
         scope = renpy.get_screen('preferences').scope
@@ -939,13 +939,13 @@ label _eb2_part_audio:
         eb2_check('auto-forward is the same switch the quick menu uses', type(Preference('auto-forward', 'toggle')) is type(Preference('auto-forward', 'toggle')) and Preference('auto-forward', 'toggle').field == 'afm_enable')
 
         # Skipping, remembered page and Controls subpage.
-        persistent.pref_remember_last_tab = True
+        persistent.pref_reopen_last_tab = True
         renpy.run(eui_settings_go_controls('setup')[1])
         renpy.run(eui_settings_go('controls')[1])
         eb2_check('Settings reopens on the last page and its last subpage', (eui_settings_initial_tab(), eui_settings_initial_controls()) == ('controls', 'setup'))
-        persistent.pref_remember_last_tab = False
+        persistent.pref_reopen_last_tab = False
         eb2_check('with that off it opens on Display', (eui_settings_initial_tab(), eui_settings_initial_controls()) == ('display', 'keyboard'))
-        persistent.pref_remember_last_tab = True
+        persistent.pref_reopen_last_tab = True
         _preferences.skip_unseen, _preferences.skip_after_choices = True, True
         eb2_capture('settings-gameplay-skip-all', 'gameplay', check=eb2_functools.partial(eb2_check_texts, 'All text says it skips unread story text', [L('st_skip_all_desc'), L('st_skip_after_on')]))
         _preferences.skip_unseen, _preferences.skip_after_choices = False, False
@@ -1325,6 +1325,7 @@ label _eb2_part_persist:
         persistent.pref_cursor_style = 'feather'
         pref_set_custom_high_contrast(True)
         persistent.pref_menu_animations = False
+        persistent.pref_reopen_last_tab = True
         persistent.pref_last_settings_tab = 'controls'
         persistent.pref_last_controls_page = 'buttons'
         persistent.hold_to_skip = True

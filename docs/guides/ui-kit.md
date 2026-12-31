@@ -264,6 +264,7 @@ Extras and News, top right), `mm_links`, `mm_version`. The first three get
 move, particles or a parallax can go into them without touching the interface. Anything that moves there must stand still when
 `still` is true. The backgrounds of today have the characters painted in; new ones need a picture without them.
 
+The falling petals (`MenuPetals` in `game/core/main_menu.rpy`) are six pictures from the same tool; "painted" is the owner's own `gui/menu/petal.png`, made small.
 The art is drawn by `tools/build_main_menu_assets.py` (`--check` compares) after `art_source/main_menu/reference.png`: the title's
 letters are traced from it, the rest is drawn in code. A theme's colours are in `THEMES` there and, for words and icons, in
 `EUI_MENU_LOOKS`. The panel and the capsules are nine-slices: the panel is as tall as its entries need.
@@ -298,12 +299,25 @@ preview are in `eui_dialogue.rpy`.
 
 ## The Ellrijord dialogue style
 
-`eui_story_style.rpy` has everything of this style: `eui_story_window` (paper, portrait ring, a cream name plate, lavender for the
+`eui_story_style.rpy` has everything of this style: `eui_story_window` (paper, portrait, a cream name plate, lavender for the
 player's own name, a small divider when nobody speaks), `eui_story_text`,
 `eui_story_choice`, `eui_story_continue` and `eui_story_quick_menu`. The story and the Settings preview both use them, so change
 them there only. Art: `game/gui/ellrijord/story/`, made by `story_assets()` in the asset tool. The paper never gets fainter than
 `eui_story_alpha()` allows, which keeps the ink at 4.5:1 over black. New players start with it and Reset gives it: the default is in
-`custom_preferences.rpy`. `eui_known_player()` in `eui_story_style.rpy` runs before anything else and lets everybody else keep what they had.
+`core/preferences.rpy`. `eui_known_player()` in `eui_story_style.rpy` runs before anything else and lets everybody else keep what they had.
+
+### The speaker's portrait
+
+`eui_story_portrait(who)` gives it: a head-and-shoulders cutout, faded out at the bottom, or None. The window, the measuring of the words
+and the Settings preview all ask it. Its place is a setting, `pref_dialogue_portrait`: "left" (default and after Reset), "right" or "hidden".
+
+- **To add one**, put a picture with a transparent background into `game/gui/dialogue_portraits/`, named after the speaker: `rika.webp`,
+  `lady_ender.png`. With the same camera as `tsuki.webp` nothing else is needed. Otherwise add where its head is to `EUI_STORY_HEADS`.
+- **Every head has the same size and height** (`EUI_STORY_PORTRAIT_HEAD`), whatever the size of the picture. The pictures are never changed:
+  scaling and fading happen when they are drawn. The two masks are drawn by the asset tool.
+- **Without a new picture** a speaker keeps the older round one from `gui/hud/portraits/`, without its white ring. Classic and the other
+  pages always use those.
+- `test_ui_b3.py --part portrait:left` (`right`, `hidden`, `pictures`, `settings`) checks it.
 
 ## History, name, credits, save and load
 

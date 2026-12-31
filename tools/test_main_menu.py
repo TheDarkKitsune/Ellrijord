@@ -204,6 +204,48 @@ BODY = r'''
 
 label mm_pictures:
     python:
+        # ------------------------------------------------ the title floats at exact heights, not from pixel to pixel
+        def mm_logo_heights():
+            found = []
+            def look(r, y):
+                for child, _x, cy, _f, _m in r.children:
+                    if hasattr(child, 'children'):
+                        for d in getattr(child, 'render_of', None) or ():
+                            if isinstance(d, renpy.display.transform.Transform) and d.subpixel and d.child is mm_logo:
+                                found.append(float(y + cy))
+                        look(child, y + cy)
+            mm_logo = eui_menu_art('light/logo')
+            moving = eui_logo_bob(mm_logo)
+            for n in range(53):
+                box = Fixed(moving)
+                renpy.display.render.invalidate(moving)
+                look(renpy.render(box, 1920, 1080, n / 10.0, n / 10.0), 0)
+            return found
+        _heights = mm_logo_heights()
+        _steps = [abs(a - b) for a, b in zip(_heights, _heights[1:])]
+        eb1_check('the title floats smoothly', len(_heights) == 53 and min(_heights) < -5.9 and max(_steps) < 0.4 and sum(h != int(h) for h in _heights) > 45, _heights)
+        # As sharp between two pixels as on one (looked at by test_main_menu.py).
+        for _n, _y in enumerate((0.0, 0.25, 0.5, 0.75)):
+            renpy.render_to_file(Fixed(Solid('#30204a'), Transform(eui_menu_art('light/logo'), yoffset=_y, subpixel=True), xysize=(760, 320)), eb1_os.path.join(eb1_base, 'shots', 'logo-%d.png' % _n), width=760, height=320, resize=True)
+
+        # ------------------------------------------------ falling petals: ten minutes of frames
+        mm_petals, mm_bad = MenuPetals(), []
+        for _i in range(mm_petals.count):
+            _was, _speed = None, None
+            for _n in range(600 * 30):
+                _now = mm_petals.petal(_i, _n / 30.0)
+                _hidden = not -45 < _now[2] < 1125
+                if _was and not _hidden and not _was_hidden:
+                    _step = [_now[k] - _was[k] for k in (1, 2, 3)]
+                    if _now[0] != _was[0] or max(abs(v) for v in _step) > 9 or _step[1] < 0:
+                        mm_bad.append((_i, _n, 'jumps', _step))
+                    if _speed and max(abs(a - b) for a, b in zip(_step, _speed)) > 0.12:
+                        mm_bad.append((_i, _n, 'jerks', _step, _speed))
+                    _speed = _step
+                else:
+                    _speed = None
+                _was, _was_hidden = _now, _hidden
+        eb1_check('petals fall without jumps or jerks, and change only out of sight', not mm_bad, mm_bad[:3])
         # ------------------------------------------------ pictures: no save
         for _mode in EB1_MODES:
             eb1_mode(_mode)

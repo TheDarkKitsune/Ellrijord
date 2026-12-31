@@ -1,9 +1,14 @@
 # Ellrijord: status
 
-**30 December 2026.** Branch `ui/pass2`, on this computer only: nothing has been pushed or merged.
+**31 December 2026.** `main` is on GitHub, up to the frameless portraits and the smooth main menu.
 
 The new interface is finished: every screen a player can open uses it, in five languages. All phases are approved as development
 milestones, **not for a public release**. **Phase C is complete**: the owner approved it, with the clean-up, on 30 December 2026.
+
+**New:** frameless portraits in the Ellrijord dialogue style, with the setting *Portrait position*. Only Tsuki has the new
+picture; the others keep their round ones until the owner replaces them.
+The sliders keep their place when pointed at, and Settings opens on Display each time (a switch in Gameplay brings the
+last page back; it is off by default). On the main menu the petals (six kinds) and the title move smoothly.
 
 **In review:** the main menu after the owner's own design (logo, panel, buttons, version panel, three themes). New backgrounds and
 characters come only after the owner has approved it. The checkpoint before it is the tag `ui-pass2-before-main-menu`.
@@ -51,8 +56,8 @@ music-room layouts stay in developer builds. Starlit Paws is "Coming soon" until
 
 ## Before a push
 
-Push only `ui/pass2` and the `ui-pass2-*` tags, by name. Checked on 30 December 2026: they hold none of the background packs and no file
-over GitHub's limit of 100 MB. **Never use `git push --mirror` or `--all`**: `backup/pre-largefile-fix` holds a film of 559 MB, and hidden
+Only when the owner says so, and only `main`, by name. The `ui-pass2-*` tags and `backup/before-credit-removal` stay on this computer: they hold
+the commit messages from before the credit line was removed. **Never use `git push --mirror` or `--all`**: `backup/pre-largefile-fix` holds a film of 559 MB, and hidden
 references of other tools (`refs/agents`, `refs/codex`) hold background packs. The old objects in `.git` (4.4 GB) aren't pushed. They
 stay until the owner decides.
 

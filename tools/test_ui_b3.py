@@ -16,6 +16,11 @@ launcher are those of tools/test_ui_b2.py. report.json has every part's checks a
     quick:<style>       every quick-menu button in a running story, hiding the interface, and changing the style and text
                 size in Settings in the middle of a line, then going back to the story
     choices:<style>     short, long, seven and twelve choices, with and without a question, in the same states
+    portrait:<left, right, hidden, pictures or settings>     the Ellrijord style's portrait at the left, at the right and hidden: clear of the words, name, paw and choices at every
+                text size and font, everybody's head in the same place, the setting with its preview, and nothing changed in the others
+    reopen      Settings opens on Display each time, whatever page it was closed on, for old and new players; the switch in
+                Gameplay still brings the last page back
+    sliders     every slider in Settings, pointed at, held and focused with the keyboard: the knob keeps its size and the bar its place
 """
 import argparse
 import json
@@ -29,7 +34,7 @@ from engine import Command, launch, snapshot, tool
 from test_ui_b2 import HARNESS as B2_HARNESS, check_size
 from test_ui_pass2 import ROOT, failure_details, patch_start, run_game
 
-PARTS = ['story'] + [part + ':' + style for part in ('stress', 'choices', 'paging', 'quick') for style in ('komic', 'classic', 'ellrijord')]
+PARTS = ['story'] + [part + ':' + style for part in ('stress', 'choices', 'paging', 'quick') for style in ('komic', 'classic', 'ellrijord')] + ['portrait:' + p for p in ('left', 'right', 'hidden', 'pictures', 'settings')] + ['sliders', 'reopen']
 
 HARNESS = B2_HARNESS + r'''
 init 999 python:
@@ -452,6 +457,240 @@ label _eb2_part_choices:
         eb3.line, eb3.who, eb3.back, eb3.items = '...', None, 'scene', None
     jump _eb3_talk
 
+# ---------------------------------------------------------------------------- the portrait beside the words
+
+init 999 python:
+    EB3_NEW = hasattr(store, 'eui_story_portrait')      # False in an older checkout: then only the pictures are taken
+
+    def eb3_put(position):
+        if EB3_NEW:
+            pref_set_visual_value('pref_dialogue_portrait', position)
+
+    def eb3_seen():
+        """What of the portrait can be seen: its room without the empty rows above the hair."""
+        r = eb3_rect(renpy.get_widget('say', 'portrait'))
+        return (r[0], r[1] + 30, r[2], r[3] - 30) if r else None
+
+    def eb3_portrait_state(where, position, bad):
+        window, who, what = [eb3_rect(renpy.get_widget('say', i)) for i in ('window', 'who', 'what')]
+        room = eb3_seen()
+        eb2_log('portrait %s: %s who %s what %s' % (where, room, who, what))
+        if what is None:
+            bad.append((where, 'no words'))
+            return None
+        if position == 'hidden':
+            if room:
+                bad.append((where, 'a portrait shows', room))
+            return what
+        if room is None:
+            bad.append((where, 'no portrait'))
+            return what
+        # Words that scroll are drawn in their own area.
+        view = eb3_rect(renpy.get_widget('say', 'what_view')) or what
+        plate = (who[0] - 30, who[1] - 6, who[2] + 60, who[3] + 12)
+        bar = eb3_rect(renpy.get_widget('say', 'what_bar'))
+        for name, box in (('words', (what[0], view[1], what[2], view[3])), ('name', plate), ('scroll bar', bar)):
+            if box and eb3_overlap(room, box):
+                bad.append((where, name, box, room))
+        paper = (EUI_STORY_LEFT, EUI_STORY_LEFT + EUI_STORY_WIDE)
+        if room[0] < paper[0] or room[0] + room[2] > paper[1] or room[1] + room[3] > EUI_STORY_BOTTOM:
+            bad.append((where, 'leaves the paper', room))
+        if (room[0] < 960) != (position == 'left'):
+            bad.append((where, 'on the wrong side', room))
+        return what
+
+    def eb3_portrait(part):
+        _preferences.text_cps = 0
+        places = ('left', 'right', 'hidden')
+        yield from {'pictures': eb3_portrait_pictures, 'settings': eb3_portrait_settings}.get(part, eb3_portrait_sizes)(places if part not in places else [part])
+        eb3.goto = '_eb2_done'
+        yield 1
+
+    def eb3_portrait_sizes(places):
+        for position in places if EB3_NEW else ():
+            bad, count = [], 0
+            eb3_put(position)
+            for size, font in [(s, None) for s in ('100', '125', '150', 'sp150', 'max')] + [(s, f) for f in ('dejavusans', 'opendyslexic', 'cinzel') for s in ('100', 'max')]:
+                eb3_look(size, 'ellrijord', False, font)
+                for line in ('short', 'long', 'extreme') if font is None else ('long',):
+                    for name in ('name', 'longname') if font is None else ('name',):
+                        # A long name needs a picture too.
+                        EB3_NAMES['longname'] = 'Tsuki ' + EB3_LONG_NAME
+                        yield eb3_say(line, name, wait=0.2)
+                        if EB3_NEW:
+                            eb3_portrait_state('%s %s %s %s' % (size, font, line, name), position, bad)
+                            count += 1
+            if EB3_NEW:
+                eb2_check('Portrait %s: clear of the words and the name, on the paper, at every size and font (%d states)' % (position, count), not bad, eb2_json.dumps(bad)[:4000])
+
+    def eb3_portrait_pictures(places):
+        # For the review, before and after.
+        for mode in ('light', 'dark', 'twilight'):
+            persistent.mm_mode, persistent.mm_alt = mode, mode != 'light'
+            for position in places:
+                eb3_put(position)
+                eb3_look('100', 'ellrijord', False)
+                yield eb3_say('Good morning, sleepyhead. Your clothes are on the dresser.', 'name', mode)
+                eb2_take('portrait-%s-%s' % (mode, position))
+        for position in places:
+            eb3_put(position)
+            for size, line in (('100', 'long'), ('150', 'short'), ('150', 'story'), ('max', 'long')):
+                eb3_look(size, 'ellrijord', False)
+                yield eb3_say(line, 'name')
+                eb2_take('portrait-%s-%s-%s' % (position, size, line))
+            eb3_look('100', 'ellrijord', True)
+            yield eb3_say('story', 'name')
+            eb2_take('portrait-%s-high-contrast' % position)
+            eb3_look('100', 'ellrijord', False)
+            yield eb3_menu('long', 'What do you want to tell her?', who='Tsuki')
+            eb2_take('portrait-%s-choices' % position)
+            if EB3_NEW and position != 'hidden':
+                room = eb3_seen()
+                hit = [b[:2] + (b[3], room) for b in eb3_buttons('choice') if room and eb3_overlap(b[3], room)]
+                eb2_check('Portrait %s: wide choices stay clear of the hair and ears' % position, room and not hit, (room, hit))
+
+    def eb3_portrait_settings(places):
+        if EB3_NEW:
+            # The words use the room of a hidden portrait, and lie the same distance from it on both sides.
+            wide = {}
+            for position in places:
+                eb3_put(position)
+                yield eb3_say('long', 'name')
+                wide[position] = (EuiSayLayout('Tsuki', EB3_LINES['long']).width, eb3_rect(renpy.get_widget('say', 'what')))
+            eb2_check('Hidden gives the words more room; left and right give them the same', wide['hidden'][0] > wide['left'][0] == wide['right'][0], wide)
+            # Everybody in the same place.
+            for position in ('left', 'right'):
+                eb3_put(position)
+                rooms = {}
+                for who in ('Tsuki', 'Rika', 'Hana', 'Lady Ender', 'Mimi', 'Sakura', 'Kaito'):
+                    eb3.who = who
+                    yield eb3_say('short', who)
+                    rooms[who] = eb3_seen()
+                    if position == 'left' and who in ('Rika', 'Lady Ender', 'Mimi'):
+                        eb2_take('portrait-older-' + who.split()[-1].lower())
+                eb2_check('Portrait %s: every speaker has one, in the same place' % position, None not in rooms.values() and len(set(rooms.values())) == 1, rooms)
+            eb2_check('Tsuki has the new picture, the others keep theirs', eui_story_portrait_file('Tsuki') and not any(eui_story_portrait_file(w) for w in ('Rika', 'Hana', 'Lady Ender', 'Mimi')))
+            eb2_check('Nobody, the player and a stranger have no portrait', [eui_story_portrait(w) for w in (None, '', 'A stranger')] == [None] * 3)
+            persistent.pref_dialogue_portrait = 'nonsense'
+            eb2_check('A value nobody chose counts as Left', pref_dialogue_portrait_position() == 'left')
+            persistent.pref_dialogue_portrait = None
+            eb2_check('A player from before the setting has Left', pref_dialogue_portrait_position() == 'left')
+            # Classic and KOMIC don't know the setting.
+            for style in ('classic', 'komic'):
+                eb3_look('100', style, False)
+                drawn = []
+                for position in places:
+                    eb3_put(position)
+                    yield eb3_say('long', 'name')
+                    drawn.append([eb3_rect(renpy.get_widget('say', i)) for i in ('window', 'who', 'what')])
+                eb2_check('%s is the same with every portrait position' % style, drawn[0] == drawn[1] == drawn[2], drawn)
+
+        # Settings: the row, its preview and Reset.
+        eb3_put('left')
+        store.suppress_overlay = True
+        for lang in EB2_LANGS if EB3_NEW else ('en_gb',):
+            set_ui_lang(lang)
+            for size in ('100', '150'):
+                eb3_look(size, 'ellrijord', False)
+                eb2_open('display')
+                yield 0.4
+                for position in places if EB3_NEW else ('left',):
+                    if EB3_NEW:
+                        eb2_focus_named(L('st_portrait_' + position))
+                        yield 0.2
+                        got = eb2_focused_name()
+                        yield eb2_press('button_select', 0.35)
+                        ok = persistent.pref_dialogue_portrait == position
+                        eb2_check('%s, text %s: choosing "%s" in Settings works' % (lang, size, L('st_portrait_' + position)), ok, (got, persistent.pref_dialogue_portrait))
+                        shown = renpy.get_widget('preferences', 'portrait')
+                        eb2_check('%s, text %s, %s: the preview follows at once' % (lang, size, position), (shown is not None) == (position != 'hidden'), shown)
+                    if lang == 'en_gb' or (lang == 'de_de' and position == 'right'):
+                        eb2_take('settings-%s-%s-%s' % (lang, size, position))
+                if lang == 'en_gb' and size == '150':
+                    # Large text puts the preview under the setting.
+                    for position in places if EB3_NEW else ('left',):
+                        eb3_put(position)
+                        renpy.get_widget('preferences', 'st_view').yadjustment.change(330)
+                        yield 0.3
+                        eb2_take('settings-preview-150-' + position)
+                renpy.hide_screen('preferences')
+                yield 0.1
+        set_ui_lang('en_gb')
+        if EB3_NEW:
+            eb3_look('100', 'classic', False)
+            eb2_open('display')
+            yield 0.4
+            eb2_take('settings-classic')
+            eb2_check('With Classic the setting says why it is not there', any(L('st_portrait_fixed_note') in t for t in eb2_walk()[2]))
+            renpy.hide_screen('preferences')
+            eb3_put('right')
+            reset_preferences()
+            eb2_check('Reset gives Left', persistent.pref_dialogue_portrait == 'left')
+        store.suppress_overlay = False
+
+label _eb2_part_portrait:
+    python:
+        store.main_menu = False
+        def eb3_theme_scene(mode):
+            persistent.mm_mode, persistent.mm_alt = mode, mode != 'light'
+            return Transform(get_main_menu_bg_path(), xysize=(1920, 1080), fit='cover')
+        EB3_BACKS.update([(m, eb3_theme_scene(m)) for m in ('light', 'dark', 'twilight')])
+        eb3_start(eb3_portrait(eb2_part.split(':')[1]))
+        eb3.line, eb3.who, eb3.back, eb3.items = '...', None, 'scene', None
+    jump _eb3_talk
+
+label _eb2_part_sliders:
+    python:
+        store.main_menu = False
+        def eb3_bars():
+            return [f for f in renpy.display.focus.focus_list if isinstance(f.widget, renpy.display.behavior.Bar) and f.x is not None and f.x is not False
+                    and f.widget.style.thumb_offset == 18]
+
+        def eb3_hold(widget, how):
+            renpy.display.focus.focus_type = how
+            renpy.display.focus.force_focus(widget)
+
+        def eb3_sliders():
+            store.suppress_overlay = True
+            for high in (False, True):
+                eb3_look('100', 'ellrijord', high)
+                for tab in ('display', 'text', 'audio', 'accessibility'):
+                    eb2_open(tab)
+                    eb3_mouse('move', 5, 5)
+                    yield 0.6
+                    count = len(eb3_bars())
+                    eb2_log('%s: %d sliders' % (tab, count))
+                    if tab in ('text', 'audio'):
+                        eb2_check('%s has sliders to look at' % tab, count > 1, count)
+                    for n in range(count):
+                        f = eb3_bars()[n]
+                        name = 'high contrast %s, %s slider %d' % (high, tab, n + 1)
+                        got = {'at rest': f.widget.thumb_dim}
+                        # Focused as the mouse does it, wherever the computer's own pointer is.
+                        eb3_hold(f.widget, 'mouse')
+                        yield 0.2
+                        on = renpy.display.focus.get_focused()
+                        got['pointed at'] = on.thumb_dim if isinstance(on, renpy.display.behavior.Bar) else 'not focused'
+                        if n == 0:
+                            eb2_take('slider-%s-%s-mouse' % (tab, 'hc' if high else 'normal'))
+                        # The same slider reached with the keyboard: the focused knob with its ring.
+                        eb3_hold(f.widget, 'keyboard')
+                        yield 0.2
+                        on = renpy.display.focus.get_focused()
+                        got['keyboard'] = on.thumb_dim if isinstance(on, renpy.display.behavior.Bar) else 'not focused'
+                        if n == 0:
+                            eb2_take('slider-%s-%s-keyboard' % (tab, 'hc' if high else 'normal'))
+                        # 0 is what is left of the 36 px knob beside its two 18 px offsets.
+                        eb2_check(name + ': the knob keeps its size and the bar its place', set(got.values()) == {0}, got)
+                    renpy.hide_screen('preferences')
+                    yield 0.1
+            store.suppress_overlay = False
+            eb3.goto = '_eb2_done'
+            yield 1
+        eb3_start(eb3_sliders())
+        eb3.line, eb3.who, eb3.back, eb3.items = '...', None, 'scene', None
+    jump _eb3_talk
+
 # ---------------------------------------------------------------------------- playing: pages, quick menu, Settings
 
 init 999 python:
@@ -767,6 +1006,60 @@ label _eb2_part_paging:
         eb3_start(eb3_paging(eb2_part.split(':')[1]))
         eb3.line, eb3.who, eb3.back, eb3.items = '...', None, 'scene', None
     jump _eb3_talk
+
+label _eb2_part_reopen:
+    python:
+        store.main_menu = False
+        def eb3_reopen():
+            import pygame_sdl2 as pygame
+            eb3_look('100', 'ellrijord', False)
+            # What a player of the version before has saved.
+            persistent.pref_remember_last_tab = True
+            persistent.pref_last_settings_tab, persistent.pref_last_controls_page = 'access', 'setup'
+            yield 0.8
+            def now():
+                s = renpy.get_screen('preferences')
+                return (s.scope['st_tab'], s.scope['st_controls']) if s else None
+            def pick(key):
+                f = next(f for f in renpy.display.focus.focus_list if f.x and eb2_name(f.widget).startswith(L(key)))
+                yield from eb3_click(f.x + f.w / 2, f.y + f.h / 2)
+                yield 0.1
+            yield from eb3_use('qm_settings')
+            yield 0.3
+            eb2_check('a player whose last page was saved by the version before gets Display', now() == ('display', 'keyboard'), now())
+            for tab in ('audio', 'text', 'gameplay', 'controls', 'access', 'display'):
+                for way in ('Esc', 'the button', 'the controller'):
+                    yield from pick('st_tab_' + tab)
+                    if tab == 'controls':
+                        yield from pick('st_ctl_setup')
+                    there = now()
+                    if way == 'Esc':
+                        eb2_post_key(pygame.K_ESCAPE)
+                    elif way == 'the button':
+                        f = next(f for f in renpy.display.focus.focus_list if f.widget is renpy.get_widget('preferences', 'st_exit'))
+                        yield from eb3_click(f.x + f.w / 2, f.y + f.h / 2)
+                    else:
+                        eb2_pad('pad_b_press')
+                    yield 0.6
+                    closed = now() is None
+                    yield from eb3_use('qm_settings')
+                    yield 0.2
+                    eb2_check('closed on %s with %s, it opens on Display' % (tab, way), there and there[0] == tab and closed and now() == ('display', 'keyboard'), (there, closed, now()))
+            eb2_take('settings-reopened')
+            persistent.pref_reopen_last_tab = True
+            yield from pick('st_tab_controls')
+            yield from pick('st_ctl_buttons')
+            eb2_post_key(pygame.K_ESCAPE)
+            yield 0.6
+            yield from eb3_use('qm_settings')
+            yield 0.2
+            eb2_check('with the switch in Gameplay on, it opens on the last page', now() == ('controls', 'buttons'), now())
+            reset_preferences()
+            eb2_check('Reset turns that switch off', persistent.pref_reopen_last_tab is False and eui_settings_initial_tab() == 'display')
+            eb3.goto = '_eb2_done'
+            yield 1
+        eb3_start(eb3_reopen())
+    jump _eb3_lines
 
 label _eb2_part_quick:
     $ store.main_menu = False
