@@ -311,10 +311,10 @@ Before building, the drawing code redraws kit components and compares them with 
 | story/icon_skip.png | komic | KOMIC/QuickMenuButtons | quick menu sign, skip, a white mask |
 | story/nameplate.png | drawn | drawn | speaker's name: cream |
 | story/nameplate_player.png | drawn | drawn | the player's own name: lavender |
+| story/portrait_disc.png | drawn | drawn | the soft edge of an older round portrait, a mask |
+| story/portrait_fade.png | drawn | drawn | the fade of a speaker's portrait, a mask |
 | story/quick_hover.png | drawn | drawn | quick button in focus |
 | story/quick_on.png | drawn | drawn | quick button that is on |
-| story/ring.png | drawn | drawn | gold ring around the speaker's portrait |
-| story/ring_high_contrast.png | drawn | drawn | the same in high contrast |
 | classic/choice.png | classic | drawn | story choice; outset 8 |
 | classic/choice_hover.png | classic | drawn | story choice in focus; outset 8 |
 | classic/portrait_back.png | classic | drawn | behind the speaker's portrait |

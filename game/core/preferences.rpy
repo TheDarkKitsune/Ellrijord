@@ -15,13 +15,17 @@ init -2 python:
         "pref_cursor_style": "classic",
         # New players, and Reset to defaults. Players from before this style keep what they had (ui_kit/eui_story_style.rpy).
         "pref_dialogue_window_style": "ellrijord",
+        # Where the Ellrijord style shows who speaks: "left", "right" or "hidden".
+        "pref_dialogue_portrait": "left",
         "pref_theme_accent": "gold",
         "pref_button_glow": "low",
         "pref_panel_border_style": "simple",
         "pref_selected_highlight_style": "fill",
         "pref_custom_high_contrast": False,
         "pref_confirm_prompts": True,
-        "pref_remember_last_tab": True,
+        # Settings opens on its first page each time; the player can have it reopen the last one (Gameplay). An older version saved
+        # "pref_remember_last_tab", on for everybody without being asked, so that value is no longer read.
+        "pref_reopen_last_tab": False,
         "pref_last_settings_tab": "display",
     }
 
@@ -262,6 +266,11 @@ init -2 python:
             "minimal": "minimal",
         }.get(current, "classic")
 
+    def pref_dialogue_portrait_position():
+        """"left", "right" or "hidden": the speaker's portrait in the Ellrijord dialogue style."""
+        value = pref_visual_value("pref_dialogue_portrait", "left")
+        return value if value in ("left", "right", "hidden") else "left"
+
     def pref_uses_komic_ui(style_name=None):
         return pref_dialogue_window_style_key(style_name) == "komic"
 
@@ -299,7 +308,8 @@ init -2 python:
         return "#f6f1ee"
 
 
-    def pref_dialogue_speaker_portrait(who=None):
+    def pref_dialogue_speaker_key(who=None):
+        """The name under which a speaker's portrait is filed ("Lady Ender": lady_ender), or None: nobody, or the player."""
         if not who:
             return None
 
@@ -322,6 +332,11 @@ init -2 python:
             "lady": "lady_ender",
         }
         key = aliases.get(key, key)
+
+        return key
+
+    def pref_dialogue_speaker_portrait(who=None):
+        key = pref_dialogue_speaker_key(who)
 
         if key is None:
             return None

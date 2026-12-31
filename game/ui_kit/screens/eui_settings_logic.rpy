@@ -29,9 +29,9 @@ init -14 python:
     EUI_SETTINGS_TAB_IDS = [t[0] for t in EUI_SETTINGS_TABS]
 
     def eui_settings_initial_tab():
-        """The page Settings opens on: the last one used when the player keeps that on, else Display."""
+        """The page Settings opens on: Display, or the last one used when the player has turned that on."""
         ensure_visual_pref_defaults()
-        if pref_visual_bool("pref_remember_last_tab", True):
+        if pref_visual_bool("pref_reopen_last_tab", False):
             tab = persistent.pref_last_settings_tab
             if tab == "visuals":
                 # The retired Interface tab: its working options now live in Display.
@@ -41,14 +41,14 @@ init -14 python:
         return "display"
 
     def eui_settings_remember(tab):
-        if pref_visual_bool("pref_remember_last_tab", True):
-            persistent.pref_last_settings_tab = tab
+        # Always noted, so turning the setting on works from the page it is turned on from.
+        persistent.pref_last_settings_tab = tab
 
     EUI_CONTROLS_PAGES = ("keyboard", "buttons", "setup")
 
     def eui_settings_initial_controls():
         """The Controls subpage to open on, remembered together with the page."""
-        if pref_visual_bool("pref_remember_last_tab", True) and persistent.pref_last_controls_page in EUI_CONTROLS_PAGES:
+        if pref_visual_bool("pref_reopen_last_tab", False) and persistent.pref_last_controls_page in EUI_CONTROLS_PAGES:
             return persistent.pref_last_controls_page
         return "keyboard"
 
@@ -56,8 +56,7 @@ init -14 python:
         return [SetScreenVariable("st_controls", sub), Function(eui_settings_remember_controls, sub)]
 
     def eui_settings_remember_controls(sub):
-        if pref_visual_bool("pref_remember_last_tab", True):
-            persistent.pref_last_controls_page = sub
+        persistent.pref_last_controls_page = sub
 
     def eui_settings_go_text():
         """Open Story & text with the Text size slider focused and in view."""
@@ -144,6 +143,15 @@ init -14 python:
 
     def eui_set_window_style(key):
         pref_set_visual_value("pref_dialogue_window_style", key)
+        renpy.restart_interaction()
+
+    def eui_portrait_pills():
+        """Where the Ellrijord style shows who speaks."""
+        current = pref_dialogue_portrait_position()
+        return [(L("st_portrait_" + key), Function(eui_set_portrait, key), key == current) for key in ("left", "right", "hidden")]
+
+    def eui_set_portrait(key):
+        pref_set_visual_value("pref_dialogue_portrait", key)
         renpy.restart_interaction()
 
     def eui_window_opacity_adjustable():
@@ -290,7 +298,7 @@ init -14 python:
         komic, story = pref_uses_komic_ui(), eui_story_style()
         hc = pref_custom_high_contrast_enabled()
         cps = preferences.text_cps if replay is not None else 0
-        key = (line, replay, cps, komic, story, hc)
+        key = (line, replay, cps, komic, story, hc, pref_dialogue_portrait_position())
         rv = _eui_say_cache.get(key)
         if rv is None:
             if len(_eui_say_cache) > 12:

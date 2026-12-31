@@ -106,7 +106,7 @@ screen say(who, what):
 
     # The chosen dialogue style: Ellrijord (ui_kit/eui_story_style.rpy), KOMIC or Classic (ui_kit/eui_dark_styles.rpy).
     if eui_story_style():
-        use eui_story_window(who, _layout, pref_dialogue_speaker_portrait_displayable(who, size=(192, 192))):
+        use eui_story_window(who, _layout):
             use eui_say_words(who, what, _layout, say_adj)
         use eui_story_continue(_more, who)
     elif pref_uses_komic_ui():

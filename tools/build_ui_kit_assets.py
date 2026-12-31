@@ -817,14 +817,20 @@ def story_assets():
     """The Ellrijord dialogue style: the kit's stitched paper, in Phase C with cream and lavender name plates and
     stitched choices. Its box is the kit's own dialogue box; these are the pieces the kit has no picture for."""
     out = {}
-    gold, plum, paper = C['gold'], (33, 25, 47), C['paper']
+    plum, paper = (33, 25, 47), C['paper']
     # The names' plates are 59 px tall and get taller with large text.
     cap = ((320, 118), (0, 0, 320, 118), 58)
     out['nameplate'] = (box_shape(*cap, paper, C['control'], 3), 'drawn', "speaker's name: cream")
     out['nameplate_player'] = (box_shape(*cap, (235, 220, 239), (150, 120, 170), 3), 'drawn', "the player's own name: lavender")
-    out['ring'] = (ring((416, 416), (12, 12, 404, 404), 196, -6, 10, gold), 'drawn', "gold ring around the speaker's portrait")
-    out['ring_high_contrast'] = (over(ring((416, 416), (12, 12, 404, 404), 196, 2, 6, HC['ink']), ring((416, 416), (12, 12, 404, 404), 196, -8, 10, C['white'])),
-                                 'drawn', 'the same in high contrast')
+    # What of the speaker's portrait shows: all of it down to the chin, then less and less; and softly cut at the sides.
+    y, x = np.mgrid[0:600, 0:464]
+    soft = lambda a: np.clip(a, 0, 1) ** 2 * (3 - 2 * np.clip(a, 0, 1))
+    fade = soft((599 - y) / 150) * soft(np.minimum(x, 463 - x) / 20)
+    out['portrait_fade'] = (Image.merge('RGBA', [Image.new('L', (464, 600), 255)] * 3 + [Image.fromarray((fade * 255).round().astype('uint8'))]), 'drawn', "the fade of a speaker's portrait, a mask")
+    # The older round portraits: the picture inside their white ring, with a soft edge.
+    y, x = np.mgrid[0:416, 0:416]
+    disc = soft((186 - np.hypot(x - 207.5, y - 207.5)) / 22)
+    out['portrait_disc'] = (Image.merge('RGBA', [Image.new('L', (416, 416), 255)] * 3 + [Image.fromarray((disc * 255).round().astype('uint8'))]), 'drawn', 'the soft edge of an older round portrait, a mask')
 
     # Choices, outset 8/8/8/10: stitched paper with an edge that shows on paper-white scenes and a soft shadow.
     # In focus: pale pink, a rose edge and the gold ring. The middle is 20 px, two stitches, and repeats.

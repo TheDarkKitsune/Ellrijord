@@ -193,6 +193,10 @@ screen eui_settings_display():
                     "st_screen_mode", st_l)
             use eui_settings_group(L("st_group_window")):
                 use eui_settings_pills(eui_window_style_pills(), L("st_window_style"), xsize=180)
+                if eui_story_style():
+                    use eui_settings_pills(eui_portrait_pills(), L("st_portrait"), xsize=180)
+                else:
+                    use eui_row(L("st_portrait"), description=L("st_portrait_fixed_note"), xsize=st_l)
                 if eui_window_opacity_adjustable():
                     use eui_slider_row(L("st_window_opacity"), eui_textbox_opacity_value(),
                                        eui_percent(eui_textbox_opacity()), xsize=st_l)
@@ -223,8 +227,8 @@ screen eui_settings_display():
                     use eui_settings_window_preview(EUI_ST_RIGHT)
 
 ## The player's dialogue window as the story draws it: the same window, name and line widgets as screen say
-## (screens.rpy) for the chosen style, with its art, fonts, colours, opacity and high contrast, over a scene. No
-## portrait, quick buttons or arrow. Drawn at full size, then the part from x vx, vw wide and the bottom vh tall
+## (screens.rpy) for the chosen style, with its art, fonts, colours, opacity, high contrast and portrait, over a scene. The
+## quick buttons are a picture. Drawn at full size, then the part from x vx, vw wide and the bottom vh tall
 ## is scaled to xsize. line: a displayable from eui_say_preview_line.
 transform eui_crop_zoom(x, w, h, z):
     crop (x, 1080 - h, w, h)
@@ -246,9 +250,9 @@ screen eui_settings_say_preview(xsize, line, vx=0, vw=1920, vh=880):
             add Transform(EUI_PREVIEW_SCENE, xysize=(1920, 1080), fit="cover", align=(0.5, 0.5))
             # The story's own windows and quick menus.
             if eui_story_style():
-                use eui_story_window(st_name, st_layout, pref_dialogue_speaker_portrait_displayable(st_name, size=(192, 192))):
+                use eui_story_window(st_name, st_layout):
                     add line
-                use eui_story_continue()
+                use eui_story_continue(who=st_name)
                 use eui_story_quick_menu(live=False)
             else:
                 if pref_uses_komic_ui():
@@ -465,8 +469,8 @@ screen eui_settings_gameplay():
                 use eui_toggle_row(L("st_skip_after_choices"), Preference("after choices", "toggle"),
                                    L("st_skip_after_on") if preferences.skip_after_choices else L("st_skip_after_off"), xsize=st_r)
             use eui_settings_group(L("st_group_settings")):
-                use eui_toggle_row(L("st_remember_page"), ToggleField(persistent, "pref_remember_last_tab"),
-                                   L("st_remember_on") if persistent.pref_remember_last_tab else L("st_remember_off"), xsize=st_r)
+                use eui_toggle_row(L("st_remember_page"), ToggleField(persistent, "pref_reopen_last_tab"),
+                                   L("st_remember_on") if persistent.pref_reopen_last_tab else L("st_remember_off"), xsize=st_r)
 
 
 ############################################################################

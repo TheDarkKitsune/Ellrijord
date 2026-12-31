@@ -1,7 +1,8 @@
 ## Ellrijord UI kit (UI Pass 2, B3): the "Ellrijord" dialogue style.
 ##
 ## The kit's cream, stitched paper: a cream plate for the speaker's name, a lavender one for the player's own, a small
-## gold divider for narration, and a gold ring around the portrait (Phase C, after the owner's designs). It is narrower
+## gold divider for narration (Phase C, after the owner's designs), and the speaker as a frameless cutout that fades into
+## the paper, at the left, at the right or not at all (Settings, Display: Portrait position). It is narrower
 ## than Classic and KOMIC, so more of the scene shows. It is what new
 ## players start with, and what Reset to defaults gives (VISUAL_PREF_DEFAULTS in preferences.rpy). Everybody else
 ## keeps the style they had: see eui_known_player() below.
@@ -17,7 +18,10 @@ define EUI_STORY_PAD = 61                   # paper edge to words, left and righ
 define EUI_STORY_PAD_TOP = 40               # above them, under a name plate
 define EUI_STORY_PAD_NARRATION = 66         # above them, under the divider
 define EUI_STORY_PAD_BOTTOM = 40
-define EUI_STORY_BESIDE_PORTRAIT = 226      # paper edge to words when there is a portrait
+define EUI_STORY_PORTRAIT = (232, 300)      # the room for a portrait: width, height. Hair and ears may stand above the paper
+define EUI_STORY_PORTRAIT_IN = (12, 12)     # from the paper's side and lower edge to that room
+define EUI_STORY_PORTRAIT_HEAD = (170, 214) # everybody's head: crown to chin, and the top of the room to the chin
+define EUI_STORY_BESIDE_PORTRAIT = 270      # paper edge to words on the portrait's side
 define EUI_STORY_PLATE_IN = 23              # how far the name plate reaches down into the paper
 define EUI_STORY_PLATE_LEAST = 59
 define EUI_STORY_PLATE_WIDE = 233           # the least it is wide
@@ -26,6 +30,15 @@ define EUI_STORY_BAR = (1003, 55)           # the quick menu: top, height
 define EUI_STORY_BAR_WIDE = 1566
 define EUI_STORY_QUICK = ("back", "history", "auto", "skip", "save", "load", "quick_save", "quick_load", "menu", "settings")
 define EUI_STORY_NIGHT = "#21192f"
+
+## The speakers' portraits. To add one, put a picture with a transparent background in this folder, named after the speaker:
+## tsuki.webp, lady_ender.png. Nothing else is needed when the camera stood as it did for Tsuki. Otherwise say here where the
+## head is, in parts of the picture: (middle from the left, crown without ears from the top, chin from the top). Every head
+## is then drawn at the same size and height. The pictures themselves are never changed. Somebody without a picture here
+## keeps the older round one (gui/hud/portraits), without its white ring.
+define EUI_STORY_PORTRAITS = "gui/dialogue_portraits/"
+define EUI_STORY_HEAD = (0.471, 0.213, 0.667)
+define EUI_STORY_HEADS = {}
 
 # Before anything else of the game writes to the persistent data.
 init -999 python:
@@ -74,10 +87,48 @@ init -15 python:
         return dict(font=EUI_FONT_SERIF, size=EUI_SIZE_STORY, line_spacing=6, color=(EUI_HC_INK if hc else EUI_TEXT), outlines=[],
                     text_align=0.0, xalign=None, xpos=0, xanchor=0.0, ypos=0, yanchor=0.0, xsize=None, adjust_spacing=False)
 
+    _eui_story_portraits = {}
+
+    def eui_story_portrait_file(who):
+        """The speaker's own frameless picture, or None."""
+        key = pref_dialogue_speaker_key(who)
+        for name in ([key] + key.split("_") if key else []):
+            for end in (".webp", ".png"):
+                if renpy.loadable(EUI_STORY_PORTRAITS + name + end):
+                    return EUI_STORY_PORTRAITS + name + end
+        return None
+
+    def eui_story_portrait(who):
+        """The speaker's portrait, as large as the room for it; None when there is none or the player hides portraits."""
+        if pref_dialogue_portrait_position() == "hidden":
+            return None
+        cutout = eui_story_portrait_file(who)
+        path = cutout or pref_dialogue_speaker_portrait(who)
+        if path is None:
+            return None
+        rv = _eui_story_portraits.get(path)
+        if rv is None:
+            wide, tall = EUI_STORY_PORTRAIT
+            if cutout:
+                w, h = renpy.image_size(path)
+                middle, crown, chin = EUI_STORY_HEADS.get(path[len(EUI_STORY_PORTRAITS):].rpartition(".")[0], EUI_STORY_HEAD)
+                head, down = EUI_STORY_PORTRAIT_HEAD
+                zoom = head / ((chin - crown) * h)
+                picture = Transform(path, zoom=zoom, anchor=(0, 0), pos=(int(wide / 2 - middle * w * zoom), int(down - chin * h * zoom)))
+                rv = AlphaMask(Fixed(picture, xysize=(wide, tall)), Transform(eui_image("story/portrait_fade"), xysize=(wide, tall)))
+            else:
+                size = 208
+                disc = AlphaMask(pref_dialogue_speaker_portrait_displayable(who, size=(size, size)), Transform(eui_image("story/portrait_disc"), xysize=(size, size)))
+                rv = Fixed(Transform(disc, xalign=0.5, yalign=1.0), xysize=(wide, tall))
+            _eui_story_portraits[path] = rv
+        return rv
+
     def eui_story_widths(portrait):
         """(where the words start on the paper, how wide they may be, how wide a name may be)."""
-        start = EUI_STORY_BESIDE_PORTRAIT if portrait else EUI_STORY_PAD
-        return start, EUI_STORY_WIDE - start - EUI_STORY_PAD, EUI_STORY_WIDE - start - 120
+        beside = EUI_STORY_BESIDE_PORTRAIT if portrait else EUI_STORY_PAD
+        if portrait and pref_dialogue_portrait_position() == "right":
+            return EUI_STORY_PAD, EUI_STORY_WIDE - EUI_STORY_PAD - beside, EUI_STORY_WIDE - EUI_STORY_PAD - beside - 60
+        return beside, EUI_STORY_WIDE - beside - EUI_STORY_PAD, EUI_STORY_WIDE - beside - 120
 
     def eui_story_choice(focus=False):
         """A story choice's shape: paper with an edge that shows on any scene; rose in focus."""
@@ -103,8 +154,9 @@ transform eui_story_bob(moving=True):
     repeat
 
 ## The window: paper, name plate and portrait, around the words (transcluded).
-screen eui_story_window(who, layout, portrait=None):
-    $ _start, _wide, _name_wide = eui_story_widths(portrait is not None)
+screen eui_story_window(who, layout):
+    $ _portrait = eui_story_portrait(who)
+    $ _start, _wide, _name_wide = eui_story_widths(_portrait is not None)
     $ _paper_top = layout.plate - EUI_STORY_PLATE_IN if who else 0
     window:
         id "window"
@@ -130,12 +182,14 @@ screen eui_story_window(who, layout, portrait=None):
                         add Solid(eui_color("#dcc4b4")) xysize (104, 2) yalign 0.5
                         add eui_sign("diamond", 30, eui_color(EUI_GOLD_LINE) if eui_high_contrast() else "#d9b25f") yalign 0.5
                         add Solid(eui_color("#dcc4b4")) xysize (104, 2) yalign 0.5
-            if portrait is not None:
+            if _portrait is not None:
+                # It stands on the paper's lower edge, so it stays where it is while the window grows with its words.
+                $ _portrait_x = EUI_STORY_PORTRAIT_IN[0] if pref_dialogue_portrait_position() == "left" else EUI_STORY_WIDE - EUI_STORY_PORTRAIT[0] - EUI_STORY_PORTRAIT_IN[0]
                 fixed:
-                    xysize (208, 208)
-                    pos (EUI_STORY_REACH - 24, _paper_top + layout.paper - 208 - 10)
-                    add portrait align (0.5, 0.5)
-                    add eui_image("story/ring_high_contrast" if eui_high_contrast() else "story/ring")
+                    id "portrait"
+                    xysize EUI_STORY_PORTRAIT
+                    pos (EUI_STORY_REACH + _portrait_x, _paper_top + layout.paper - EUI_STORY_PORTRAIT[1] - EUI_STORY_PORTRAIT_IN[1])
+                    add _portrait
             if who:
                 frame:
                     style "empty"
@@ -160,9 +214,11 @@ screen eui_story_continue(more=False, who=None):
             text "▼" font EUI_KOMIC_FONT size 16 color eui_color(EUI_ACCENT_TEXT) yalign 0.5 yoffset eui_label_nudge(16)
             text L("say_more") style "eui_text" size EUI_SIZE_CAPTION instance "bold" color eui_color(EUI_ACCENT_TEXT) yalign 0.5 yoffset eui_label_nudge(EUI_SIZE_CAPTION)
     else:
+        # Beside a portrait at the right, not under it.
+        $ _paw_in = EUI_STORY_BESIDE_PORTRAIT - 26 if pref_dialogue_portrait_position() == "right" and eui_story_portrait(who) is not None else 26
         add (eui_sign("paw", 34, "#b493bf") if eui_is_player(who) and not eui_high_contrast() else eui_icon("paw", 34)) at eui_story_bob(not eui_reduced_motion()):
             anchor (1.0, 1.0)
-            pos (EUI_STORY_LEFT + EUI_STORY_WIDE - 26, EUI_STORY_BOTTOM - 14)
+            pos (EUI_STORY_LEFT + EUI_STORY_WIDE - _paw_in, EUI_STORY_BOTTOM - 14)
 
 ################################################################################
 ## Quick menu

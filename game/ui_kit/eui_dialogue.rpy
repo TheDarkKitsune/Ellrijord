@@ -66,9 +66,13 @@ init -15 python:
             komic, story = pref_uses_komic_ui(), eui_story_style()
             name_height = lambda look, width, caps=False: eui_text_height(eui_caps(who) if caps else str(who), width, style="say_label", **eui_measures(look))
             words = eui_measures(eui_words_look(who, what))
+            self.bar = 28           # from the words to their scroll bar
             self.plate = 0          # the Ellrijord style's name plate, and below its paper
             if story:
-                _start, self.width, name_width = eui_story_widths(pref_dialogue_speaker_portrait(who) is not None)
+                portrait = eui_story_portrait(who) is not None
+                _start, self.width, name_width = eui_story_widths(portrait)
+                if portrait and pref_dialogue_portrait_position() == "right":
+                    self.bar = 12
                 under = 1080 - EUI_STORY_BOTTOM
                 around, least = under + EUI_STORY_PAD_BOTTOM + (EUI_STORY_PAD_TOP if who else EUI_STORY_PAD_NARRATION), under + EUI_STORY_LEAST
                 if who:
@@ -232,7 +236,12 @@ init -15 python:
         bottom = EUI_CHOICE_BOTTOM if total <= EUI_CHOICE_BOTTOM - EUI_CHOICE_TOP else EUI_CHOICE_LOWEST
         say = renpy.get_screen("say")
         if say is not None and say.scope.get("what"):
-            bottom = min(bottom, 1080 - EuiSayLayout(say.scope.get("who"), say.scope.get("what"), asking=True).height - 20)
+            layout = EuiSayLayout(say.scope.get("who"), say.scope.get("what"), asking=True)
+            top = layout.height
+            if eui_story_style() and width > 900 and eui_story_portrait(say.scope.get("who")) is not None:
+                # Wide choices stay above the hair and ears that stand out of the paper.
+                top = max(top, 1080 - EUI_STORY_BOTTOM + EUI_STORY_PORTRAIT_IN[1] + EUI_STORY_PORTRAIT[1] - 20)
+            bottom = min(bottom, 1080 - top - 20)
         room = bottom - EUI_CHOICE_TOP
         return width, width - 2 * pad, max(EUI_CHOICE_TOP, bottom - total), room, total > room
 
@@ -259,9 +268,10 @@ screen eui_say_scroll(layout, adjustment):
                 mousewheel "change"
                 transclude
         vbar:
+            id "what_bar"
             adjustment adjustment
             style "eui_vscrollbar"
-            xpos layout.width + 28
+            xpos layout.width + layout.bar
             ysize layout.view
 
 ## The words of a line, in the window of any style (transcluded there).

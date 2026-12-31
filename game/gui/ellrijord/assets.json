@@ -2049,6 +2049,20 @@
    "sha256": "9f98a2b26c59050496600ce8a29f7b6713de5f6ca5e35fe06a12acb27aa60b0a"
   },
   {
+   "path": "story/portrait_disc.png",
+   "kind": "drawn",
+   "source": "drawn",
+   "note": "the soft edge of an older round portrait, a mask",
+   "sha256": "2fbb47a51e05b3f2f83e6bb12004b0522d6acc96dce2dfd0c2883e568d5f35a2"
+  },
+  {
+   "path": "story/portrait_fade.png",
+   "kind": "drawn",
+   "source": "drawn",
+   "note": "the fade of a speaker's portrait, a mask",
+   "sha256": "58f4d128834534e40e65da9f1bb87585391a5e059dc766b02988e11ca702ef01"
+  },
+  {
    "path": "story/quick_hover.png",
    "kind": "drawn",
    "source": "drawn",
@@ -2061,20 +2075,6 @@
    "source": "drawn",
    "note": "quick button that is on",
    "sha256": "10a0a47dfdcdb09040859c447fec9c0eb5e0f6170b137b3b8948925bde2f1c41"
-  },
-  {
-   "path": "story/ring.png",
-   "kind": "drawn",
-   "source": "drawn",
-   "note": "gold ring around the speaker's portrait",
-   "sha256": "6b7c321a6add23b9d254499bf5f8b0aacabe3d6f01d3a1935672bfa487867051"
-  },
-  {
-   "path": "story/ring_high_contrast.png",
-   "kind": "drawn",
-   "source": "drawn",
-   "note": "the same in high contrast",
-   "sha256": "c9dcb6ade19950d76c3a29765225922730398765563ee1f95a60f5cdca8a4e7c"
   },
   {
    "path": "classic/choice.png",
