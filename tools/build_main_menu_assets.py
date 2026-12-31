@@ -7,6 +7,7 @@
 Everything is twice its size on the 1920x1080 canvas; the game draws it with oversample=2. The owner's design is
 art_source/main_menu/reference.png. The letters of the title are traced from it; everything else is drawn here, so no
 part of the picture itself is in the game. Positions marked "zoom" were read from enlarged pieces of that picture.
+The falling petals (petals/) follow the painted one in game/gui/menu/petal.png, which is the first of them, at the size it is shown.
 The subtitle is set in Lora (SIL OFL 1.1, game/fonts/lora).
 """
 import argparse
@@ -22,6 +23,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / 'art_source/main_menu/reference.png'
+PAINTED_PETAL = ROOT / 'game/gui/menu/petal.png'
 OUT = ROOT / 'game/gui/main_menu'
 LORA = ROOT / 'game/fonts/lora/Lora-Italic-VariableFont_wght.ttf'
 SS = 3                      # drawn this much larger, then reduced
@@ -625,6 +627,105 @@ def icon(name):
 ICONS = ('play', 'bookmark', 'folder', 'gear', 'people', 'book', 'envelope', 'power', 'music', 'sparkle', 'enderfall')
 
 
+# ------------------------------------------------------------------ falling petals
+
+PETAL = 128                 # 64 on the canvas; the game draws them at six tenths of that to all of it
+# Each: colours at the base, in the middle, at the edge and at the tip; how wide, where it is widest, how deep the notch in
+# the tip, how much it bends, and which edge curls over (0: none).
+PETALS = {
+    'blush': dict(colors=('#f6b676', '#f3cbe0', '#fff1ee', '#f3a0c4'), width=.36, at=.60, notch=.13, bend=.05, curl=0),
+    'rose': dict(colors=('#f3a56f', '#ee9fc0', '#fcd3dc', '#db6a9c'), width=.31, at=.55, notch=.09, bend=-.12, curl=1),
+    'cream': dict(colors=('#f4bd7c', '#fbe3de', '#fffaf4', '#f7bfd0'), width=.40, at=.64, notch=.07, bend=.03, curl=-1),
+    'slim': dict(colors=('#f6b676', '#eebfe0', '#ffeaf0', '#e98ab8'), width=.21, at=.52, notch=.0, bend=.20, curl=1),
+}
+
+
+def one_petal(look, X, Y):
+    """Colour and cover of a petal from (0, 0) to its tip at (1, 0)."""
+    base, middle, edge, tip = (np.array(rgb(v), float) for v in look['colors'])
+    u = np.clip(X, 1e-4, 1)
+    v = Y - look['bend'] * 4 * u * (1 - u)
+    k = look['at'] / (1 - look['at'])                                   # widest at u = `at`
+    w = look['width'] * (u ** (k * .62) * (1 - u) ** .62) / (look['at'] ** (k * .62) * (1 - look['at']) ** .62) + .012 * (1 - u)
+    t = v / np.maximum(w, 1e-4)
+    end = 1 - look['notch'] * np.exp(-(v / .055) ** 2) - .012 * np.sin(v * 46) ** 2 * (u > .7)
+    cover = ((X > 0) & (X < end) & (np.abs(t) < 1)).astype(float)
+
+    def over(c, color, a):
+        a = np.clip(a, 0, 1)[..., None]
+        return c * (1 - a) + color * a
+    c = over(np.broadcast_to(middle, X.shape + (3,)), edge, np.abs(t) ** 2.4 * .9)
+    c = over(c, tip, np.clip((u - .52) / .48, 0, 1) ** 1.6 * (.95 - .35 * np.abs(t)))
+    c = over(c, base, np.clip(1 - u / .36, 0, 1) ** 1.2)
+    c = over(c, tip * .86, .34 * np.clip(1 - np.abs(np.sin(t * 7.6)) / .13, 0, 1) * np.clip(u * 3, 0, 1) * np.clip((.93 - u) * 4, 0, 1))      # veins
+    c = over(c, np.array((255, 255, 255.)), .50 * np.exp(-((t + .42) / .24) ** 2) * np.exp(-((u - .56) / .24) ** 2))                          # light
+    c = over(c, tip * .80, .30 * np.clip((t - .25) / .75, 0, 1) ** 1.5)                                                                      # shade
+    if look['curl']:
+        s = t * look['curl'] - (.62 + .9 * (u - .55) ** 2 * 4)          # beyond this line the edge lies folded over
+        c = over(c, tip * .78, .55 * np.exp(-(np.minimum(s, 0) / .10) ** 2))
+        c = np.where((s > 0)[..., None], over(np.broadcast_to(edge, c.shape), tip, .30 * np.clip(1 - s / .3, 0, 1)), c)
+    c = over(c, tip * .74, .55 * np.clip((np.abs(t) - .90) / .10, 0, 1))                                                                     # its line
+    return c, cover
+
+
+def painted_petal(n):
+    """The owner's petal without what turns to dirt at this size: the glow and sparkles around it, the white dots on it and
+    its ragged edge. As large as the drawn ones."""
+    im = Image.open(PAINTED_PETAL).convert('RGBA').crop((238, 482, 818, 1062))
+    solid = im.getchannel('A').point(lambda v: 255 if v > 200 else 0)
+    ImageDraw.floodfill(solid, (290, 290), 128)                          # the petal itself, not the sparkles beside it
+    solid = solid.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.GaussianBlur(7))
+    cover = np.clip((np.asarray(solid, float) / 255 - .56) / .10 + .5, 0, 1)      # a smooth outline, just inside the old one
+    paint = im.convert('RGB')
+    calm = paint.filter(ImageFilter.MedianFilter(31)).filter(ImageFilter.GaussianBlur(2))
+    c, q = np.asarray(paint, float), np.asarray(calm, float)
+    dots = Image.fromarray((((c - q)[..., 1] > 11) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2))
+    d = np.asarray(dots, float)[..., None] / 255
+    c = c * (1 - d) + q * d
+    # The same fine rose line along the edge as the others have.
+    inner = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), float) / 255
+    line = np.clip((.93 - inner) / .43, 0, 1)[..., None] * .38
+    c = c * (1 - line) + np.array(rgb('#cf6f98')) * line
+    rgba = np.concatenate([c * cover[..., None], cover[..., None] * 255], 2)
+    small = [Image.fromarray(rgba[..., i].astype(np.float32)).resize((round(n * .86),) * 2, Image.LANCZOS) for i in range(4)]
+    px = np.stack([np.asarray(v, float) for v in small], 2)
+    a = np.clip(px[..., 3:], 0, 255)
+    px = np.concatenate([np.where(a > 1, px[..., :3] / np.maximum(a / 255, 1e-3), 0), a], 2)
+    out = Image.new('RGBA', (n, n))
+    out.paste(Image.fromarray((np.clip(px, 0, 255) + .5).clip(0, 255).astype(np.uint8), 'RGBA'), (round(n * .08), round(n * .11)))
+    return out
+
+
+def petal(name):
+    n, f = PETAL, 6
+    if name == 'painted':
+        return painted_petal(n)
+    y, x = (np.mgrid[0:n * f, 0:n * f] + .5) / (n * f) - .5
+    px = np.zeros((n * f, n * f, 4))
+
+    def put(look, angle, size, at):
+        a = math.radians(angle)
+        X, Y = (x - at[0]) / size, (y - at[1]) / size
+        c, m = one_petal(look, X * math.cos(a) + Y * math.sin(a), Y * math.cos(a) - X * math.sin(a))
+        m = m[..., None]
+        px[:] = np.concatenate([c * m, m], 2) + px * (1 - m)
+    if name == 'flower':
+        look = dict(PETALS['blush'], width=.35, notch=.12, bend=0, colors=('#e0709c', '#f7c3d8', '#fff4f2', '#f6b3cc'))
+        for i in range(5):
+            put(look, i * 72 - 90, .47, (0, .02))
+        for i in range(10):
+            a, d = math.radians(i * 36 - 72), .15 if i % 2 else .11
+            spot = np.hypot(x - d * math.cos(a), y - .02 - d * math.sin(a)) < .017
+            px[spot] = (*rgb('#f3c06a'), 1)
+        px[np.hypot(x, y - .02) < .035] = (*rgb('#d95f8c'), 1)
+    else:
+        put(PETALS[name], -45, .92 if name != 'slim' else .96, (-.33, .33))
+    p = px.reshape(n, f, n, f, 4).mean((1, 3))
+    a = p[..., 3:]
+    rgba = np.concatenate([np.where(a > 1e-4, p[..., :3] / np.maximum(a, 1e-4), 0), a * 255], 2)
+    return Image.fromarray((np.clip(rgba, 0, 255) + .5).astype(np.uint8), 'RGBA')
+
+
 def jobs():
     """Every picture: its path, what draws it, and the theme."""
     rv = {}
@@ -637,12 +738,16 @@ def jobs():
     rv['tile_ring.png'] = ('tile_ring', 'light', False)
     for name in ICONS:
         rv['icons/%s.png' % name] = ('icon', name, False)
+    for name in ['painted', 'flower', *PETALS]:
+        rv['petals/%s.png' % name] = ('petal', name, False)
     return rv
 
 
 def draw(what, theme, contrast):
     if what == 'icon':
         return icon(theme)
+    if what == 'petal':
+        return petal(theme)
     T = THEMES[theme]
     kinds = {'button': 'idle', 'button_on': 'primary', 'button_on_hover': 'primary_hover', 'ring': 'ring'}
     if what in kinds:

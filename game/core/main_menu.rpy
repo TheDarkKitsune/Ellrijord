@@ -129,44 +129,66 @@ init -2 python:
 
 
 # ------------------------------------------------------------
-# Falling petals/leaves (put image at: gui/menu/petal.png)
+# Falling petals (pictures: gui/main_menu/petals, drawn by tools/build_main_menu_assets.py)
 # ------------------------------------------------------------
-init -2:
-    transform petal_fall(xstart=0.5, t=12.0, s=0.06, r=220, drift=0.06, delay=0.0):
+init -2 python:
+    import math as _petal_math
 
-        xalign xstart
-        yalign -0.15
-        zoom s
-        rotate 0
+    MENU_PETAL_ART = ["blush", "painted", "rose", "cream", "slim", "blush", "painted", "flower"]
 
-        pause delay
+    class MenuPetals(renpy.Displayable):
+        """Petals drifting down the screen, each swaying and tilting in its own time.
 
-        parallel:
-            linear t yalign 1.15
+        Everything comes from the time alone and is drawn at exact positions, not at whole pixels, so slow petals
+        glide instead of stepping."""
 
-        parallel:
-            linear t xalign (xstart + drift)
+        def __init__(self, count=15, **properties):
+            super(MenuPetals, self).__init__(**properties)
+            self.art = [Image("gui/main_menu/petals/" + n + ".png", oversample=2) for n in MENU_PETAL_ART]
+            self.count = count
 
-        parallel:
-            linear t rotate r
+        def visit(self):
+            return self.art
 
-        repeat
+        def petal(self, i, st):
+            """Petal i at a time: (picture, x, y, angle, size, tilt, alpha)."""
+            sin, turn = _petal_math.sin, 2 * _petal_math.pi
+            # Spread evenly but without a visible pattern (steps of the golden ratio and its like).
+            a, b, c = (i * 0.618034 + 0.05) % 1, (i * 0.754878 + 0.3) % 1, (i * 0.569840 + 0.6) % 1
+            near = c                                                    # 0 far away .. 1 close
+            falls, part = divmod(st / (19.0 - 6.5 * near + 2 * b) + b, 1)
+            x = ((a + falls * 0.381966) % 1) * 2020 - 130               # each fall starts somewhere else
+            x += part * (90 + 110 * a) + (26 + 30 * near) * sin(turn * (st / (5.2 + 2.6 * a) + b))
+            y = -60 + part * 1200 + 9 * sin(turn * (st / (2.6 + 1.3 * a) + a))
+            angle = 360 * c + (150 + 120 * a) * part * (-1 if i % 2 else 1) + 24 * sin(turn * (st / (5.2 + 2.6 * a) + b + 0.2))
+            picture = (i + int(falls)) % len(self.art)
+            size = 0.62 + 0.38 * near
+            tilt = 0.74 + 0.26 * sin(turn * (st / (3.4 + 2.2 * b) + c))  # turned away from us, and back
+            if MENU_PETAL_ART[picture] == "flower":
+                size, tilt = size * 0.85, 0.86 + 0.14 * tilt
+            return picture, x, y, angle, size, tilt, 0.72 + 0.28 * near
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(width, height)
+            for i in sorted(range(self.count), key=lambda i: (i * 0.569840 + 0.6) % 1):     # the near ones over the far ones
+                picture, x, y, angle, size, tilt, alpha = self.petal(i, st)
+                art = renpy.render(self.art[picture], width, height, st, at)
+                w, h = art.get_size()
+                r = _petal_math.radians(angle)
+                co, si = _petal_math.cos(r) * size, _petal_math.sin(r) * size
+                one = renpy.Render(w, h)
+                one.reverse = renpy.display.matrix.Matrix2D(co * tilt, -si, si * tilt, co)
+                one.forward = one.reverse.inverse()
+                one.alpha = alpha
+                one.subpixel_blit(art, (-w / 2.0, -h / 2.0))
+                rv.subpixel_blit(one, (x, y))
+            renpy.redraw(self, 0)
+            return rv
 
 
 screen menu_petals():
     # behind UI elements in this file
     zorder 2
 
-    add "gui/menu/petal.png" at petal_fall(xstart=0.05, t=11.0, s=0.055, r=220,  drift=0.06, delay=0.0)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.12, t=13.0, s=0.050, r=-260, drift=0.07, delay=1.0)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.20, t=12.0, s=0.060, r=240,  drift=0.06, delay=2.0)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.28, t=14.0, s=0.052, r=280,  drift=0.08, delay=3.0)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.36, t=10.5, s=0.060, r=-230, drift=0.06, delay=0.6)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.44, t=12.8, s=0.050, r=300,  drift=0.07, delay=1.7)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.52, t=11.5, s=0.062, r=-280, drift=0.06, delay=2.6)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.60, t=15.0, s=0.052, r=260,  drift=0.08, delay=3.6)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.68, t=10.8, s=0.058, r=230,  drift=0.06, delay=1.2)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.76, t=13.5, s=0.050, r=-300, drift=0.08, delay=2.2)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.84, t=12.3, s=0.058, r=290,  drift=0.06, delay=3.2)
-    add "gui/menu/petal.png" at petal_fall(xstart=0.92, t=14.5, s=0.052, r=-250, drift=0.07, delay=4.0)
+    add MenuPetals()
 

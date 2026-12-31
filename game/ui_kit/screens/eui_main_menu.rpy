@@ -159,9 +159,11 @@ init -15:
         easeout duration alpha 1.0
 
     transform eui_logo_bob:
-        yoffset 0
-        ease 2.6 yoffset -6
-        ease 2.6 yoffset 0
+        # So slow that whole pixels would show as hops.
+        subpixel True
+        yoffset 0.0
+        ease 2.6 yoffset -6.0
+        ease 2.6 yoffset 0.0
         repeat
 
     # The panel and the two capsules come in after it.
@@ -180,6 +182,7 @@ init -15:
 
     # The sparkles on the main button: slow and never fully out, so that nothing flashes.
     transform eui_menu_sparkle(delay=0.0):
+        subpixel True
         transform_anchor True
         alpha 0.95 zoom 1.0
         pause delay
