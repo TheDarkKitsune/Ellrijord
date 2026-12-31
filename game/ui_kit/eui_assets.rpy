@@ -377,21 +377,26 @@ init -28 python:
         mouse hover shows `hover`, a held mouse button shows `pressed` (the kit reuses the hover surface, one
         pixel lower), and keyboard/controller focus shows `focus` (the idle surface with the 3 px rose ring,
         like CSS :focus-visible; since Phase C a rose edge with a gold ring).
+
+        `own_size` keeps the art's own size instead of filling the room it is given. A slider's knob needs it: the
+        bar is laid out around the knob's width, so a knob as wide as the bar would push the track away.
         """
 
-        def __init__(self, hover, pressed=None, focus=None, press_offset=0, **properties):
+        def __init__(self, hover, pressed=None, focus=None, press_offset=0, own_size=False, **properties):
             super(EuiHoverSkin, self).__init__(**properties)
             self.hover = renpy.displayable(hover)
             # The pressed surface is also shaded a little darker, so a click is clearly felt (B1 polish).
             self.pressed = eui_press_shade(pressed if pressed is not None else hover)
             self.focus = renpy.displayable(focus if focus is not None else hover)
             self.press_offset = press_offset
+            self.own_size = own_size
 
         def render(self, width, height, st, at):
             mode = eui_focus_mode()
             child = self.focus if mode == "keyboard" else self.pressed if mode == "pressed" else self.hover
-            rv = renpy.Render(width, height)
-            rv.blit(renpy.render(child, width, height, st, at), (0, self.press_offset if mode == "pressed" else 0))
+            art = renpy.render(child, width, height, st, at)
+            rv = renpy.Render(*(art.get_size() if self.own_size else (width, height)))
+            rv.blit(art, (0, self.press_offset if mode == "pressed" else 0))
             # Only the focused control polls, so the cost is one small redraw at a time.
             renpy.redraw(self, 0.05)
             return rv

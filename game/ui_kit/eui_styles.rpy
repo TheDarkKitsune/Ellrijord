@@ -272,7 +272,7 @@ style eui_slider is empty:
     insensitive_left_bar eui_frame("slider_fill_disabled")
     insensitive_right_bar eui_frame("slider_track_disabled")
     thumb eui_art("derived/slider_knob", "slider_knob")
-    hover_thumb EuiHoverSkin(eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_focus", "slider_knob_focus"))
+    hover_thumb EuiHoverSkin(eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_focus", "slider_knob_focus"), own_size=True)
     insensitive_thumb eui_art("derived/slider_knob_disabled", "slider_knob_disabled")
     keyboard_focus True
 
@@ -287,7 +287,7 @@ style eui_vslider is empty:
     insensitive_bottom_bar eui_frame("vslider_fill_disabled")
     insensitive_top_bar eui_frame("vslider_track_disabled")
     thumb eui_art("derived/slider_knob", "slider_knob")
-    hover_thumb EuiHoverSkin(eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_focus", "slider_knob_focus"))
+    hover_thumb EuiHoverSkin(eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_hover", "slider_knob_hover"), eui_art("derived/slider_knob_focus", "slider_knob_focus"), own_size=True)
     insensitive_thumb eui_art("derived/slider_knob_disabled", "slider_knob_disabled")
     keyboard_focus True
 
